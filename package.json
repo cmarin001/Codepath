@@ -1,0 +1,14 @@
+{
+  "name": "codepath",
+  "private": true,
+  "version": "1.0.0",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "npm run build && node --test --test-concurrency=2 tests/*.cjs",
+    "start": "npm run build && node --env-file-if-exists=.env server.cjs",
+    "dev": "npm run build && node --env-file-if-exists=.env --watch server.cjs",
+    "build:hosted": "npm --prefix hosted run build"
+  }
+}

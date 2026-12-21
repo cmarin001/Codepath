@@ -1,8 +1,10 @@
 *
 !server.cjs
-!dist/
-!dist/**
-
 !auth.cjs
-!progress.mjs
 !login.html
+!progress.mjs
+!src/
+!src/client/
+!src/client/**
+!scripts/
+!scripts/build.mjs

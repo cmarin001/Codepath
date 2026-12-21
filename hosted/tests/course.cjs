@@ -1,0 +1,40 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
+const src=['data','reading','kotlin','ide','topics','patterns','course'].map(k=>fs.readFileSync(__dirname+'/../public/'+k+'.js','utf8')).join('\n;')
+const data=new Map()
+const boot=()=>vm.runInNewContext(src+'\n;({course,liveIDE,patternCards})',{esc:String,localStorage:{getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)}})
+const {course,liveIDE,patternCards}=boot()
+assert.equal(patternCards.length,23)
+assert.equal(patternCards.filter(p=>p.url).length,22)
+assert.equal(course.catalog.length,12)
+let checks=0
+for(const [m,list] of course.catalog.entries()){
+ assert.equal(list.length,100)
+ assert.equal(new Set(list.map(e=>e.title)).size,100)
+ for(const e of list){
+   assert.doesNotMatch(course.explainSample(e),/NaN|undefined/)
+   const q=course.quiz(e)
+   assert.equal(new Set(q.options.map(o=>o.text)).size,4,e.title)
+   assert.equal(q.options.filter(o=>o.id===e.t).length,1)
+   assert.doesNotMatch(course.describe(e),/undefined|NaN/)
+   assert.match(course.readingFor(e),/Ch\. \d/)
+   const cases=[...course.fixtures(e),...course.fixtures(e,true)]
+   const results=liveIDE.check(course.code(e,true),cases)
+   assert(results.every(r=>r.pass),JSON.stringify([e.title,results.find(r=>!r.pass)]))
+   assert(liveIDE.check(course.code(e),cases).some(r=>!r.pass),e.title)
+   checks+=cases.length
+ }
+ course.mark(list[0],false)
+ assert.equal(course.count(m),0)
+ for(let j=0;j<49;j++)course.mark(list[j],true)
+ course.mark(list[0],true)
+ assert.equal(course.count(m),49)
+ assert(!course.status(m).includes('Approved'))
+ course.mark(list[49],true)
+ assert.match(course.status(m),/Approved/)
+ course.mark(list[49],false)
+ assert.equal(course.count(m),50)
+ for(let j=50;j<100;j++)course.mark(list[j],true)
+ assert.match(course.status(m),/Sharper/)
+}
+assert.equal(boot().course.count(6),100)
+console.log('1200 graded challenges, '+checks+' expected outputs, starter failures, quizzes, 23 pattern cards and approval boundaries passed.')

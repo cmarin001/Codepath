@@ -1,0 +1,27 @@
+import {readdirSync,readFileSync,writeFileSync,mkdirSync,unlinkSync} from 'node:fs'
+import {Script} from 'node:vm'
+import {fileURLToPath} from 'node:url'
+import {join} from 'node:path'
+
+const root=fileURLToPath(new URL('../',import.meta.url))
+const source=join(root,'src','client'),target=join(root,'dist')
+const check=process.argv.includes('--check')
+const files=readdirSync(source).sort()
+const read=name=>readFileSync(join(source,name),'utf8')
+const refs=Array.from(read('index.html').matchAll(/(?:src|href)=["']?([^"' >]+)/g),m=>m[1])
+if(JSON.stringify([...refs,'index.html'].sort())!==JSON.stringify(files))
+  throw Error('Check src/client/index.html for missing, duplicate or unreferenced assets')
+new Script(refs.filter(f=>f.endsWith('.js')).map(read).join('\n;\n'))
+if(!check)mkdirSync(target,{recursive:true})
+for(const name of files){
+  const output=join(target,name)
+  if(check){
+    if(readFileSync(output,'utf8')!==read(name))throw Error('Run npm run build to refresh '+name)
+  }else writeFileSync(output,read(name))
+}
+for(const name of readdirSync(target)){
+  if(files.includes(name))continue
+  if(check||!/^[-\w]+\.(css|js|html)$/.test(name))throw Error('Unexpected output: '+name)
+  unlinkSync(join(target,name))
+}
+console.log((check?'Verified ':'Built ')+files.length+' client files')

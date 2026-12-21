@@ -1,0 +1,18 @@
+const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
+const code=['flow-model','messaging-model','shell','terminal'].map(f=>fs.readFileSync(__dirname+'/../public/'+f+'.js','utf8')).join('\n')
+const {newShell,shellExec,lessons}=vm.runInNewContext(code+'\n;({newShell,shellExec,lessons:terminalLab.lessons})',{TextEncoder,localStorage:{getItem:()=>null}})
+for(const l of lessons){
+ const s=newShell(l.seed)
+ assert(!l.check(s),l.name)
+ const result=shellExec(s,l.solution)
+ if(!l.check(s)||result.errors.length)console.log(l.name,result.errors,result.stdout.slice(-350))
+ assert(l.check(s)&&!result.errors.length,l.name)
+}
+const s=newShell(),run=line=>shellExec(s,line)
+assert(run('rm /etc/hostname').errors.length)
+assert(run('projects/payments/check.sh').errors.length)
+assert(run('curl https://example.com').errors.length)
+assert.equal(run('unknown && echo no || echo yes').stdout,'yes\n')
+assert.equal(run("echo 'a b' | wc -w").stdout,'2\n')
+assert.equal(run("grep ERROR /var/log/api.log | wc -l").steps[0].rows,3)
+console.log(lessons.length+' missions and shell checks passed')

@@ -2,6 +2,35 @@
 
 An exercise-first curriculum for Kotlin, Java and Rust. The curriculum includes 1,200 graded module challenges, 34 core lessons and 2,000 separate practice drills. The 34 core lessons cover algorithms, object-oriented and functional programming, concurrency, design patterns, SQL and Spring Boot. Three capstones include self-assessment rubrics.
 
+## Project layout
+
+This repository includes two independently deployable versions of Codepath.
+
+| Target | Editable frontend | Backend and storage |
+| --- | --- | --- |
+| Self-hosted Node.js or Docker | [src/client](src/client/) | [server.cjs](server.cjs), [Google sign-in](auth.cjs), [SQLite progress](progress.mjs) |
+| ChatGPT Sites | [hosted/public](hosted/public/) | [Worker](hosted/worker/), [schema](hosted/db/), [D1 migrations](hosted/drizzle/) |
+
+For your own server, use the root project. For a managed deployment, see [the hosted project](hosted/README.md). The two targets have different identity providers and databases. Changes to one frontend do not automatically update the other.
+
+## Development
+
+Use Node.js 24 in the repository root. Copy `.env.example` to `.env` and configure [Google registration](#configure-google-registration) before signing in. The root build and test suite run without account credentials.
+
+```sh
+npm ci
+npm run build
+npm test
+npm start
+```
+
+Edit the plain JavaScript, HTML and CSS in `src/client/`. The build checks the script order and asset list and generates the deployable `dist/` copy. Run `npm run check` to detect differences before committing. Docker builds directly from source. The [tests](tests/) cover the curriculum, IDE, labs, ranked play, account isolation and synchronization.
+
+- [Curriculum](src/client/data.js), [graded exercises](src/client/course.js) and [coding drills](src/client/drills.js)
+- [IDE](src/client/ide.js), [Kotlin interpreter](src/client/kotlin.js) and [visualizer](src/client/viewer.js)
+- [Architecture](src/client/architecture.js), [messaging](src/client/messaging.js) and [terminal](src/client/terminal.js)
+- [Ranks and characters](src/client/ranked.js) and [account sync](src/client/sync.js)
+
 ## Ranked play
 
 Open `/#ranked` and choose a character. Start at level 1 in Wood V. Nine distinct module or drill passes unlock ranked play at level 10. Existing passes count. Returning players with ranked wins retain access. Old ranks map by name, with Master II, Master I and Legend mapped to Master, Grandmaster and Sovereign.
@@ -28,7 +57,7 @@ The header lets you choose English (default) or Español and a system, light or 
 
 Spanish covers navigation, exercise prompts, concept questions, terminal missions and lab controls. Some technical explanations and additional reading tasks still use the English fallback. Code, command output, book names and user notes stay in their original language.
 
-The Spanish catalog lives in `dist/es.js`. Use English source text as the key. Keep identifiers and form values stable across locales. Mark verbatim content with `translate="no"`. Run `node tests/i18n.cjs` when changing prompts.
+The Spanish catalog lives in `src/client/es.js`. Use English source text as the key. Keep identifiers and form values stable across locales. Mark verbatim content with `translate="no"`. Run `node tests/i18n.cjs` when changing prompts.
 
 ## Deploy on a server
 
@@ -67,11 +96,11 @@ Expect `ok`. Open [local Codepath](http://localhost:8080) or place an HTTPS reve
 
 ### Node.js
 
-With Node.js 24 run `node --env-file=.env server.cjs`. No npm packages are needed. The server accepts HOST, PORT and CODEPATH_DB (default `codepath.sqlite` in the working directory). Allow outbound HTTPS to Google's signing key service. Serve every route through Node. Publishing `dist/` alone bypasses authentication. This server configuration applies only to the self-hosted application.
+With Node.js 24 run `npm start`. No npm packages are needed. The server accepts HOST, PORT and CODEPATH_DB (default `codepath.sqlite` in the working directory). Allow outbound HTTPS to Google's signing key service. Serve every route through Node. Publishing `dist/` alone bypasses authentication. This server configuration applies only to the self-hosted application.
 
 ## Labs
 
-- [Reading path](dist/reading.js) pairs lessons with book sections. You can match local PDFs for the current session. No books are bundled.
+- [Reading path](src/client/reading.js) pairs lessons with book sections. You can match local PDFs for the current session. No books are bundled.
 - `/#architecture` opens drag-and-drop system design missions.
 - `/#workflow` models capacity, circuit breakers and sagas.
 - `/#messages` shows simulated Kafka, Core NATS, JetStream and RabbitMQ delivery.
@@ -106,13 +135,3 @@ Open `/#practice` to filter 2,000 generated Kotlin drills by topic, number and p
 Start with Kotlin fundamentals. Run programming test cases in your IDE, record your results, then answer the concept check. Missed answers lead to focused retries. Scheduled reviews follow intervals of 1, 3, 7, 14 and 30 days. Notes and progress sync with your account.
 
 Select **Visualizer** or **Visualize execution** to step through examples. Try editing the binary search inputs, comparing concurrent and sequential lookups, or switching from lost updates to atomic increments. These are instructional simulations with simulated timing. The browser does not compile user code.
-
-## Source
-
-- `dist/index.html`, `style.css` and `land.js` provide the interface and pixel landscape.
-- `dist/data.js` contains the curriculum, references, tests, prompts and rubrics.
-- `dist/app.js` manages practice, review and progress.
-- `dist/traces.js` builds execution steps. `dist/viewer.js` displays them.
-- `.openai/hosting.json` describes the original Sites deployment. Local use does not require hosting credentials.
-
-Run `node tests/traces.cjs` with Node.js 18 or newer to check the examples and search algorithms.

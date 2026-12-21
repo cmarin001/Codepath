@@ -1,0 +1,74 @@
+// English is the source locale. Unknown strings fall back to the original.
+function localeText(text, language = preferences.values.language) {
+  if (language !== 'es') return text
+  return text.replace(/^(\s*)([\s\S]*?)(\s*)$/, (_,left,body,right) =>
+    left + spanish.translate(body) + right)
+}
+
+function dateLabel(t, clock) {
+  return new Intl.DateTimeFormat(preferences.values.language === 'es' ? 'es-CO' : 'en-US', {
+    month:'short', day:'numeric', ...(clock ? {hour:'numeric',minute:'2-digit'} : {year:'numeric'})
+  }).format(+t)
+}
+function localizedDate(t, clock = false) {
+  return '<time data-ms="'+Number(t)+'" data-clock="'+clock+'">'+dateLabel(t,clock)+'</time>'
+}
+
+;(() => {
+  const language = document.getElementById('language')
+  const theme = document.getElementById('theme')
+  const source = new WeakMap()
+  const skip = 'code,pre,textarea,script,style,svg,[translate=no],#listing,#memory,#cells,#tlog,#tcwd,.tkeys,.tsteps article code,.preset,#mbody,.localfile'
+  // Keep the original strings on each node. Switching language never rebuilds
+  // the active form, playback state, drag board or terminal session.
+  function localize(node) {
+    if (node.nodeType === Node.TEXT_NODE) {
+      if (!node.data.trim() || !node.parentElement || node.parentElement.closest(skip)) return
+      const original = source.get(node) ?? node.data
+      const value = localeText(original)
+      if (original !== value) source.set(node, original)
+      if (value !== node.data) node.data = value
+      return
+    }
+    if (node.nodeType !== Node.ELEMENT_NODE || node.matches(skip)) return
+    if (node.matches('time[data-ms]')) {
+      const label = dateLabel(node.dataset.ms, node.dataset.clock === 'true')
+      if (node.textContent !== label) node.textContent = label
+      return
+    }
+    for (const key of ['aria-label','placeholder','label','title']) {
+      if (!node.hasAttribute(key)) continue
+      let attrs = source.get(node)
+      if (!attrs) source.set(node, attrs = {})
+      attrs[key] ??= node.getAttribute(key)
+      const value = localeText(attrs[key])
+      if (node.getAttribute(key) !== value) node.setAttribute(key, value)
+    }
+    for (const child of node.childNodes) localize(child)
+  }
+  function refresh() {
+    const es = preferences.values.language === 'es'
+    theme.title = es ? 'Tema' : 'Theme'
+    language.title = es ? 'Idioma' : 'Language'
+    for (const control of [theme, language]) {
+      control.setAttribute('aria-label', control.title)
+      control.value = preferences.values[control.id]
+    }
+    ;[...theme.options].forEach((o,i) => {
+      o.textContent = (es ? ['Sistema','Claro','Oscuro'] : ['System','Light','Dark'])[i]
+    })
+    document.title = es ? 'Codepath · Práctica de programación' : 'Codepath · Programming practice'
+    localize(document.body)
+  }
+  language.onchange = () => { preferences.set('language', language.value); refresh() }
+  theme.onchange = () => preferences.set('theme', theme.value)
+  refresh()
+  new MutationObserver(changes => {
+    if (preferences.values.language !== 'es') return
+    for (const change of changes) {
+      for (const node of change.addedNodes) {
+        if (node.isConnected && !node.parentElement?.closest(skip)) localize(node)
+      }
+    }
+  }).observe(document.body, {childList:true, subtree:true})
+})()

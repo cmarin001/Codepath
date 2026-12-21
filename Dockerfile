@@ -1,9 +1,15 @@
+FROM node:24-alpine AS build
+WORKDIR /app
+COPY src/client/ ./src/client/
+COPY scripts/build.mjs ./scripts/build.mjs
+RUN node scripts/build.mjs
+
 FROM node:24-alpine
 WORKDIR /app
 COPY server.cjs auth.cjs progress.mjs login.html ./
 RUN mkdir /data && chown node:node /data
 ENV CODEPATH_DB=/data/codepath.sqlite
-COPY dist/ ./dist/
+COPY --from=build /app/dist/ ./dist/
 ENV HOST=0.0.0.0 PORT=8080
 USER node
 EXPOSE 8080

@@ -1,0 +1,67 @@
+#preferences {display:flex;align-items:center;gap:6px;margin-left:auto}
+#preferences select {font-weight:600;line-height:1.3;font-family:inherit;font-size:14px;cursor:pointer;border:1px solid var(--line);border-radius:9px;background:transparent;color:inherit;height:36px;padding:0 6px}
+#preferences .theme-choice {margin:0;display:flex;align-items:center;position:relative}
+.theme-choice span {position:absolute;left:10px;font-size:18px;pointer-events:none;color:var(--p)}
+.theme-choice span:after {content:'☀'}
+[data-theme=dark] .theme-choice span:after {content:'☾'}
+#preferences #theme {padding-left:29px}
+#preferences select:hover {border-color:var(--p)}
+:focus-visible {outline:3px solid var(--p);outline-offset:2px}
+.bar {gap:14px}
+nav {gap:9px}
+nav button {font-size:14px}
+nav svg {display:none}
+@media(max-width:1120px) {
+ .bar {flex-wrap:wrap;height:auto;padding-top:10px;gap:4px}
+ nav {order:3;width:100%;height:44px;justify-content:space-between;gap:0}
+}
+@media(max-width:700px) {
+ nav {height:78px}
+ nav button {font-size:clamp(11px,3vw,14px)}
+ .brand {font-size:19px;gap:4px}
+ .brand svg {width:27px}
+ #preferences select {font-size:13px;padding:0 3px}
+ #preferences #theme {padding-left:22px}
+ .theme-choice span {left:5px}
+ .bar {column-gap:0}
+ .meta,.module,.row,.tg,.controlsLab {overflow-wrap:anywhere}
+ .controlsLab,.actions,.wtabs,.wfentry,.tkeys {flex-wrap:wrap}
+ #tl .tm select {width:100%}
+}
+@media(max-width:360px) {
+ nav {height:110px}
+ .brand svg {display:none}
+ #preferences #theme {padding-left:3px}
+ .theme-choice span {display:none}
+}
+html[data-theme=dark] {color-scheme:dark;background:#10121d}
+[data-theme=dark] body {--p:#b8a3ff;--line:#363b51;--muted:#b6bdd1;background:#10121d;color:#f2f3ff}
+[data-theme=dark] :is(header,dialog,.sticky,.card,.outline,.kit button,.floatPart,.levels button,.node,.node.filled,.wnode,.brief .clue,.mn,.wtabs button,.tkeys button,.tools,.controlsLab) {background:#1b1f30;color:#eef0ff;border-color:var(--line)}
+[data-theme=dark] :is(textarea,input[type=text],input[type=number],select,.lab select,.selectors select,.flowpage select,#tl select,.wfhead input,.tools select,#preferences select) {background:#141828;color:#f1efff;border-color:#474c65;appearance:auto}
+[data-theme=dark] select option {background:#1e2235;color:#fff}
+[data-theme=dark] :is(.primary,.levels .here,.cell.hot b,.lane button.now,.mail .brokers button.selected) {background:#6841ce;color:white}
+[data-theme=dark] .primary:hover {background:#7954db}
+[data-theme=dark] .hero {background:linear-gradient(110deg,#282445 40%,#453879);box-shadow:0 0 0 1px #494366}
+[data-theme=dark] .hero canvas {filter:brightness(.65) saturate(.85)}
+[data-theme=dark] :is(.meta,.brief p,.outcome p,.reading p,#partnote,.wfhead p,.wfhead label,#wexplain p,.wcall p) {color:#c7cde2}
+[data-theme=dark] :is(.eyebrow,.outline:hover,.reading a,.mail a,#mlog button b,.kit button:hover,.node:enabled:hover) {color:#c5b5ff}
+[data-theme=dark] :is(.block,.wfhead,.brief,.reading code,.studio .badge,.avatar,.icon,.piece,.preset,.row.current,.module:hover,.row:hover,.node.over,.kit button[aria-pressed=true],.choices label:has(:checked),.wtabs .selected,.wnode.on,.mn.hot,#mlog .current,#wlog .current,#mlog button:hover,.mtable .chosen,.mtable tbody tr:hover,.answers button:hover,#why,#tgoal .twhy,#tgoal code) {background:#312b50;color:#e1d9ff;border-color:#7362a9;box-shadow:none}
+[data-theme=dark] :is(#memory div,.lane button:not(.now),.cell.out b,#wpayload>div,.wstats>div,#mqueue,#mmeta div,.tsteps article) {background:#282d42;color:#e0e5f8}
+[data-theme=dark] .canvaswrap {background:radial-gradient(#373b53 1px,transparent 1px) 0 0/16px 16px,#131624}
+[data-theme=dark] :is(.node.invalid,.node.offline,.mn.bad,.wnode.on.bad,.Hard) {background:#492630;color:#ffb9b4;border-color:#c15d69;box-shadow:none}
+[data-theme=dark] :is(.error,.node.offline small,#tstate .tdown) {color:#ffa59c}
+[data-theme=dark] :is(.done,#tstate) {color:#79e1ba}
+[data-theme=dark] :is(.Easy,.levels .cleared:not(.here),.wcall,.wnode.seen:not(.on),#wpayload .diff,#memory .changed,.lane button.past,#tgoal .tpass) {background:#163939;color:#92efca;border-color:#35786a}
+[data-theme=dark] :is(.Medium,.wcall.warning,.mn.warn,.wnode.on.warn) {background:#423221;color:#ffda94;box-shadow:none}
+[data-theme=dark] :is(#dirty,#wchange):not(:empty) {color:#ffd194}
+[data-theme=dark] #tl code {color:#d3c6ff}
+[data-theme=dark] #tinput {background:none;color:white}
+[data-theme=dark] progress,[data-theme=dark] progress::-webkit-progress-bar {background:#373c51}
+[data-theme=dark] .levels {background:none}
+[data-theme=dark] :is(.node,.kit button,.mn,.wnode):focus-visible {outline-color:#cdbaff}
+[data-theme=dark] .row,[data-theme=dark] .module,[data-theme=dark] .card hr {border-color:var(--line)}
+[data-theme=dark] .row.current {box-shadow:inset 3px 0 #b399ff}
+[data-theme=dark] .choices label {border-color:#484863}
+[data-theme=dark] :is(.wfentry,.reading .locator,.brief .clue,#wlog button,#mlog button) {color:#d4d7ed}
+[data-theme=dark] .levels .here {box-shadow:0 0 0 4px #453974}
+[data-theme=dark] .primary:disabled {opacity:.68}
