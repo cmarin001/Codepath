@@ -241,7 +241,7 @@ function open(m,i){
  const wrong=e.duel?patternCards[e.duel[0]]:null
  const sample=visible[0]
  main.innerHTML=`<section class="cpPage"><div class="flex between wraptext"><button class="purple" onclick="course.list(${m})">All 100 exercises</button><b id="cpStatus">${status(m)}</b></div>
- <p class="eyebrow">${modules[m]} · #${i+1} / 100 · ${e.level} · ${8+s*3} min</p>
+ ${ranked.banner("m"+e.key)}<p class="eyebrow">${modules[m]} · #${i+1} / 100 · ${e.level} · ${8+s*3} min</p>
  <h1>${esc(e.title)}</h1><p id="cpAttempts">${r.passed?'✓ Passed · ':''}${r.tries||0} attempts</p>
  ${e.duel?'<p class="card pad">'+esc(e.duel[2])+' Compare '+wrong.name+' and '+p.name+'.</p>':''}
  ${describe(e)}
@@ -287,6 +287,7 @@ function open(m,i){
     ${after!==before&&[50,100].includes(after)?'<h2>'+status(m)+'</h2>':''}
     <p>${after} ${after===1?'distinct pass':'distinct passes'} · ${after<50?(50-after)+' more for approval':after<100?(100-after)+' more for Sharper':'All 100 complete'}</p>
     ${stored?'':'<p>Browser storage unavailable. This result lasts only until reload.</p>'}
+    ${concept&&!fail?ranked.award('m'+e.key):''}
     ${concept&&!fail?'<button class="primary" onclick="course.open('+m+','+rec.i+')">Recommended · #'+(rec.i+1)+' '+esc(rec.title)+'</button>':''}`
    box.scrollIntoView({block:'nearest'})
  }

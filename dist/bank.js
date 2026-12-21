@@ -76,7 +76,7 @@ const bank=(()=>{
 
     main.innerHTML=`<section class="drillTask"><div class="flex between wraptext">
     <button class="purple" onclick="go(8)">← Coding drills</button><div class="flex"><span class="tag ${item.level}">${item.level}</span>${item.time} min · <b id="drillBadge">${status(item)}</b></div></div>
-    <h2>${title(item)}</h2>
+    ${ranked.banner('d'+id)}<h2>${title(item)}</h2>
     <div class="card drillBrief">
     <div><b>1 · Calculation</b><p>${esc(rule.task)}</p></div>
     <div><b>2 · Filter</b><p>${esc(filter[1])}</p></div>
@@ -121,8 +121,9 @@ const bank=(()=>{
           record.due=Date.now()+day*[1,3,7,14,30][record.streak-1]
         }
         record.passed=true
+        const reward=ranked.award('d'+id)
         const suggested=recommendation()
-        feedback.innerHTML=`<p class="done">${checks.length} / ${checks.length} · <span>Passed</span></p><p><span>Next review on</span> ${date(record.due)}</p>
+        feedback.innerHTML=`<p class="done">${checks.length} / ${checks.length} · <span>Passed</span></p><p><span>Next review on</span> ${date(record.due)}</p>${reward}
         <button class="purple" onclick="bank.open(${suggested.id})"><span>Up next</span> ${title(suggested)}</button>`
       }
       $('#drillBadge').textContent=status(item)

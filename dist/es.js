@@ -1116,6 +1116,70 @@ Pattern atlas|Atlas de patrones
 Creational|Creacionales
 Structural|Estructurales
 Behavioral|De comportamiento`)
+add(`Ranked journey|Camino de ligas
+Choose your character|Elige tu personaje
+Start in Wood II. Solve challenges to climb the leagues.|Empieza en Madera II. Supera retos para ascender de liga.
+Enter league|Entrar a la liga
+Play ranked|Jugar en liga
+Character select|Selección de personaje
+Every character starts in Wood II. Switch anytime without losing progress.|Todos empiezan en Madera II. Puedes cambiar de personaje sin perder el progreso.
+Fox mage|Mago zorro
+Panda guard|Guardián panda
+Owl scholar|Búho sabio
+Cat scout|Explorador felino
+Choose|Elegir
+Selected|Seleccionado
+Switch character|Cambiar personaje
+Back to league|Volver a la liga
+Next rank|Siguiente rango
+Daily challenge|Reto del día
+Daily cleared|Reto diario superado
+Next daily at midnight|Nuevo reto a medianoche
+Pass this challenge today. It also fills a matching open slot.|Supera este reto hoy. También cuenta para un cupo libre de su dificultad.
+Daily complete. Finish the remaining wins today to advance.|Reto diario completado. Consigue las victorias restantes hoy para ascender.
+Play daily challenge|Jugar el reto del día
+Review challenge|Repasar el reto
+Promotion quests|Misiones de ascenso
+Practice focus|Tema de práctica
+The focus guides suggestions. Today’s assigned challenge stays fixed.|El tema orienta las sugerencias. El reto de hoy no cambia.
+Promotion earned|Ascenso conseguido
+Keep collecting wins for your next rank. A fresh daily unlocks at local midnight.|Sigue acumulando victorias para el siguiente rango. El reto cambia a medianoche, hora local.
+Legend reached|Llegaste a Leyenda
+Ladder complete|Todas las ligas completadas
+All 16 promotions complete. Keep your skills sharp in the curriculum.|Has logrado los 16 ascensos. Sigue practicando en el programa.
+League path|Recorrido de ligas
+Each row shows what you need to reach the next rank.|Cada fila muestra los requisitos para alcanzar el siguiente rango.
+Final league|Liga final
+Current|Actual
+How to rank up|Cómo ascender
+Fill all five slots (100%) and pass today’s challenge. The final requirement triggers promotion automatically, once per local calendar day.|Completa los cinco cupos (100 %) y supera el reto de hoy. El ascenso es automático al cumplir ambos requisitos, una vez por día local.
+Wins carry over at midnight. The daily resets at midnight. A solve can satisfy both a daily and one slot. Failed attempts cost nothing.|Las victorias se conservan a medianoche y el reto diario se renueva. Una solución puede cumplir el reto y llenar un cupo. Los errores no restan puntos.
+Use any of the 1,200 module exercises or 2,000 drills. Basic counts as Easy, Intermediate as Medium, and Advanced or Expert as Hard. The 34 core lessons are unranked practice.|Usa cualquiera de los 1.200 ejercicios de módulo o los 2.000 de práctica. Básico cuenta como fácil, intermedio como medio y avanzado o experto como difícil. Las 34 lecciones principales no cuentan para la liga.
+Each exercise can fill a slot only once across the entire ladder. A repeat or a full difficulty never removes progress. Module approval still needs 50 distinct module passes.|Cada ejercicio llena un cupo una sola vez en todo el recorrido. Las repeticiones y los cupos completos no restan progreso. Aprobar un módulo requiere superar 50 ejercicios distintos de ese módulo.
+Ranked win|Victoria de liga
+Already credited|Ya contabilizado
+Difficulty quota full|Cupos de dificultad completos
+Rank up!|¡Ascendiste!
+View league|Ver liga
+Choose your character to start ranked play|Elige tu personaje para competir
+New day · Check ranked challenge|Nuevo día · Consulta el reto
+Legend|Leyenda
+Wood II|Madera II
+Wood I|Madera I
+Bronze II|Bronce II
+Bronze I|Bronce I
+Silver II|Plata II
+Silver I|Plata I
+Gold II|Oro II
+Gold I|Oro I
+Platinum II|Platino II
+Platinum I|Platino I
+Emerald II|Esmeralda II
+Emerald I|Esmeralda I
+Diamond II|Diamante II
+Diamond I|Diamante I
+Master II|Maestro II
+Master I|Maestro I`)
 function translate(s) {
  if(/^\d+ of 12 modules approved$/.test(s)) return s.split(' ')[0]+' de 12 módulos aprobados'
  if(/^\d+\/50 to approve$/.test(s))return s.split(' ')[0]+' para aprobar'

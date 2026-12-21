@@ -161,3 +161,85 @@ dialog.withIDE{width:min(1140px,97vw);max-width:97vw;max-height:95dvh}
 }
 .cpMap{overflow:auto;margin:8px 0;background:color-mix(in srgb,var(--p) 4%,transparent);border-radius:14px}
 .cpMap svg{display:block;width:min(100%,650px);min-width:455px;margin:auto;color:var(--p)}
+.rgPage{margin:24px 0 60px;overflow-wrap:anywhere}
+.rgRibbon,.rgHeader,.rgChoose,.rgPromotion{
+ color:#fff;border-radius:20px;position:relative;isolation:isolate;overflow:hidden;
+ background:radial-gradient(ellipse at 18% 115%,#6447ba,transparent 60%),radial-gradient(ellipse at 97% 0%,#25426f,transparent 56%),#1c1846
+}
+.rgRibbon:before,.rgHeader:before,.rgChoose:before,.rgPromotion:before{content:"";position:absolute;inset:0;z-index:-1;opacity:.38;background-image:radial-gradient(#fff 1px,transparent 1.6px),radial-gradient(#f8da72 1px,transparent 2px);background-size:73px 71px,101px 93px;background-position:19px 9px,55px 74px;mask-image:linear-gradient(110deg,black,transparent 45%,black)}
+.rgRibbon,.rgHeader,.rgReward,.rgContext,.rgRank,.rgGoal,.rgSlots,.rgFocus,.rgParty{display:flex;align-items:center}
+.rgRibbon,.rgHeader{gap:24px;padding:14px 28px;margin:22px 0}
+.rgRibbonText{flex:1;font-size:15px}
+.rgRibbonText strong{display:block;font-size:22px;line-height:1.3;margin:3px 0}
+.rgLabel{color:var(--p);font-size:14px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.rgRibbon .rgLabel,.rgHeader .rgLabel,.rgChoose .rgLabel{color:#ffe080}
+.rgParty{justify-content:center}
+.rgFace,.rgBadge{display:block;width:84px;flex:none;filter:drop-shadow(0 4px 4px #17123035)}
+.rgParty .rgFace+.rgFace{margin-left:-24px}
+.rgParty .rgFace:nth-child(2){z-index:1;transform:translateY(-5px)}
+.rgRibbon .rgGold,.rgHero b{background:#ffda6a;color:#2c1d44;border-radius:12px;padding:12px 19px;box-shadow:0 3px #c88541;font-weight:750;justify-content:center}
+.rgHeader{padding:22px clamp(18px,5vw,72px);gap:30px}
+.rgHeader h1,.rgChoose h1{font-size:clamp(30px,4vw,50px);color:white;line-height:1.2;margin:6px 0}
+.rgHeader .rgFace{width:145px}
+.rgHeader .rgBadge{width:132px;margin-left:auto}
+.rgChoose{text-align:center;padding:32px 24px;margin:20px auto}
+.rgPage .rgChoose p{color:#eee8ff}
+.rgHeroes,.rgGrid,.rgTrack{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rgHeroes{grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 6px}
+.rgHeroes .rgHero{display:flex;flex-direction:column;gap:6px;color:white;border:1px solid #ffffff46;border-radius:18px;padding:22px 10px;background:radial-gradient(ellipse at 50% 30%,var(--a),#221a4c 68%);transition:transform .2s}
+.rgHero:hover,.rgHero[aria-pressed=true]{border-color:#ffda6a;transform:translateY(-4px)}
+.rgHero .rgFace{width:min(150px,94%)}
+.rgHero strong{font-size:24px}
+.rgHero b{margin-top:9px;padding:8px 20px}
+.rgGrid .card{padding:24px;margin:0}
+.rgGrid h2,.rgRoad h2{margin:6px 0;font-size:22px}
+.rgDaily{display:flex;flex-direction:column;align-items:flex-start}
+.rgDaily button{margin-top:auto}
+.rgQuests progress{width:100%;margin:12px 0;height:10px}
+.rgGoal{display:grid;grid-template-columns:82px 1fr 48px 64px;gap:8px;min-height:50px;border-bottom:1px solid var(--line)}
+.rgGoal button{justify-content:center;padding:6px}
+.rgSlots{gap:4px}
+.rgSlots span{display:grid;place-items:center;width:25px;height:25px;border-radius:7px;border:1px solid var(--line)}
+.rgSlots .rgFilled{background:var(--p);color:white;font-weight:bold}
+.rgFocus{margin:15px 0 4px;flex-wrap:wrap;gap:8px;font-weight:600}
+.rgFocus select{background:transparent;color:inherit;font:inherit;border:1px solid var(--line);border-radius:8px;padding:6px;max-width:100%}
+.rgFocus option{color:#241941;background:white}
+.rgRules,.rgRoad{margin:20px 0}
+.rgRules summary{cursor:pointer;color:var(--p);font-weight:bold}
+.rgPage small{font-size:14px;color:var(--muted)}
+.rgTrack{gap:8px}
+.rgRank{gap:10px;padding:10px;border:1px solid var(--line);border-radius:14px;font-size:14px}
+.rgRank .rgBadge{width:60px}
+.rgRank strong{font-size:17px}
+.rgRank small{margin-left:auto}
+.rgActive{border-color:var(--p);background:color-mix(in srgb,var(--p) 8%,transparent)}
+.rgContext{gap:7px;color:var(--p);margin:14px 0;flex-wrap:wrap}
+.rgContext .rgBadge{width:36px}
+.rgReward{padding:12px;gap:14px;margin:16px 0;border:1px solid var(--line);border-radius:14px;flex-wrap:wrap}
+.rgReward button{margin-left:auto}
+.rgReward .rgBadge{width:60px}
+.rgPromotion button{background:white;color:#382769}
+@media(prefers-reduced-motion:no-preference){.rgPromotion .rgBadge{animation:rgPop .65s ease-out}@keyframes rgPop{0%{transform:scale(.25) rotate(-24deg)}65%{transform:scale(1.2) rotate(8deg)}}}
+@media(max-width:860px){
+ .rgHeroes{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rgGrid,.rgTrack{grid-template-columns:1fr}
+ .rgRibbon{flex-wrap:wrap;gap:12px;padding:18px}
+ .rgRibbon .rgFace{width:63px}
+ .rgHeader .rgFace,.rgHeader .rgBadge{width:90px}
+}
+@media(max-width:580px){
+ .rgRibbon .rgGold{width:100%}
+ .rgParty .rgFace:not(:first-child){display:none}
+ .rgRibbonText strong{font-size:19px}
+ .rgHeader{gap:8px;padding:15px 10px}
+ .rgHeader .rgFace,.rgHeader .rgBadge{width:60px}
+ .rgHeader h1{font-size:24px}
+ .rgChoose{padding:20px 12px}
+ .rgHeroes{gap:9px}
+ .rgHeroes .rgHero{font-size:14px;padding:15px 4px}
+ .rgHero strong{font-size:20px}
+ .rgGoal{grid-template-columns:70px minmax(0,1fr) 38px 52px;gap:4px;font-size:14px}
+ .rgSlots span{max-width:20px;min-width:0;height:18px;font-size:12px}
+ .rgGrid .card,.rgPage .rgRoad{padding:14px}
+ .rgRank{flex-wrap:wrap}
+}

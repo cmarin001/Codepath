@@ -2,6 +2,14 @@
 
 An exercise-first curriculum for Kotlin, Java and Rust. The curriculum includes 1,200 graded module challenges, 34 core lessons and 2,000 separate practice drills. The 34 core lessons cover algorithms, object-oriented and functional programming, concurrency, design patterns, SQL and Spring Boot. Three capstones include self-assessment rubrics.
 
+## Ranked play
+
+Open `/#ranked`, select a character and start at Wood II. Each of 16 promotions requires five different graded wins in the displayed difficulty mix plus today's challenge. A matching daily win fills one slot (20%). Wood II to Wood I takes two Easy, two Medium and one Hard. Gold I to Platinum II takes three Medium and two Hard.
+
+Wins carry over at local midnight. The daily assignment refreshes and allows one promotion per local day. You can keep earning slots after promotion. A credited exercise cannot fill another slot. Character changes preserve progress. Ranked play uses per-profile browser storage and leaves module mastery rules unchanged.
+
+Run `node tests/ranked.cjs` to check the climb through Legend.
+
 ## Module progression
 
 Open `/#module-1` to begin or `/#module-7` for the pattern atlas. Each of the 12 modules contains 100 challenges. A correct concept answer and passing code tests earn one distinct pass. Approval requires 50 passes in that module. Completing 100 earns Sharper. Core lessons, practice drills and repeat completions do not contribute extra credit. Navigation stays open for independent study.
