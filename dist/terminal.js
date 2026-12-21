@@ -85,7 +85,7 @@ function paint(){
  const l=lessons[index],next=lessons.findIndex((_,i)=>i>index&&!records[i]),r=records[index]
  $('#tgoal').innerHTML=l?`<strong>${l.track} · ${index+1} / ${lessons.length}</strong><h2>${l.name}</h2><p>${esc(l.goal)}</p>
  ${passed?`<div class="tpass">✓ Mission complete</div><p>${l.why}</p><button class="primary" id="tnext">${next>=0?'Next mission →':'Free practice →'}</button>`:`<div class="twhy">${feedback|| (due(index)?'Recall challenge · Try without hints.':'Run one command at a time or chain them with &&.')}</div>${hints?'<p>'+esc(l.hint)+'</p>':''}${hints===2?'<code>'+esc(l.solution)+'</code>':'<button id="thint" class="purple">'+(hints?'Reveal example':'Show hint')+'</button>'}`}
- <hr><small>Related reading</small><p>${l.book}</p>${r?'<p>Review '+(due(index)?'due now':new Date(r.next).toLocaleString('en-US',{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}))+' · '+r.streak+' unassisted passes</p>':''}`:`<strong>Sandbox</strong><h2>Free practice</h2><p>Explore with tree, inspect /var/log, or stop a worker and observe a backlog.</p><code>systemctl stop worker
+ <hr><small>Related reading</small><p>${l.book}</p>${r?'<p>Review '+(due(index)?'due now':localizedDate(r.next,true))+' · '+r.streak+' unassisted passes</p>':''}`:`<strong>Sandbox</strong><h2>Free practice</h2><p>Explore with tree, inspect /var/log, or stop a worker and observe a backlog.</p><code>systemctl stop worker
 events publish 3
 events trace
 systemctl start worker

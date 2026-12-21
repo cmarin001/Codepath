@@ -15,7 +15,7 @@ spark:'M12 1q1 10 11 11-10 1-11 11Q11 13 1 12 11 11 12 1'
 }
 function icon(k,w=18){return `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="${k==='play'?'currentColor':'none'}"><path d="${paths[k]}"/></svg>`}
 let page=0,filter='',openSet=new Set(),names=['Curriculum','Review','Progress','Library','Visualizer','Architecture','Terminal']
-const record=l=>state[l.i]||{},done=l=>!!record(l).passed,due=l=>record(l).due<=Date.now(),weak=l=>!!record(l).weak,master=l=>record(l).level>=2&&!due(l)&&!weak(l),date=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),byDue=(a,b)=>record(a).due-record(b).due
+const record=l=>state[l.i]||{},done=l=>!!record(l).passed,due=l=>record(l).due<=Date.now(),weak=l=>!!record(l).weak,master=l=>record(l).level>=2&&!due(l)&&!weak(l),date=t=>localizedDate(t),byDue=(a,b)=>record(a).due-record(b).due
 function next(){return lessons.find(weak)||lessons.filter(due).sort(byDue)[0]||lessons.find(l=>!done(l))||lessons.slice().sort(byDue)[0]}
 openSet.add(next().m)
 function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Storage unavailable. Changes will last only until you reload.')}}
@@ -73,12 +73,12 @@ shell(l,`<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status
 <div class=block><h3>${recall?weak(l)?'Focused retry':'Recall check':'Concept check'}</h3>${esc(recall?l.drill:l.q)}
 ${recall?'<input type=text name=answer aria-label="Short answer" placeholder="Short answer" required autocomplete=off>':'<div class=choices>'+options.map((x,j)=>`<label><input type=radio name=answer value="${j}" required> ${esc(x)}</label>`).join('')+'</div>'}
 <div class=actions><button class=primary>Check answer</button><button type=button class=outline onclick="d.close()">Save & close</button></div><div role=status id=feedback></div></div></form>
-${s.log.length?'<details><summary>Attempt history</summary>'+s.log.slice().reverse().map(x=>`<p>${date(x.t)} · ${x.ok?'Passed':'Missed'} · ${esc(x.value)}</p>`).join('')+'</details>':''}`)
+${s.log.length?'<details><summary>Attempt history</summary>'+s.log.slice().reverse().map(x=>`<p>${date(x.t)} · ${x.ok?'Passed':'Missed'} · <span translate="no">${esc(x.value)}</span></p>`).join('')+'</details>':''}`)
 let form=$('form')
 d.oninput=()=>{s.code=$('#code').value;s.reflection=$('#reflection').value;s.checks=Array.from(form.querySelectorAll('.test'),e=>e.checked);save()}
 form.onsubmit=e=>{
 e.preventDefault()
-let v=new FormData(form).get('answer'),value=recall?v:options[+v],norm=x=>x.toLowerCase().replace(/[\s.()]/g,'').replace(/^&/,'').replace(/^y$/,'yes').replace(/^n$/,'no'),ok=recall?norm(v)===norm(l.answer):value===l.right,t=Date.now()
+let v=new FormData(form).get('answer'),value=recall?v:options[+v],norm=x=>x.toLowerCase().replace(/[\s.()]/g,'').replace(/^&/,'').replace(/^(y|sí|si)$/,'yes').replace(/^n$/,'no'),ok=recall?[norm(l.answer),norm(localeText(l.answer,'es'))].includes(norm(v)):value===l.right,t=Date.now()
 if(ok&&form.querySelector('.test:not(:checked)')){$('#feedback').innerHTML='<p class=error>Concept correct. Complete the unchecked tests'+(rub.length?' and rubric criteria':'')+' above, then check again to record your pass.</p>';return}
 s.log.push({t,value,ok})
 if(ok){

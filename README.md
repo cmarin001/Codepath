@@ -1,6 +1,14 @@
 # Codepath
 
-An English-language, exercise-first curriculum for Kotlin, Java and Rust. The 34 exercises cover algorithms, object-oriented and functional programming, concurrency, design patterns, SQL and Spring Boot. Three capstones include self-assessment rubrics.
+An exercise-first curriculum for Kotlin, Java and Rust. The 34 exercises cover algorithms, object-oriented and functional programming, concurrency, design patterns, SQL and Spring Boot. Three capstones include self-assessment rubrics.
+
+## Language and appearance
+
+The header lets you choose English (default) or Español and a system, light or dark theme. The system setting tracks your device. Both preferences are local to this browser and origin. Changing languages keeps your current session and progress.
+
+Spanish covers navigation, exercise prompts, concept questions, terminal missions and lab controls. Some technical explanations and additional reading tasks still use the English fallback. Code, command output, book names and user notes stay in their original language.
+
+The Spanish catalog lives in `dist/es.js`. Use English source text as the key. Keep identifiers and form values stable across locales. Mark verbatim content with `translate="no"`. Run `node tests/i18n.cjs` when changing prompts.
 
 ## Deploy on a server
 
