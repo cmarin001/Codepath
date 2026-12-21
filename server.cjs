@@ -23,6 +23,7 @@ function createServer(options) {
     res.setHeader('X-Frame-Options','DENY')
     res.setHeader('Cross-Origin-Opener-Policy','same-origin-allow-popups')
     res.setHeader('Referrer-Policy','strict-origin-when-cross-origin')
+    if(req.url==='/auth/progress')return auth.sync(req,res).catch(()=>res.writeHead(500).end())
     if(req.method==='POST' && ['/auth/google','/auth/logout'].includes(req.url)){
       return auth.post(req,res).catch(()=>res.writeHead(500).end())
     }

@@ -1,4 +1,4 @@
-const $=x=>document.querySelector(x),main=$('main'),d=$('dialog'),key=(globalThis.accountPrefix||'')+'codepath-history-v1',state=JSON.parse(localStorage.getItem(key)||'{}'),day=86400000
+const $=x=>document.querySelector(x),main=$('main'),d=$('dialog'),key=(globalThis.accountPrefix||'')+'codepath-history-v1',state=JSON.parse((globalThis.progressStore||localStorage).getItem(key)||'{}'),day=86400000
 const paths={
 book:'M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-4-3-10 1v14',
 review:'M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2',
@@ -18,7 +18,7 @@ let page=0,filter='',openSet=new Set(),names=['Curriculum','Review','Progress','
 const record=l=>state[l.i]||{},done=l=>!!record(l).passed,due=l=>record(l).due<=Date.now(),weak=l=>!!record(l).weak,master=l=>record(l).level>=2&&!due(l)&&!weak(l),date=t=>localizedDate(t),byDue=(a,b)=>record(a).due-record(b).due
 function next(){return lessons.find(weak)||lessons.filter(due).sort(byDue)[0]||lessons.find(l=>!done(l))||lessons.slice().sort(byDue)[0]}
 openSet.add(next().m)
-function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Storage unavailable. Changes will last only until you reload.')}}
+function save(){try{(globalThis.progressStore||localStorage).setItem(key,JSON.stringify(state))}catch{alert('Storage unavailable. Changes will last only until you reload.')}}
 function status(l){return weak(l)?'Struggling':due(l)?'Due now':master(l)?'Mastered':done(l)?'Revisit':record(l).started?'In progress':'New'}
 function row(l,detail=false){let active=l===next()&&!detail,s=record(l)
 return `<button class="row ${active?'current':''}" onclick="practice(${l.i})"><span class="flex ${weak(l)?'error':done(l)?'done':''}">${icon(weak(l)||due(l)?'review':done(l)?'check':active?'play':'circle',19)}</span><span class=title>${l.title}${detail?'<br><small>'+status(l)+(s.due&&!due(l)?' · '+date(s.due):'')+' · '+(s.log||[]).length+' attempts'+(s.log?.some(x=>!x.ok)?' · Previously missed':'')+'</small>':''}</span>${l.rubric?icon('flag'):''}<span class="tag ${l.level}">${l.level}</span><span class=meta>${icon('clock',16)} ${l.time} min</span>${icon('next',16)}</button>`}
@@ -47,7 +47,7 @@ html+=`<section class="card pad"><h2>${ready.length} due now</h2><p>Missed answe
 let cats={'Mastered':master,'Struggling':weak,'Revisit':l=>!weak(l)&&done(l)&&!master(l)}
 html+='<div class=grid>'+Object.entries(cats).map(([k,f])=>`<button class="card pad ${filter===k?'active':''}" onclick="filter=filter==='${k}'?'':'${k}';render()"><span><b>${lessons.filter(f).length}</b>${k}</span></button>`).join('')+'</div><p class=note>Mastery requires a pass and a successful scheduled recall. Due concepts return to Revisit. Select a category to filter your history.</p><section class=card>'+ (lessons.filter(l=>filter?cats[filter](l):record(l).started).map(l=>row(l,true)).join('')||'<p class=pad>No matching exercises yet.</p>')+'</section>'
 }
-main.innerHTML=html+([1,2].includes(page)?ranked.home()+course.summary(page===1)+bank.banner():'')+'<footer>Progress and notes are saved in this browser.</footer>'
+main.innerHTML=html+([1,2].includes(page)?ranked.home()+course.summary(page===1)+bank.banner():'')+'<footer>Check save status above before switching devices.</footer>'
 if(!page)landscape();if(page===3){updateReadingCount();readingList()}
 }
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')

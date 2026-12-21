@@ -110,11 +110,11 @@ Networks and deployment|Server|Index · Reverse proxy|proxy_pass|Draw the route 
 Programming foundations|Fn|Index · Evaluating expressions|reduction|Substitute an argument into a lambda by hand. Compare with invoking a Kotlin function value.
 Programming foundations|Game|Index · Updating state|game loop|Separate input, update and rendering in a small simulation. Explain how replay depends on deterministic updates.`
 const readings=routeText.split('\n').map((row,i)=>[modules[lessons[i].m],...row.split('|')]).concat(extras.split('\n').map(r=>r.split('|')))
-const readKey=(globalThis.accountPrefix||'')+'codepath-read-v1',finished=new Set(JSON.parse(localStorage.getItem(readKey)||'[]')),pdfs=new Map()
+const readKey=(globalThis.accountPrefix||'')+'codepath-read-v1',finished=new Set(JSON.parse((globalThis.progressStore||localStorage).getItem(readKey)||'[]')),pdfs=new Map()
 let routeFilter='',bookFilter=''
 function markRead(i,checked){
 if(checked)finished.add(i);else finished.delete(i)
-localStorage.setItem(readKey,JSON.stringify([...finished]))
+;(globalThis.progressStore||localStorage).setItem(readKey,JSON.stringify([...finished]))
 if(page===3){updateReadingCount();document.querySelectorAll('[data-read="'+i+'"]').forEach(box=>box.checked=checked)}
 }
 function updateReadingCount(){

@@ -95,7 +95,7 @@ function code(e,solved=false){
  return 'fun evaluate(x: Int, y: Int): Int = '+expression+'\n\nfun main() {\n    '+logic+'\n}'
 }
 const key=(globalThis.accountPrefix||'')+'codepath-modules-v1'
-function load(){try{return JSON.parse(localStorage.getItem(key)||'{}')||{}}catch{return {}}}
+function load(){try{return JSON.parse((globalThis.progressStore||localStorage).getItem(key)||'{}')||{}}catch{return {}}}
 let progress=load(),stored=true
 const record=e=>progress[e.key]||{}
 const count=m=>catalog[m].filter(e=>record(e).passed).length
@@ -111,7 +111,7 @@ function mark(e,pass){
  progress[e.key]={passed:!!r.passed||pass,retry:!pass,tries:(r.tries||0)+1,level,
    due:pass?(level===r.level&&!due(e)?r.due:now+[0,1,3,7,14,30][level]*86400000):now}
  progress.last=e.key
- try{localStorage.setItem(key,JSON.stringify(progress));stored=true}catch{stored=false}
+ try{(globalThis.progressStore||localStorage).setItem(key,JSON.stringify(progress));stored=true}catch{stored=false}
 }
 function recommend(m,skip=-1){
  const list=catalog[m].filter(e=>e.i!==skip)

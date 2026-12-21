@@ -86,3 +86,12 @@
 .tsteps article{padding:14px;background:#f7f7fc;border-radius:10px;font-size:14px}.tsteps code{max-height:155px;overflow:auto}
 .tdocs summary{font-weight:650;cursor:pointer}.tdocs button{width:100%;justify-content:start;text-align:left;border-bottom:1px solid var(--line);font-weight:400}.tdocs code{min-width:80px}.tdocs p,.tend{margin-top:12px}
 @media(max-width:760px){.tg{grid-template-columns:minmax(0,1fr);gap:14px}#tl .card{padding:15px}#tl .tm select{flex-basis:100%}#tl .tm button{padding:6px 10px}#tlog{height:190px}#tl .th,#tl .tm{margin-bottom:12px}#tl h1{font-size:28px}#tl p{font-size:14px}#tl .tkeys button{padding:6px;min-width:29px}#tl .th progress{display:inline-block;margin-left:10px;width:110px}#tl .tkeys{gap:4px}}
+
+#cpAccount{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-block:12px;font-size:14px}
+#cpAccount b{overflow-wrap:anywhere}
+#cpAccount button,#cpAccount a{padding:7px 12px;border-radius:10px;font:inherit}
+#cpAccount a{background:#6334da;color:white;text-decoration:none;font-weight:600}
+#cpSync{margin-right:auto}
+#cpIntro article{margin:10px 0 20px;border-left:5px solid #905aff}
+#cpIntro pre{background:#231e40;color:#fff;padding:18px;border-radius:12px;overflow:auto;line-height:1.6}
+#cpIntro button{margin:4px}

@@ -52,10 +52,24 @@ async function check() {
     assert.equal(await attempt(),204)
     const first=await account()
     assert.equal(first.length,43)
+    const progress=async()=> (await get('/auth/progress')).json()
+    const put=(id,revision,values,source=origin)=>fetch(base+'/auth/progress',{method:'PUT',headers:{cookie,origin:source,'content-type':'application/json','x-learner':id},body:JSON.stringify({revision,values})})
+    const saved={'codepath-ranked-v1':'{"hero":4}', 'codepath-draft-course-0-0':'{"code":"println(8)"}'}
+    assert.equal((await progress()).beginner,false)
+    assert.equal((await put(first,0,saved,'https://wrong.example')).status,403)
+    assert.equal((await put(first,0,{bad:'thing'})).status,400)
+    assert.equal((await put(first,0,saved)).status,200)
+    assert.equal((await put(first,0,{})).status,409)
+    assert.deepEqual((await progress()).values,saved)
     assert.equal((await logout()).status,303)
     assert.equal((await get('/app.js')).status,401)
+    assert.equal((await get('/auth/progress')).status,401)
     assert.equal(await attempt({sub:'2',email:'two@example.org'}),204)
     assert.notEqual(await account(),first)
+    assert.equal((await progress()).beginner,true)
+    assert.deepEqual((await progress()).values,{})
+    assert.equal((await put(first,1,saved)).status,403)
+    assert.equal((await put(await account(),0,{'codepath-history-v1':'{}'})).status,200)
     const clock=Date.now
     try{
       Date.now=()=>clock()+9*3600000
@@ -63,6 +77,9 @@ async function check() {
     }finally{Date.now=clock;cookie=''}
     assert.equal(await attempt(),204)
     assert.equal(await account(),first)
+    assert.deepEqual((await progress()).values,saved)
+    assert.equal((await put(first,1,saved)).status,200)
+    assert.equal((await progress()).revision,2)
     console.log('Registration, returning users, account isolation, origin, claims, signature, replay, allowlist, expiry and logout passed.')
     const page = await get('/')
     assert.equal(page.status, 200)

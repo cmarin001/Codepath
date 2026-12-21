@@ -1,5 +1,5 @@
 const campaign=(()=>{
-const key=(globalThis.accountPrefix||'')+'codepath-design-v1',data=JSON.parse(localStorage.getItem(key)||'{}'),day=86400000
+const key=(globalThis.accountPrefix||'')+'codepath-design-v1',data=JSON.parse((globalThis.progressStore||localStorage).getItem(key)||'{}'),day=86400000
 const symbols={user:'M5 20v-2a7 5 0 0 1 14 0v2M16 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0',server:'M3 3h18v7H3zM3 14h18v7H3zM7 6v1m0 10v1',branch:'M3 9h6v6H3zM15 3h6v6h-6zM15 15h6v6h-6zM9 12h3V6h3m-3 6v6h3',db:'M3 6a9 4 0 1 0 18 0 9 4 0 1 0-18 0M3 6v12a9 4 0 0 0 18 0V6M3 12a9 4 0 0 0 18 0',queue:'M2 5h5v14H2zM10 5h5v14h-5zM18 5h4v14h-4z',bolt:'M14 2 4 14h7l-1 8 10-12h-7z',key:'M14 9a6 6 0 1 1-12 0 6 6 0 1 1 12 0M12 13l9 9m-4-4 3-3m-6 0 3-3'}
 const mark=k=>{let t=parts[k][1];return '<span class="piece '+t+'"><svg width="23" height="23" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+symbols[t]+'"/></svg></span>'}
 const opts=[['Normal traffic','API A down','API B down'],['80% hits','60% hits','95% hits'],['30 jobs/s','15 jobs/s','60 jobs/s'],['2 s lag','8 s lag','No lag'],['Balanced IDs','Hot account'],['Healthy partner','Partner timeout','Recovery probe'],['One submission','Two retries','Conflicting amount'],['Normal commit','Crash after commit','Crash after publish'],['100 ms queries','200 ms queries','50 ms queries'],['Normal delivery','Relay restart','Triple delivery']]
@@ -8,7 +8,7 @@ const rec=n=>data[n]??={board:[],attempts:0,level:0}
 const due=n=>rec(n).due<=Date.now()
 function recommend(){let idx=missions.findIndex((_,n)=>due(n));if(idx<0)idx=missions.findIndex((_,n)=>!rec(n).level);return idx<0?0:idx}
 i=recommend()
-function save(){localStorage.setItem(key,JSON.stringify(data))}
+function save(){(globalThis.progressStore||localStorage).setItem(key,JSON.stringify(data))}
 function clean(){if(typeof workflow!=="undefined")workflow.stop();clearInterval(runTimer);observer?.disconnect();drag?.copy?.remove();drag=null}
 function start(n){
 i=n;mode=0;hint=0;chosen='';result=null;feedback='';active=-1

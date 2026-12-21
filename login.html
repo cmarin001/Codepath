@@ -12,14 +12,14 @@ p{margin:0 0 26px}small{display:block;margin-top:24px;font-size:14px;opacity:.8}
 <p>Sign in with Google to continue. Your first sign-in creates your learner account.</p>
 <div id="googleButton"></div><div role="status" id="status">Loading Google sign-in…</div>
 <a hidden id="retry" href="/">Try again</a>
-<small>Codepath stores your Google account ID and verified email. Drafts and progress stay in this browser.</small></main>
+<small>Codepath stores your Google account ID and verified email. Your progress and coding drafts sync to your account.</small></main>
 <script nonce="NONCE_VALUE">
 const msg=document.getElementById('status'),box=document.getElementById('googleButton')
 if(localStorage.getItem('codepath-language')==='es'){
  document.documentElement.lang='es'
  document.querySelector('h1').textContent='Empieza a aprender'
  document.querySelector('p').textContent='Accede con Google para continuar. Tu primer acceso crea tu cuenta de estudiante.'
- document.querySelector('small').textContent='Codepath guarda tu identificador de Google y correo verificado. Tu progreso y tus borradores permanecen en este navegador.'
+ document.querySelector('small').textContent='Codepath guarda tu identificador de Google y correo verificado. Tu progreso y tus borradores se sincronizan con tu cuenta.'
  document.getElementById('retry').textContent='Reintentar'
  msg.textContent='Cargando Google…'
 }

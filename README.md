@@ -10,7 +10,7 @@ Wood has five divisions. Iron, Bronze, Silver, Gold, Platinum, Emerald and Diamo
 
 The daily refreshes at local midnight with one promotion allowed per day. The first failed daily submission can remove the last mark in the current division. Each distinct mark grants 20 Fortitude, capped at 200. Each 100 absorbs one loss automatically. Reclaiming a lost mark does not duplicate rewards. At Master and above a separate daily Hard problem awards a Legendary star.
 
-Calendar quarters reset rank to Wood V and clear seasonal marks, stars, shields and daily progress. The season archive, player level, earned titles, character and coursework persist in per-profile browser storage. This is a local single-player progression system.
+Calendar quarters reset rank to Wood V and clear seasonal marks, stars, shields and daily progress. The season archive, player level, earned titles, character and coursework sync to the signed-in learner account. Ranked play is single-player.
 
 Run `node tests/ranked.cjs` to check the climb through Sovereign.
 
@@ -18,7 +18,7 @@ Run `node tests/ranked.cjs` to check the climb through Sovereign.
 
 Open `/#module-1` to begin or `/#module-7` for the pattern atlas. Each of the 12 modules contains 100 challenges. A correct concept answer and passing code tests earn one distinct pass. Approval requires 50 passes in that module. Completing 100 earns Sharper. Core lessons, practice drills and repeat completions do not contribute extra credit. Navigation stays open for independent study.
 
-The challenges combine topic guides with reusable tasks, from debugging one result to analyzing runs across batches. The browser grades simplified Kotlin models of observable behavior. Language excerpts and the complete Kotlin pattern implementations are for study in their native tools. Progress is browser-local and intended for self-study.
+The challenges combine topic guides with reusable tasks, from debugging one result to analyzing runs across batches. The browser grades simplified Kotlin models of observable behavior. Language excerpts and the complete Kotlin pattern implementations are for study in their native tools. Progress syncs after sign-in.
 
 The pattern module has four passes through the 23 GoF patterns and eight comparison scenarios. Print page references use the original Addison-Wesley edition of *Design Patterns* (ISBN 9780201633610). Guides link to the [Refactoring.Guru catalog](https://refactoring.guru/design-patterns/catalog) entries where available. Interpreter is included separately.
 
@@ -47,7 +47,11 @@ cd Codepath
 
 Google Identity Services returns a signed ID token. The server checks Google's public signing keys, issuer, audience, expiry, verified email and a single-use challenge. First login registers the learner by Google subject. Returning logins reuse that account. The app checks access on each request for protected assets. Sign out revokes the current eight-hour session. Only the sign-in page, authentication endpoints and health check need anonymous access.
 
-SQLite stores accounts and sessions. Back up the database as private data. Progress, reading marks and drafts use a separate browser storage namespace for each learner. Older anonymous work remains untouched and unassigned. Browser storage is accessible to anyone controlling the same browser profile. Use separate browser profiles on shared devices. There is no cross-device progress sync.
+SQLite stores accounts, sessions and per-user progress. Back up the volume privately. Set ALLOWED_EMAILS to the two verified addresses in your private environment, experienced learner first and beginner second. The second account opens First steps by default. Both can switch. Keep real addresses out of source control.
+
+Open the app first on the device with your previous work and choose Import my progress if offered. Save now flushes pending changes. Wait for Saved to account before switching devices. Stale revisions are rejected. Download the pending copy before loading another device’s version if you need to recover edits. A request larger than 1.5 MB cannot sync. Unsynced changes and pre-upgrade browser data can remain on the device. Use separate browser profiles on shared computers. Never enter real credentials in practice code.
+
+The hosted Site uses ChatGPT identity and a separate database. The Google deployment here syncs only across devices connected to this server.
 
 ### Docker Compose
 
@@ -73,7 +77,7 @@ With Node.js 24 run `node --env-file=.env server.cjs`. No npm packages are neede
 - `/#messages` shows simulated Kafka, Core NATS, JetStream and RabbitMQ delivery.
 - `/#terminal` offers 15 missions and a free practice shell. Try `grep ERROR /var/log/api.log | wc -l` and inspect the command trace. Commands operate on simulated files and services inside the browser. They cannot administer the server.
 
-Progress is stored per browser and origin. A new deployment starts with fresh progress. No database, broker or API key is required.
+Keep the accounts volume when redeploying so that progress persists.
 
 ## Verify
 
@@ -89,7 +93,7 @@ Each core lesson has an embedded editor. Seven include direct Kotlin examples an
 
 In Binary search, change `a[mid] < target` to `a[mid] <= target` and compare the first duplicate test. Click a line number to set a breakpoint, choose Play and step back to inspect the previous bounds. The debugger replays the actual trace of the latest local run. Breakpoints pause playback. They do not interrupt execution.
 
-The interpreter handles a small Kotlin subset including functions, integer math, simple strings, lists, branches and loops. It uses safe JavaScript integers, simplified scopes and partial syntax checks. It cannot validate JVM types or run libraries, coroutines, Java, SQL or Rust. Execution is limited to 500 trace events and 16,000 evaluation steps. The site never sends your code to a compilation service. Drafts, input and breakpoint lines are saved per example in your browser. Download Main.kt to continue with the Kotlin toolchain.
+The interpreter handles a small Kotlin subset including functions, integer math, simple strings, lists, branches and loops. It uses safe JavaScript integers, simplified scopes and partial syntax checks. It cannot validate JVM types or run libraries, coroutines, Java, SQL or Rust. Execution is limited to 500 trace events and 16,000 evaluation steps. The site never sends your code to a compilation service. Drafts, input and breakpoint lines are saved per example in your account. Download Main.kt to continue with the Kotlin toolchain.
 
 ## Coding drills
 
@@ -99,7 +103,7 @@ Open `/#practice` to filter 2,000 generated Kotlin drills by topic, number and p
 
 ## Practice
 
-Start with Kotlin fundamentals. Run programming test cases in your IDE, record your results, then answer the concept check. Missed answers lead to focused retries. Scheduled reviews follow intervals of 1, 3, 7, 14 and 30 days. Notes and progress are stored in the current browser for the current origin.
+Start with Kotlin fundamentals. Run programming test cases in your IDE, record your results, then answer the concept check. Missed answers lead to focused retries. Scheduled reviews follow intervals of 1, 3, 7, 14 and 30 days. Notes and progress sync with your account.
 
 Select **Visualizer** or **Visualize execution** to step through examples. Try editing the binary search inputs, comparing concurrent and sequential lookups, or switching from lost updates to atomic increments. These are instructional simulations with simulated timing. The browser does not compile user code.
 

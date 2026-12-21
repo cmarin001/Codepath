@@ -23,8 +23,8 @@ task(d,'Trace Kafka delivery','Publish three events. Inspect their trace. Drain 
 task(d,'Compare NATS delivery','The worker is offline. Publish two via Core NATS, then switch to JetStream and publish two more. Start the worker and drain the backlog.','Use events use jetstream while the worker is still offline.','events publish 2 && events use jetstream && events publish 2 && systemctl start worker && events drain 2',s=>s.transport==='jetstream'&&s.missed===2&&s.saved===2&&s.sent===4&&seen(s,'events','jetstream  pending=2'),'Core NATS missed the offline subscriber. The configured JetStream consumer could catch up.','Programming Rust · Concurrency, channels',{down:'worker',transport:'nats'})
 task(d,'Capstone · Receipt incident','Recover four pending RabbitMQ receipts. Inspect the backlog and worker journal, restore processing, then save the healthy /health response with zero pending to ~/report.json.','Check events status and journalctl before restarting the worker. Drain the queue before saving the response.','events status && journalctl -u worker && systemctl restart worker && events drain 4 && '+health+' > report.json',s=>seen(s,'events','pending=4','status')&&seen(s,'journalctl','service stopped','worker')&&s.services.worker&&s.saved===4&&!s.pending&&s.fs[root+'report.json']?.text==='{"status":"UP","worker":"running","pending":0}\n','Recovery requires evidence of consumption. A healthy API alone cannot prove that receipts were processed.',ops,{down:'worker',transport:'rabbitmq',pending:4})
 const key=(globalThis.accountPrefix||'')+'codepath-terminal-1',day=86400000
-let records=JSON.parse(localStorage.getItem(key)||'{}'),index=records.current??0,s,log,steps,cursor,passed,hints=0,free,feedback='',saved=true
-function persist(){try{localStorage.setItem(key,JSON.stringify({...records,current:index}))}catch{saved=false}}
+let records=JSON.parse((globalThis.progressStore||localStorage).getItem(key)||'{}'),index=records.current??0,s,log,steps,cursor,passed,hints=0,free,feedback='',saved=true
+function persist(){try{(globalThis.progressStore||localStorage).setItem(key,JSON.stringify({...records,current:index}))}catch{saved=false}}
 function start(n){
  if(index===-1&&s)free={s,log,steps}
  index=n
@@ -44,7 +44,7 @@ function show(){
  <div class="flex tkeys">${['↑','↓','|','>','>>','&&','~','/','help'].map(k=>`<button>${esc(k)}</button>`).join('')}</div>
  <div id="tstate"></div></div></div><section class="card" id="tpipe"></section>
  <details class="card tdocs"><summary>Command reference · ${Object.keys(cliHelp).length} commands</summary><p>Choose a command to put it in the prompt. Use ↑ and ↓ for history or Tab to complete a command. Type man followed by its name for syntax.</p><p>This shell supports selected flags, literal grep searches and the supplied check.sh script. Docker and systemctl control the same practice services. Codepath’s events and load commands use teaching models. Trace IDs restart per batch. No external network, package installs or host access.</p>${Object.entries(cliHelp).map(([k,v])=>`<button data-fill="${k}"><code>${k}</code>${esc(v)}</button>`).join('')}</details>
- <p class="tend">${saved?'Progress is saved on this browser.':'Browser storage unavailable. Progress is temporary.'} Each mission starts fresh. Free practice keeps its session until you reload or reset.</p></section>`
+ <p class="tend">${saved?'Check save status above.':'Browser storage unavailable. Progress is temporary.'} Each mission starts fresh. Free practice keeps its session until you reload or reset.</p></section>`
  const change=i=>{start(i);show()}
  $('#tselect').onchange=e=>change(+e.target.value)
  $('#tfree').onclick=()=>change(index===-1?Math.max(0,lessons.findIndex((_,i)=>!records[i])):-1)

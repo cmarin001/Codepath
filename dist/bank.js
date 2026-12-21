@@ -1,10 +1,10 @@
 const bank=(()=>{
   const key=(globalThis.accountPrefix||'')+'codepath-drills-v1',items=drills.items,limit=20
-  const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
+  const load=()=>{try{return JSON.parse((globalThis.progressStore||localStorage).getItem(key)||'{}')}catch{return {}}}
   const historyData=load()
   let pageIndex=0,query='',level='',filter='',mode='',group='',report='',stored=true
   function save(){
-    try{localStorage.setItem(key,JSON.stringify(historyData));stored=true}catch{stored=false}
+    try{(globalThis.progressStore||localStorage).setItem(key,JSON.stringify(historyData));stored=true}catch{stored=false}
   }
   const info=x=>historyData[x.id]||{}
   const pending=x=>info(x).due<=Date.now()

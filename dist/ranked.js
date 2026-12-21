@@ -123,10 +123,10 @@ const ranked=(()=>{
  let cached=ladder.start(),persist=true,choosing=false
  function save(s){
    cached=s
-   try{localStorage.setItem(storage,JSON.stringify(s));persist=true}catch{persist=false}
+   try{(globalThis.progressStore||localStorage).setItem(storage,JSON.stringify(s));persist=true}catch{persist=false}
  }
  function read(day=date(),skip=null){
-   if(persist)try{cached=JSON.parse(localStorage.getItem(storage)||'null')||cached}catch{persist=false}
+   if(persist)try{cached=JSON.parse((globalThis.progressStore||localStorage).getItem(storage)||'null')||cached}catch{persist=false}
    const old=JSON.stringify(cached)
    ladder.init(cached,day)
    if(!ladder.unlocked(cached)){

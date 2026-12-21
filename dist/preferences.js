@@ -47,8 +47,9 @@ if(learnerTag){
     form.append(button)
     document.getElementById('language').addEventListener('change',()=>{button.textContent=preferences.values.language==='es'?'Cerrar sesión':'Sign out'})
     form.onsubmit=async event=>{
-      if(!channel)return
       event.preventDefault()
+      if(globalThis.saveProgress&&!await globalThis.saveProgress()&&!confirm('Leave with changes still pending?'))return
+      if(!channel){form.submit();return}
       try{
         const response=await fetch('/auth/logout',{method:'POST',redirect:'manual'})
         if(response.type!=='opaqueredirect')throw Error()

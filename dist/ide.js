@@ -82,7 +82,7 @@ fun main() {
   }
   const key = (globalThis.accountPrefix||'')+'codepath-live-kotlin-v1'
   let drafts={}
-  try { drafts=JSON.parse(localStorage.getItem(key)||'{}') } catch {}
+  try { drafts=JSON.parse((globalThis.progressStore||localStorage).getItem(key)||'{}') } catch {}
   let lesson=programs.some(p=>p[0]===drafts.last)?drafts.last:7
   let wait, timer, result, pos, points, previous, code, stdin
   function stop(){
@@ -114,7 +114,7 @@ fun main() {
     const draftKey=(globalThis.accountPrefix||'')+'codepath-draft-'+id
     let draft=drafts[id]
     if(challenge){
-      try{draft=JSON.parse(localStorage.getItem(draftKey)||'null')||draft}catch{}
+      try{draft=JSON.parse((globalThis.progressStore||localStorage).getItem(draftKey)||'null')||draft}catch{}
     }
     points=new Set(draft?.points||[])
     previous=null
@@ -166,10 +166,10 @@ fun main() {
       if(!challenge)drafts[id]=now
       try{
         if(challenge){
-          if(code.value===starter&&stdin.value===cases[0][0]&&!points.size)localStorage.removeItem(draftKey)
-          else localStorage.setItem(draftKey,JSON.stringify(now))
+          if(code.value===starter&&stdin.value===cases[0][0]&&!points.size)(globalThis.progressStore||localStorage).removeItem(draftKey)
+          else (globalThis.progressStore||localStorage).setItem(draftKey,JSON.stringify(now))
         }
-        localStorage.setItem(key,JSON.stringify(drafts));$('#ideSaved').textContent='Saved locally'}
+        (globalThis.progressStore||localStorage).setItem(key,JSON.stringify(drafts));$('#ideSaved').textContent=globalThis.progressStore?'Draft updated':'Saved locally'}
       catch{$('#ideSaved').textContent='Session only'}
     }
     function execute(){

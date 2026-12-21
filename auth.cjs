@@ -33,6 +33,7 @@ module.exports=function auth({env=process.env,getKey=googleKeys()}={}){
   db.exec(`
     CREATE TABLE IF NOT EXISTS learners(sub TEXT PRIMARY KEY, account TEXT UNIQUE NOT NULL, email TEXT NOT NULL, joined INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,sub TEXT NOT NULL REFERENCES learners(sub),expires INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS progress(account TEXT PRIMARY KEY,revision INTEGER NOT NULL,payload TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS challenges(id TEXT PRIMARY KEY,expires INTEGER NOT NULL);
   `)
   function cookie(name,value,age){
@@ -90,5 +91,17 @@ module.exports=function auth({env=process.env,getKey=googleKeys()}={}){
     db.prepare('INSERT INTO sessions VALUES (?,?,?)').run(hash(token),p.sub,Date.now()+1000*lifetime)
     res.writeHead(204,{'Set-Cookie':[cookie('session',token,lifetime),cookie('nonce','',0)]}).end()
   }
-  return {user,begin,post,close:()=>db.close()}
+  const storage={prepare(sql){
+    const statement=db.prepare(sql)
+    return {bind:(...args)=>({first:()=>statement.get(...args),run:()=>({meta:statement.run(...args)})})}
+  }}
+  async function sync(req,res){
+    const p=user(req)
+    if(p)p.beginner=Array.from(allowed)[1]===p.email
+    const request=new Request(origin+'/auth/progress',{method:req.method,headers:req.headers,
+      ...(req.method==='PUT'?{body:req,duplex:'half'}:{})})
+    const response=await require('./progress.mjs').progress(request,storage,p,origin)
+    res.writeHead(response.status,Object.fromEntries(response.headers)).end(await response.text())
+  }
+  return {user,begin,post,sync,close:()=>db.close()}
 }
