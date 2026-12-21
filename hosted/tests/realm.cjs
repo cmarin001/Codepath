@@ -82,6 +82,11 @@ for(const hero of [4,5])for(let count=0;count<=12;count++){
  for(let i=0;i<(count===12?(hero===4?16:12):11);i++){
    story.story(i,true)
    frames.push(box.innerHTML)
+   assert(box.innerHTML.includes('data-light="'+(i<10?0:count)+'"'))
+   if(i===2)assert.match(box.innerHTML,/class="tear"/)
+   if(i===0)assert.doesNotMatch(box.innerHTML,/class="tear"/)
+   if(hero===5&&i===1)assert.equal(box.innerHTML.match(/class="tap"/g).length,6)
+   if(hero===4&&i===0)assert.equal(box.innerHTML.match(/class="note"/g).length,5)
    const narration=box.innerHTML.split('class="narration">')[1].split('</p>')[0]
    assert.notEqual(translate(narration),narration)
    assert.match(box.innerHTML,/English \/ Español/)
@@ -90,6 +95,16 @@ for(const hero of [4,5])for(let count=0;count<=12;count++){
      assert.match(translate(narration),/MOTIFF, el reino principal de las Doce Tierras/)
    }
    assert(!box.innerHTML.includes('undefined'))
+ }
+ story.replay(count+1)
+ assert.equal(box.innerHTML,frames.at(-1))
+ for(let c=1;c<=Math.min(11,count);c++){
+   story.replay(c)
+   assert(box.innerHTML.includes('data-light="'+c+'"'))
+   assert.equal((box.innerHTML.match(/class="bloom"/g)||[]).length,c*4)
+   assert.equal(box.innerHTML.includes('class="shower"'),c<5)
+   const line=box.innerHTML.split('class="narration">')[1].split('</p>')[0]
+   assert.notEqual(translate(line),line)
  }
  assert.match(frames.at(-1),/Enter the kingdom/)
  assert.equal(local.get('codepath-saga-v1'),JSON.stringify(state))

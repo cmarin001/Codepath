@@ -57,3 +57,41 @@
 
 .realm .realmLanguage{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:#17142f;color:#ffda86;font-size:14px;letter-spacing:.2em}
 .realm .realmLanguage button{padding:5px 12px;font-size:13px}
+
+.realm .vista .rgFace,.realm .vista .foe{max-height:94%}
+.realm .keepsake{position:absolute;bottom:0;left:36%;width:28%;height:39%;filter:drop-shadow(0 1px 4px #341d45) drop-shadow(0 0 8px #ffad44)}
+.realm .vista :is(.tap,.note,.signal,.bloom,.wings,.pennant,.flame){transform-box:fill-box;transform-origin:center}
+.realm .orb{animation:ascend 6s ease-out both}
+.realm .veil{animation:wind 14s ease-in-out infinite alternate}
+.realm .pennant{transform-origin:left;animation:waveFlag 2s ease-in-out infinite alternate}
+.realm .current{animation:ripple 3s linear infinite}
+.realm .flock{animation:crossSky 17s linear infinite}
+.realm .wings{animation:wingbeat .8s ease-in-out infinite alternate}
+.realm .bloom{transform-origin:bottom;animation:unfold 1.4s ease-out both}
+.realm .shower{animation:rainfall 1.25s linear infinite}
+.realm .tap{animation:knock 4.8s ease-out infinite}
+.realm .note{animation:sing 5s ease-in-out infinite}
+.realm .signal{animation:voicebar .9s ease-in-out infinite alternate}
+.realm .join{animation:reunite 3s ease-in-out both}
+.realm .split{transform:translateX(10px);animation:reunite 3s reverse both}
+.realm .flame{transform-origin:bottom;animation:candle .65s ease-in-out infinite alternate}
+.realm .vista[data-motif="tap"] .lantern,.realm .vista[data-motif="voice"] .lantern{left:29%!important}
+.realm .vista[data-motif="tap"] .lantern{bottom:3%!important}
+@keyframes ascend{from{transform:translateY(52px)}}
+@keyframes wind{from{transform:translateX(-60px)}to{transform:translateX(76px)}}
+@keyframes waveFlag{to{transform:skewY(9deg) scaleX(.82)}}
+@keyframes ripple{to{stroke-dashoffset:-88}}
+@keyframes crossSky{from{transform:translate(-190px,14px)}to{transform:translate(570px,-18px)}}
+@keyframes wingbeat{to{transform:scaleY(-.7)}}
+@keyframes unfold{from{transform:scale(0)}}
+@keyframes rainfall{to{transform:translate(-75px,300px)}}
+@keyframes knock{0%,20%,100%{transform:scale(.54);opacity:.38}5%{transform:scale(1.6);opacity:1}}
+@keyframes sing{0%,100%{opacity:.45}30%{transform:translateY(-19px);opacity:1}}
+@keyframes voicebar{to{transform:scaleY(.17)}}
+@keyframes reunite{from{transform:translateX(26px)}to{transform:translateX(0)}}
+@keyframes candle{to{transform:skewX(8deg) scaleY(.8)}}
+
+.realm .catEyes{transform-box:fill-box;transform-origin:center;animation:catBlink 5.3s linear infinite}
+.realm .tear{animation:tearfall 4s ease-in infinite}
+@keyframes catBlink{0%,68%,73%,100%{scale:1 1}70%{scale:1 .09}}
+@keyframes tearfall{0%,100%{opacity:0}40%{opacity:1;transform:translateY(0)}85%{opacity:0;transform:translateY(18px)}}
