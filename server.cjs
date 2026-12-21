@@ -4,7 +4,9 @@ const fs = require('node:fs')
 const path = require('node:path')
 
 const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
-function createServer() {
+function createServer(options) {
+  const auth = require('./auth.cjs')(options)
+  const login = fs.readFileSync(path.join(__dirname,'login.html'),'utf8')
   const directory = path.join(__dirname, 'dist')
   const assets = new Map()
   for (const file of fs.readdirSync(directory, { withFileTypes: true })) {
@@ -16,20 +18,44 @@ function createServer() {
   if (!assets.has('/index.html')) throw Error('Missing dist/index.html')
   assets.set('/', assets.get('/index.html'))
   assets.set('/healthz', { type: 'text/plain', body: Buffer.from('ok\n') })
-  return http.createServer((req, res) => {
+  const server = http.createServer((req, res) => {
+    res.setHeader('Cache-Control','private, no-store')
+    res.setHeader('X-Frame-Options','DENY')
+    res.setHeader('Cross-Origin-Opener-Policy','same-origin-allow-popups')
+    res.setHeader('Referrer-Policy','strict-origin-when-cross-origin')
+    if(req.method==='POST' && ['/auth/google','/auth/logout'].includes(req.url)){
+      return auth.post(req,res).catch(()=>res.writeHead(500).end())
+    }
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       return res.writeHead(405, { Allow: 'GET, HEAD' }).end()
     }
+    if(req.url==='/auth/account'){
+      const person=auth.user(req)
+      return person?res.writeHead(200,{'Content-Type':'text/plain'}).end(person.account):res.writeHead(401).end()
+    }
     const entry = assets.get(req.url.split('?')[0])
     if (!entry) return res.writeHead(404).end()
+    const person = auth.user(req)
+    let body = entry.body
+    if(entry.type==='text/html'){
+      const nonce = require('node:crypto').randomBytes(24).toString('base64')
+      if(!person){
+        const challenge=auth.begin(res)
+        res.setHeader('Content-Security-Policy',`default-src 'none'; script-src 'nonce-${nonce}' https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; connect-src https://accounts.google.com/gsi/; img-src https://*.googleusercontent.com data:; base-uri 'none'; frame-ancestors 'none'`)
+        body=Buffer.from(login.replace('CLIENT_VALUE',challenge.client).replace('NONCE_VALUE',nonce).replace('LOGIN_VALUE',challenge.nonce))
+      }else{
+        body=Buffer.from(body.toString().replace('<head>',`<head><meta name="learner" content="${person.account}">`))
+      }
+    }else if(!person&&entry.type!=='text/plain')return res.writeHead(401).end()
     res.writeHead(200, {
       'Content-Type': entry.type + '; charset=utf-8',
-      'Content-Length': entry.body.length,
-      'Cache-Control': 'no-cache',
+      'Content-Length': body.length,
       'X-Content-Type-Options': 'nosniff'
     })
-    res.end(req.method === 'HEAD' ? undefined : entry.body)
+    res.end(req.method === 'HEAD' ? undefined : body)
   })
+  server.on('close',auth.close)
+  return server
 }
 module.exports = createServer
 if (require.main === module) {

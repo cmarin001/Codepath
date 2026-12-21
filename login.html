@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sign in · Codepath</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ff;color:#211e36;font:17px/1.55 system-ui;display:grid;min-height:100svh;place-items:center}
+main{width:min(92%,440px);padding:clamp(22px,6vw,42px);border:1px solid #8777ad42;border-radius:24px;background:white;box-shadow:0 14px 46px #3423690d}
+b{color:#713df5;font-size:22px}h1{font-size:32px;line-height:1.15;letter-spacing:-1px;margin:32px 0 12px}
+p{margin:0 0 26px}small{display:block;margin-top:24px;font-size:14px;opacity:.8}a{color:inherit}
+@media(prefers-color-scheme:dark){body{background:#151322;color:#f3f0ff}main{background:#221f33}b{color:#b79aff}}
+</style></head>
+<body><main><b>&lt;/&gt; Codepath</b><h1>Start learning</h1>
+<p>Sign in with Google to continue. Your first sign-in creates your learner account.</p>
+<div id="googleButton"></div><div role="status" id="status">Loading Google sign-in…</div>
+<a hidden id="retry" href="/">Try again</a>
+<small>Codepath stores your Google account ID and verified email. Drafts and progress stay in this browser.</small></main>
+<script nonce="NONCE_VALUE">
+const msg=document.getElementById('status'),box=document.getElementById('googleButton')
+if(localStorage.getItem('codepath-language')==='es'){
+ document.documentElement.lang='es'
+ document.querySelector('h1').textContent='Empieza a aprender'
+ document.querySelector('p').textContent='Accede con Google para continuar. Tu primer acceso crea tu cuenta de estudiante.'
+ document.querySelector('small').textContent='Codepath guarda tu identificador de Google y correo verificado. Tu progreso y tus borradores permanecen en este navegador.'
+ document.getElementById('retry').textContent='Reintentar'
+ msg.textContent='Cargando Google…'
+}
+const es=document.documentElement.lang==='es'
+function failed(denied){
+ box.hidden=true
+ msg.textContent=denied?(es?'Esta cuenta no tiene acceso.':'This account does not have access.'):(es?'No se pudo iniciar sesión.':'Sign-in failed or expired.')
+ document.getElementById('retry').hidden=false
+}
+function ready(){
+ msg.textContent=''
+ google.accounts.id.initialize({client_id:'CLIENT_VALUE',nonce:'LOGIN_VALUE',callback:async({credential})=>{
+  try{
+   const result=await fetch('/auth/google',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({credential})})
+   if(result.ok)location.reload()
+   else failed(result.status===403)
+  }catch{failed(false)}
+ }})
+ google.accounts.id.renderButton(box,{theme:'outline',size:'large',text:'continue_with',locale:es?'es':'en'})
+}
+const sdk=document.createElement('script')
+sdk.src='https://accounts.google.com/gsi/client'
+sdk.onload=ready
+sdk.onerror=()=>failed(false)
+document.head.append(sdk)
+</script></body></html>

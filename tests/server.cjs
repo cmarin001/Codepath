@@ -3,13 +3,67 @@ const fs = require('node:fs')
 const path = require('node:path')
 const vm = require('node:vm')
 const { once } = require('node:events')
-const server = require('../server.cjs')()
-
+const {generateKeyPairSync,sign}=require('node:crypto')
+const {privateKey,publicKey}=generateKeyPairSync('rsa',{modulusLength:2048})
+const origin='https://learn.example.org'
+const env={GOOGLE_CLIENT_ID:'123-test.apps.googleusercontent.com',APP_ORIGIN:origin,CODEPATH_DB:':memory:',ALLOWED_EMAILS:'one@example.org,two@example.org'}
+const create=require('../server.cjs')
+assert.throws(()=>create({env:{}}),/GOOGLE_CLIENT_ID/)
+assert.throws(()=>create({env:{...env,APP_ORIGIN:'http://example.org'}}),/APP_ORIGIN/)
+const server=create({env,getKey:k=>k==='test'?publicKey:null})
+const enc=value=>Buffer.from(JSON.stringify(value)).toString('base64url')
 async function check() {
   server.listen(0, '127.0.0.1')
   await once(server, 'listening')
   try {
-    const get = (route, method = 'GET') => fetch('http://127.0.0.1:' + server.address().port + route, { method })
+    const base='http://127.0.0.1:'+server.address().port
+    let cookie=''
+    const get=(route,method='GET')=>fetch(base+route,{method,headers:{cookie}})
+    const account=async()=> (await get('/auth/account')).text()
+    const logout=()=>fetch(base+'/auth/logout',{method:'POST',redirect:'manual',headers:{cookie,origin}})
+    assert.equal((await get('/app.js')).status,401)
+    assert.equal((await get('/auth/account')).status,401)
+    async function attempt(fields={},source=origin,badSignature=false){
+      const page=await get('/')
+      const html=await page.text()
+      assert.match(html,/accounts.google.com\/gsi\/client/)
+      assert(!html.includes('app.js'))
+      const challenge=page.headers.getSetCookie()[0].split(';')[0]
+      const nonce=challenge.split('=')[1]
+      assert(html.includes(nonce))
+      const now=Math.floor(Date.now()/1000)
+      const payload={iss:'https://accounts.google.com',aud:env.GOOGLE_CLIENT_ID,sub:'1',email:'one@example.org',email_verified:true,nonce,iat:now,exp:now+3600,...fields}
+      const data=enc({alg:'RS256',kid:'test'})+'.'+enc(payload)
+      const credential=data+'.'+sign('RSA-SHA256',Buffer.from(data+(badSignature?'x':'')),privateKey).toString('base64url')
+      const send=()=>fetch(base+'/auth/google',{method:'POST',headers:{cookie:challenge,origin:source,'Content-Type':'application/json'},body:JSON.stringify({credential})})
+      const result=await send()
+      if(result.ok){
+        const value=result.headers.getSetCookie()[0]
+        assert.match(value,/^__Host-cp_session=.*HttpOnly.*SameSite=Lax.*Secure/)
+        cookie=value.split(';')[0]
+        assert.equal((await send()).status,401)
+      }
+      return result.status
+    }
+    for(const bad of [{iss:'other'},{aud:'other'},{azp:'other'},{nonce:'other'},{exp:0},{email_verified:false},{sub:''}])assert.equal(await attempt(bad),401)
+    assert.equal(await attempt({},origin,true),401)
+    assert.equal(await attempt({},'https://elsewhere.example'),403)
+    assert.equal(await attempt({email:'blocked@example.org'}),403)
+    assert.equal(await attempt(),204)
+    const first=await account()
+    assert.equal(first.length,43)
+    assert.equal((await logout()).status,303)
+    assert.equal((await get('/app.js')).status,401)
+    assert.equal(await attempt({sub:'2',email:'two@example.org'}),204)
+    assert.notEqual(await account(),first)
+    const clock=Date.now
+    try{
+      Date.now=()=>clock()+9*3600000
+      assert.equal((await get('/auth/account')).status,401)
+    }finally{Date.now=clock;cookie=''}
+    assert.equal(await attempt(),204)
+    assert.equal(await account(),first)
+    console.log('Registration, returning users, account isolation, origin, claims, signature, replay, allowlist, expiry and logout passed.')
     const page = await get('/')
     assert.equal(page.status, 200)
     const html = await page.text()

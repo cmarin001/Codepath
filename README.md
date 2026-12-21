@@ -19,9 +19,19 @@ git clone https://github.com/cmarin001/Codepath.git
 cd Codepath
 ```
 
+### Configure Google registration
+
+1. In [Google Auth Platform](https://console.cloud.google.com/auth/clients), configure branding and audience. Add your test users if required. Create a **Web application** OAuth client.
+2. Add your exact public origin to **Authorized JavaScript origins**, for example `https://learn.example.com`. For local development add `http://localhost` and `http://localhost:8080`. Use the same port in the browser. The popup uses a JavaScript callback, so there is no redirect URI or client secret to configure.
+3. Copy `.env.example` to `.env`. Set `GOOGLE_CLIENT_ID` to the public client ID and `APP_ORIGIN` to the exact browser origin with no trailing slash. Production requires HTTPS. For a private instance set `ALLOWED_EMAILS` to a comma-separated list before launch. **Leaving it empty lets any verified Google account register.** Restart after configuration changes.
+
+Google Identity Services returns a signed ID token. The server checks Google's public signing keys, issuer, audience, expiry, verified email and a single-use challenge. First login registers the learner by Google subject. Returning logins reuse that account. The app checks access on each request for protected assets. Sign out revokes the current eight-hour session. Only the sign-in page, authentication endpoints and health check need anonymous access.
+
+SQLite stores accounts and sessions. Back up the database as private data. Progress, reading marks and drafts use a separate browser storage namespace for each learner. Older anonymous work remains untouched and unassigned. Browser storage is accessible to anyone controlling the same browser profile. Use separate browser profiles on shared devices. There is no cross-device progress sync.
+
 ### Docker Compose
 
-With Docker Engine and the Compose plugin installed, run these commands from the repository root.
+After configuring `.env`, run
 
 ```sh
 docker compose up -d --build
@@ -29,21 +39,11 @@ docker compose ps
 curl -fsS http://127.0.0.1:8080/healthz
 ```
 
-Expect `ok`. The default port is bound to loopback. To change it, set `CODEPATH_PORT=8181` in a local `.env` file and adjust the URLs below. For private access, run this on your laptop, replacing the SSH destination with your own.
+Expect `ok`. Open [local Codepath](http://localhost:8080) or place an HTTPS reverse proxy in front of the loopback port. Forward the original Origin header and disable shared caching. The accounts volume persists at `/data`. Update with `git pull --ff-only && docker compose up -d --build`. Stop with `docker compose down`.
 
-```sh
-ssh -N -L 8080:127.0.0.1:8080 user@your-server
-```
+### Node.js
 
-Open [Codepath](http://127.0.0.1:8080/) on your laptop. For a domain, point an existing HTTPS reverse proxy on the host at `http://127.0.0.1:8080`. The application has no sign-in. Configure access control at the proxy for a private instance.
-
-Update with `git pull --ff-only && docker compose up -d --build`. Stop with `docker compose down`.
-
-### Node.js or static hosting
-
-With Node.js 24, run `node server.cjs`. No npm packages are needed. The server accepts HOST and PORT environment variables and loads assets into memory on startup. Restart it after updates. The default address is http://127.0.0.1:8080/.
-
-For an existing static web server, publish only the contents of `dist/` as the document root with `index.html` as the index. No compilation or route rewrites are required. The health endpoint is specific to the included Node server.
+With Node.js 24 run `node --env-file=.env server.cjs`. No npm packages are needed. The server accepts HOST, PORT and CODEPATH_DB (default `codepath.sqlite` in the working directory). Allow outbound HTTPS to Google's signing key service. Serve every route through Node. Publishing `dist/` alone bypasses authentication. This server configuration applies only to the self-hosted application.
 
 ## Labs
 

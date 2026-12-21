@@ -1,4 +1,4 @@
-const $=x=>document.querySelector(x),main=$('main'),d=$('dialog'),key='codepath-history-v1',state=JSON.parse(localStorage.getItem(key)||'{}'),day=86400000
+const $=x=>document.querySelector(x),main=$('main'),d=$('dialog'),key=(globalThis.accountPrefix||'')+'codepath-history-v1',state=JSON.parse(localStorage.getItem(key)||'{}'),day=86400000
 const paths={
 book:'M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-4-3-10 1v14',
 review:'M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2',

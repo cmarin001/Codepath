@@ -1,5 +1,5 @@
 const bank=(()=>{
-  const key='codepath-drills-v1',items=drills.items,limit=20
+  const key=(globalThis.accountPrefix||'')+'codepath-drills-v1',items=drills.items,limit=20
   const load=()=>{try{return JSON.parse(localStorage.getItem(key)||'{}')}catch{return {}}}
   const historyData=load()
   let pageIndex=0,query='',level='',filter='',mode='',group='',report='',stored=true

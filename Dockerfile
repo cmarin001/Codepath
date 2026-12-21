@@ -1,6 +1,8 @@
 FROM node:24-alpine
 WORKDIR /app
-COPY server.cjs ./
+COPY server.cjs auth.cjs login.html ./
+RUN mkdir /data && chown node:node /data
+ENV CODEPATH_DB=/data/codepath.sqlite
 COPY dist/ ./dist/
 ENV HOST=0.0.0.0 PORT=8080
 USER node

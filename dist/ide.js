@@ -80,7 +80,7 @@ fun main() {
     programs.push(...companions)
     programs.sort(([a],[b])=>(a<0?999:a)-(b<0?999:b))
   }
-  const key = 'codepath-live-kotlin-v1'
+  const key = (globalThis.accountPrefix||'')+'codepath-live-kotlin-v1'
   let drafts={}
   try { drafts=JSON.parse(localStorage.getItem(key)||'{}') } catch {}
   let lesson=programs.some(p=>p[0]===drafts.last)?drafts.last:7
@@ -111,7 +111,7 @@ fun main() {
     const [id,starter,cases,goal]=custom||programs.find(p=>p[0]===lesson)
     const embedded=host!==main
     const challenge=typeof id==='string'
-    const draftKey='codepath-draft-'+id
+    const draftKey=(globalThis.accountPrefix||'')+'codepath-draft-'+id
     let draft=drafts[id]
     if(challenge){
       try{draft=JSON.parse(localStorage.getItem(draftKey)||'null')||draft}catch{}

@@ -2,3 +2,6 @@
 !server.cjs
 !dist/
 !dist/**
+
+!auth.cjs
+!login.html
