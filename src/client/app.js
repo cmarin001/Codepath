@@ -71,7 +71,7 @@ if(!retry&&done(l)&&!weak(l)&&s.fresh){s.checks=[];s.fresh=false}
 save()
 let options=[l.right,l.a,l.c],pos=(i*7+1+s.log.length)%3
 options.push(...options.splice(0,pos))
-shell(l,`<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status(l)}</div>
+shell(l,`${globalThis.saga?.invocation?.()||''}<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status(l)}</div>
 <div class=block><b>Target skill</b><br>${esc(l.skill)}</div>
 ${guide.lesson(i)}
 <h3>${l.rubric?'Capstone project':'Your exercise'}</h3><p>${esc(l.task)}</p>

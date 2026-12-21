@@ -544,9 +544,32 @@ globalThis.saga=(()=>{
    const e=ladder.byKey.get(s.active.key)
    course.open(e.m,e.i)
  }
+ const passages=[
+   ['Isaiah 41:10','Isaías 41:10',
+    'Do not fear, for I am with you. Do not lose heart, for I am your God. I will strengthen you, I will always help you, and I will always uphold you with my righteous right hand.',
+    'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia'],
+   ['Isaiah 11:2','Isaías 11:2',
+    'The Spirit of the Lord will rest upon him, the spirit of wisdom and understanding, the spirit of counsel and might, the spirit of knowledge and reverence for the Lord.',
+    'Y reposará sobre él el Espíritu de Jehová; espíritu de sabiduría y de inteligencia, espíritu de consejo y de poder, espíritu de conocimiento y de temor de Jehová']
+ ]
+ if(typeof spanish!=='undefined'){
+   spanish.register('Before the challenge','Antes del desafío')
+   for(const [ref,refEs,en,es] of passages){
+     spanish.register(ref,refEs)
+     spanish.register(en,es)
+   }
+ }
+ function invocation(){
+   const h=ranked.player().hero
+   if(h!==4&&h!==5)return ''
+   return `<details class="motiffPrayer" open><summary>Before the challenge</summary><div>${[h,9-h].map(id=>{
+     const [ref,,verse]=passages[id-4]
+     return `<figure>${ranked.avatar(id)}<figcaption><strong>${tales[id][0]}</strong> · <cite>${ref}</cite></figcaption><blockquote>${verse}</blockquote></figure>`
+   }).join('')}</div></details>`
+ }
  function banner(key){
    const a=s.active
-   return a&&a.key===key&&a.h===player()?`<div class="siege" id="bossBrief">${foe(a.n)}<div><b>${bosses[a.n][0]} · ${bosses[a.n][1]}</b><br><span>${clue(a.h,a.n)}</span> Pass the concept check and every code test to break the seal for ${tales[a.h][0]}. ${btn('Kingdom','open()')}</div></div>`:''
+   return invocation()+(a&&a.key===key&&a.h===player()?`<div class="siege" id="bossBrief">${foe(a.n)}<div><b>${bosses[a.n][0]} · ${bosses[a.n][1]}</b><br><span>${clue(a.h,a.n)}</span> Pass the concept check and every code test to break the seal for ${tales[a.h][0]}. ${btn('Kingdom','open()')}</div></div>`:'')
  }
  function reward(key){
    const h=player(),e=ladder.byKey.get(key)
@@ -595,7 +618,7 @@ globalThis.saga=(()=>{
    const [title,task,why,a,b]=G.labs[i],cases=G.fixtures(i),right=[1,0,0,1,0,1,1,1,0,0,1,0,1,0,0,1,1,0][i]
    liveIDE.stop();campaign.clean();stopTrace();box.close();page=11
    main.innerHTML=`<section class="card pad"><button class="outline" onclick="saga.returnPath()">← Career paths</button><p>${G.paths[Math.floor(i/3)][1]} · Kotlin simulation</p>
-   <h1>${title}</h1><p>${why}</p><h3>Choose the sound engineering decision</h3>
+   ${invocation()}<h1>${title}</h1><p>${why}</p><h3>Choose the sound engineering decision</h3>
    ${(right?[b,a]:[a,b]).map((v,k)=>`<label style="display:block;padding:8px"><input type="radio" name="judgment" value="${k}"> ${v}</label>`).join('')}
    <h3>Implement the rule</h3><p>${task} Inputs are nonnegative integers and y is positive. Replace -1 with your result.</p></section>
    <div id="trialIDE"></div><button class="primary" id="resolve">Submit trial</button><div role="status" id="verdict"></div>`
@@ -613,5 +636,5 @@ globalThis.saga=(()=>{
    }
  }
  function returnPath(){go(0);open(2)}
- return {open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
+ return {open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
 })()

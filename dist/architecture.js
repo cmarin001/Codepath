@@ -63,6 +63,7 @@ return `<button class="node ${k?'filled':''} ${off?'offline':''} ${err?'invalid'
 main.innerHTML=`<section class=studio>
 <div class="flex between wraptext"><h1>Architecture lab</h1><div class="flex badge">${icon('flag')} ${total} / 10 cleared · ${mastered} mastered</div></div>
 <div class="wfentry"><button class=primary onclick="campaign.flow()">${icon("play",16)} Workflow simulator</button><button class=outline onclick="campaign.messages()">Message lab</button><span>Trace this design or experiment with bottlenecks, circuit breakers and sagas.</span></div>
+${globalThis.saga?.invocation?.()||''}
 <div class="levels">${missions.map((ms,j)=>`<button class="${j===i?'here':''} ${rec(j).level?'cleared':''}" title="${ms.title}" aria-label="Mission ${j+1} · ${ms.title}" onclick="campaign.open(${j})">${due(j)?'↻':rec(j).level?'✓':j+1}</button>`).join('')}</div>
 <section class="card challenge">
 <div class="brief"><div class="flex between wraptext"><div class=eyebrow>${r.reviewing?'Recall challenge':'Mission '+(i+1)} · ${m.topic}</div><button class=purple onclick="campaign.hint()">${icon('spark')} Hint ${hint}/2</button></div>

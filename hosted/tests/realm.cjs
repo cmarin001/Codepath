@@ -147,3 +147,21 @@ for(const h of [4,5]){
  assert(!R.tales[h].join(' ').includes('Aurelia'))
 }
 console.log('English and Spanish MOTIFF titles, scenes, chapter reveals and endings passed.')
+
+for(const hero of [null,0,1,2,3,4,5]){
+ const store=new Map([['codepath-ranked-v1',JSON.stringify({...ladder.start(),hero})]])
+ const api=vm.runInNewContext(src+'\n;({saga,ranked})',{localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}})
+ if(hero!==4&&hero!==5){assert.equal(api.saga.invocation(),'');continue}
+ for(const id of ['d0','m0-0']){
+   const html=api.saga.banner(id)
+   const verses=Array.from(html.matchAll(/<blockquote>(.*?)<\/blockquote>/g),m=>es(m[1]))
+   assert.equal(verses.length,2)
+   if(hero===5)verses.reverse()
+   assert.deepEqual(verses,[
+     'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia',
+     'Y reposará sobre él el Espíritu de Jehová; espíritu de sabiduría y de inteligencia, espíritu de consejo y de poder, espíritu de conocimiento y de temor de Jehová'
+   ])
+   assert.equal(html.indexOf('Isaiah 41:10')<html.indexOf('Isaiah 11:2'),hero===4)
+ }
+}
+console.log('Bilingual challenge openings, speaker order and other heroes passed.')
