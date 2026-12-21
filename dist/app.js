@@ -1,0 +1,92 @@
+const $=x=>document.querySelector(x),main=$('main'),d=$('dialog'),key='codepath-history-v1',state=JSON.parse(localStorage.getItem(key)||'{}'),day=86400000
+const paths={
+book:'M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-4-3-10 1v14',
+review:'M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2',
+progress:'M4 20v-6m6 6V8m6 12V4m5 16H2',
+library:'M4 4v16m5-16v16m4-16v16m3-15 5 14',
+clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
+bars:'M4 19v-4m6 4V9m6 10V4',
+down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',next:'m9 6 6 6-6 6',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',
+check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
+code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
+layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
+close:'M6 6l12 12M6 18 18 6',play:'M6 4v16l13-8z',flag:'M5 22V3l7 1 7-1v10l-7 1-7-1',
+spark:'M12 1q1 10 11 11-10 1-11 11Q11 13 1 12 11 11 12 1'
+}
+function icon(k,w=18){return `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="${k==='play'?'currentColor':'none'}"><path d="${paths[k]}"/></svg>`}
+let page=0,filter='',openSet=new Set(),names=['Curriculum','Review','Progress','Library','Visualizer']
+const record=l=>state[l.i]||{},done=l=>!!record(l).passed,due=l=>record(l).due<=Date.now(),weak=l=>!!record(l).weak,master=l=>record(l).level>=2&&!due(l)&&!weak(l),date=t=>new Date(t).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}),byDue=(a,b)=>record(a).due-record(b).due
+function next(){return lessons.find(weak)||lessons.filter(due).sort(byDue)[0]||lessons.find(l=>!done(l))||lessons.slice().sort(byDue)[0]}
+openSet.add(next().m)
+function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert('Storage unavailable. Changes will last only until you reload.')}}
+function status(l){return weak(l)?'Struggling':due(l)?'Due now':master(l)?'Mastered':done(l)?'Revisit':record(l).started?'In progress':'New'}
+function row(l,detail=false){let active=l===next()&&!detail,s=record(l)
+return `<button class="row ${active?'current':''}" onclick="practice(${l.i})"><span class="flex ${weak(l)?'error':done(l)?'done':''}">${icon(weak(l)||due(l)?'review':done(l)?'check':active?'play':'circle',19)}</span><span class=title>${l.title}${detail?'<br><small>'+status(l)+(s.due&&!due(l)?' · '+date(s.due):'')+' · '+(s.log||[]).length+' attempts'+(s.log?.some(x=>!x.ok)?' · Previously missed':'')+'</small>':''}</span>${l.rubric?icon('flag'):''}<span class="tag ${l.level}">${l.level}</span><span class=meta>${icon('clock',16)} ${l.time} min</span>${icon('next',16)}</button>`}
+function go(n){page=n;filter='';render();scrollTo(0,0)}
+function toggle(m){openSet.has(m)?openSet.delete(m):openSet.add(m);render()}
+function render(){stopTrace();if(page===4){drawLab();return}
+let n=next(),count=lessons.filter(done).length,total=lessons.length,ready=lessons.filter(due).sort(byDue),all=openSet.size===modules.length
+$('nav').innerHTML=names.map((name,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code'][i])}${name}${i===1&&ready.length?' ('+ready.length+')':''}</button>`).join('')
+let html=`<div class="flex between top"><h1>${['Learning path','Spaced review','Your progress','Book library'][page]}</h1><div class=overall><div class="flex between"><span>${count} of ${total} exercises</span><b class=purple>${Math.round(count/total*100)}%</b></div><progress value="${count}" max="${total}"></progress></div></div>`
+if(!page){
+html+=`<section class=hero><canvas width=320 height=118 aria-hidden=true></canvas><div class=intro><div class="eyebrow flex">${icon('spark',16)} ${weak(n)?'Focused retry':due(n)?'Review due':count===total?'Next review':'Up next'}</div><h2>${n.title}</h2><div class=meta>${modules[n.m]} &nbsp;· ${icon('clock',16)} ${n.time} min &nbsp;· ${icon('bars',17)} ${n.level}</div><button class=primary onclick="practice(${n.i})">${icon('play',16)} ${done(n)?'Review exercise':record(n).started?'Continue exercise':'Start exercise'}</button></div></section>
+<div class="heading flex between"><h2>Curriculum</h2><button onclick="openSet=new Set(${all?'[]':'modules.keys()'});render()">${all?'Collapse':'Expand'} all ${icon(all?'up':'down',16)}</button></div>`
+modules.forEach((name,m)=>{let list=lessons.filter(l=>l.m===m),k=list.filter(done).length,o=openSet.has(m)
+html+=`<section class=card><button class=module aria-expanded="${o}" onclick="toggle(${m})"><span class=icon>${!m?'<span class=kotlin></span>':icon(['','layers','code','code','clock','layers','layers','library','code','code','code','layers'][m],23)}</span><span>${name}<small>Module ${m+1} · ${list.length} exercises</small></span><span class="right small">${k} / ${list.length}</span><progress value="${k}" max="${list.length}"></progress>${icon(o?'up':'down')}</button>${o?list.map(l=>row(l)).join(''):''}</section>`})
+}else if(page===3){
+html+='<p class=note>Open a book to find its exercises. Chapter numbers use the editions listed below. SQL and Spring Boot apply related ideas from the books.</p>'
+books.forEach((b,i)=>{html+=`<details class="card pad"><summary>${b} · ${['1st edition','v3','1st edition','2nd edition','3rd edition','1st edition','2021 edition','1st edition','2nd edition'][i]}</summary>${lessons.filter(l=>l.book===i).map(l=>`<button onclick="practice(${l.i})">Ch. ${l.chapter} · ${l.title}</button>`).join('')}</details>`})
+}else if(page===1){
+let future=lessons.filter(l=>record(l).due>Date.now()).sort(byDue)
+html+=`<section class="card pad"><h2>${ready.length} due now</h2><p>Missed answers trigger a focused retry. After a pass, recall the concept after 1, 3, 7, 14 and then every 30 days. Early practice keeps your current review date.</p>${ready.map(l=>row(l,true)).join('')||'<button class=primary onclick="go(0)">Back to curriculum</button>'}</section><h2 class=heading>Upcoming</h2><section class=card>${future.map(l=>row(l,true)).join('')||'<p class=pad>Pass an exercise to schedule your first review.</p>'}</section>`
+}else{
+let cats={'Mastered':master,'Struggling':weak,'Revisit':l=>!weak(l)&&done(l)&&!master(l)}
+html+='<div class=grid>'+Object.entries(cats).map(([k,f])=>`<button class="card pad ${filter===k?'active':''}" onclick="filter=filter==='${k}'?'':'${k}';render()"><span><b>${lessons.filter(f).length}</b>${k}</span></button>`).join('')+'</div><p class=note>Mastery requires a pass and a successful scheduled recall. Due concepts return to Revisit. Select a category to filter your history.</p><section class=card>'+ (lessons.filter(l=>filter?cats[filter](l):record(l).started).map(l=>row(l,true)).join('')||'<p class=pad>No matching exercises yet.</p>')+'</section>'
+}
+main.innerHTML=html+'<footer>Progress and notes are saved in this browser.</footer>'
+if(!page)landscape()
+}
+const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+function shell(l,body){
+d.innerHTML=`<div class="sticky flex between"><span class=eyebrow>${modules[l.m]}</span><button aria-label="Close exercise" onclick="d.close()">${icon('close',22)}</button></div><div class=pad><h2>${l.title}</h2>${body}</div>`
+if(!d.open)d.showModal()
+d.scrollTop=0
+}
+d.onclose=()=>{if(page===4)return;openSet.add(next().m);render()}
+function practice(i,retry=false){
+let l=lessons[i],s=state[i]??={started:true,log:[],checks:[]},recall=weak(l)||done(l)&&((s.level||1)%2===1),rub=l.rubric||[]
+if(!retry&&done(l)&&!weak(l)&&s.fresh){s.checks=[];s.fresh=false}
+save()
+let options=[l.right,l.a,l.c],pos=(i*7+1+s.log.length)%3
+options.push(...options.splice(0,pos))
+shell(l,`<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status(l)}</div>
+<div class=block><b>Target skill</b><br>${esc(l.skill)}</div>
+<h3>${l.rubric?'Capstone project':'Your exercise'}</h3><p>${esc(l.task)}</p>
+<button class="outline purple" onclick="visual(${l.i})">${icon('play',16)} Visualize execution</button>
+<details><summary>Show hint and reading</summary><p>${esc(l.hint)}</p><p>${books[l.book]} · Chapter ${l.chapter}${[7,8].includes(l.m)?' (related concept only)':''}</p></details>
+<label>Solution notes or code<textarea id=code rows=4 placeholder="Work in your IDE and save your approach here…">${esc(s.code)}</textarea></label>
+<h3>Test cases</h3><p class=small>Run these in your IDE and check each passing case. This page checks your concept answer only.</p>
+<form>${[...l.tests,...rub].map((x,j)=>`${j===l.tests.length?'<h3>Capstone rubric</h3><p>One point per criterion. Earn all four to pass.</p>':''}<label><input class=test type=checkbox ${s.checks[j]?'checked':''}> ${esc(x)}</label>`).join('')}
+<label><b>Reflect</b><br>${esc(l.reflect)}<textarea id=reflection rows=2 placeholder="Explain your reasoning…">${esc(s.reflection)}</textarea></label>
+<div class=block><h3>${recall?weak(l)?'Focused retry':'Recall check':'Concept check'}</h3>${esc(recall?l.drill:l.q)}
+${recall?'<input type=text name=answer aria-label="Short answer" placeholder="Short answer" required autocomplete=off>':'<div class=choices>'+options.map((x,j)=>`<label><input type=radio name=answer value="${j}" required> ${esc(x)}</label>`).join('')+'</div>'}
+<div class=actions><button class=primary>Check answer</button><button type=button class=outline onclick="d.close()">Save & close</button></div><div role=status id=feedback></div></div></form>
+${s.log.length?'<details><summary>Attempt history</summary>'+s.log.slice().reverse().map(x=>`<p>${date(x.t)} · ${x.ok?'Passed':'Missed'} · ${esc(x.value)}</p>`).join('')+'</details>':''}`)
+let form=$('form')
+d.oninput=()=>{s.code=$('#code').value;s.reflection=$('#reflection').value;s.checks=Array.from(form.querySelectorAll('.test'),e=>e.checked);save()}
+form.onsubmit=e=>{
+e.preventDefault()
+let v=new FormData(form).get('answer'),value=recall?v:options[+v],norm=x=>x.toLowerCase().replace(/[\s.()]/g,'').replace(/^&/,'').replace(/^y$/,'yes').replace(/^n$/,'no'),ok=recall?norm(v)===norm(l.answer):value===l.right,t=Date.now()
+if(ok&&form.querySelector('.test:not(:checked)')){$('#feedback').innerHTML='<p class=error>Concept correct. Complete the unchecked tests'+(rub.length?' and rubric criteria':'')+' above, then check again to record your pass.</p>';return}
+s.log.push({t,value,ok})
+if(ok){
+if(!done(l)||due(l)||weak(l)){s.level=Math.min(5,(s.level||0)+1);s.due=t+day*[1,3,7,14,30][s.level-1]}
+s.passed=true;s.weak=false;s.fresh=true
+}else{s.weak=true;s.level=0;s.due=t}
+save();d.oninput=null;render()
+let n=next()
+shell(l,`<h3 class="${ok?'done':'error'}">${ok?'Passed'+(rub.length?' · Rubric 4/4':''):'Try this concept again'}</h3><p>${esc(recall?l.drill:l.q)}</p><div class=block><b>${esc(recall?l.answer:l.right)}</b><br>${esc(l.hint)}</div><p>${ok?'Next review on '+date(s.due)+'. '+(master(l)?'You have demonstrated this concept on a scheduled review.':''):'Your progress now flags this concept for review. Use the short recall question to check your understanding.'}</p>
+<div class=actions>${!ok||due(n)||!done(n)?`<button class=primary onclick="practice(${ok?n.i:i},true)">${ok?'Next · '+n.title:'Focused retry'}</button>`:''}<button class=outline onclick="d.close()">Close</button></div>`)
+}
+}
+render()
