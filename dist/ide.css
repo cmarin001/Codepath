@@ -1,0 +1,60 @@
+#ide {--panel:#171a2c;--gutter:#202439;--mint:#7be4cb}
+#ide select {max-width:100%;min-width:0;background:transparent;color:inherit;font:inherit;border:1px solid var(--line);border-radius:9px;padding:9px}
+#ide .ideGoal {margin:10px 0 20px}
+.ideGrid {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
+.ideLeft {background:var(--panel);color:#eef0ff;border-radius:15px;overflow:hidden;box-shadow:0 8px 20px #0b102318}
+.ideHead,.ideFoot {padding:11px 15px;background:var(--gutter);font-size:14px}
+.ideHead label {display:flex;align-items:center;gap:5px;margin:0;font-size:14px;color:#ececff}
+.ideHead button {padding:8px 16px}
+.ideHead span,.ideFoot span {color:#bbc3df;font-size:12px}
+.ideFoot {padding:6px 12px}
+.ideFoot button {color:#e5defe;font-size:13px}
+#ide [hidden] {display:none}
+.ideFoot span {margin-left:auto}
+.ideEdit {height:clamp(365px,47vh,550px);display:grid;grid-template-columns:48px minmax(0,1fr)}
+#ideSource {position:relative;overflow:hidden}
+#ide #ideCode,#ideMirror,#ideLines button {font:14px/24px ui-monospace,SFMono-Regular,Consolas,monospace;tab-size:4;letter-spacing:0;font-variant-ligatures:none}
+#ide #ideCode,#ideMirror {position:absolute;inset:0;white-space:pre;padding:12px 0;margin:0;border:0;border-radius:0;width:100%;height:100%;text-align:left}
+#ide #ideCode {resize:none;overflow:auto;color:transparent;caret-color:white;background:transparent;outline-offset:-2px;-webkit-text-fill-color:transparent}
+#ideCode::selection {background:#8770df77}
+#ideMirror {pointer-events:none;overflow:visible;color:#e7edff}
+#ideMirror>div {height:24px;width:max-content;min-width:100%}
+#ideMirror .nowLine {background:#493e78;box-shadow:inset 2px 0 #c1a6ff}
+#ideMirror .errLine {background:#692f46}
+#ideLines {padding:12px 0 40px;overflow:hidden;background:#191c30}
+#ideLines button {position:relative;height:24px;width:100%;padding:0 12px 0 0;justify-content:end;color:#95a1c3;border-radius:0;font-size:12px}
+#ideLines button:hover,#ideLines button.at {background:#423971;color:white}
+#ideLines [aria-pressed=true]:before {content:'';position:absolute;left:4px;width:8px;height:8px;border-radius:50%;background:#ff8686}
+.tokString {color:var(--mint)}.tokWord {color:#d2a5ff}.tokNum {color:#ffc980}.tokComment {color:#a3b0ce}
+.ideRight {display:grid;min-width:0;gap:12px}
+#ide .ideCard {padding:18px;margin:0;min-width:0;overflow-wrap:anywhere}
+#ide>.ideCard {margin-top:14px}
+.ideCard h3 {font-size:17px}
+#ideInput {height:72px;margin:7px 0;padding:5px 10px}
+#ideOutput {background:var(--panel);color:var(--mint);padding:12px;border-radius:9px;white-space:pre-wrap;max-height:135px;overflow:auto;margin:7px 0 0;font:14px/1.55 monospace}
+#ideError {text-align:left;justify-content:start;max-width:100%;white-space:normal}
+#ideStatus,#ideStep,#ideScore {font-size:13px;color:var(--p);font-weight:650}
+#ideSlider {width:100%;margin:15px 0 0}
+.ideControls button {font-size:13px;color:var(--p)}
+.ideControls button:disabled {opacity:.48}
+#ideAction {font-size:14px;padding:8px 0}
+#ideVars {display:flex;flex-wrap:wrap;gap:6px;max-height:142px;overflow:auto}
+#ideVars span {border:1px solid var(--line);padding:5px 7px;font:13px/1.4 monospace;border-radius:6px;min-width:0}
+#ideVars .changed {background:#cdf6eb;color:#155443}
+#ide .ideTip {margin-top:12px}
+#ideTests {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px;margin-top:12px}
+#ide .ideCase {display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:start;text-align:left;gap:6px 14px;padding:12px;border:1px solid var(--line);font-size:13px;align-content:start;max-height:190px;overflow:auto}
+#ide .ideCase:hover {border-color:var(--p)}
+#ide .ideCase strong {grid-column:1/-1}
+#ide .ideCase code {white-space:pre-wrap;overflow-wrap:anywhere}
+#ide details code {display:block;margin:10px 0;color:var(--p)}
+@media(max-width:830px){.ideGrid{grid-template-columns:minmax(0,1fr)}.ideEdit{height:320px}.ideFoot span{display:none}.ideHead,.ideFoot{gap:7px}.ideHead{padding:9px}.ideFoot button{font-size:12px}.ideFoot{flex-wrap:wrap}#ide .ideCard{padding:14px}#ide #ideCode,#ideMirror{font-size:16px}#ide .flex{flex-wrap:wrap}#ide .ideControls{gap:5px}}
+@media(max-width:460px){#ideSaved{display:none}.ideEdit{grid-template-columns:38px minmax(0,1fr)}#ideLines button{padding-right:7px}#ide .ideControls button{font-size:12px}.ideHead button{padding:7px 11px}}
+@media(forced-colors:active){#ideMirror{visibility:hidden}#ide #ideCode{-webkit-text-fill-color:CanvasText;color:CanvasText}}
+#ideArray:not(:empty){display:flex;gap:5px;align-items:flex-start;overflow:auto;padding:4px 0 9px;font:13px/1.5 monospace}
+#ideArray strong{align-self:center}
+#ideArray div{display:grid;text-align:center;gap:2px;min-width:38px;flex-shrink:0;max-width:110px}
+#ideArray b{padding:3px 5px;border:1px solid var(--p);border-radius:6px;max-height:68px;overflow:auto}
+#ideArray small{font:11px/1.4 monospace;color:var(--p)}
+#ideArray .readingCell b{background:#6440ca;color:#fff}
+#ideArray .outsideCell b{border-color:var(--line);color:var(--muted);opacity:.7}

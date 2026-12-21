@@ -3,8 +3,8 @@ function stopTrace(){clearInterval(playing);playing=null}
 function visual(i){selected=i;d.close();go(4)}
 function drawLab(){
 let l=lessons[selected],presets=examples[selected],pair=[7,8].includes(selected)
-$('nav').innerHTML=names.map((name,i)=>`<button class="${i===4?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code','layers','terminal'][i])}${name}</button>`).join('')
-main.innerHTML=`<div class="top flex between wraptext"><h1>Execution visualizer</h1><button class=outline onclick="stopTrace();practice(selected)">Open exercise</button></div>
+$('nav').innerHTML=names.map((name,i)=>`<button class="${i===4?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code','layers','terminal','code'][i])}${name}</button>`).join('')
+main.innerHTML=`<div class="top flex between wraptext"><h1>Execution visualizer</h1>${liveIDE.supports(selected)?'<button class=primary onclick="liveIDE.open(selected)">Open live IDE</button>':''}<button class=outline onclick="stopTrace();practice(selected)">Open exercise</button></div>
 <section class="card pad lab"><div class="flex wraptext config"><label>Exercise<select id=lesson onchange="selected=+this.value;render()">${modules.map((m,j)=>'<optgroup label="'+m+'">'+lessons.filter(x=>x.m===j).map(x=>'<option value="'+x.i+'" '+(x.i===selected?'selected':'')+'>'+x.title+'</option>').join('')+'</optgroup>').join('')}</select></label>
 ${presets?`<label>${selected===0?'Attempts, fee':selected===1?'Cents, count':pair?'Sorted values':'Input'}<input id=values type=text maxlength=65 value="${esc(presets[0])}"></label>${pair?'<label>Target<input id=target type=text value="'+(selected===7?3:7)+'"></label>':''}<button class=primary onclick="buildTrace()">Apply</button>`:''}
 ${[15,18].includes(selected)?'<label>Scenario<select id=variant onchange="buildTrace()">'+(selected===15?'<option>Concurrent</option><option>Sequential</option>':'<option>Lost update</option><option>Atomic</option>')+'</select></label>':''}</div>

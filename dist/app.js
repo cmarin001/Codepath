@@ -14,7 +14,7 @@ close:'M6 6l12 12M6 18 18 6',play:'M6 4v16l13-8z',flag:'M5 22V3l7 1 7-1v10l-7 1-
 spark:'M12 1q1 10 11 11-10 1-11 11Q11 13 1 12 11 11 12 1'
 }
 function icon(k,w=18){return `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="${k==='play'?'currentColor':'none'}"><path d="${paths[k]}"/></svg>`}
-let page=0,filter='',openSet=new Set(),names=['Curriculum','Review','Progress','Library','Visualizer','Architecture','Terminal']
+let page=0,filter='',openSet=new Set(),names=['Curriculum','Review','Progress','Library','Visualizer','Architecture','Terminal','IDE']
 const record=l=>state[l.i]||{},done=l=>!!record(l).passed,due=l=>record(l).due<=Date.now(),weak=l=>!!record(l).weak,master=l=>record(l).level>=2&&!due(l)&&!weak(l),date=t=>localizedDate(t),byDue=(a,b)=>record(a).due-record(b).due
 function next(){return lessons.find(weak)||lessons.filter(due).sort(byDue)[0]||lessons.find(l=>!done(l))||lessons.slice().sort(byDue)[0]}
 openSet.add(next().m)
@@ -22,11 +22,12 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert(
 function status(l){return weak(l)?'Struggling':due(l)?'Due now':master(l)?'Mastered':done(l)?'Revisit':record(l).started?'In progress':'New'}
 function row(l,detail=false){let active=l===next()&&!detail,s=record(l)
 return `<button class="row ${active?'current':''}" onclick="practice(${l.i})"><span class="flex ${weak(l)?'error':done(l)?'done':''}">${icon(weak(l)||due(l)?'review':done(l)?'check':active?'play':'circle',19)}</span><span class=title>${l.title}${detail?'<br><small>'+status(l)+(s.due&&!due(l)?' · '+date(s.due):'')+' · '+(s.log||[]).length+' attempts'+(s.log?.some(x=>!x.ok)?' · Previously missed':'')+'</small>':''}</span>${l.rubric?icon('flag'):''}<span class="tag ${l.level}">${l.level}</span><span class=meta>${icon('clock',16)} ${l.time} min</span>${icon('next',16)}</button>`}
-function go(n){history.replaceState(null,'',location.pathname+location.search+(n===6?'#terminal':n===5?'#architecture':n===3?'#reading':''));page=n;filter='';render();scrollTo(0,0)}
+function go(n){history.replaceState(null,'',location.pathname+location.search+(n===7?'#ide':n===6?'#terminal':n===5?'#architecture':n===3?'#reading':''));page=n;filter='';render();scrollTo(0,0)}
 function toggle(m){openSet.has(m)?openSet.delete(m):openSet.add(m);render()}
-function render(){campaign.clean();stopTrace();if(page===4){drawLab();return}
+function render(){liveIDE.stop();campaign.clean();stopTrace();if(page===4){drawLab();return}
 let n=next(),count=lessons.filter(done).length,total=lessons.length,ready=lessons.filter(due).sort(byDue),all=openSet.size===modules.length
-$('nav').innerHTML=names.map((name,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code','layers','terminal'][i])}${name}${i===1&&ready.length?' ('+ready.length+')':''}</button>`).join('')
+$('nav').innerHTML=names.map((name,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code','layers','terminal','code'][i])}${name}${i===1&&ready.length?' ('+ready.length+')':''}</button>`).join('')
+if(page===7){liveIDE.show();return}
 if(page===6){terminalLab.show();return}
 if(page===5){campaign.show();return}
 let html=`<div class="flex between top"><h1>${['Learning path','Spaced review','Your progress','Reading route'][page]}</h1><div class=overall><div class="flex between"><span>${count} of ${total} exercises</span><b class=purple>${Math.round(count/total*100)}%</b></div><progress value="${count}" max="${total}"></progress></div></div>`
@@ -53,7 +54,7 @@ d.innerHTML=`<div class="sticky flex between"><span class=eyebrow>${modules[l.m]
 if(!d.open)d.showModal()
 d.scrollTop=0
 }
-d.onclose=()=>{if(page===4||page===3)return;openSet.add(next().m);render()}
+d.onclose=()=>{if(page===4||page===3||page===7)return;openSet.add(next().m);render()}
 function practice(i,retry=false){
 let l=lessons[i],s=state[i]??={started:true,log:[],checks:[]},recall=weak(l)||done(l)&&((s.level||1)%2===1),rub=l.rubric||[]
 if(!retry&&done(l)&&!weak(l)&&s.fresh){s.checks=[];s.fresh=false}
@@ -63,7 +64,8 @@ options.push(...options.splice(0,pos))
 shell(l,`<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status(l)}</div>
 <div class=block><b>Target skill</b><br>${esc(l.skill)}</div>
 <h3>${l.rubric?'Capstone project':'Your exercise'}</h3><p>${esc(l.task)}</p>
-<button class="outline purple" onclick="visual(${l.i})">${icon('play',16)} Visualize execution</button>
+<div class="flex wraptext">${liveIDE.supports(i)?'<button class=primary onclick="liveIDE.open('+i+')">Open live IDE</button>':''}
+<button class="outline purple" onclick="visual(${l.i})">${icon('play',16)} Visualize execution</button></div>
 <details><summary>Show hint</summary><p>${esc(l.hint)}</p></details>
 <details><summary>Recommended reading · ${esc(shelf[readings[i][1]][0])}</summary>${reading(i,true)}</details>
 <label>Solution notes or code<textarea id=code rows=4 placeholder="Work in your IDE and save your approach here…">${esc(s.code)}</textarea></label>
@@ -94,4 +96,4 @@ shell(l,`<h3 class="${ok?'done':'error'}">${ok?'Passed'+(rub.length?' · Rubric 
 render()
 routeToSection();window.addEventListener('hashchange',()=>{routeToSection()})
 
-function routeToSection(){if(location.hash==='#terminal')go(6);else if(location.hash==='#messages'){go(5);campaign.messages()}else if(location.hash==='#workflow'){go(5);history.replaceState(null,'','#workflow');campaign.flow()}else if(location.hash==='#architecture')go(5);else if(location.hash==='#reading')go(3)}
+function routeToSection(){if(location.hash==='#ide')go(7);else if(location.hash==='#terminal')go(6);else if(location.hash==='#messages'){go(5);campaign.messages()}else if(location.hash==='#workflow'){go(5);history.replaceState(null,'','#workflow');campaign.flow()}else if(location.hash==='#architecture')go(5);else if(location.hash==='#reading')go(3)}

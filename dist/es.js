@@ -867,6 +867,50 @@ Next review on|Próximo repaso el
 Review due now|Repaso pendiente
 1 rows|1 fila
 Review due|Repaso pendiente`)
+add(`Live IDE|IDE interactivo
+Open live IDE|Abrir IDE interactivo
+Choose a coding exercise|Elige un ejercicio de programación
+Playground|Práctica libre
+Experiment with a short Kotlin program.|Experimenta con un programa corto de Kotlin.
+Live|En vivo
+Run|Ejecutar
+Indent|Indentar
+Reset code|Restablecer código
+Undo reset|Deshacer reinicio
+Download .kt|Descargar .kt
+Standard input|Entrada estándar
+One value per line|Un valor por línea
+Console|Consola
+Debugger|Depurador
+First step|Inicio
+End|Fin
+Select a line number to pause playback there. Change the code or input to rerun. The console follows the selected step.|Elige un número de línea para pausar ahí. Cambia el código o la entrada para volver a ejecutar. La consola sigue el paso seleccionado.
+Example checks|Pruebas de ejemplo
+Select a case to load its input. These checks are separate from lesson progress.|Elige un caso para cargar su entrada. Estas pruebas son independientes del progreso de la lección.
+Supported Kotlin features|Funciones de Kotlin disponibles
+This browser interpreter supports a Kotlin subset. It skips full type checking and uses safe integers. It cannot run imports, libraries, threads or coroutines.|Este intérprete admite un subconjunto de Kotlin. No verifica todos los tipos y usa enteros seguros. No ejecuta importaciones, bibliotecas, hilos ni corrutinas.
+Use one statement per line or separate statements with semicolons. Each run stops after 500 trace events. Download Main.kt for a full Kotlin compiler.|Usa una instrucción por línea o sepáralas con punto y coma. El límite es de 500 eventos por ejecución. Descarga Main.kt para usar un compilador completo de Kotlin.
+Saved locally|Guardado local
+Session only|Solo en esta sesión
+Failed|Falló
+Expected|Esperado
+Actual|Obtenido
+Stopped|Detenido
+Running…|Ejecutando…
+Run to update|Ejecuta para actualizar
+Printed|Impresión
+Validation|Validación
+Call|Llamada
+Defined|Definición
+Updated|Actualización
+Returned|Retorno
+Branch|Condición
+Iteration|Iteración
+Loop condition|Condición del bucle
+Division by zero|División por cero
+Missing input line|Falta una línea de entrada
+Expected an integer|Se esperaba un entero
+Step limit reached. Check your loop condition.|Límite de pasos alcanzado. Revisa la condición del bucle.`)
 function translate(s) {
   if (dictionary.has(s)) return dictionary.get(s)
   const note = ' Highlighted lines show the current operation. Click a visited or upcoming line to jump to it. Timing is simulated. Playback at 1× advances one step per second.'
@@ -889,6 +933,7 @@ function translate(s) {
     .replace(/^(\d+) of (\d+) core readings$/,'$1 de $2 lecturas principales')
     .replace(/^(\d+) extensions$/,'$1 ampliaciones')
     .replace(/^(\d+) books matched. Open a matched PDF from its reading card.$/,'Libros identificados: $1. Abre el PDF desde su ficha.')
+    .replace(/^Read index (\d+)$/,'Lectura del índice $1')
     .replace(/^Step (\d+)/,'Paso $1').replace(/^Line (\d+)/,'Línea $1')
     .replace(/ ticks /,' ciclos ').replace(/ \(simulated\)$/,' (simulado)')
     .replace(/^Mission (\d+)$/,'Misión $1').replace(/^Slot (\d+)/,'Posición $1').replace(/, empty$/,', vacía')

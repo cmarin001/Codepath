@@ -63,6 +63,14 @@ Run all suites with Node.js 24 in a POSIX shell.
 for test in tests/*.cjs; do node "$test" || exit 1; done
 ```
 
+## Live Kotlin IDE
+
+Open `/#ide` to edit seven Kotlin examples or write a program in Playground. Live mode reruns on edits. Use Ctrl+Enter or Cmd+Enter for an immediate run. Give `readln()` one input per line. Choose a test card to replay its input. Tests run independently of the curriculum checklist.
+
+In Binary search, change `a[mid] < target` to `a[mid] <= target` and compare the first duplicate test. Click a line number to set a breakpoint, choose Play and step back to inspect the previous bounds. The debugger replays the actual trace of the latest local run. Breakpoints pause playback. They do not interrupt execution.
+
+The interpreter handles a small Kotlin subset including functions, integer math, simple strings, lists, branches and loops. It uses safe JavaScript integers, simplified scopes and partial syntax checks. It cannot validate JVM types or run libraries, coroutines, Java, SQL or Rust. Execution is limited to 500 trace events and 16,000 evaluation steps. The site never sends your code to a compilation service. Drafts, input and breakpoint lines are saved per example in your browser. Download Main.kt to continue with the Kotlin toolchain.
+
 ## Practice
 
 Start with Kotlin fundamentals. Run programming test cases in your IDE, record your results, then answer the concept check. Missed answers lead to focused retries. Scheduled reviews follow intervals of 1, 3, 7, 14 and 30 days. Notes and progress are stored in the current browser for the current origin.
