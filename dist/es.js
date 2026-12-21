@@ -1088,7 +1088,37 @@ Skip|Omitir
 Keep|Conservar
 Expected output|Salida esperada
 Related reading|Lectura relacionada`)
+add(`100 exercises|100 ejercicios
+50 distinct passes approve this module. Complete all 100 to earn Sharper.|Aprueba 50 ejercicios distintos para superar el módulo. Completa los 100 para alcanzar el nivel Sharper.
+Module approval|Aprobación de módulos
+Module reviews|Repasos por módulo
+Pass the concept check and the code tests in each exercise. Retries and reviews count once. You can choose any level.|Supera la pregunta conceptual y las pruebas de código en cada ejercicio. Los reintentos y repasos cuentan una sola vez. Puedes elegir cualquier nivel.
+Each module requires 50 distinct exercise passes. Core lessons and separate coding drills are practice.|Cada módulo requiere aprobar 50 ejercicios distintos. Las lecciones y el banco de código sirven para practicar.
+All 100 exercises|Los 100 ejercicios
+Concept guide|Guía conceptual
+Concept check|Pregunta conceptual
+Where to use it|Dónde usarlo
+How it works and why|Cómo funciona y por qué
+When to reconsider|Cuándo reconsiderarlo
+Kotlin implementation|Implementación en Kotlin
+Follow the implementation|Sigue la implementación
+Next step|Paso siguiente
+Submit both parts|Enviar ambas partes
+Core lessons|Lecciones principales
+Coding challenge|Reto de programación
+Basic|Básico
+Intermediate|Intermedio
+Advanced|Avanzado
+Expert|Experto
+Book notes and local PDF|Notas del libro y PDF local
+Unfinished|Pendientes
+Pattern atlas|Atlas de patrones
+Creational|Creacionales
+Structural|Estructurales
+Behavioral|De comportamiento`)
 function translate(s) {
+ if(/^\d+ of 12 modules approved$/.test(s)) return s.split(' ')[0]+' de 12 módulos aprobados'
+ if(/^\d+\/50 to approve$/.test(s))return s.split(' ')[0]+' para aprobar'
  if(s.startsWith('Read more · '))return 'Leer más · '+s.slice(12)
  if(s.startsWith('How it works · '))return 'Cómo funciona · '+s.slice(15)
   if (dictionary.has(s)) return dictionary.get(s)

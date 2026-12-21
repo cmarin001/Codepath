@@ -109,3 +109,55 @@ dialog.withIDE{width:min(1140px,97vw);max-width:97vw;max-height:95dvh}
 .traceScroll table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
 .traceScroll td,.traceScroll th{padding:.5rem .75rem;border-bottom:1px solid var(--line)}
 .traceScroll th,.traceScroll td:last-child{background:color-mix(in srgb,var(--p) 7%,transparent);font-weight:600}
+.cpStrip,.cpRow,.cpTools,.cpIndex button,.cpChips,.cpNodes{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.cpStrip,.cpTools,.cpIndex button{justify-content:space-between}
+.cpStrip,.cpCore{padding:16px 22px}
+.cpStrip{border-top:1px solid var(--line)}
+.cpStrip p,.cpIndex small,.cpRow small{font-size:14px;color:var(--muted);margin:.2rem 0}
+.cpCore{margin:0}
+.cpPage,.cpSummary{margin:28px auto 64px;overflow-wrap:anywhere}
+.cpPage>h1{font-size:clamp(1.55rem,4vw,2.2rem);line-height:1.24;margin:20px 0}
+.cpPage>.card,.cpSummary,.cpPage #ide{margin:18px 0}
+.cpMeter{position:relative;margin:14px 0 4px}
+.cpMeter progress{width:100%;height:12px}
+.cpMeter:after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px solid var(--p)}
+.cpTools{padding:14px 0}
+.cpTools select,.cpTools input{border:1px solid var(--line);border-radius:10px;background:transparent;color:inherit;padding:10px;font:inherit;max-width:100%}
+.cpTools option{color:#242338;background:#fff}
+.cpPage .cpRow{width:100%;padding:16px;margin:8px 0;text-align:left;display:grid;grid-template-columns:54px 1fr auto;font-size:1rem}
+.cpRow b,.cpRead summary,.cpAtlas summary,.cpStory summary,.cpFlow figcaption{color:var(--p);font-weight:700;cursor:pointer}
+.cpRow:hover,.cpQuiz label:hover,.cpIndex button:hover{border-color:var(--p)}
+.cpPage .cpStory{line-height:1.65}
+.cpStory p{max-width:78ch;margin:.35rem 0 1rem}
+.cpStory h3,.cpAtlas h3{margin:1.25rem 0 .25rem}
+.cpStory pre{border-radius:12px;background:#17192e;color:#edf1ff;font-size:.95rem;overflow:auto;padding:18px;line-height:1.65;white-space:pre;overflow-wrap:normal}
+.cpStory pre code{color:inherit;background:none;padding:0}
+.cpStory .worked,.cpFrame{padding:14px 18px;background:color-mix(in srgb,var(--p) 7%,transparent);border-inline-start:3px solid var(--p);border-radius:0 10px 10px 0;margin:14px 0}
+.cpStory .worked p:last-child{margin-bottom:0}
+.cpQuiz label{display:flex;gap:12px;align-items:baseline;padding:12px;border:1px solid var(--line);border-radius:10px;cursor:pointer;margin:8px 0}
+.cpQuiz label:has(:checked){border-color:var(--p);background:color-mix(in srgb,var(--p) 6%,transparent)}
+.cpQuiz input{flex:none;accent-color:var(--p)}
+.cpIndex{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cpIndex button{padding:12px;border-radius:10px;border:1px solid var(--line);text-align:left}
+.cpFlow{margin:22px 0}
+.cpNodes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px;margin-top:12px}
+.cpNode{display:flex;flex-direction:column;justify-content:center;gap:8px;border:1px solid var(--line);border-radius:14px;padding:16px;height:100%;position:relative;line-height:1.4;white-space:normal}
+.cpNode[aria-pressed=true]{background:color-mix(in srgb,var(--p) 8%,transparent);border-color:var(--p);color:var(--p)}
+.cpNode:not(:last-child):after{content:"";position:absolute;left:100%;top:50%;width:27px;border-top:2px dashed var(--p)}
+.cpFrame{min-height:80px}
+.cpRead a{color:var(--p);display:block;margin-top:12px}
+.cpChips{gap:7px}
+.cpChips button{font-size:.94rem}
+@media(max-width:670px){
+.cpIndex,.cpNodes{grid-template-columns:1fr}
+.cpNodes{gap:16px}
+.cpNode{flex-direction:row;justify-content:flex-start;text-align:left}
+.cpNode svg{flex:none}
+.cpNode:not(:last-child):after{top:100%;left:34px;height:16px;border-left:2px dashed var(--p);width:0}
+.cpPage .cpRow{grid-template-columns:40px 1fr;padding:12px;gap:4px}
+.cpRow small{grid-column:2}
+.cpStrip{padding:14px}
+.cpPage .pad{padding:16px}
+}
+.cpMap{overflow:auto;margin:8px 0;background:color-mix(in srgb,var(--p) 4%,transparent);border-radius:14px}
+.cpMap svg{display:block;width:min(100%,650px);min-width:455px;margin:auto;color:var(--p)}

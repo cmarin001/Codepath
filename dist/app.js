@@ -31,12 +31,13 @@ if(page===8){bank.show();return}
 if(page===7){liveIDE.show();return}
 if(page===6){terminalLab.show();return}
 if(page===5){campaign.show();return}
-let html=`<div class="flex between top"><h1>${['Learning path','Spaced review','Your progress','Reading route'][page]}</h1><div class=overall><div class="flex between"><span>${count} of ${total} exercises</span><b class=purple>${Math.round(count/total*100)}%</b></div><progress value="${count}" max="${total}"></progress></div></div>`
+let approved=modules.filter((_,m)=>course.count(m)>=50).length
+let html=`<div class="flex between top"><h1>${['Learning path','Spaced review','Your progress','Reading route'][page]}</h1><div class=overall><div class="flex between"><span>${approved} of 12 modules approved</span><b class=purple>${Math.round(approved/12*100)}%</b></div><progress value="${approved}" max="12"></progress></div></div>`
 if(!page){
 html+=`<section class=hero><canvas width=320 height=118 aria-hidden=true></canvas><div class=intro><div class="eyebrow flex">${icon('spark',16)} ${weak(n)?'Focused retry':due(n)?'Review due':count===total?'Next review':'Up next'}</div><h2>${n.title}</h2><div class=meta>${modules[n.m]} &nbsp;· ${icon('clock',16)} ${n.time} min &nbsp;· ${icon('bars',17)} ${n.level}</div><button class=primary onclick="practice(${n.i})">${icon('play',16)} ${done(n)?'Review exercise':record(n).started?'Continue exercise':'Start exercise'}</button></div></section>
 ${bank.banner()}<div class="heading flex between"><h2>Curriculum</h2><button onclick="openSet=new Set(${all?'[]':'modules.keys()'});render()">${all?'Collapse':'Expand'} all ${icon(all?'up':'down',16)}</button></div>`
 modules.forEach((name,m)=>{let list=lessons.filter(l=>l.m===m),k=list.filter(done).length,o=openSet.has(m)
-html+=`<section class=card><button class=module aria-expanded="${o}" onclick="toggle(${m})"><span class=icon>${!m?'<span class=kotlin></span>':icon(['','layers','code','code','clock','layers','layers','library','code','layers','code','code','layers'][m],23)}</span><span>${name}<small>Module ${m+1} · ${list.length} exercises</small></span><span class="right small">${k} / ${list.length}</span><progress value="${k}" max="${list.length}"></progress>${icon(o?'up':'down')}</button>${o?guide.moduleIntro(m)+list.map(l=>row(l)).join(''):''}</section>`})
+html+=`<section class=card><button class=module aria-expanded="${o}" onclick="toggle(${m})"><span class=icon>${!m?'<span class=kotlin></span>':icon(['','layers','code','code','clock','layers','layers','library','code','layers','code','code','layers'][m],23)}</span><span>${name}<small>Module ${m+1} · ${course.status(m)}</small></span><span class="right small">${course.count(m)} / 100</span><progress value="${course.count(m)}" max="100"></progress>${icon(o?'up':'down')}</button>${o?course.overview(m)+guide.moduleIntro(m)+`<h3 class="cpCore">Core lessons · ${k} / ${list.length}</h3>`+list.map(l=>row(l)).join(''):''}</section>`})
 }else if(page===3){
 html='<div class="top flex between wraptext"><h1>Reading route</h1><div class=overall><span id=readcount></span><progress id=readmeter max=34></progress></div></div>'+readingHome()
 }else if(page===1){
@@ -46,7 +47,7 @@ html+=`<section class="card pad"><h2>${ready.length} due now</h2><p>Missed answe
 let cats={'Mastered':master,'Struggling':weak,'Revisit':l=>!weak(l)&&done(l)&&!master(l)}
 html+='<div class=grid>'+Object.entries(cats).map(([k,f])=>`<button class="card pad ${filter===k?'active':''}" onclick="filter=filter==='${k}'?'':'${k}';render()"><span><b>${lessons.filter(f).length}</b>${k}</span></button>`).join('')+'</div><p class=note>Mastery requires a pass and a successful scheduled recall. Due concepts return to Revisit. Select a category to filter your history.</p><section class=card>'+ (lessons.filter(l=>filter?cats[filter](l):record(l).started).map(l=>row(l,true)).join('')||'<p class=pad>No matching exercises yet.</p>')+'</section>'
 }
-main.innerHTML=html+([1,2].includes(page)?bank.banner():'')+'<footer>Progress and notes are saved in this browser.</footer>'
+main.innerHTML=html+([1,2].includes(page)?course.summary(page===1)+bank.banner():'')+'<footer>Progress and notes are saved in this browser.</footer>'
 if(!page)landscape();if(page===3){updateReadingCount();readingList()}
 }
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -109,6 +110,11 @@ render()
 routeToSection();window.addEventListener('hashchange',()=>{routeToSection()})
 
 function routeToSection(){
+const moduleRoute=location.hash.match(/^#module-(\d+)(?:-(\d+))?$/)
+if(moduleRoute){
+ const m=Number(moduleRoute[1])-1,i=Number(moduleRoute[2])-1
+ if(course.catalog[m]){if(course.catalog[m][i])course.open(m,i);else course.list(m);return}
+}
 const address=location.hash.match(/^#drill-(\d+)$/)
 if(address||location.hash==='#practice'){
  if(d.open)d.close()

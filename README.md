@@ -1,6 +1,14 @@
 # Codepath
 
-An exercise-first curriculum for Kotlin, Java and Rust. There are 2,034 exercises. The 34 core lessons cover algorithms, object-oriented and functional programming, concurrency, design patterns, SQL and Spring Boot. Three capstones include self-assessment rubrics.
+An exercise-first curriculum for Kotlin, Java and Rust. The curriculum includes 1,200 graded module challenges, 34 core lessons and 2,000 separate practice drills. The 34 core lessons cover algorithms, object-oriented and functional programming, concurrency, design patterns, SQL and Spring Boot. Three capstones include self-assessment rubrics.
+
+## Module progression
+
+Open `/#module-1` to begin or `/#module-7` for the pattern atlas. Each of the 12 modules contains 100 challenges. A correct concept answer and passing code tests earn one distinct pass. Approval requires 50 passes in that module. Completing 100 earns Sharper. Core lessons, practice drills and repeat completions do not contribute extra credit. Navigation stays open for independent study.
+
+The challenges combine topic guides with reusable tasks, from debugging one result to analyzing runs across batches. The browser grades simplified Kotlin models of observable behavior. Language excerpts and the complete Kotlin pattern implementations are for study in their native tools. Progress is browser-local and intended for self-study.
+
+The pattern module has four passes through the 23 GoF patterns and eight comparison scenarios. Print page references use the original Addison-Wesley edition of *Design Patterns* (ISBN 9780201633610). Guides link to the [Refactoring.Guru catalog](https://refactoring.guru/design-patterns/catalog) entries where available. Interpreter is included separately.
 
 ## Language and appearance
 
