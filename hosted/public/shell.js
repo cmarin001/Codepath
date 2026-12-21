@@ -5,13 +5,13 @@ const cliHelp={
  events:'events use kafka|nats|jetstream|rabbitmq  ·  Set the transport when empty. events publish N, events status, events trace, events drain N. Jobs wait until drained. Core NATS needs a live worker.',load:'load RATE HIT_PERCENT SLOTS QUERY_MS  ·  Simulate five seconds of reads. Example: load 300 20 12 100'
 }
 function newShell(seed={}){
- const home='/home/cesar',dir={d:true,mode:'755'},file=(text='',mode='644')=>({text,mode})
+ const home='/home/learner',dir={d:true,mode:'755'},file=(text='',mode='644')=>({text,mode})
  const fs=Object.fromEntries(['/', '/home',home,home+'/projects',home+'/projects/payments',home+'/notes','/tmp','/var','/var/log','/etc'].map(p=>[p,{...dir}]))
  const logs=['09:00 INFO started','09:01 ERROR timeout','09:02 INFO accepted','09:03 ERROR refused','09:04 WARN backlog','09:05 ERROR timeout']
  Object.assign(fs,{[home+'/README.txt']:file('Welcome to Codepath. Try ls -la, tree or help.\nService logs are in /var/log.\n'),[home+'/.profile']:file('export TEAM=payments\n'),[home+'/projects/payments/config.env']:file('PORT=8080\nWORKERS=2\n'),[home+'/projects/payments/check.sh']:file('#!/bin/sh\necho checks-passed\n'),[home+'/notes/todo.txt']:file('Review API timeouts\n'),'/etc/hostname':file('codepath\n'),'/var/log/api.log':file(logs.join('\n')+'\n'),'/var/log/worker.log':file('09:00 INFO consumer ready\n'),'/var/log/broker.log':file('09:00 INFO broker ready\n')})
  const services={api:true,worker:true,broker:true}
  if(seed.down){services[seed.down]=false;fs['/var/log/'+seed.down+'.log'].text+='09:06 ERROR service stopped\n'}
- return {fs,home,cwd:home,prev:home,env:{USER:'cesar',HOME:home,TEAM:'payments'},services,history:[],status:0,transport:seed.transport||'kafka',pending:seed.pending||0,saved:0,missed:0,sent:0,lastTrace:'',runs:[],load:null}
+ return {fs,home,cwd:home,prev:home,env:{USER:'learner',HOME:home,TEAM:'payments'},services,history:[],status:0,transport:seed.transport||'kafka',pending:seed.pending||0,saved:0,missed:0,sent:0,lastTrace:'',runs:[],load:null}
 }
 function shellExec(s,line){
  const fail=msg=>{throw Error(msg)},fs=s.fs,has=p=>Object.hasOwn(fs,p),parent=p=>p.slice(0,p.lastIndexOf('/'))||'/',base=p=>p.split('/').pop()
@@ -74,10 +74,10 @@ function shellExec(s,line){
    case 'history':return join(s.history.map((v,j)=>(j+1)+'  '+v))
    case 'clear':clear=true;return ''
    case 'pwd':return output(s.cwd)
-   case 'whoami':return 'cesar\n'
+   case 'whoami':return 'learner\n'
    case 'uname':return 'Linux codepath (simulated)\n'
    case 'cd':{let p=a[0]==='-'?s.prev:path(a[0]||s.home);dir(p);s.prev=s.cwd;s.cwd=p;return a[0]==='-'?output(p):''}
-   case 'ls':{flags('laAh');let paths=a.length?a.map(path):[s.cwd];return join(paths.flatMap(p=>node(p).d?list(p):[p]).filter(p=>/[aA]/.test(opts)||!base(p).startsWith('.')).map(p=>{let f=fs[p];return (opts.includes('l')?(f.d?'d':'-')+perms(f.mode)+'  '+(p.startsWith(s.home)||p.startsWith('/tmp/')?'cesar':'root')+'  ':'')+base(p)+(f.d?'/':'')}))}
+   case 'ls':{flags('laAh');let paths=a.length?a.map(path):[s.cwd];return join(paths.flatMap(p=>node(p).d?list(p):[p]).filter(p=>/[aA]/.test(opts)||!base(p).startsWith('.')).map(p=>{let f=fs[p];return (opts.includes('l')?(f.d?'d':'-')+perms(f.mode)+'  '+(p.startsWith(s.home)||p.startsWith('/tmp/')?'learner':'root')+'  ':'')+base(p)+(f.d?'/':'')}))}
    case 'find':case 'tree':{
     let pattern=take('-name'),type=take('-type'),p=dir(path(a[0]||'.'))
     if(a.length>1)fail(cliHelp[cmd])

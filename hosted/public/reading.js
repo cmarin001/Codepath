@@ -132,7 +132,7 @@ $('#matchcount').textContent=pdfs.size+' books matched. Open a matched PDF from 
 }
 function pdfLink(k){
 let file=pdfs.get(k)
-return file?`<button type=button class="purple localfile" onclick="openLocal('${k}')">Open PDF · ${esc(file.name)}</button>`:''
+return file?`<button type=button class="purple localfile" onclick="openLocal('${k}')">Open PDF · <span translate="no">${esc(file.name)}</span></button>`:''
 }
 function openLocal(k){
 let url=URL.createObjectURL(pdfs.get(k));window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),300000)

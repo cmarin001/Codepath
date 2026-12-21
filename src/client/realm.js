@@ -284,7 +284,7 @@ globalThis.saga=(()=>{
      box=document.createElement('dialog');box.className='realm';box.setAttribute('aria-label','Kingdoms of the Lost Sun')
      document.body.append(box);box.oncancel=e=>{e.preventDefault();close()}
    }
-   box.innerHTML='<div class="realmLanguage" translate="no"><strong>MOTIFF</strong><button onclick="saga.language()" lang="en" aria-label="English / Español">English / Español</button></div>'+content+(offline?'<p>Storage unavailable · progress lasts for this tab.</p>':'')
+   box.innerHTML='<div class="realmLanguage"><strong>MOTIFF</strong><button onclick="saga.language()" aria-label="Change language">Change language</button></div>'+content+(offline?'<p>Storage unavailable · progress lasts for this tab.</p>':'')
    if(!box.open)box.showModal()
    box.scrollTop=0
  }

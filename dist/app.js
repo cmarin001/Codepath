@@ -18,7 +18,7 @@ let page=0,filter='',openSet=new Set(),names=['Curriculum','Review','Progress','
 const record=l=>state[l.i]||{},done=l=>!!record(l).passed,due=l=>record(l).due<=Date.now(),weak=l=>!!record(l).weak,master=l=>record(l).level>=2&&!due(l)&&!weak(l),date=t=>localizedDate(t),byDue=(a,b)=>record(a).due-record(b).due
 function next(){return lessons.find(weak)||lessons.filter(due).sort(byDue)[0]||lessons.find(l=>!done(l))||lessons.slice().sort(byDue)[0]}
 openSet.add(next().m)
-function save(){try{(globalThis.progressStore||localStorage).setItem(key,JSON.stringify(state))}catch{alert('Storage unavailable. Changes will last only until you reload.')}}
+function save(){try{(globalThis.progressStore||localStorage).setItem(key,JSON.stringify(state))}catch{alert(localeText('Storage unavailable. Changes will last only until you reload.'))}}
 function status(l){return weak(l)?'Struggling':due(l)?'Due now':master(l)?'Mastered':done(l)?'Revisit':record(l).started?'In progress':'New'}
 function row(l,detail=false){let active=l===next()&&!detail,s=record(l)
 return `<button class="row ${active?'current':''}" onclick="practice(${l.i})"><span class="flex ${weak(l)?'error':done(l)?'done':''}">${icon(weak(l)||due(l)?'review':done(l)?'check':active?'play':'circle',19)}</span><span class=title>${l.title}${detail?'<br><small>'+status(l)+(s.due&&!due(l)?' · '+date(s.due):'')+' · '+(s.log||[]).length+' attempts'+(s.log?.some(x=>!x.ok)?' · Previously missed':'')+'</small>':''}</span>${l.rubric?icon('flag'):''}<span class="tag ${l.level}">${l.level}</span><span class=meta>${icon('clock',16)} ${l.time} min</span>${icon('next',16)}</button>`}

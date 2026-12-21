@@ -89,7 +89,7 @@ for(const hero of [4,5])for(let count=0;count<=12;count++){
    if(hero===4&&i===0)assert.equal(box.innerHTML.match(/class="note"/g).length,5)
    const narration=box.innerHTML.split('class="narration">')[1].split('</p>')[0]
    assert.notEqual(translate(narration),narration)
-   assert.match(box.innerHTML,/English \/ Español/)
+   assert.match(box.innerHTML,/aria-label="Change language"/)
    if(count===12&&i===(hero===4?14:10)){
      assert.match(narration,/MOTIFF/)
      assert.match(translate(narration),/MOTIFF, el reino principal de las Doce Tierras/)

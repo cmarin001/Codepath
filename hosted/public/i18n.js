@@ -18,13 +18,13 @@ function localizedDate(t, clock = false) {
   const language = document.getElementById('language')
   const theme = document.getElementById('theme')
   const source = new WeakMap()
-  const skip = 'code,pre,textarea,script,style,svg,[translate=no],#listing,#memory,#cells,#tlog,#tcwd,.tkeys,.tsteps article code,.preset,#mbody,.localfile'
+  const skip = 'code,pre,script,style,[translate=no],#listing,#memory,#cells,#tlog,#tcwd,.tkeys,.tsteps article code,#mbody'
   // Keep the original strings on each node. Switching language never rebuilds
   // the active form, playback state, drag board or terminal session.
   function localize(node) {
     if (node.nodeType === Node.TEXT_NODE) {
       if (!node.data.trim() || !node.parentElement || node.parentElement.closest(skip)) return
-      const original = source.get(node) ?? node.data
+      const original = source.get(node) ?? (node.parentElement.closest('#cpAccount') ? spanish.accountSource(node.data) : node.data)
       const value = localeText(original)
       if (original !== value) source.set(node, original)
       if (value !== node.data) node.data = value
@@ -44,10 +44,13 @@ function localizedDate(t, clock = false) {
       const value = localeText(attrs[key])
       if (node.getAttribute(key) !== value) node.setAttribute(key, value)
     }
-    for (const child of node.childNodes) localize(child)
+    if (!node.matches('textarea,svg:not(.cpMap svg)')) for (const child of node.childNodes) localize(child)
   }
   function refresh() {
     const es = preferences.values.language === 'es'
+    for (const option of language.options) option.lang = es ? 'es' : 'en'
+    language.options[0].textContent = es ? 'Inglés' : 'English'
+    language.options[1].textContent = es ? 'Español' : 'Spanish'
     theme.title = es ? 'Tema' : 'Theme'
     language.title = es ? 'Idioma' : 'Language'
     for (const control of [theme, language]) {

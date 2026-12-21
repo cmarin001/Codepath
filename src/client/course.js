@@ -226,7 +226,7 @@ function list(m,choice){
  f.value=choice||prior[m]||'All';q.value=choice?'':selected[m]||''
  function draw(){
    prior[m]=f.value;selected[m]=q.value
-   const match=e=>(f.value==='All'||f.value===e.level||({Unfinished:!record(e).passed,Passed:record(e).passed,Retry:record(e).retry,Due:due(e)})[f.value])&&((e.i+1)+' '+e.title+' '+e.topic.name).toLowerCase().includes(q.value.trim().toLowerCase())
+   const match=e=>(f.value==='All'||f.value===e.level||({Unfinished:!record(e).passed,Passed:record(e).passed,Retry:record(e).retry,Due:due(e)})[f.value])&&((e.i+1)+' '+e.title+' '+e.topic.name+' '+localeText(e.title)).toLowerCase().includes(q.value.trim().toLowerCase())
    const rows=catalog[m].filter(match)
    $('#cpRows').innerHTML=rows.map((e,j)=>(j===0||rows[j-1].level!==e.level?'<h2>'+e.level+'</h2>':'')+`<button class="card cpRow" onclick="course.open(${m},${e.i})"><b>#${e.i+1}</b><span>${esc(e.title)}</span><small>${record(e).retry?'Retry':due(e)?'Review due':record(e).passed?'✓ Passed':(8+e.stage*3)+' min'}</small></button>`).join('')||'<p>No exercises match this filter.</p>'
  }

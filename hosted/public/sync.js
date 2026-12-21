@@ -1,7 +1,7 @@
 ;(async()=>{
  const node=id=>document.getElementById(id),bar=node('cpAccount'),msg=node('cpSync')
  const hosted=!document.querySelector('meta[name="learner"]')
- const es=preferences.values.language==='es',tr=(en,spa)=>es?spa:en
+ const tr=(en,spa)=>preferences.values.language==='es'?spa:en
  const say=t=>msg.textContent=t
  const link=(text,href)=>{const a=document.createElement('a');a.textContent=text;a.href=href;a.target='_top';bar.append(a)}
  const action=(text,click)=>{const b=document.createElement('button');b.textContent=text;b.className='outline';b.onclick=click;bar.append(b);return b}
