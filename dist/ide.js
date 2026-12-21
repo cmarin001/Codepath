@@ -76,6 +76,10 @@ fun main() {
     println("Hello, $name!")
 }`,[['Codepath','Hello, Codepath!']]]
   ]
+  if (typeof companions !== 'undefined') {
+    programs.push(...companions)
+    programs.sort(([a],[b])=>(a<0?999:a)-(b<0?999:b))
+  }
   const key = 'codepath-live-kotlin-v1'
   let drafts={}
   try { drafts=JSON.parse(localStorage.getItem(key)||'{}') } catch {}
@@ -102,17 +106,24 @@ fun main() {
       return {input,expected:expected??'IllegalArgumentException',actual,pass}
     })
   }
-  function show(){
+  function show(host=main,custom=null){
     stop()
-    const [id,starter,cases]=programs.find(p=>p[0]===lesson)
-    const draft=drafts[id]
+    const [id,starter,cases,goal]=custom||programs.find(p=>p[0]===lesson)
+    const embedded=host!==main
+    const challenge=typeof id==='string'
+    const draftKey='codepath-draft-'+id
+    let draft=drafts[id]
+    if(challenge){
+      try{draft=JSON.parse(localStorage.getItem(draftKey)||'null')||draft}catch{}
+    }
     points=new Set(draft?.points||[])
     previous=null
-    main.innerHTML=`<section id="ide">
-    <div class="flex between wraptext"><h1>Live IDE</h1><div class="flex wraptext">
+    host.innerHTML=`<section id="ide">
+    ${embedded?'<h3>Live IDE</h3>':`<div class="flex between wraptext"><h1>Live IDE</h1><div class="flex wraptext">
     <select id="ideLesson" aria-label="Choose a coding exercise">${programs.map(([k])=>`<option value="${k}" ${k===id?'selected':''}>${k<0?'Playground':lessons[k].title}</option>`).join('')}</select>
-    ${id>=0?'<button class="outline" id="ideTask">Open exercise</button>':''}</div></div>
-    <p class="ideGoal">${esc(id<0?'Experiment with a short Kotlin program.':lessons[id].skill)}</p>
+    ${id>=0?'<button class="outline" id="ideTask">Open exercise</button>':''}<button class="outline" onclick="go(8)">Coding drills</button></div></div>`}
+    ${goal?'<p class="small">Kotlin model · Explore this part of the lesson here. Use the target toolchain for the complete assignment.</p>':''}
+    ${challenge?'':`<p class="ideGoal">${esc(goal||(id<0?'Experiment with a short Kotlin program.':lessons[id].skill))}</p>`}
     <div class="ideGrid">
     <div class="ideLeft">
       <div class="ideHead flex between"><b translate="no">Main.kt</b><span id="ideSaved"></span>
@@ -138,7 +149,7 @@ fun main() {
     </div></div>
     <p class="small ideTip">Select a line number to pause playback there. Change the code or input to rerun. The console follows the selected step.</p>
     <section class="card ideCard"><div class="flex between wraptext"><h3>Example checks</h3><b id="ideScore"></b></div>
-    <p class="small">Select a case to load its input. These checks are separate from lesson progress.</p>
+    <p class="small">${challenge?'Select a case to load its input. Submit to run extra checks and record your result.':'Select a case to load its input. These checks are separate from lesson progress.'}</p>
     <div id="ideTests"></div></section>
     <details class="card ideCard"><summary>Supported Kotlin features</summary>
     <p>This browser interpreter supports a Kotlin subset. It skips full type checking and uses safe integers. It cannot run imports, libraries, threads or coroutines.</p>
@@ -149,9 +160,16 @@ fun main() {
     code.value=draft?.source??starter
     stdin.value=draft?.input??cases[0][0]
     function save(){
-      drafts.last=id;drafts.live=$('#ideLive').checked
-      drafts[id]={source:code.value,input:stdin.value,points:[...points]}
-      try{localStorage.setItem(key,JSON.stringify(drafts));$('#ideSaved').textContent='Saved locally'}
+      if(!challenge)drafts.last=id
+      drafts.live=$('#ideLive').checked
+      const now={source:code.value,input:stdin.value,points:[...points]}
+      if(!challenge)drafts[id]=now
+      try{
+        if(challenge){
+          if(code.value===starter&&stdin.value===cases[0][0]&&!points.size)localStorage.removeItem(draftKey)
+          else localStorage.setItem(draftKey,JSON.stringify(now))
+        }
+        localStorage.setItem(key,JSON.stringify(drafts));$('#ideSaved').textContent='Saved locally'}
       catch{$('#ideSaved').textContent='Session only'}
     }
     function execute(){
@@ -217,8 +235,8 @@ fun main() {
       link.href=URL.createObjectURL(new Blob([code.value],{type:'text/plain'}))
       link.download='Main.kt';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),5000)
     }
-    $('#ideLesson').onchange=e=>open(+e.target.value)
-    if(id>=0)$('#ideTask').onclick=()=>{if(!result&&drafts.live)execute();stop();practice(id)}
+    if(!embedded)$('#ideLesson').onchange=e=>open(+e.target.value)
+    if(!embedded&&id>=0)$('#ideTask').onclick=()=>{if(!result&&drafts.live)execute();stop();practice(id)}
     $('#ideLines').onclick=e=>{
       const n=+e.target.dataset.line
       if(!n)return
@@ -306,5 +324,5 @@ fun main() {
       if(y<code.scrollTop||y+42>code.scrollTop+code.clientHeight)code.scrollTop=Math.max(0,y-code.clientHeight/2)
     }
   }
-  return {open,show,stop,supports,programs,check}
+  return {open,show,stop,supports,programs,check,embed:(host,i)=>show(host,programs.find(p=>p[0]===i))}
 })()

@@ -1,6 +1,6 @@
 # Codepath
 
-An exercise-first curriculum for Kotlin, Java and Rust. The 34 exercises cover algorithms, object-oriented and functional programming, concurrency, design patterns, SQL and Spring Boot. Three capstones include self-assessment rubrics.
+An exercise-first curriculum for Kotlin, Java and Rust. There are 2,034 exercises. The 34 core lessons cover algorithms, object-oriented and functional programming, concurrency, design patterns, SQL and Spring Boot. Three capstones include self-assessment rubrics.
 
 ## Language and appearance
 
@@ -65,11 +65,17 @@ for test in tests/*.cjs; do node "$test" || exit 1; done
 
 ## Live Kotlin IDE
 
-Open `/#ide` to edit seven Kotlin examples or write a program in Playground. Live mode reruns on edits. Use Ctrl+Enter or Cmd+Enter for an immediate run. Give `readln()` one input per line. Choose a test card to replay its input. Tests run independently of the curriculum checklist.
+Each core lesson has an embedded editor. Seven include direct Kotlin examples and 27 use Kotlin models of the target concepts. Use the full target toolchain for the original language or framework tasks. Open `/#ide` for standalone practice. Live mode reruns on edits. Use Ctrl+Enter or Cmd+Enter for an immediate run. Give `readln()` one input per line. Choose a test card to replay its input. Tests run independently of the curriculum checklist.
 
 In Binary search, change `a[mid] < target` to `a[mid] <= target` and compare the first duplicate test. Click a line number to set a breakpoint, choose Play and step back to inspect the previous bounds. The debugger replays the actual trace of the latest local run. Breakpoints pause playback. They do not interrupt execution.
 
 The interpreter handles a small Kotlin subset including functions, integer math, simple strings, lists, branches and loops. It uses safe JavaScript integers, simplified scopes and partial syntax checks. It cannot validate JVM types or run libraries, coroutines, Java, SQL or Rust. Execution is limited to 500 trace events and 16,000 evaluation steps. The site never sends your code to a compilation service. Drafts, input and breakpoint lines are saved per example in your browser. Download Main.kt to continue with the Kotlin toolchain.
+
+## Coding drills
+
+Open `/#practice` to filter 2,000 generated Kotlin drills by topic, number and progress. Start at `/#drill-1`. Each combines one of 50 calculations, one of five row filters and one of eight reports. Read the row count followed by x, y and tag for each row, one integer per line. Run the visible cases as you edit. Submit to run extra checks, record progress and schedule reviews. Drills have independent drafts and progress, separate from the core checklist. All checks run locally and are intended for self-study.
+
+`tests/drills.cjs` runs all reference solutions against independent expected results, rejects incomplete starters, checks distinct behavior across shared inputs and verifies editor coverage for the core lessons.
 
 ## Practice
 

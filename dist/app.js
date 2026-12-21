@@ -22,18 +22,19 @@ function save(){try{localStorage.setItem(key,JSON.stringify(state))}catch{alert(
 function status(l){return weak(l)?'Struggling':due(l)?'Due now':master(l)?'Mastered':done(l)?'Revisit':record(l).started?'In progress':'New'}
 function row(l,detail=false){let active=l===next()&&!detail,s=record(l)
 return `<button class="row ${active?'current':''}" onclick="practice(${l.i})"><span class="flex ${weak(l)?'error':done(l)?'done':''}">${icon(weak(l)||due(l)?'review':done(l)?'check':active?'play':'circle',19)}</span><span class=title>${l.title}${detail?'<br><small>'+status(l)+(s.due&&!due(l)?' · '+date(s.due):'')+' · '+(s.log||[]).length+' attempts'+(s.log?.some(x=>!x.ok)?' · Previously missed':'')+'</small>':''}</span>${l.rubric?icon('flag'):''}<span class="tag ${l.level}">${l.level}</span><span class=meta>${icon('clock',16)} ${l.time} min</span>${icon('next',16)}</button>`}
-function go(n){history.replaceState(null,'',location.pathname+location.search+(n===7?'#ide':n===6?'#terminal':n===5?'#architecture':n===3?'#reading':''));page=n;filter='';render();scrollTo(0,0)}
+function go(n){history.replaceState(null,'',location.pathname+location.search+(n===8?'#practice':n===7?'#ide':n===6?'#terminal':n===5?'#architecture':n===3?'#reading':''));page=n;filter='';render();scrollTo(0,0)}
 function toggle(m){openSet.has(m)?openSet.delete(m):openSet.add(m);render()}
 function render(){liveIDE.stop();campaign.clean();stopTrace();if(page===4){drawLab();return}
 let n=next(),count=lessons.filter(done).length,total=lessons.length,ready=lessons.filter(due).sort(byDue),all=openSet.size===modules.length
-$('nav').innerHTML=names.map((name,i)=>`<button class="${page===i?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code','layers','terminal','code'][i])}${name}${i===1&&ready.length?' ('+ready.length+')':''}</button>`).join('')
+$('nav').innerHTML=names.map((name,i)=>`<button class="${(page===8?0:page)===i?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code','layers','terminal','code'][i])}${name}${i===1&&ready.length?' ('+ready.length+')':''}</button>`).join('')
+if(page===8){bank.show();return}
 if(page===7){liveIDE.show();return}
 if(page===6){terminalLab.show();return}
 if(page===5){campaign.show();return}
 let html=`<div class="flex between top"><h1>${['Learning path','Spaced review','Your progress','Reading route'][page]}</h1><div class=overall><div class="flex between"><span>${count} of ${total} exercises</span><b class=purple>${Math.round(count/total*100)}%</b></div><progress value="${count}" max="${total}"></progress></div></div>`
 if(!page){
 html+=`<section class=hero><canvas width=320 height=118 aria-hidden=true></canvas><div class=intro><div class="eyebrow flex">${icon('spark',16)} ${weak(n)?'Focused retry':due(n)?'Review due':count===total?'Next review':'Up next'}</div><h2>${n.title}</h2><div class=meta>${modules[n.m]} &nbsp;· ${icon('clock',16)} ${n.time} min &nbsp;· ${icon('bars',17)} ${n.level}</div><button class=primary onclick="practice(${n.i})">${icon('play',16)} ${done(n)?'Review exercise':record(n).started?'Continue exercise':'Start exercise'}</button></div></section>
-<div class="heading flex between"><h2>Curriculum</h2><button onclick="openSet=new Set(${all?'[]':'modules.keys()'});render()">${all?'Collapse':'Expand'} all ${icon(all?'up':'down',16)}</button></div>`
+${bank.banner()}<div class="heading flex between"><h2>Curriculum</h2><button onclick="openSet=new Set(${all?'[]':'modules.keys()'});render()">${all?'Collapse':'Expand'} all ${icon(all?'up':'down',16)}</button></div>`
 modules.forEach((name,m)=>{let list=lessons.filter(l=>l.m===m),k=list.filter(done).length,o=openSet.has(m)
 html+=`<section class=card><button class=module aria-expanded="${o}" onclick="toggle(${m})"><span class=icon>${!m?'<span class=kotlin></span>':icon(['','layers','code','code','clock','layers','layers','library','code','layers','code','code','layers'][m],23)}</span><span>${name}<small>Module ${m+1} · ${list.length} exercises</small></span><span class="right small">${k} / ${list.length}</span><progress value="${k}" max="${list.length}"></progress>${icon(o?'up':'down')}</button>${o?list.map(l=>row(l)).join(''):''}</section>`})
 }else if(page===3){
@@ -45,7 +46,7 @@ html+=`<section class="card pad"><h2>${ready.length} due now</h2><p>Missed answe
 let cats={'Mastered':master,'Struggling':weak,'Revisit':l=>!weak(l)&&done(l)&&!master(l)}
 html+='<div class=grid>'+Object.entries(cats).map(([k,f])=>`<button class="card pad ${filter===k?'active':''}" onclick="filter=filter==='${k}'?'':'${k}';render()"><span><b>${lessons.filter(f).length}</b>${k}</span></button>`).join('')+'</div><p class=note>Mastery requires a pass and a successful scheduled recall. Due concepts return to Revisit. Select a category to filter your history.</p><section class=card>'+ (lessons.filter(l=>filter?cats[filter](l):record(l).started).map(l=>row(l,true)).join('')||'<p class=pad>No matching exercises yet.</p>')+'</section>'
 }
-main.innerHTML=html+'<footer>Progress and notes are saved in this browser.</footer>'
+main.innerHTML=html+([1,2].includes(page)?bank.banner():'')+'<footer>Progress and notes are saved in this browser.</footer>'
 if(!page)landscape();if(page===3){updateReadingCount();readingList()}
 }
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
@@ -54,8 +55,16 @@ d.innerHTML=`<div class="sticky flex between"><span class=eyebrow>${modules[l.m]
 if(!d.open)d.showModal()
 d.scrollTop=0
 }
-d.onclose=()=>{if(page===4||page===3||page===7)return;openSet.add(next().m);render()}
+d.onclose=()=>{
+ if(d.open)return
+ if(d.querySelector('#ide'))liveIDE.stop()
+ d.innerHTML='';d.oninput=null;d.classList.remove('withIDE')
+ if(page===7){liveIDE.show();return}
+ if(page===4||page===3)return;openSet.add(next().m);render()}
 function practice(i,retry=false){
+liveIDE.stop()
+if(page===7)main.replaceChildren()
+d.classList.add('withIDE')
 let l=lessons[i],s=state[i]??={started:true,log:[],checks:[]},recall=weak(l)||done(l)&&((s.level||1)%2===1),rub=l.rubric||[]
 if(!retry&&done(l)&&!weak(l)&&s.fresh){s.checks=[];s.fresh=false}
 save()
@@ -64,10 +73,11 @@ options.push(...options.splice(0,pos))
 shell(l,`<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status(l)}</div>
 <div class=block><b>Target skill</b><br>${esc(l.skill)}</div>
 <h3>${l.rubric?'Capstone project':'Your exercise'}</h3><p>${esc(l.task)}</p>
-<div class="flex wraptext">${liveIDE.supports(i)?'<button class=primary onclick="liveIDE.open('+i+')">Open live IDE</button>':''}
+<div class="flex wraptext"><button class=primary onclick="document.getElementById('ideCode').focus()">Edit code</button>
 <button class="outline purple" onclick="visual(${l.i})">${icon('play',16)} Visualize execution</button></div>
 <details><summary>Show hint</summary><p>${esc(l.hint)}</p></details>
 <details><summary>Recommended reading · ${esc(shelf[readings[i][1]][0])}</summary>${reading(i,true)}</details>
+<div id="lessonIDE"></div>
 <label>Solution notes or code<textarea id=code rows=4 placeholder="Work in your IDE and save your approach here…">${esc(s.code)}</textarea></label>
 <h3>Test cases</h3><p class=small>Run these in your IDE and check each passing case. This page checks your concept answer only.</p>
 <form>${[...l.tests,...rub].map((x,j)=>`${j===l.tests.length?'<h3>Capstone rubric</h3><p>One point per criterion. Earn all four to pass.</p>':''}<label><input class=test type=checkbox ${s.checks[j]?'checked':''}> ${esc(x)}</label>`).join('')}
@@ -76,8 +86,9 @@ shell(l,`<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status
 ${recall?'<input type=text name=answer aria-label="Short answer" placeholder="Short answer" required autocomplete=off>':'<div class=choices>'+options.map((x,j)=>`<label><input type=radio name=answer value="${j}" required> ${esc(x)}</label>`).join('')+'</div>'}
 <div class=actions><button class=primary>Check answer</button><button type=button class=outline onclick="d.close()">Save & close</button></div><div role=status id=feedback></div></div></form>
 ${s.log.length?'<details><summary>Attempt history</summary>'+s.log.slice().reverse().map(x=>`<p>${date(x.t)} · ${x.ok?'Passed':'Missed'} · <span translate="no">${esc(x.value)}</span></p>`).join('')+'</details>':''}`)
-let form=$('form')
-d.oninput=()=>{s.code=$('#code').value;s.reflection=$('#reflection').value;s.checks=Array.from(form.querySelectorAll('.test'),e=>e.checked);save()}
+liveIDE.embed($('#lessonIDE'),i)
+let form=d.querySelector('form')
+d.oninput=e=>{if(e.target.closest('#ide'))return;s.code=$('#code').value;s.reflection=$('#reflection').value;s.checks=Array.from(form.querySelectorAll('.test'),e=>e.checked);save()}
 form.onsubmit=e=>{
 e.preventDefault()
 let v=new FormData(form).get('answer'),value=recall?v:options[+v],norm=x=>x.toLowerCase().replace(/[\s.()]/g,'').replace(/^&/,'').replace(/^(y|sí|si)$/,'yes').replace(/^n$/,'no'),ok=recall?[norm(l.answer),norm(localeText(l.answer,'es'))].includes(norm(v)):value===l.right,t=Date.now()
@@ -87,7 +98,7 @@ if(ok){
 if(!done(l)||due(l)||weak(l)){s.level=Math.min(5,(s.level||0)+1);s.due=t+day*[1,3,7,14,30][s.level-1]}
 s.passed=true;s.weak=false;s.fresh=true
 }else{s.weak=true;s.level=0;s.due=t}
-save();d.oninput=null;render()
+save();d.oninput=null;liveIDE.stop();d.classList.remove('withIDE');if(page!==7)render()
 let n=next()
 shell(l,`<h3 class="${ok?'done':'error'}">${ok?'Passed'+(rub.length?' · Rubric 4/4':''):'Try this concept again'}</h3><p>${esc(recall?l.drill:l.q)}</p><div class=block><b>${esc(recall?l.answer:l.right)}</b><br>${esc(l.hint)}</div><p>${ok?'Next review on '+date(s.due)+'. '+(master(l)?'You have demonstrated this concept on a scheduled review.':''):'Your progress now flags this concept for review. Use the short recall question to check your understanding.'}</p>
 <div class=actions>${!ok||due(n)||!done(n)?`<button class=primary onclick="practice(${ok?n.i:i},true)">${ok?'Next · '+n.title:'Focused retry'}</button>`:''}<button class=outline onclick="d.close()">Close</button></div>`)
@@ -96,4 +107,10 @@ shell(l,`<h3 class="${ok?'done':'error'}">${ok?'Passed'+(rub.length?' · Rubric 
 render()
 routeToSection();window.addEventListener('hashchange',()=>{routeToSection()})
 
-function routeToSection(){if(location.hash==='#ide')go(7);else if(location.hash==='#terminal')go(6);else if(location.hash==='#messages'){go(5);campaign.messages()}else if(location.hash==='#workflow'){go(5);history.replaceState(null,'','#workflow');campaign.flow()}else if(location.hash==='#architecture')go(5);else if(location.hash==='#reading')go(3)}
+function routeToSection(){
+const address=location.hash.match(/^#drill-(\d+)$/)
+if(address||location.hash==='#practice'){
+ if(d.open)d.close()
+ go(8)
+ if(address&&drills.items[+address[1]-1])bank.open(+address[1])
+}else if(location.hash==='#ide')go(7);else if(location.hash==='#terminal')go(6);else if(location.hash==='#messages'){go(5);campaign.messages()}else if(location.hash==='#workflow'){go(5);history.replaceState(null,'','#workflow');campaign.flow()}else if(location.hash==='#architecture')go(5);else if(location.hash==='#reading')go(3)}

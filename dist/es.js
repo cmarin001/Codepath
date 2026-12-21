@@ -911,6 +911,168 @@ Division by zero|División por cero
 Missing input line|Falta una línea de entrada
 Expected an integer|Se esperaba un entero
 Step limit reached. Check your loop condition.|Límite de pasos alcanzado. Revisa la condición del bucle.`)
+add(`Coding drills|Ejercicios de código
+← Coding drills|← Ejercicios de código
+completed|completados
+due for review|pendientes de repaso
+Browse all|Ver todos
+Resume|Continuar
+Start coding|Empezar a programar
+Edit code|Editar código
+Kotlin model · Explore this part of the lesson here. Use the target toolchain for the complete assignment.|Modelo en Kotlin · Explora esta parte de la lección aquí. Usa las herramientas del lenguaje correspondiente para la tarea completa.
+Select a case to load its input. Submit to run extra checks and record your result.|Elige un caso para cargar su entrada. Envía tu solución para ejecutar pruebas adicionales y registrar el resultado.
+2,000 Kotlin exercises. Combine a calculation, a filter and a report. Each exercise has separate code, tests and review dates.|2.000 ejercicios de Kotlin. Combina un cálculo, un filtro y un informe. Cada ejercicio tiene su propio código, pruebas y fechas de repaso.
+Search by title or number|Buscar por título o número
+Calculation|Cálculo
+Filter|Filtro
+Report|Informe
+All calculations|Todos los cálculos
+All filters|Todos los filtros
+All reports|Todos los informes
+All levels|Todos los niveles
+All progress|Todos los estados
+Difficulty|Dificultad
+Page|Página
+matches|resultados
+Input starts with the row count. Each row uses three lines, x and y from 1 to 24 and a tag from 0 to 3. Preserve order. Print 0 if no rows qualify.|La entrada comienza con el número de filas. Cada fila usa tres líneas, x e y entre 1 y 24 y una etiqueta de 0 a 3. Mantén el orden. Imprime 0 si ninguna fila cumple la condición.
+Use prior for the previous input tag and seen for the number of retained rows.|Usa prior para la etiqueta de la fila anterior y seen para el número de filas aceptadas.
+Which input would change the result if you applied the filter after the report?|¿Qué entrada daría un resultado distinto si aplicaras el filtro después del informe?
+Submit solution|Enviar solución
+Debug this case|Depurar este caso
+Next exercise|Siguiente ejercicio
+All rows|Todas las filas
+Keep every row.|Conserva todas las filas.
+Even tags|Etiquetas pares
+Keep rows with an even tag, including zero.|Conserva las filas con etiqueta par, incluido el cero.
+Priority|Prioridad
+Keep rows with tag 2 or 3.|Conserva las filas con etiqueta 2 o 3.
+Changes|Cambios
+Keep the first row and each row whose tag differs from the preceding input row.|Conserva la primera fila y las que tengan una etiqueta diferente a la fila de entrada anterior.
+Rising tags|Etiquetas crecientes
+Skip the first row. Keep rows whose tag is greater than the preceding input tag.|Omite la primera fila. Conserva las filas cuya etiqueta supere a la anterior.
+Peak|Máximo
+Minimum|Mínimo
+Mean|Promedio
+Spread|Rango
+Weighted total|Total ponderado
+Alternating balance|Saldo alternado
+Total ascent|Ascenso total
+Print the sum of retained scores.|Imprime la suma de los valores aceptados.
+Print the largest retained score.|Imprime el mayor de los valores aceptados.
+Print the smallest retained score.|Imprime el menor de los valores aceptados.
+Print the average retained score rounded down.|Imprime el promedio de los valores aceptados redondeado hacia abajo.
+Print the maximum retained score minus the minimum.|Imprime el máximo menos el mínimo de los valores aceptados.
+Multiply each retained score by its one-based position among retained rows. Print the sum.|Multiplica cada valor por su posición entre las filas aceptadas, comenzando en 1. Imprime la suma.
+Add the first retained score, subtract the second and keep alternating. Print the resulting balance.|Suma el primer valor aceptado, resta el segundo y sigue alternando. Imprime el saldo.
+Between consecutive retained scores, add only positive increases. Print the total increase.|Acumula solo los incrementos positivos entre valores aceptados consecutivos. Imprime el incremento total.
+Accumulate each accepted score.|Acumula cada valor aceptado.
+Track a running maximum.|Guarda el máximo encontrado hasta ahora.
+Initialize from the first retained score.|Inicializa con el primer valor aceptado.
+Divide by the number kept only after the loop.|Divide por el número de filas aceptadas al terminar el bucle.
+Update both bounds on every accepted row.|Actualiza ambos límites en cada fila aceptada.
+Skipped rows do not increase the weight.|Las filas omitidas no aumentan el peso.
+Use the parity of the retained count before incrementing it.|Usa la paridad del contador antes de incrementarlo.
+Compare with the last accepted score and ignore decreases.|Compara con el último valor aceptado e ignora las disminuciones.
+Invoice|Factura
+Charge x cents per unit for y units.|Cobra x centavos por unidad por y unidades.
+Combined balance|Saldo conjunto
+Combine balances x and y.|Combina los saldos x e y.
+Reconciliation|Conciliación
+Find the absolute difference between x and y.|Calcula la diferencia absoluta entre x e y.
+Shared capacity|Capacidad compartida
+Two stages can process x and y items. Find the smaller capacity.|Dos etapas procesan x e y elementos. Calcula la capacidad menor.
+Parallel requests|Solicitudes paralelas
+Two calls start together and take x and y ms. Find the completion time.|Dos llamadas empiezan juntas y tardan x e y ms. Calcula cuándo terminan ambas.
+Packing|Empaque
+Pack x items into boxes of capacity y. Count full boxes only.|Agrupa x elementos en cajas de capacidad y. Cuenta solo las cajas llenas.
+Paging|Paginación
+Find pages needed for x records with y records per page. Include a partial page.|Calcula las páginas necesarias para x registros con y por página. Incluye la página incompleta.
+Remainders|Residuos
+After making full groups of y out of x items, count the leftovers.|Forma grupos de y con x elementos y cuenta los sobrantes.
+Rounded midpoint|Punto medio redondeado
+Average x and y, rounding halves up.|Promedia x e y y redondea las mitades hacia arriba.
+Excess demand|Exceso de demanda
+Demand is x and capacity is y. Count requests that must wait.|La demanda es x y la capacidad es y. Cuenta las solicitudes que deben esperar.
+Time budget|Tiempo disponible
+A call takes x ms out of a budget of y. Return unused time, never negative.|Una llamada consume x ms de un presupuesto de y. Calcula el tiempo restante, con mínimo cero.
+Bulk discount|Descuento por volumen
+Charge x per unit for y units. At 10 or more units subtract one fifth of the total, rounded down.|Cobra x por cada una de y unidades. Desde 10 unidades resta la quinta parte del total redondeada hacia abajo.
+Two rates|Dos tarifas
+Bill the first five units of x at y each. Bill extra units at double rate.|Cobra las primeras cinco unidades de x a precio y. Las adicionales cuestan el doble.
+Transfer fee|Comisión de transferencia
+Charge a fixed y cents plus 5% of x cents rounded up.|Cobra y centavos fijos más el 5 % de x redondeado hacia arriba.
+Currency conversion|Conversión de moneda
+Convert x using a rate of y tenths. Round to the nearest integer, halves up.|Convierte x con una tasa de y décimas. Redondea al entero más cercano y las mitades hacia arriba.
+Weighted quote|Cotización ponderada
+Average three copies of x with one copy of y. Round down.|Promedia tres copias de x y una de y. Redondea hacia abajo.
+Square distance|Distancia al cuadrado
+Compute the squared distance from (0,0) to (x,y).|Calcula la distancia al cuadrado desde (0,0) hasta (x,y).
+Border|Borde
+Count unit edges around a rectangle of width x and height y.|Cuenta las aristas unitarias del perímetro de un rectángulo de ancho x y altura y.
+Grid interior|Interior de la cuadrícula
+Count interior grid points of a rectangle with side lengths x and y. Exclude the boundary.|Cuenta los puntos interiores de coordenadas enteras de un rectángulo de lados x e y. Excluye el borde.
+Row addresses|Dirección por fila
+A grid has 32 columns. Convert one-based row x and column y to a zero-based linear index.|Una cuadrícula tiene 32 columnas. Convierte la fila x y la columna y, ambas desde 1, en un índice lineal desde 0.
+Interval sum|Suma de intervalo
+Sum all integers between x and y inclusive in either order.|Suma los enteros entre x e y, incluidos ambos extremos, en cualquier orden.
+Pair count|Conteo de pares
+Count unordered pairs of distinct positions among x + y positions.|Cuenta pares sin orden de posiciones distintas entre x + y posiciones.
+Cross team|Equipos
+Count pairs within each team of size x and y separately, then add the two counts.|Cuenta los pares dentro de cada equipo de tamaños x e y por separado y suma ambos conteos.
+Arithmetic series|Serie aritmética
+Sum y consecutive integers starting at x.|Suma y enteros consecutivos a partir de x.
+Tile padding|Relleno
+Count empty cells needed to round x up to a multiple of y. Return zero for an exact fit.|Calcula las celdas vacías necesarias para completar el siguiente múltiplo de y desde x. Si ya es múltiplo devuelve cero.
+Clock distance|Distancia horaria
+On a 24-hour clock find hours forward from x to y. Equal times mean zero.|En un reloj de 24 horas calcula las horas hacia adelante de x a y. Si coinciden devuelve cero.
+Shortest route|Ruta más corta
+Positions x and y lie on a 24-position ring. Find the shorter circular distance.|En un anillo de 24 posiciones calcula la menor distancia circular entre x e y.
+Time decoding|Conversión de tiempo
+Convert x hours and y minutes into total minutes.|Convierte x horas e y minutos a minutos totales.
+High byte|Byte alto
+Decode x as the high byte and y as the low byte of an unsigned integer.|Decodifica x como byte alto e y como byte bajo de un entero sin signo.
+Low byte|Byte bajo
+Decode x as the low byte and y as the high byte of an unsigned integer.|Decodifica x como byte bajo e y como byte alto de un entero sin signo.
+Bucket routing|Asignación a grupos
+Combine key x and salt y using 31 times the key plus the salt. Return the remainder modulo 17.|Multiplica la clave x por 31 y añade y. Devuelve el residuo módulo 17.
+Ring buffer|Búfer circular
+Advance a cursor by y slots from zero-based slot x in a 32-slot ring.|Avanza y posiciones desde el índice x en un anillo de 32 posiciones numeradas desde cero.
+Worker rounds|Rondas de trabajo
+Each of y workers handles two jobs per round. Count rounds for x jobs.|Cada uno de los y procesadores realiza dos tareas por ronda. Cuenta las rondas para x tareas.
+Oversubscription|Exceso de memoria
+Each of x threads needs y MB. Count MB above a 64 MB limit, with zero as the minimum.|Cada uno de los x hilos necesita y MB. Calcula los MB que superan el límite de 64, con mínimo cero.
+Retry delay|Espera de reintentos
+There are x retries with delays y, 2y, 3y and so on. Compute the total wait.|Hay x reintentos con esperas de y, 2y, 3y y así sucesivamente. Calcula la espera total.
+Snapshot fanout|Envío a suscriptores
+Send x events to y listeners. One listener leaves after the first event. Count callbacks.|Envía x eventos a y suscriptores. Uno se retira tras el primer evento. Cuenta las notificaciones.
+Batch receipts|Recibos por lote
+Out of x payments each worth y, every third payment fails. Sum successful amounts.|De x pagos de importe y, cada tercer pago falla. Suma los importes exitosos.
+Cache misses|Fallos de caché
+There are x reads and every y-th read misses. Each miss costs 10 units and each hit costs 1. Compute total cost.|De x lecturas falla una de cada y. Cada fallo cuesta 10 y cada acierto cuesta 1. Calcula el costo total.
+Shard replicas|Espacio por partición
+Distribute x records evenly over y shards. Allocate equal space for every shard and count total slots needed.|Distribuye x registros uniformemente entre y particiones. Reserva el mismo espacio para todas y cuenta las posiciones totales.
+Lock order|Orden de bloqueos
+Encode a pair of lock IDs as the smaller ID times 32 plus the larger ID.|Codifica dos ID de bloqueo como el menor multiplicado por 32 más el mayor.
+Common stride|Paso común
+Find the greatest common divisor of x and y.|Calcula el máximo común divisor de x e y.
+Synchronized timers|Temporizadores sincronizados
+Two timers repeat every x and y ticks. Find their first positive shared tick.|Dos temporizadores se repiten cada x e y ciclos. Encuentra el primer ciclo positivo en que coinciden.
+Binary width|Ancho binario
+Count bits needed to represent the positive product of x and y.|Cuenta los bits necesarios para representar el producto positivo de x e y.
+Set bits|Bits activos
+Count the ones in the binary representation of x + y.|Cuenta los unos de la representación binaria de x + y.
+Digit sum|Suma de dígitos
+Sum the decimal digits of x times y.|Suma los dígitos decimales del producto de x e y.
+Reverse digits|Dígitos invertidos
+Reverse the decimal digits of x times y. Ignore leading zeroes in the result.|Invierte los dígitos del producto de x e y. Ignora los ceros iniciales.
+Square root|Raíz cuadrada
+Find the largest integer whose square is at most x times y.|Encuentra el mayor entero cuyo cuadrado no supere x por y.
+Common factors|Factores comunes
+Count positive integers that divide both x and y.|Cuenta los enteros positivos que dividen tanto a x como a y.
+Double until ready|Duplicaciones
+Count how often x must double to reach or exceed y.|Cuenta cuántas veces debes duplicar x para alcanzar o superar y.
+Polynomial checksum|Suma de control
+Start at x. Repeat y times, multiplying by 3 and adding 1. Reduce modulo 97 after every update.|Empieza en x. Repite y veces la operación de multiplicar por 3 y sumar 1. Reduce módulo 97 en cada paso.`)
 function translate(s) {
   if (dictionary.has(s)) return dictionary.get(s)
   const note = ' Highlighted lines show the current operation. Click a visited or upcoming line to jump to it. Timing is simulated. Playback at 1× advances one step per second.'
