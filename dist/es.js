@@ -1127,6 +1127,8 @@ Fox mage|Mago zorro
 Panda guard|Guardián panda
 Owl scholar|Búho sabio
 Cat scout|Explorador felino
+Angora mage|Mago angora
+Tabby ranger|Guardabosques atigrado
 Choose|Elegir
 Selected|Seleccionado
 Switch character|Cambiar personaje

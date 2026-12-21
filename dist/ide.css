@@ -185,7 +185,7 @@ dialog.withIDE{width:min(1140px,97vw);max-width:97vw;max-height:95dvh}
 .rgChoose{text-align:center;padding:32px 24px;margin:20px auto}
 .rgPage .rgChoose p{color:#eee8ff}
 .rgHeroes,.rgGrid,.rgTrack{display:grid;gap:16px;grid-template-columns:repeat(2,minmax(0,1fr))}
-.rgHeroes{grid-template-columns:repeat(4,minmax(0,1fr));margin:26px 0 6px}
+.rgHeroes{grid-template-columns:repeat(3,minmax(0,1fr));margin:26px 0 6px}
 .rgHeroes .rgHero{display:flex;flex-direction:column;gap:6px;color:white;border:1px solid #ffffff46;border-radius:18px;padding:22px 10px;background:radial-gradient(ellipse at 50% 30%,var(--a),#221a4c 68%);transition:transform .2s}
 .rgHero:hover,.rgHero[aria-pressed=true]{border-color:#ffda6a;transform:translateY(-4px)}
 .rgHero .rgFace{width:min(150px,94%)}

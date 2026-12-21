@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 const source=['data','topics','patterns','course','drills','ranked'].map(k=>fs.readFileSync(__dirname+'/../dist/'+k+'.js','utf8')).join('\n;')
 const data=new Map()
-const boot=(prefix='')=>vm.runInNewContext(source+'\n;({ladder,ranked})',{accountPrefix:prefix,localStorage:{getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)},esc:String,$:()=>null})
+const boot=(prefix='')=>vm.runInNewContext(source+'\n;({ladder,ranked})',{main:{},liveIDE:{stop(){}},stopTrace(){},campaign:{clean(){}},history:{replaceState(){}},document:{querySelectorAll:()=>[]},scrollTo(){},accountPrefix:prefix,localStorage:{getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)},esc:String,$:()=>null})
 const {ladder:L}=boot()
 assert.equal(L.catalog.length,3200)
 assert.equal(L.byKey.size,3200)
@@ -78,4 +78,13 @@ const award=boot('A:').ranked.award('d1')
 assert.match(award,/Ranked win/)
 assert.match(boot('A:').ranked.home(),/20%/)
 assert.match(boot('B:').ranked.home(),/Choose your character/)
+const beforeSwitch=JSON.parse(data.get(userKey))
+for(const [hero,name] of [[4,'Mango'],[5,'Limón'],[2,'Vesper']]){
+ const player=boot('A:').ranked
+ player.show(true)
+ player.select(hero)
+ assert.deepEqual(JSON.parse(data.get(userKey)),{...beforeSwitch,hero})
+ assert.match(boot('A:').ranked.home(),new RegExp(name))
+}
+console.log('Mango, Limón and legacy hero switches preserve ranked state across reloads.')
 console.log('16 promotions, 80 unique wins, both quotas, daily rollover, one promotion per day, duplicate prevention and account isolation passed.')
