@@ -1,0 +1,56 @@
+.realm[open]{padding:0;width:min(880px,96vw);max-width:96vw;max-height:94dvh;background:#15142d;color:#fbf5ed;border:1px solid #75649b;border-radius:23px;box-shadow:0 30px 100px #06031d88;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#8c7cbb #15142d}
+.realm::backdrop{background:#09081df2;backdrop-filter:blur(10px)}
+.realm .folio{padding:clamp(16px,3vw,32px);background:radial-gradient(ellipse at 20% 0,#322654,transparent 68%)}
+.realm h1,.realm h2,.realm h3{font-family:Georgia,serif;color:#fff0c7;letter-spacing:-.025em;line-height:1.13;margin:9px 0 15px}
+.realm h1{font-size:clamp(28px,5vw,44px)}
+.realm h2{font-size:25px}.realm h3{font-size:22px}
+.realm p,.siege p{color:#e4dff6;line-height:1.62;margin:8px 0 15px}
+.realm small{font-size:12px;letter-spacing:.08em;color:#e9c47e;font-weight:700}
+.realm .tools,.realmLinks,.siege{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.realm .head{position:sticky;top:0;z-index:4;background:#1b1837;padding:12px;border-bottom:1px solid #ffffff22}
+.realm .head .gold{margin-left:auto}
+.realm button,.siege button,.realmLinks button{font-size:14px;font-weight:600;line-height:1.35;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;border:1px solid #9880c85c;border-radius:12px;color:#f5ecff;padding:10px 14px;background:#332954;transition:transform .2s,border-color .2s}
+.realm button:hover,.siege button:hover,.realmLinks button:hover{border-color:#ffde86;transform:translateY(-2px)}
+.realm button.bright{background:linear-gradient(#ffea9e,#ffc66f);color:#321d30;border-color:#ffecae}
+.realm .gold,.siege .gold{color:#ffdb79;font-variant-numeric:tabular-nums;white-space:nowrap}
+.realm .cast,.realm .orders{display:grid;gap:12px;grid-template-columns:repeat(3,minmax(0,1fr));margin:17px 0}
+.realm .cast button{flex-direction:column;background:radial-gradient(ellipse at top,#544985,#272144);padding:10px 5px}
+.realm .cast b{font:700 21px Georgia,serif}.realm .cast small{letter-spacing:0}
+.realm .cast .rgFace{width:clamp(60px,10vw,96px)}
+.realm .orders{grid-template-columns:repeat(2,minmax(0,1fr))}
+.realm article,.realm .call,.realm .land{border:1px solid #c7abff36;padding:18px;border-radius:16px;background:#211c3c;margin:12px 0}
+.realm article{margin:0}.realm article:last-child{grid-column:1/-1}
+.realm progress{width:100%;accent-color:#eba957}
+.realm details{margin:16px 0}.realm summary{cursor:pointer;color:#ffdc91}
+.realm .shop{display:grid;grid-template-columns:2fr 3fr;gap:20px;margin:20px 0}
+.realm .item{margin:9px 0;width:100%;justify-content:flex-start;gap:12px;padding:14px}
+.realm .item.chosen{border-color:#ffde94;background:#4d3961}
+.realm .item i{width:17px;height:17px;border-radius:50%;border:2px solid #ffffff70}
+.realm .item b:first-of-type{margin-right:auto}
+.realm .fitting{display:flex;flex-direction:column;align-items:center;gap:6px;background:radial-gradient(ellipse at 50% 40%,#705094,#1d173b 74%);border-radius:18px;padding:15px;text-align:center}
+.realm .fitting .rgFace{width:min(210px,100%);animation:drift 4s ease-in-out infinite}
+.realm .vista{position:relative;overflow:hidden;isolation:isolate;height:clamp(145px,28vh,270px);background:linear-gradient(#161242,#654c97 52%,var(--sky))}
+.realm .hills{position:absolute;inset:0;width:100%;height:100%;animation:revealLand 9s ease-out both}
+.realm .vista i{position:absolute;background:#ffefa6;width:4px;height:4px;box-shadow:0 0 9px #ffe47c;transform:rotate(45deg);animation:glimmer 4s infinite}
+.realm .vista .rgFace,.realm .vista .foe{position:absolute;bottom:1%;left:8%;width:min(31%,205px);animation:entry 1.2s ease-out both,drift 4s 1.2s ease-in-out infinite}
+.realm .vista .foe{left:auto;right:7%;filter:drop-shadow(0 0 13px var(--sky));animation:enemy 1.4s ease-out both,drift 5s 1.4s ease-in-out infinite}
+.realm .narration{font:clamp(18px,2.6vw,23px)/1.58 Georgia,serif;min-height:110px;animation:entry .8s ease-out}
+.realmLinks{margin:12px 0 20px}.realmLinks button{flex:auto;background:#302451}
+.siege{background:#211b40;border-radius:16px;color:#f2eaff;padding:14px;margin:10px 0}
+.siege .foe,.siege .rgFace{width:75px;flex:none}.siege>div{flex:1;min-width:170px}
+.siege button{margin:6px}
+@keyframes revealLand{from{transform:scale(1.15)}to{transform:scale(1)}}
+@keyframes glimmer{0%,100%{opacity:0;transform:translateY(10px)}50%{opacity:1;transform:translateY(-18px) rotate(135deg)}}
+@keyframes entry{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+@keyframes enemy{from{opacity:0;transform:translateX(95px) scale(.7)}}
+@keyframes drift{50%{transform:translateY(-6px)}}
+@media(max-width:620px){
+.realm .cast{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.realm .shop,.realm .orders{grid-template-columns:1fr}
+.realm .fitting .rgFace{width:128px}
+.realm .tools{gap:5px}.realm button,.realmLinks button{padding:9px;font-size:13px}
+.realm .head{padding:8px}.realm .head .gold{margin-left:0}
+.realm .cast small{font-size:11px}
+.realm .folio{padding:16px}.realm .narration{min-height:140px}
+}
+@media(prefers-reduced-motion:reduce){.realm *{animation:none!important;transition:none!important}}

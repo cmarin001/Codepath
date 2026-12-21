@@ -1,0 +1,74 @@
+const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
+const src=['kotlin','ide','data','topics','patterns','course','drills','ranked','realm'].map(k=>fs.readFileSync(__dirname+'/../public/'+k+'.js','utf8')).join('\n;')
+const storage=new Map()
+const boot=(prefix='')=>vm.runInNewContext(src+'\n;({R:realmRules,G:guilds,ladder,ranked,saga,liveIDE})',{accountPrefix:prefix,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}})
+const {R,G,ladder,ranked,saga,liveIDE}=boot()
+for(let h=0;h<6;h++){
+ const s=R.start()
+ for(let n=0;n<12;n++){
+   if(n)assert.equal(R.begin(s,h),false)
+   s.peak=n
+   assert(R.begin(s,h))
+   const {key}=s.active,e=ladder.byKey.get(key)
+   assert(e)
+   assert.equal(R.win(s,h,'m11-99',2).chapter,-1)
+   assert.equal(R.win(s,h,key,e.tier).chapter,n)
+   assert.equal(R.win(s,h,key,e.tier).gain,0)
+   assert.equal(s.chapters[h],n+1)
+ }
+ assert(!R.begin(s,h))
+ for(let i=0;i<R.gear.length;i++){
+   const before=s.coins
+   assert.equal(R.buy(s,h,i),R.fit(h,i))
+   if(!R.fit(h,i)){assert.equal(s.coins,before);continue}
+   assert.equal(s.coins,before-R.gear[i][2])
+   assert(R.buy(s,h,i))
+   assert.equal(s.coins,before-R.gear[i][2])
+   assert(ranked.avatar(h,i).endsWith('</svg>'))
+ }
+}
+const s=R.start()
+assert(!R.buy(s,4,14))
+assert(!R.buy(s,5,14))
+assert(!R.choose(s,0))
+s.peak=7
+assert(R.choose(s,2))
+assert(!G.complete(s,7))
+assert(G.complete(s,6))
+assert(!G.complete(s,6))
+assert(R.choose(s,-1))
+assert.equal(G.next(s),undefined)
+assert(R.choose(s,6))
+const solutions=['x / 2 % 2','x * 100 / y','(y - x % y) % y','if (x > y) x - y else 0','x-y','if (x > 2*y+5) x-2*y-5 else 0','x * 100 / (x+y)','(x+y-1)/y','if (x>y+8) x-y-8 else 0','(x+2)/(y+2)','x*y','if (x+y>16) x+y-16 else 0','x-y','if (x<y) 1 else 0','100*y/(x+y)','(x+y-1)/y+1','x-y','if (x/100>y) x/100-y else 0']
+solutions.forEach((exp,i)=>{
+ const source='fun main() {\n val x = readln().toInt()\n val y = readln().toInt()\n println('+exp+')\n}'
+ const checks=liveIDE.check(source,G.fixtures(i))
+ assert(checks.every(c=>c.pass),i+' '+JSON.stringify(checks.find(c=>!c.pass)))
+ if(i!==6)assert(G.complete(s,i))
+})
+assert.equal(G.next(s),undefined)
+assert.equal(s.skills.length,18)
+storage.set('codepath-ranked-v1',JSON.stringify({...ladder.start(),hero:4,rank:29}))
+assert.equal(saga.player(),4)
+assert.match(saga.reward('m0-0'),/10/)
+assert.equal(boot().saga.reward('m0-0'),'')
+assert.match(boot('new:').saga.reward('m0-0'),/10/)
+assert.equal(JSON.parse(storage.get('codepath-saga-v1')).peak,7)
+console.log('All 72 hero battles, relic restrictions, inventory, replay protection, account isolation, Diamond and 18 graded career labs passed.')
+const rankedState=JSON.parse(storage.get('codepath-ranked-v1'))
+rankedState.season='2001 Q1'
+storage.set('codepath-ranked-v1',JSON.stringify(rankedState))
+const reset=boot()
+assert.equal(reset.ranked.player().rank,0)
+assert.equal(reset.saga.player(),4)
+assert.equal(JSON.parse(storage.get('codepath-saga-v1')).peak,7)
+assert.equal(reset.saga.reward('m0-0'),'')
+const inventory=R.start()
+assert(R.buy(inventory,4,5))
+const reloaded=JSON.parse(JSON.stringify(inventory))
+assert.equal(reloaded.looks[4].Hat,5)
+assert(R.buy(reloaded,5,5))
+assert.equal(reloaded.coins,25)
+assert.equal(reloaded.looks[5].Hat,5)
+assert.equal(reloaded.looks[4].Hat,5)
+console.log('Season reset preserves access and rewards. Shared items retain separate outfits.')

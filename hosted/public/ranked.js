@@ -173,7 +173,11 @@ const ranked=(()=>{
     <path stroke="white" d="M55 100 58 97"/>
     </g></svg>`
  }
- function avatar(i){
+ function avatar(i,preview){
+   const base=baseAvatar(i)
+   return globalThis.saga?.portrait(i,base,preview)??base
+ }
+ function baseAvatar(i){
    const [name,,fur,face,cloak]=heroes[i]
    if(i===4||i===5)return catPortrait(i===4,name,fur,face,cloak)
    const ears=i===1?`<circle cx="29" cy="29" r="17" fill="${face}"/><circle cx="91" cy="29" r="17" fill="${face}"/>`:
@@ -213,11 +217,11 @@ const ranked=(()=>{
    return `<section class="rgRibbon"><div class="rgParty">${has?avatar(s.hero):heroes.slice(0,3).map((h,i)=>avatar(i)).join('')}</div>
    <div class="rgRibbonText"><div class="rgLabel">Ranked journey</div><strong>${has?heroes[s.hero][0]+' · '+ranks[s.rank].name:'Choose your character'}</strong>
    <div>${has?(ladder.unlocked(s)?percent(s):Math.floor(cached.training.length/9*100))+'% · <span>'+dailyLabel(s)+'</span>':'Start in Wood V. Solve challenges to climb the leagues.'}</div></div>
-   <button class="rgGold" onclick="ranked.show()">${has?'Play ranked':'Enter league'}</button></section>`
+   <button class="rgGold" onclick="ranked.show()">${has?'Play ranked':'Enter league'}</button></section>${globalThis.saga?.shortcuts()||""}`
  }
- function banner(key){
+ function banner(key,refresh=false){
    const s=read()
-   return `<button id="rgContext" class="rgContext" onclick="ranked.show()">${badge(s.rank)}<b>${ranks[s.rank].name}</b> · <span>${s.hero===null?'Choose your character':!ladder.unlocked(s)?'Reach level 10':s.legend?.key===key?'Legendary Ranked':s.daily?.key===key&&s.cleared!==date()&&s.loss!==date()?'Daily challenge · First miss risks one mark':s.daily?.key===key?dailyLabel(s):levels[byKey.get(key).tier]}</span></button>`
+   return (refresh?"":globalThis.saga?.banner(key)||"")+`<button id="rgContext" class="rgContext" onclick="ranked.show()">${badge(s.rank)}<b>${ranks[s.rank].name}</b> · <span>${s.hero===null?'Choose your character':!ladder.unlocked(s)?'Reach level 10':s.legend?.key===key?'Legendary Ranked':s.daily?.key===key&&s.cleared!==date()&&s.loss!==date()?'Daily challenge · First miss risks one mark':s.daily?.key===key?dailyLabel(s):levels[byKey.get(key).tier]}</span></button>`
  }
  function choose(s){
    return `<section class="rgChoose"><div class="rgLabel">Character select</div><h1>Choose your character</h1>
@@ -296,6 +300,7 @@ const ranked=(()=>{
      ${edit||s.hero===null?choose(s):`<section class="rgHeader">${avatar(s.hero)}
      <div><div class="rgLabel">${heroes[s.hero][0]} · ${heroes[s.hero][1]}</div><h1>${r.name}</h1>
      <div>${r.need?'<span>Next rank</span> · '+ranks[s.rank+1].name:'Ladder complete'}</div></div>${badge(s.rank)}</section>
+     ${globalThis.saga?.shortcuts()||""}
      ${seasonPanel(s)}
      ${ladder.unlocked(s)?'<div class="rgGrid">'+mission(s)+quests(s)+'</div>':training(s)}`}
      ${warning()}<details class="card pad rgRules" open><summary>How to rank up</summary>
@@ -308,29 +313,33 @@ const ranked=(()=>{
    if(focus)focus.onchange=()=>{const now=read();now.focus=Number(focus.value);save(now);show()}
    scrollTo(0,0)
  }
- function select(id){
+ function select(id,quiet=false){
    if(!heroes[id])return
-   const s=read();s.hero=id;ladder.prepare(s,date());save(s);show()
+   const s=read();s.hero=id;ladder.prepare(s,date());save(s);show();if(!quiet)globalThis.saga?.onSelect(id)
  }
  function defeat(key){
    const day=date(),s=read(day),msg=ladder.loss(s,key,day)
    if(!msg)return ''
    save(s)
    const current=$('#rgContext')
-   if(current)current.outerHTML=banner(key)
+   if(current)current.outerHTML=banner(key,true)
    return '<p class="rgReward"><b>'+msg+'</b> · <span>Retries are safe</span></p>'
  }
  function award(key){
+   const result=rankAward(key)
+   return result+(globalThis.saga?.reward(key)||'')
+ }
+ function rankAward(key){
    const day=date(),s=read(day,key)
    if(!ladder.unlocked(s)){ladder.win(s,key,day);save(s)
      const current=$('#rgContext')
-     if(current)current.outerHTML=banner(key)
+     if(current)current.outerHTML=banner(key,true)
      return '<button class="outline" onclick="ranked.show()"><span>Level</span> '+ladder.level(s)+' / 10</button>'}
    if(s.hero===null)return '<button class="outline" onclick="ranked.show()">Choose your character to start ranked play</button>'
    if(!ranks[s.rank].need&&s.legend?.key!==key)return ''
    const result=ladder.win(s,key,day);save(s)
    const current=$('#rgContext')
-   if(current)current.outerHTML=banner(key)
+   if(current)current.outerHTML=banner(key,true)
    const promoted=result.reason==='promoted'
    const message={legendary:'Legendary star earned',earned:'Ranked win',repeat:'Already credited',full:'Difficulty quota full',promoted:'Rank up!'}[result.reason]
    return `<section class="rgReward ${promoted?'rgPromotion':''}">${badge(s.rank)}<div><b>${message}</b>${result.daily?' · <span>Daily cleared</span>':''}
@@ -350,5 +359,5 @@ const ranked=(()=>{
    window.addEventListener('focus',refresh)
    window.setInterval(refresh,30000)
  }
- return {show,select,home,banner,award,defeat,equip}
+ return {show,select,home,banner,award,defeat,equip,avatar,player:()=>read()}
 })()

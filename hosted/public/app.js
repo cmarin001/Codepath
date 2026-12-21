@@ -102,12 +102,12 @@ s.passed=true;s.weak=false;s.fresh=true
 }else{s.weak=true;s.level=0;s.due=t}
 save();d.oninput=null;liveIDE.stop();d.classList.remove('withIDE');if(page!==7)render()
 let n=next()
-shell(l,`<h3 class="${ok?'done':'error'}">${ok?'Passed'+(rub.length?' · Rubric 4/4':''):'Try this concept again'}</h3><p>${esc(recall?l.drill:l.q)}</p><div class=block><b>${esc(recall?l.answer:l.right)}</b><br>${esc(l.hint)}</div><p>${ok?'Next review on '+date(s.due)+'. '+(master(l)?'You have demonstrated this concept on a scheduled review.':''):'Your progress now flags this concept for review. Use the short recall question to check your understanding.'}</p>
+shell(l,`${ok?(globalThis.saga?.reward('core'+i)||''):''}<h3 class="${ok?'done':'error'}">${ok?'Passed'+(rub.length?' · Rubric 4/4':''):'Try this concept again'}</h3><p>${esc(recall?l.drill:l.q)}</p><div class=block><b>${esc(recall?l.answer:l.right)}</b><br>${esc(l.hint)}</div><p>${ok?'Next review on '+date(s.due)+'. '+(master(l)?'You have demonstrated this concept on a scheduled review.':''):'Your progress now flags this concept for review. Use the short recall question to check your understanding.'}</p>
 <div class=actions>${!ok||due(n)||!done(n)?`<button class=primary onclick="practice(${ok?n.i:i},true)">${ok?'Next · '+n.title:'Focused retry'}</button>`:''}<button class=outline onclick="d.close()">Close</button></div>`)
 }
 }
 render()
-routeToSection();window.addEventListener('hashchange',()=>{routeToSection()})
+routeToSection();globalThis.saga?.start();window.addEventListener('hashchange',()=>{routeToSection()})
 
 function routeToSection(){
 if(location.hash==='#ranked'){ranked.show();return}

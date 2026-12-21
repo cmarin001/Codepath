@@ -1,0 +1,365 @@
+// Persistent adventures are separate from the quarterly ladder.
+const realmRules=(()=>{
+ const tales=[
+ ['Ember','The Last Hearth','Cinderfen','On the coldest night of the war, Ember carried the last living flame in a cracked teacup. It spoke in the voice of her missing sister.','The Ash Regent sealed every chimney in the valley and made a law against dawn. Ember must find the names of the twelve stolen fires.','The teacup trembles. A familiar pawprint appears in the soot.','Her sister steps out of the kiln carrying a tray of bread. Ember lights the first public hearth, where even a stranger can come in from the cold.'],
+ ['Moss','The Mountain That Walked','Verdant Gate','Moss woke inside his father’s armor. The city that he had promised to defend was walking away on twelve enormous stone legs.','A glass general stole the command bells. If the city crosses the salt flats, its gardens and everyone inside will turn to dust.','One bell rings under the road. A garden sprouts through the stones.','Moss returns the bells to the gardeners. The city kneels at the river, and his father opens the gate from inside.'],
+ ['Vesper','The Atlas of Unborn Stars','The Sky Archive','Every owl in the Archive was born beneath a named star. Vesper hatched beneath a hole in the sky.','An ink serpent has been eating tomorrow’s pages. To write her own constellation, Vesper must read the letters hiding in the margins.','A new pinprick of light opens in the midnight atlas.','The lost pages scatter across the sky. Vesper leaves one page blank so that the next child can choose a star.'],
+ ['Nova','Courier of the Broken Moon','Tideglass','Nova delivered a sealed letter to the moon. When she broke the wax, the moon split in two and the sea stood still.','A false postmaster switched her letter with a curse. Twelve witnesses are trapped between the frozen waves.','A drop of salt water slides down the face of a wave.','The two halves meet in the reflection of a single drop. Nova delivers the real letter, and the tide carries the witnesses home.'],
+ ['Mango','The King Who Never Was','Aurelia','The night Mango was born, the royal orchard bloomed in winter. The bells named him the future king. Beneath the nursery, a prisoner heard them too.','Veyr, the Unwriter, tore the prince from every memory, even his own. His mother tied half her locket to his blanket and set him adrift before the palace disappeared.','A miller raised the kitten beyond the border. Years later he found a portrait of a family with an empty space between their arms. Your hand alone can mend the missing lines.','The final seal breaks. His mother remembers a song, then a face. Mango fits the two halves of the locket together. He brings the miller to the palace and sets two places of honor beside the throne. Aurelia has its king.'],
+ ['Limón','The Sunstreet Rebellion','Saffron Quay','Limón was a market cat with no title, just a knack for finding lost things. One morning the whole harbor vanished, leaving a single wet boot.','A tax collector sold the sunrise to a fleet of shadows. Twelve false receipts are all that stands between the alleys and the sea.','A fishing boat becomes visible at the edge of the street.','Limón tears up the final receipt. The docks return with a roar of gulls. The people elect their orange alley cat captain of the free harbor.']
+ ]
+ const memories=['The silver thread in your blanket spells a name. Mango.','A ferryman remembers carrying a queen to the river.','The miller kept your tiny crown hidden inside a flour tin.','The locket bears a map that appears only in moonlight.','A kitchen maid remembers baking a cake for a birthday nobody celebrated.','Your father carved your height into a door before the spell took him.','A green mirror shows your mother searching the banks each spring.','The palace returns for a heartbeat. Seven roads lead to its gates.','You remember the lullaby that opens the royal vault.','The missing half of the locket is warm. Someone is holding it.','Through the last wall you hear your mother whisper your name.']
+ const bosses=[
+ ['Briar Jack','Whisperwood','Untangle the gate’s counting vines','A thorn uncurls into a trail.'],
+ ['The Iron Sexton','Bell Foundry','Repair the register of stolen bells','A buried bell tolls once.'],
+ ['Admiral Verdigris','Copper Sound','Decode the convoy’s cargo manifest','A ship returns from the mist.'],
+ ['Sister Argent','Mirror Marsh','Find the lie among the reflected records','One reflection refuses to vanish.'],
+ ['The Tithe King','Gilded Steps','Reconcile the tribute ledger','A gold key falls from the ledger.'],
+ ['The Pale Mechanist','Clockwork Reach','Restart the stalled sequence','Time moves forward again.'],
+ ['Thorn Empress','Orchid Vault','Trace a signal through the roots','The roots draw a map in the soil.'],
+ ['Prism Warden','Sevenfold Spire','Reassemble the broken light paths','Seven banners rise over the pass.'],
+ ['The Glass General','Hollow Citadel','Find the flaw in the sentry formation','The sentries lower their blades.'],
+ ['The Ink Serpent','Black Estuary','Read the records before the ink dries','A page escapes the black tide.'],
+ ['The Ash Regent','Eclipse Bridge','Stabilize the last crossing','The eclipse cracks like an eggshell.'],
+ ['Veyr the Unwriter','The Unwritten Throne','Restore the final line of reality','The lost kingdom returns.']
+ ]
+ const gear=[
+ ['Skin','Glacier spirit',65,'#99eaff'],['Skin','Rose dusk',95,'#ffafcb'],['Skin','Aurora royal',145,'#cbb6ff'],
+ ['Hat','Crown of daybreak',75,'#ffcf4c'],['Hat','Astral hood',45,'#9d86ff'],['Hat','Forest beret',35,'#63deae'],
+ ['Gem','Ruby heart',30,'#f63666'],['Gem','Sea crystal',45,'#26f8fc'],['Gem','Amethyst',40,'#be80ff'],
+ ['Cape','Sunset silk',50,'#ff5148'],['Cape','Peacock velvet',60,'#14bfa4'],['Cape','Midnight brocade',80,'#3545ba'],
+ ['Glasses','Moon spectacles',35,'#ffde82'],['Glasses','Storm shades',55,'#23315d'],
+ ['Relic','Starfall staff',90,'#c38cff',[0,2,4]],['Relic','Solstice wand',110,'#ffac35',[0,2,4]],
+ ['Relic','Bastion shield',80,'#4edccb',[1]],['Relic','Ironwood hammer',100,'#ffa448',[1]],
+ ['Relic','Comet blaster',95,'#44eeff',[3,5]],['Relic','Solar ray pistol',120,'#ffab39',[3,5]]
+ ]
+ const start=()=>({coins:60,owned:[],looks:{},seen:[],wins:[],chapters:[0,0,0,0,0,0],peak:0,track:-1,skills:[],active:null})
+ function fit(hero,id){return !!gear[id]&&!!tales[hero]&&(!gear[id][4]||gear[id][4].includes(hero))}
+ function buy(s,h,id){
+   if(!fit(h,id))return false
+   const [slot,,price]=gear[id]
+   if(!s.owned.includes(id)){
+     if(price>s.coins)return false
+     s.coins-=price;s.owned.push(id)
+   }
+   const look=s.looks[h]??={}
+   if(look[slot]===id)delete look[slot]
+   else look[slot]=id
+   return true
+ }
+ function challenge(hero,n){
+   const m=[0,0,1,2,3,4,5,6,7,8,9,10][n]
+   return 'm'+m+'-'+([0,10,20,30,40,50,60,70,80,80,90,90][n]+[1,2,3,4,0,5][hero])
+ }
+ function choose(s,t){
+   if(!Number.isInteger(t)||t< -1||t>6||(t!==-1&&s.peak<7))return false
+   s.track=t;return true
+ }
+ function begin(s,h){
+   const n=s.chapters[h]
+   if(!tales[h]||n>=bosses.length||n>s.peak)return false
+   s.active={h,n,key:challenge(h,n)};return true
+ }
+ function win(s,h,key,tier){
+   let gain=0,chapter=-1
+   if(!s.wins.includes(key)){s.wins.push(key);gain=[10,15,25][tier]}
+   const a=s.active
+   if(a&&a.h===h&&a.n===s.chapters[h]&&a.n<=s.peak&&a.key===key&&key===challenge(h,a.n)){
+     chapter=a.n;s.chapters[h]++;s.active=null;gain+=40+chapter*5
+   }
+   s.coins+=gain
+   return {gain,chapter}
+ }
+ return {start,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
+})()
+
+// Specializations are independent of marks. Each lab models one engineering decision.
+const guilds=(()=>{
+ const paths=[
+ ['High Warden of the Obsidian Kernel','Linux administrator','Read permissions, reason about capacity and plan disk blocks.'],
+ ['Archon of the Eternal Forge','Backend engineer','Protect request budgets and understand queues and retries.'],
+ ['Oracle of the Thousand Minds','AI engineer','Evaluate predictions, batch examples and budget context.'],
+ ['Dawnweaver of the Crystal Veil','Frontend engineer','Lay out cards, size images and reason about frame budgets.'],
+ ['Sentinel of the Unbroken Seal','Cybersecurity','Apply least privilege, manage sessions and interpret security alerts.'],
+ ['Stormlord of the Celestial Fleet','DevOps','Plan replicas, rolling releases and reliability budgets.'],
+ ['Legendary Master of the Six Crowns','Legendary Master','Complete all 18 trials across the six orders. Each victory carries over.']
+ ]
+ // title, problem, underlying principle, correct decision, distractor, integer model
+ const labs=[
+ ['The permission scroll','x is one octal permission digit (0–7). Print 1 if it grants writing and 0 otherwise. Ignore y.','In chmod, read is 4, write is 2 and execute is 1. Look at the second binary digit.','6 grants read and write','5 grants read and write',(x,y)=>Math.floor(x/2)%2],
+ ['The crowded archive','x MiB are used on a y MiB volume. Print the whole percentage used, rounding down.','df reports capacity by filesystem. du estimates space used by a directory tree. Multiply before integer division.','Use df for filesystem capacity','Use pwd for filesystem capacity',(x,y)=>Math.floor(100*x/y)],
+ ['The last block','Store an x-byte file in blocks of y bytes. Print unused bytes inside the final block. An empty file wastes zero.','Partial blocks still occupy a whole allocation unit. A file ending exactly on a boundary has zero slack.','Count a partial block once','Discard the partial block',(x,y)=>(y-x%y)%y],
+ ['A flood of orders','x requests arrive while the worker can serve y. Print the number left waiting. The queue begins empty.','Excess work accumulates in a queue. A bounded queue limits memory growth and lets the service reject excess demand.','Bound the waiting queue','Always accept an unlimited backlog',(x,y)=>Math.max(0,x-y)],
+ ['The duplicate courier','x events arrive, including y duplicate deliveries. Print how many distinct events remain.','A retried message can reach the same handler twice. Recording a stable event ID with the change can prevent repeating a side effect.','Reuse the original event ID','Issue a fresh ID on every retry',(x,y)=>x-y],
+ ['The last millisecond','The caller gives x milliseconds. Two serial calls each cost y milliseconds. Reserve another 5 ms for the response. Print the nonnegative time remaining.','A deadline applies to the entire request. Pass remaining time downstream and bound each retry.','Share a single deadline','Give every retry the full budget again',(x,y)=>Math.max(0,x-2*y-5)],
+ ['The oracle’s judgment','x predictions are true positives and y are false positives. Print precision as a whole percent rounded down.','Precision answers how many positive predictions were correct. Recall measures how many actual positives were detected.','Use predicted positives as denominator','Use all actual positives as denominator',(x,y)=>Math.floor(100*x/(x+y))],
+ ['The caravan of samples','Divide x examples into batches of size y. Print the number of batches, including a partial last one.','A batch is a group of examples processed together. Dropping an incomplete final batch can exclude evaluation examples.','Keep every evaluation example','Silently drop the remainder',(x,y)=>Math.ceil(x/y)],
+ ['Window of prophecy','A model has an x-token context limit. Reserve y tokens for the answer and 8 tokens for fixed instructions. Print the remaining nonnegative input capacity.','Input and output share a finite context in this model. Keep essential instructions and trim low-priority material first.','Reserve answer space before adding documents','Fill the entire budget with documents',(x,y)=>Math.max(0,x-y-8)],
+ ['The responsive hall','Fit cards of width y in a container of width x. Each adjacent pair needs a 2 px gap. Print the maximum number that fits.','For n cards there are n − 1 gaps. Add one gap to the container and to each card before dividing.','Count gaps only between cards','Add a gap after every card',(x,y)=>Math.floor((x+2)/(y+2))],
+ ['Paint the banner','An image is x CSS pixels wide. The device has integer pixel ratio y. Print the minimum source width for a one-to-one physical pixel match.','A dense screen uses multiple device pixels per CSS pixel. Responsive image candidates let browsers select an appropriate source.','Offer width variants','Always fetch the largest image',(x,y)=>x*y],
+ ['The frozen frame','A scene has a 16 ms frame budget. Scripting takes x ms and rendering takes y ms. Print how far over budget the frame runs, or zero.','Long tasks can delay input and paint. Profile the expensive stage before changing rendering behavior.','Measure both stages','Ignore rendering time',(x,y)=>Math.max(0,x+y-16)],
+ ['Narrow the gate','An account holds x permissions and needs exactly y of them. Return how many unnecessary grants should be removed.','Least privilege limits each identity to permissions required for its role. Review inherited grants as well as direct ones.','Review effective permissions','Give every account an admin role',(x,y)=>x-y],
+ ['The expired seal','A session is x minutes old with lifetime y. Print 1 if still valid, 0 at expiry or later.','Expiry must be enforced when the service handles a request. A visible countdown is only feedback.','Validate expiry on the server','Trust a client countdown',(x,y)=>Number(x<y)],
+ ['The signal tower','x alerts are confirmed incidents. Another y are false alarms. Print false alarms as a whole percentage of all alerts, rounded down.','This measures the fraction of raised alerts that are false. It differs from the false positive rate over all actual negatives.','Review a labeled alert sample','Treat every alert as a confirmed incident',(x,y)=>Math.floor(100*y/(x+y))],
+ ['The replica fleet','x requests arrive per second. Each replica can handle y. Print the minimum replica count with at least one spare beyond estimated demand.','Round demand up to the next whole replica before adding spare capacity. Real sizing also considers latency and peak load.','Plan capacity for a replica failure','Assume all replicas remain healthy',(x,y)=>Math.ceil(x/y)+1],
+ ['A rolling dawn','x replicas are desired. At most y may be unavailable during a rollout. Print the minimum available count.','Readiness determines which instances can serve traffic. Wait for replacements to be ready before retiring more old instances.','Gate replacement on readiness','Route requests to every starting process',(x,y)=>x-y],
+ ['The error treasury','A 99% success objective allows one failure per 100 requests. x requests have completed and y failed. Print the remaining whole failure budget, clamped at zero.','A service level objective defines a target over a window. An exhausted budget is a reason to prioritize reliability work.','Review failures before expanding the rollout','Reset the counter at every deployment',(x,y)=>Math.max(0,Math.floor(x/100)-y)]
+ ]
+ function fixtures(i){
+   let pairs=[[5,2],[0,3],[8,4],[7,7],[1,4],[19,3],[24,6],[35,9],[100,11],[13,1]]
+   if(i===0)pairs=Array.from({length:8},(_,x)=>[x,1])
+   if(i===1)pairs=[[2,5],[0,3],[4,4],[3,7],[7,11],[4,32],[8,13],[9,91]]
+   if([4,12,16].includes(i))pairs=[[4,4],[5,2],[7,3],[19,3],[11,7],[32,4],[13,8],[91,9]]
+   if(i===17)pairs=[[500,2],[99,1],[200,2],[1900,6],[120,9],[900,1],[1099,1],[2000,25]]
+   return pairs.map(([x,y])=>[x+'\n'+y,String(labs[i][5](x,y))])
+ }
+ function order(t){return t===6?Array.from({length:18},(_,i)=>i):[0,1,2].map(j=>t*3+j)}
+ function next(s){return s.peak>=7&&s.track>=0?order(s.track).find(i=>!s.skills.includes(i)):undefined}
+ function complete(s,i){
+   if(!labs[i]||next(s)!==i)return false
+   s.skills.push(i);s.coins+=30;return true
+ }
+ return {paths,labs,fixtures,order,next,complete}
+})()
+
+globalThis.saga=(()=>{
+ const R=realmRules,G=guilds,{gear,tales,bosses}=R
+ const storeKey=(globalThis.accountPrefix||'')+'codepath-saga-v1'
+ const storage=()=>globalThis.progressStore||localStorage
+ let s=R.start(),box,clock,preview,slot='Skin',offline=false
+ try{s={...s,...JSON.parse(storage().getItem(storeKey)||'{}')}}catch{offline=true}
+ const save=()=>{try{storage().setItem(storeKey,JSON.stringify(s))}catch{offline=true}}
+ function player(){
+   const p=ranked.player()
+   const peak=Math.max(...[p,...p.archive].map(a=>ladder.ranks[a.rank]?.l||0))
+   if(peak>s.peak){s.peak=peak;save()}
+   return p.hero
+ }
+ const coin=n=>`<b class="gold">◈ ${n}</b>`
+ const btn=(label,action,cls='')=>`<button class="${cls}" onclick="saga.${action}">${label}</button>`
+ function portrait(h,base,trial){
+   const look={...s.looks[h]}
+   if(R.fit(h,trial))look[gear[trial][0]]=trial
+   const color=k=>gear[look[k]]?.[3]
+   const ink='#201937'
+   if(color('Skin')){
+     const shades=['#ff9149','#e9fbff','#ad95ff','#58cee3','#fffcf3','#ff993e']
+     base=base.replaceAll(shades[h],color('Skin'))
+   }
+   if(color('Cape'))base=base.replaceAll(['#8046ec','#0a9f8b','#5641bc','#ef537f','#9c59d9','#138b78'][h],color('Cape'))
+   let art=''
+   if(color('Hat')){
+     const shapes=['M31 25 26 5 47 16 60 0 73 16 94 5 89 25Z','M21 26 53 1 80 0 74 8 98 26Z','M22 25Q14 6 53 5L60 0 65 5Q101 4 91 25Z']
+     art+=`<path d="${shapes[look.Hat-3]}" fill="${color('Hat')}"/><path d="M29 23H91V30H29Z" fill="#fff1b3"/><path d="M60 16 67 25 60 32 53 25Z" fill="#ee5084"/>`
+   }
+   if(color('Gem'))art+=`<path fill="${color('Gem')}" d="M48 96 60 84 72 96 60 111Z"/><path d="M55 95 60 90" stroke="white"/>`
+   if(color('Glasses'))art+=`<path d="M53 52Q60 47 67 52M18 48L28 51M92 51L102 48" fill="none"/><g fill="${color('Glasses')}" fill-opacity="${look.Glasses===12?.17:.93}"><circle cx="40" cy="54" r="13"/><circle cx="80" cy="54" r="13"/></g><path stroke="white" d="M31 52 37 46M71 52 77 46"/>`
+   if(color('Relic')){
+     const shapes=['M103 24 107 35 119 36 110 44 113 56 103 50 93 56 96 44 87 36 99 35Z','M102 20 115 41 102 56 89 41Z','M83 62 101 55 118 62Q118 92 101 102Q83 92 83 62Z','M82 43 115 36 119 58 86 64Z','M74 71 106 61 116 63 117 74 99 80 105 99 92 103 84 83 74 83Z','M76 66H109V61H118V80H99L95 102H81L85 80H76Z']
+     art+=`<g fill="${color('Relic')}">${look.Relic<18?'<path d="M102 43 91 110" stroke-width="8"/><path d="M102 43 91 110" stroke="#f5ba64" stroke-width="4"/>':''}<path d="${shapes[look.Relic-14]}"/><circle cx="100" cy="${[41,40,73,50,72,72][look.Relic-14]}" r="4" fill="white"/></g>`
+   }
+   return base.replace('</svg>',`<g stroke="${ink}" stroke-width="2.5" stroke-linejoin="round">${art}</g></svg>`)
+ }
+ function foe(n){
+   const c=ladder.leagues[n][1]
+   const sigils=[
+    'M9 99 26 88 10 60 25 70 14 43 32 57 42 75ZM141 99 124 88 140 60 125 70 136 43 118 57 108 75Z',
+    'M38 59Q42 -2 75 5Q108 -2 112 59ZM24 54H126V62H24Z',
+    'M12 49 32 14 75 24 118 14 138 49 75 39Z',
+    'M18 57 37 20 54 58 75 4 96 58 113 20 132 57 75 38Z',
+    'M35 49 24 7 59 30 75 2 91 30 126 7 115 49Z',
+    'M20 70H6V45H32V60H118V45H144V70H130V83H20Z',
+    'M75 49Q-8 -20 30 39Q-8 5 31 68ZM75 49Q158 -20 120 39Q158 5 119 68Z',
+    'M20 41 75 3 130 41 75 62Z',
+    'M27 53 39 10 75 29 111 10 123 53Z',
+    'M14 96Q-3 16 75 32Q153 16 136 96L110 64 75 46 40 64Z',
+    'M30 48 39 5 57 31 87 1 85 31 115 12 111 48Z',
+    'M8 47 9 8 43 32 52 2 75 30 98 2 107 32 141 8 142 47 75 35Z'
+   ]
+   return `<svg class="foe" viewBox="0 0 150 150" aria-label="${bosses[n][0]}" role="img"><g stroke="${c}" stroke-width="3" fill="#191233"><path d="M8 142Q11 96 48 94L13 76 36 69 13 18 59 49 75 18 91 49 137 18 114 69 137 76 102 94Q139 96 142 142Z"/><path d="${sigils[n]}" fill="#432f61"/><path d="M40 62 75 38 110 62 100 99 75 119 50 99Z" fill="#372450"/><path d="M49 68 69 76 61 82ZM101 68 81 76 89 82Z" fill="${c}"/><path d="M65 99 75 89 85 99" fill="none"/><path fill="${c}" d="M75 7 84 29 75 49 66 29Z"/>${Array.from({length:n+1},(_,i)=>`<circle cx="${75+56*Math.cos(Math.PI*i/12)}" cy="${73-55*Math.sin(Math.PI*i/12)}" r="2"/>`).join('')}</g></svg>`
+ }
+ function scene(h,n=-1){
+   return `<div class="vista" style="--sky:${ladder.leagues[Math.max(0,n)][1]}">
+   <svg viewBox="0 0 800 270" preserveAspectRatio="xMidYMax slice" class="hills" aria-hidden="true">
+   <circle cx="404" cy="116" r="98" fill="#fff0bb" opacity=".13"/><circle cx="404" cy="116" r="78" fill="#ffedbc"/>
+   <path fill="#59467b" d="M0 194 130 65 230 149 300 88 434 180 600 65 665 122 760 80 800 150V270H0Z"/>
+   <g fill="#2b2252">${[290,335,375,422,462].map((x,i)=>`<path transform="translate(${x} ${[125,99,58,92,132][i]})" d="M0 150V35H-6L20 0 46 35H40V150Z"/><path fill="#ffd890" d="M${x+16} ${[125,99,58,92,132][i]+45}h7v17h-7Z"/>`).join('')}<path d="M395 60V23L439 29 396 43" fill="#db597c"/><path d="M0 260V113L135 190 263 165 414 202 525 165 701 178 800 112V270Z"/></g>
+   <path fill="#17142f" d="M0 166Q252 249 396 215T800 168V270H0Z"/><path d="M395 207Q489 237 356 270H235Q435 229 395 207" fill="#806493"/>
+   </svg>${Array.from({length:26},(_,i)=>`<i style="left:${i*37%99}%;top:${i*51%85}%;animation-delay:-${i*.2}s"></i>`).join('')}
+   ${h==null?'':ranked.avatar(h)}${n<0?'':foe(n)}</div>`
+ }
+ function draw(content){
+   clearTimeout(clock)
+   if(!box){
+     box=document.createElement('dialog');box.className='realm';box.setAttribute('aria-label','Kingdoms of the Lost Sun')
+     document.body.append(box);box.oncancel=e=>{e.preventDefault();close()}
+   }
+   box.innerHTML=content+(offline?'<p>Storage unavailable · progress lasts for this tab.</p>':'')
+   if(!box.open)box.showModal()
+   box.scrollTop=0
+ }
+ function close(){
+   clearTimeout(clock);box?.close()
+   if(!s.dismissed){s.dismissed=true;save()}
+   if(page===10)ranked.show()
+   else if(page===0&&!document.querySelector('#rgContext')&&!d.open)render()
+ }
+ function prologue(){
+   draw(`${scene(null)}<div class="folio"><small>THE CHRONICLES OF AURELIA</small><h1>Kingdoms of the Lost Sun</h1><p>When Veyr stole the last line of history, twelve kingdoms woke without a future. Six travelers still remember a fragment. Choose whose story you will restore.</p>
+   <div class="cast">${tales.map(([name,title],i)=>btn(ranked.avatar(i)+'<b>'+name+'</b><small>'+title+'</small>','pick('+i+')')).join('')}</div>
+   ${btn('Skip opening','skip()')}</div>`)
+ }
+ function pick(h){ranked.select(h,true);story(0)}
+ function skip(){s.dismissed=true;save();close()}
+ function story(i=0,paused=false){
+   const h=player()
+   if(h===null)return prologue()
+   const [name,title,land,first,second,third,last]=tales[h],n=s.chapters[h]
+   const script=[first,second,third,n===12?last:n?memory(h,n-1):`${name} needs a guide. Each program you repair opens a road through the twelve lands. Your first enemy, Briar Jack, waits in Whisperwood.`]
+   draw(`${scene(h,i===1?11:i===3&&n<12?n:-1)}<div class="folio"><small>${land} · ${name} · ${i+1} / 4</small><h1>${title}</h1><p class="narration">${script[i]}</p>
+   <div class="tools">${i?btn('Back','story('+(i-1)+',true)'):''}${i===3?btn('Enter the kingdom','finish()','bright'):btn('Next scene →','story('+(i+1)+','+paused+')','bright')}${i<3?btn(paused?'Play':'Pause','story('+i+','+!paused+')'):''}${btn('Skip','finish(true)')}</div></div>`)
+   if(i<3&&!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)clock=setTimeout(()=>story(i+1),10500)
+ }
+ function finish(skip=false){
+   const h=player()
+   if(!s.seen.includes(h))s.seen.push(h)
+   s.dismissed=true;save()
+   if(skip){close();go(0)}else open()
+ }
+ const fragments=[
+ ['Ember finds the first spark under a loaf of frozen bread.','The bells ring in her sister’s four-note rhythm.','A smuggler returns the broken handle of the teacup.','The mirror shows a hand knocking on the inside of a kiln.','A coin melts into a tiny copper key.','A stolen hour thaws the baker’s ovens.','The orchard gives up a basket of warm coals.','A prism splits one flame into twelve colors.','Her sister’s handwriting covers the kiln door.','The missing recipe calls for a fire freely shared.','Eleven fires are awake. The last one is inside the teacup.'],
+ ['Moss finds a seed caught in his father’s visor.','The first command bell orders the city to slow down.','A captain saw someone waving from inside the western gate.','The glass shows a crack in the general’s armor.','The road tax bought a thousand barrels of fresh water.','Moss changes the rhythm of the city’s enormous feet.','A root points toward the last river.','The city turns. Its shadow falls across the flats.','The general’s glass heart opens like a flower.','A note from his father reads “Ring the low bell twice.”','One step from the water, the city raises its final foot.'],
+ ['A pinhole in a leaf reveals the first missing star.','The sexton kept a letter inside a hollow bell.','A compass points straight up.','Vesper sees a younger version of herself drawing the sky.','The king’s vault contains the index of forgotten names.','A frozen minute gives her time to copy a constellation.','The roots form an arrow toward the Spire.','Light reveals a sentence written in invisible ink.','A guard returns the lost atlas cover.','The serpent coughs up tomorrow’s first page.','Vesper dips her feather in the last drop of living ink.'],
+ ['A drop falls from the frozen tide.','The sexton admits he forged a postal stamp.','Nova finds the first witness inside a glass bottle.','The reflection of the seal reads backwards.','A receipt proves the postmaster paid for a second envelope.','Nova rewinds the moment when the letters changed hands.','The first wave breaks over the gardens.','The seven lights reveal a path across the water.','The general surrenders a bag of undelivered mail.','A washed-out address reappears in blue ink.','Nova holds the true letter against the broken moon.'],
+ R.memories,
+ ['The boot contains a receipt signed with a claw.','A buoy rings under the cobblestones.','An anchor rises from the dry market square.','A puddle reflects a whole fleet.','The king admits he taxed the sun twice.','A shadow ship runs aground on the clock tower.','Saltwater flowers bloom along the old pier.','A beam of light reveals the collector’s false signature.','Limón frees the dockworkers from a glass warehouse.','Eleven receipts dissolve in the first returning wave.','One last debt stands between the harbor and the dawn.']
+ ]
+ const riddles=[
+ 'A seal has x rows of y thorns. Print the number of thorns to clear the gate.',
+ 'The sexton hid y bells on each of x shelves. Restore the missing multiplication rule.',
+ 'The admiral numbered crates from zero, eight per row. Check the predicted address of row x, column y.',
+ 'Each mirror shows x villagers and y guards. Combine the populations behind the two mirrors.',
+ 'Subtract tribute y from harvest x in each village. How far apart are their remaining stores?',
+ 'Each clock spends x beats asleep and y awake. Count clocks with the exact target cycle length.',
+ 'Each branch carries x amber and y emerald leaves. Find the last branch with the requested total.',
+ 'A prism fuses x red and y blue sparks. Find the brightest combined flash.',
+ 'Each sentry returns 1 when strength x meets threshold y. Find the highest signal.',
+ 'Ink flows through two pipes in series. Each pair yields its smaller capacity. Find the strongest pair.',
+ 'A bridge stone glows with 1 when its two markings match, otherwise 0. Find the longest run of the target glow.',
+ 'Veyr forged the second entry in each birth record. Read only the first. The longest consecutive run of the target reveals the true royal line.'
+ ]
+ function clue(h,n){
+   if(h===4)return riddles[n]
+   const stage=Math.floor(ladder.byKey.get(R.challenge(h,n)).i/10)
+   const moves=['Remove the false adjustment','Restore the lost rule','Verify a prophecy','Join two fragments','Compare the two fragments','Count the matching signals','Locate the final signal','Sum the hidden values','Find the strongest signal','Trace the longest uninterrupted signal']
+   return moves[stage]+' to recover the next fragment of '+tales[h][1]+'.'
+ }
+ function memory(h,n){return n===11?tales[h][6]:fragments[h][n]}
+
+ function onSelect(h){if(!s.seen.includes(h))story()}
+ function start(){
+   const h=player()
+   if(!s.dismissed&&(!location.hash||location.hash==='#realm')){if(h==null)prologue();else story()}
+   else if(location.hash==='#realm')open()
+ }
+
+ function nav(tab){
+   return `<div class="tools head">${['Kingdom','Market','Paths','Story'].map((v,i)=>btn(v,'open('+i+')',i===tab?'bright':'')).join('')}${coin(s.coins)}${btn('Close ×','close()')}</div>`
+ }
+ function open(tab=0){
+   const h=player()
+   preview=undefined
+   if(h==null)return prologue()
+   if(tab===3)return story()
+   if(tab===1)return market()
+   if(tab===2)return paths()
+   const n=s.chapters[h],b=bosses[n],ready=n<=s.peak
+   const done=n===12,lead=done?tales[h][6]:n?memory(h,n-1):tales[h][3]
+   const task=done?'':ladder.byKey.get(R.challenge(h,n))
+   draw(nav(0)+scene(h,done?-1:n)+`<div class="folio">
+   <small>${tales[h][0]} · ${tales[h][1]} · ${n} / 12 victories</small><h1>${done?'A kingdom restored':b[1]}</h1><p>${lead}</p>
+   ${done?'':`<div class="call"><small>${ladder.leagues[n][0]} · ${ladder.levels[task.tier]} · ${coin(40+5*n)} bounty</small>
+   <h2>${b[0]}</h2>${b[2]}. <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
+   <div class="tools">${btn('Switch hero','switchHero()')}${btn('Ranked play','league()')}${btn(s.track===-1?'Explore paths':G.paths[s.track][1],'open(2)')}</div>
+   <details><summary>Atlas of the twelve lands</summary>${bosses.map(([enemy,land],i)=>`<div class="land"><b>${i<n?'✓':i===n?'◆':'◇'} ${land}</b> · ${enemy} · ${ladder.leagues[i][0]}${i<n?'<p>'+memory(h,i)+'</p>':''}</div>`).join('')}</details></div>`)
+ }
+ function league(){box.close();ranked.show()}
+ function switchHero(){box.close();ranked.show(true)}
+ function fight(){
+   const h=player()
+   if(!R.begin(s,h))return
+   save();box.close()
+   const e=ladder.byKey.get(s.active.key)
+   course.open(e.m,e.i)
+ }
+ function banner(key){
+   const a=s.active
+   return a&&a.key===key&&a.h===player()?`<div class="siege" id="bossBrief">${foe(a.n)}<div><b>${bosses[a.n][0]} · ${bosses[a.n][1]}</b><br>${clue(a.h,a.n)} Pass the concept check and every code test to break the seal for ${tales[a.h][0]}. ${btn('Kingdom','open()')}</div></div>`:''
+ }
+ function reward(key){
+   const h=player(),e=ladder.byKey.get(key)
+   if(!e&&!/^core\d+$/.test(key))return ''
+   const {chapter:n,gain}=R.win(s,h,key,e?.tier||0)
+   if(n>=0&&typeof document!=='undefined')document.getElementById('bossBrief')?.remove()
+   if(!gain)return ''
+   save()
+   return `<div class="siege">${h==null?'':ranked.avatar(h)}<div>${coin('+'+gain)} ${n<0?'First clear':`<b>${bosses[n][0]} defeated!</b><p>${memory(h,n)}</p>`} ${btn(n<0?'Market':'Continue the story',n<0?'open(1)':'open()')}</div></div>`
+ }
+ function shortcuts(){
+   const h=player()
+   return `<div class="realmLinks">${btn(h==null?'Choose a hero':'Kingdom · '+s.chapters[h]+'/12','open()')}${btn('Market · ◈ '+s.coins,'open(1)')}${btn(s.track<0?'Career paths':G.paths[s.track][1],'open(2)')}</div>`
+ }
+ function market(){
+   const h=player(),look=s.looks[h]||{},item=gear[preview],owned=s.owned.includes(preview),on=look[slot]===preview
+   draw(nav(1)+`<div class="folio"><small>THE NIGHT BAZAAR · ${tales[h][0]}</small><h1>Outfit your hero</h1>
+   <div class="shop"><div class="fitting">${ranked.avatar(h,preview)}<h2>${item?item[1]:'Current outfit'}</h2>
+   ${item?owned?btn(on?'Unequip':'Equip','trade()','bright'):s.coins>=item[2]?btn('Buy & equip · ◈ '+item[2],'trade()','bright'):'Earn '+(item[2]-s.coins)+' more coins':''}
+   ${look[slot]!=null&&(!item||!on)?btn('Remove '+slot,'remove()'):''}</div>
+   <div><div class="tools">${[...new Set(gear.map(i=>i[0]))].map(k=>btn(k,"category('"+k+"')",slot===k?'bright':'')).join('')}</div>
+   ${gear.map(([k,title,price,c],i)=>slot===k&&R.fit(h,i)?btn(`<i style="background:${c}"></i><b>${title}</b> ${look[k]===i?'Equipped':s.owned.includes(i)?'Owned':coin(price)}`,'tryOn('+i+')','item '+(i===preview?'chosen':'')):'').join('')}</div></div>
+   <p>Preview any item before buying. Compatible heroes share purchases and keep separate outfits. Relics depend on the hero’s role. All gear is cosmetic.</p>
+   <small>Earn ◈ 10 / 15 / 25 on the first clear of each Easy / Medium / Hard challenge, plus boss bounties. No real money.</small></div>`)
+ }
+ function category(k){slot=k;preview=undefined;market()}
+ function tryOn(i){if(R.fit(player(),i)){preview=i;market()}}
+ function trade(){if(R.buy(s,player(),preview))save();preview=undefined;market()}
+ function remove(){const h=player();if(s.looks[h])delete s.looks[h][slot];preview=undefined;save();market()}
+ function paths(){
+   const ready=s.peak>=7,next=G.next(s)
+   draw(nav(2)+`<div class="folio"><small>THE SEVEN ORDERS · ${s.skills.length}/18</small><h1>Choose your calling</h1>
+   <p>${ready?'Choose a parallel curriculum. Change orders anytime and keep your victories.':'Reach Diamond IV to open the orders. Preview their trials below.'} League challenges continue independently.</p>
+   ${btn('Leagues only','join(-1)',s.track===-1?'bright':'')}
+   ${s.track>=0?`<div class="call"><small>${G.paths[s.track][0]}</small><h2>${next==null?'Order mastered':G.labs[next][0]}</h2>${next!=null?btn('Begin trial · ◈ 30','trial()','bright'):''}</div>`:''}
+   <div class="orders">${G.paths.map(([name,role,desc],t)=>{
+    const list=G.order(t),count=list.filter(i=>s.skills.includes(i)).length
+    return `<article><small>${role} · ${count}/${list.length}</small><h3>${name}</h3><p>${desc}</p><progress max="${list.length}" value="${count}"></progress>
+    <details><summary>Trials</summary>${list.map(i=>'<p>'+(s.skills.includes(i)?'✓ ':'◇ ')+G.labs[i][0]+'</p>').join('')}</details>${ready?btn(s.track===t?'Active':'Join order','join('+t+')',s.track===t?'bright':''):''}</article>`
+   }).join('')}</div></div>`)
+ }
+ function join(t){if(R.choose(s,t)){save();paths()}}
+ function trial(){
+   const i=G.next(s)
+   if(i==null)return
+   const [title,task,why,a,b]=G.labs[i],cases=G.fixtures(i),right=[1,0,0,1,0,1,1,1,0,0,1,0,1,0,0,1,1,0][i]
+   liveIDE.stop();campaign.clean();stopTrace();box.close();page=11
+   main.innerHTML=`<section class="card pad"><button class="outline" onclick="saga.returnPath()">← Career paths</button><p>${G.paths[Math.floor(i/3)][1]} · Kotlin simulation</p>
+   <h1>${title}</h1><p>${why}</p><h3>Choose the sound engineering decision</h3>
+   ${(right?[b,a]:[a,b]).map((v,k)=>`<label style="display:block;padding:8px"><input type="radio" name="judgment" value="${k}"> ${v}</label>`).join('')}
+   <h3>Implement the rule</h3><p>${task} Inputs are nonnegative integers and y is positive. Replace -1 with your result.</p></section>
+   <div id="trialIDE"></div><button class="primary" id="resolve">Submit trial</button><div role="status" id="verdict"></div>`
+   scrollTo(0,0)
+   liveIDE.show($('#trialIDE'),['guild-'+i,'fun main() {\n    val x = readln().toInt()\n    val y = readln().toInt()\n    println(-1)\n}',cases.slice(0,3)])
+   $('#resolve').onclick=()=>{
+     const picked=$('input[name="judgment"]:checked'),failed=liveIDE.check($('#ideCode').value,cases).find(c=>!c.pass)
+     if(!picked||Number(picked.value)!==right)$('#verdict').textContent='Revisit your decision. '+why
+     else if(failed)$('#verdict').textContent='Try again. Input '+failed.input.replace('\n',', ')+' should produce '+failed.expected+'. Your result was '+failed.actual
+     else if(G.complete(s,i)){
+       save();$('#resolve').disabled=true
+       $('#verdict').innerHTML=`<div class="siege">${coin('+30')} ${cases.length} tests passed. ${btn('Continue','returnPath()')}</div>`
+     }
+     $('#verdict').scrollIntoView({block:'nearest'})
+   }
+ }
+ function returnPath(){go(0);open(2)}
+ return {open,close,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
+})()

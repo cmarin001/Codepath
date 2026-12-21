@@ -135,3 +135,14 @@ Open `/#practice` to filter 2,000 generated Kotlin drills by topic, number and p
 Start with Kotlin fundamentals. Run programming test cases in your IDE, record your results, then answer the concept check. Missed answers lead to focused retries. Scheduled reviews follow intervals of 1, 3, 7, 14 and 30 days. Notes and progress sync with your account.
 
 Select **Visualizer** or **Visualize execution** to step through examples. Try editing the binary search inputs, comparing concurrent and sequential lookups, or switching from lost updates to atomic increments. These are instructional simulations with simulated timing. The browser does not compile user code.
+
+## Kingdoms of the Lost Sun
+
+Open `/#realm` for the campaign or use the Kingdom, Market and Career paths shortcuts. A first visit to the homepage plays the opening. Story replays the active hero’s prologue. The illustrated scenes use SVG and CSS animation with reduced-motion support.
+
+- Choose one of six heroes. Each keeps an independent story and outfit. A chapter unlocks after beating the previous boss and reaching its league at least once. Start a battle from Kingdom, then pass the assigned module exercise to advance. Victories also use the regular grading rules.
+- Each player starts with 60 coins. First clears pay 10, 15 or 25 by difficulty. Core lessons give 10. Boss rewards start at 40 and increase by five per league. The Night Bazaar has 20 cosmetic items. Gear is shared across compatible heroes. No money or external payment system is involved.
+- Diamond IV unlocks six optional orders. Each has three engineering decisions and graded Kotlin simulations. Legendary Master combines all 18 trials. Changing orders keeps completed trials. Select Leagues only to pause specialization.
+- The profile saves campaign progress separately from seasonal rank. Coins are self-study rewards computed by the client. They have no cash value or competitive verification.
+
+Run `node tests/realm.cjs` after building to verify encounters, equipment, reward limits and career exercises.
