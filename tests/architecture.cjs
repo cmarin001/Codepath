@@ -1,8 +1,8 @@
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm')
 let now=100000,storage='{}'
 const main={innerHTML:'',querySelectorAll:()=>[]}
-const ctx={assert,console,main,Date:{now:()=>now},advance:()=>{now+=86400000},localStorage:{getItem:()=>storage,setItem:(_,v)=>storage=v},read:()=>JSON.parse(storage),icon:()=>'',date:String,clearInterval,matchMedia:()=>({matches:true}),ResizeObserver:class{observe(){}disconnect(){}},scrollTo(){},$:k=>k==='#partnote'?{}:null,shelf:new Proxy({},{get:()=>['title','folder']})}
-vm.runInNewContext(['missions','architecture'].map(n=>fs.readFileSync(__dirname+'/../dist/'+n+'.js','utf8')).join('\n;')+`
+const ctx={esc:String,pdfLink:()=>'',assert,console,main,Date:{now:()=>now},advance:()=>{now+=86400000},localStorage:{getItem:()=>storage,setItem:(_,v)=>storage=v},read:()=>JSON.parse(storage),icon:()=>'',date:String,clearInterval,matchMedia:()=>({matches:true}),ResizeObserver:class{observe(){}disconnect(){}},scrollTo(){},$:k=>k==='#partnote'?{}:null,shelf:new Proxy({},{get:()=>['title','folder']})}
+vm.runInNewContext(['missions','guide','architecture'].map(n=>fs.readFileSync(__dirname+'/../dist/'+n+'.js','utf8')).join('\n;')+`
 missions.forEach((m,i)=>{
 const {slots}=layout(m)
 assert.ok(slots.every(k=>m.kit.split(' ').includes(k)))

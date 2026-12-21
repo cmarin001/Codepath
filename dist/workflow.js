@@ -41,7 +41,7 @@ const workflow=(()=>{
   }).join('')+'</div>').join('')
   main.innerHTML=`<section class="flowpage"><div class="flex between wraptext"><h1>Workflow simulator</h1><button class=outline onclick="workflow.back()">Architecture lab</button></div>
   <div class="wtabs">${tabs.map((t,j)=>`<button class="${tab===j?'selected':''}" onclick="workflow.select(${j})">${t}</button>`).join('')}<button onclick="workflow.messages()">Message lab</button></div>
-  <div class="card"><div class=wfhead><p>${descriptions[tab]}</p>
+  <div class="card"><div class=wfhead><p>${descriptions[tab]}</p>${guide.flow(tab)}
   <form class="flex wraptext" id=wform>${config()}<button class=primary>Run simulation</button></form><div id=wchange></div></div>
   <div id=wgraph>${graph}<svg id=wlinks aria-hidden=true></svg></div>
   <div class=wtools><div class="flex wraptext"><button id=wfplay class=primary onclick="workflow.play()">Play</button><button class=outline onclick="workflow.seek(0)">Reset</button><button class=outline id=wback onclick="workflow.step(-1)">Back</button><button class=outline id=wnext onclick="workflow.step(1)">Step</button><select aria-label="Playback speed" onchange="workflow.speed(+this.value)">${[0.5,1,2,4].map(v=>'<option value="'+v+'" '+(speed===v?'selected':'')+'>'+v+'×</option>').join('')}</select><b id=wtime class=right></b></div>

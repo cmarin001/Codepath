@@ -73,7 +73,7 @@ const bank=(()=>{
     const record=historyData[id]??={started:true,attempts:0,streak:0}
     historyData.last=id;save()
     const {rule,filter,report}=item
-    const [book,locationText]=readings[rule.ref].slice(1,3)
+
     main.innerHTML=`<section class="drillTask"><div class="flex between wraptext">
     <button class="purple" onclick="go(8)">← Coding drills</button><div class="flex"><span class="tag ${item.level}">${item.level}</span>${item.time} min · <b id="drillBadge">${status(item)}</b></div></div>
     <h2>${title(item)}</h2>
@@ -82,8 +82,9 @@ const bank=(()=>{
     <div><b>2 · Filter</b><p>${esc(filter[1])}</p></div>
     <div><b>3 · Report</b><p>${esc(report[1])}</p></div></div>
     <p class="small">Input starts with the row count. Each row uses three lines, x and y from 1 to 24 and a tag from 0 to 3. Preserve order. Print 0 if no rows qualify.</p>
+    ${guide.drill(item)}
     <details><summary>Show hint</summary><p>${esc(report[2])}</p><p>Use prior for the previous input tag and seen for the number of retained rows.</p></details>
-    <details><summary>Recommended reading</summary><b>${esc(shelf[book][0])}</b><p>${esc(locationText)}</p><p>Kotlin in Action · 2.4 · Loops</p></details>
+
     <div id="drillIDE"></div>
     <section class="card pad">
     <h3>Reflect</h3><label for="drillNote">Which input would change the result if you applied the filter after the report?</label>

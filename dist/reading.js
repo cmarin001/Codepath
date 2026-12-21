@@ -68,8 +68,8 @@ H|Ch. 2 · One-to-many notifications|Observer|Unsubscribe a listener during deli
 L|Ch. 4 · Filtering, then Ch. 8 · Grouping and aggregates|HAVING|Cross out failed rows before grouping. Decide whether a total of exactly 100 passes.
 L|Ch. 10 · Outer joins, with Ch. 8 on COUNT|outer joins|Draw a user with no payments. Compare COUNT(*) with COUNT(p.id) on the joined row.
 P|Ch. 3 · Inversion of control and dependency injection|constructor injection|Build a service with a fake repository without starting Spring. Identify who constructs each object.
-S|Web development, pp. 75–131 · SQL access, pp. 133–182 · Testing, pp. 343–379|Web Development|Read only the controller, query and testing examples. Trace an unknown user and a known user with no payments.
-E|Items 17 and 50 · Immutability and defensive copies|defensive copies|Apply the copying principle to a Java record. Mutate the source list and compare both objects.
+S|Ch. 3 · Web development, pp. 75–131 · Ch. 4 · SQL access, pp. 133–182 · Ch. 8 · Testing, pp. 343–379|Web Development|Read only the controller, query and testing examples. Trace an unknown user and a known user with no payments.
+E|Ch. 4, Item 17 and Ch. 8, Item 50 · Immutability and defensive copies|defensive copies|Apply the copying principle to a Java record. Mutate the source list and compare both objects.
 M|§6.2 and §6.3 · Summarizing and grouping|groupingBy|Translate the Kotlin payment summary to a Java collector. Test both on the same paid rows.|6
 J|§6.2 · Executors and §6.3 · Parallel work within a task|Future|Draw four tasks on two workers. Mark result retrieval, exceptions and shutdown separately.
 R|§4.1–4.3 · Ownership, borrowing and slices|References and Borrowing|Call byte_len twice on the same string. Explain why the original is still valid.

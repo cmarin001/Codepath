@@ -1073,7 +1073,24 @@ Double until ready|Duplicaciones
 Count how often x must double to reach or exceed y.|Cuenta cuántas veces debes duplicar x para alcanzar o superar y.
 Polynomial checksum|Suma de control
 Start at x. Repeat y times, multiplying by 3 and adding 1. Reduce modulo 97 after every update.|Empieza en x. Repite y veces la operación de multiplicar por 3 y sumar 1. Reduce módulo 97 en cada paso.`)
+add(`Module overview|Resumen del módulo
+Think about it|Para reflexionar
+Reading by lesson|Lectura por lección
+How it works|Cómo funciona
+Read more|Leer más
+Walk through sample 1|Paso a paso del ejemplo 1
+Read each row from left to right. The last column shows what the program would print if the input ended here.|Lee cada fila de izquierda a derecha. La última columna muestra qué imprimiría el programa si la entrada terminara aquí.
+Result so far|Resultado parcial
+Decision|Decisión
+Row|Fila
+Score|Puntuación
+Skip|Omitir
+Keep|Conservar
+Expected output|Salida esperada
+Related reading|Lectura relacionada`)
 function translate(s) {
+ if(s.startsWith('Read more · '))return 'Leer más · '+s.slice(12)
+ if(s.startsWith('How it works · '))return 'Cómo funciona · '+s.slice(15)
   if (dictionary.has(s)) return dictionary.get(s)
   const note = ' Highlighted lines show the current operation. Click a visited or upcoming line to jump to it. Timing is simulated. Playback at 1× advances one step per second.'
   if (s.endsWith(note)) return translate(s.slice(0,-note.length))+' La línea resaltada indica la operación actual. Haz clic en otra línea para saltar a ella. El tiempo es simulado. A velocidad 1× se muestra un paso por segundo.'

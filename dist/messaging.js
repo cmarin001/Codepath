@@ -26,6 +26,7 @@ const messaging=(()=>{
   main.innerHTML=`<section class="flowpage mail"><div class="flex between wraptext"><h1>Message lab</h1><button class=outline onclick="workflow.select(0)">My design</button></div>
   <div class="wtabs brokers">${transports.map((v,j)=>`<button class="${k===j?'selected':''}" onclick="messaging.choose(${j})">${v.name}</button>`).join('')}</div>
   ${template?'<p class=note>'+template+'</p>':''}
+  ${guide.message(k)}
   <section class=card><form id=compose class=wfhead>
   <div class="flex wraptext">
   ${pick('scenario','Scenario',[['normal','Normal delivery'],['offline','Receipt workers offline'],['crash','Crash after first write']])}

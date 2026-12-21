@@ -36,7 +36,7 @@ if(!page){
 html+=`<section class=hero><canvas width=320 height=118 aria-hidden=true></canvas><div class=intro><div class="eyebrow flex">${icon('spark',16)} ${weak(n)?'Focused retry':due(n)?'Review due':count===total?'Next review':'Up next'}</div><h2>${n.title}</h2><div class=meta>${modules[n.m]} &nbsp;· ${icon('clock',16)} ${n.time} min &nbsp;· ${icon('bars',17)} ${n.level}</div><button class=primary onclick="practice(${n.i})">${icon('play',16)} ${done(n)?'Review exercise':record(n).started?'Continue exercise':'Start exercise'}</button></div></section>
 ${bank.banner()}<div class="heading flex between"><h2>Curriculum</h2><button onclick="openSet=new Set(${all?'[]':'modules.keys()'});render()">${all?'Collapse':'Expand'} all ${icon(all?'up':'down',16)}</button></div>`
 modules.forEach((name,m)=>{let list=lessons.filter(l=>l.m===m),k=list.filter(done).length,o=openSet.has(m)
-html+=`<section class=card><button class=module aria-expanded="${o}" onclick="toggle(${m})"><span class=icon>${!m?'<span class=kotlin></span>':icon(['','layers','code','code','clock','layers','layers','library','code','layers','code','code','layers'][m],23)}</span><span>${name}<small>Module ${m+1} · ${list.length} exercises</small></span><span class="right small">${k} / ${list.length}</span><progress value="${k}" max="${list.length}"></progress>${icon(o?'up':'down')}</button>${o?list.map(l=>row(l)).join(''):''}</section>`})
+html+=`<section class=card><button class=module aria-expanded="${o}" onclick="toggle(${m})"><span class=icon>${!m?'<span class=kotlin></span>':icon(['','layers','code','code','clock','layers','layers','library','code','layers','code','code','layers'][m],23)}</span><span>${name}<small>Module ${m+1} · ${list.length} exercises</small></span><span class="right small">${k} / ${list.length}</span><progress value="${k}" max="${list.length}"></progress>${icon(o?'up':'down')}</button>${o?guide.moduleIntro(m)+list.map(l=>row(l)).join(''):''}</section>`})
 }else if(page===3){
 html='<div class="top flex between wraptext"><h1>Reading route</h1><div class=overall><span id=readcount></span><progress id=readmeter max=34></progress></div></div>'+readingHome()
 }else if(page===1){
@@ -72,11 +72,12 @@ let options=[l.right,l.a,l.c],pos=(i*7+1+s.log.length)%3
 options.push(...options.splice(0,pos))
 shell(l,`<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status(l)}</div>
 <div class=block><b>Target skill</b><br>${esc(l.skill)}</div>
+${guide.lesson(i)}
 <h3>${l.rubric?'Capstone project':'Your exercise'}</h3><p>${esc(l.task)}</p>
 <div class="flex wraptext"><button class=primary onclick="document.getElementById('ideCode').focus()">Edit code</button>
 <button class="outline purple" onclick="visual(${l.i})">${icon('play',16)} Visualize execution</button></div>
 <details><summary>Show hint</summary><p>${esc(l.hint)}</p></details>
-<details><summary>Recommended reading · ${esc(shelf[readings[i][1]][0])}</summary>${reading(i,true)}</details>
+${guide.more(i)}
 <div id="lessonIDE"></div>
 <label>Solution notes or code<textarea id=code rows=4 placeholder="Work in your IDE and save your approach here…">${esc(s.code)}</textarea></label>
 <h3>Test cases</h3><p class=small>Run these in your IDE and check each passing case. This page checks your concept answer only.</p>

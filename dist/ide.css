@@ -94,3 +94,18 @@ dialog.withIDE{width:min(1140px,97vw);max-width:97vw;max-height:95dvh}
 #drillFeedback{margin-top:14px;overflow-wrap:anywhere}
 #drillFeedback code{display:block;margin:6px 0;max-height:160px;overflow:auto}
 @media(max-width:830px){.drillBrief{grid-template-columns:1fr;gap:10px}.drillBanner{padding:14px}#drillList .row{padding:13px 10px}#lessonIDE .ideEdit{height:290px}#lessonIDE .ideHead{flex-wrap:wrap}.drillFilters input,.drillFilters select{font-size:16px;max-width:100%}.withIDE .pad{padding:12px}#drillList .meta{display:none}}
+
+.study,.further{line-height:1.6;overflow-wrap:anywhere;min-width:0;margin:1rem 0;font-size:1rem}
+.study p{margin:.35rem 0 .85rem;max-width:76ch}
+.study .worked,.moduleStudy,.labStudy{background:color-mix(in srgb,var(--p) 5%,transparent);padding:1rem 1.25rem}
+.study .worked{border-left:3px solid var(--p);border-radius:0 .6rem .6rem 0}
+.study .worked p:last-child,.moduleStudy details{margin-bottom:0}
+.moduleStudy{border-block:1px solid var(--line);margin:0}
+.moduleStudy li{padding:.35rem 0}
+.study summary,.further summary,.study a{cursor:pointer;font-weight:600;color:var(--p);font-size:.95rem;white-space:normal}
+.study details,.labStudy{margin:.7rem 0}
+.labStudy{border-radius:.65rem;padding:.65rem .9rem}
+.traceScroll{overflow:auto;border:1px solid var(--line);border-radius:10px}
+.traceScroll table{width:100%;border-collapse:collapse;text-align:left;white-space:nowrap;font-variant-numeric:tabular-nums}
+.traceScroll td,.traceScroll th{padding:.5rem .75rem;border-bottom:1px solid var(--line)}
+.traceScroll th,.traceScroll td:last-child{background:color-mix(in srgb,var(--p) 7%,transparent);font-weight:600}

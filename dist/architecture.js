@@ -66,7 +66,7 @@ main.innerHTML=`<section class=studio>
 <div class="levels">${missions.map((ms,j)=>`<button class="${j===i?'here':''} ${rec(j).level?'cleared':''}" title="${ms.title}" aria-label="Mission ${j+1} · ${ms.title}" onclick="campaign.open(${j})">${due(j)?'↻':rec(j).level?'✓':j+1}</button>`).join('')}</div>
 <section class="card challenge">
 <div class="brief"><div class="flex between wraptext"><div class=eyebrow>${r.reviewing?'Recall challenge':'Mission '+(i+1)} · ${m.topic}</div><button class=purple onclick="campaign.hint()">${icon('spark')} Hint ${hint}/2</button></div>
-<h2>${m.title}</h2><p>${m.goal.replace('top path','first path').replace('bottom path','second path').replace('top store','first store').replace('bottom.','second.').replace('The copy currently trails by 2 seconds.','Test how the copy behaves at different lag values.').replace('Each query occupies one slot for 100 ms.','Start with 100 ms per query, then vary latency.')}</p>
+<h2>${m.title}</h2>${guide.architecture(i)}<p>${m.goal.replace('top path','first path').replace('bottom path','second path').replace('top store','first store').replace('bottom.','second.').replace('The copy currently trails by 2 seconds.','Test how the copy behaves at different lag values.').replace('Each query occupies one slot for 100 ms.','Start with 100 ms per query, then vary latency.')}</p>
 ${hint?'<p class=clue>'+m.hints[hint-1]+'</p>':''}</div>
 <div class="bench">
 <aside><h3>Components</h3><small>Drag or tap, then tap a slot. Reuse any part.</small>
