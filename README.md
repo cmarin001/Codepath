@@ -4,11 +4,15 @@ An exercise-first curriculum for Kotlin, Java and Rust. The curriculum includes 
 
 ## Ranked play
 
-Open `/#ranked`, select a character and start at Wood II. Each of 16 promotions requires five different graded wins in the displayed difficulty mix plus today's challenge. A matching daily win fills one slot (20%). Wood II to Wood I takes two Easy, two Medium and one Hard. Gold I to Platinum II takes three Medium and two Hard.
+Open `/#ranked` and choose a character. Start at level 1 in Wood V. Nine distinct module or drill passes unlock ranked play at level 10. Existing passes count. Returning players with ranked wins retain access. Old ranks map by name, with Master II, Master I and Legend mapped to Master, Grandmaster and Sovereign.
 
-Wins carry over at local midnight. The daily assignment refreshes and allows one promotion per local day. You can keep earning slots after promotion. A credited exercise cannot fill another slot. Character changes preserve progress. Ranked play uses per-profile browser storage and leaves module mastery rules unchanged.
+Wood has five divisions. Iron, Bronze, Silver, Gold, Platinum, Emerald and Diamond have four each. Master, Grandmaster, Challenger and Sovereign have one each. Each of 36 promotions needs five Rank Marks in the displayed difficulty mix plus today's challenge. A matching daily win fills one slot (20%). Wood II to Wood I takes two Easy, two Medium and one Hard. Gold I to Platinum IV takes three Medium and two Hard.
 
-Run `node tests/ranked.cjs` to check the climb through Legend.
+The daily refreshes at local midnight with one promotion allowed per day. The first failed daily submission can remove the last mark in the current division. Each distinct mark grants 20 Fortitude, capped at 200. Each 100 absorbs one loss automatically. Reclaiming a lost mark does not duplicate rewards. At Master and above a separate daily Hard problem awards a Legendary star.
+
+Calendar quarters reset rank to Wood V and clear seasonal marks, stars, shields and daily progress. The season archive, player level, earned titles, character and coursework persist in per-profile browser storage. This is a local single-player progression system.
+
+Run `node tests/ranked.cjs` to check the climb through Sovereign.
 
 ## Module progression
 

@@ -287,10 +287,10 @@ function open(m,i){
     ${after!==before&&[50,100].includes(after)?'<h2>'+status(m)+'</h2>':''}
     <p>${after} ${after===1?'distinct pass':'distinct passes'} · ${after<50?(50-after)+' more for approval':after<100?(100-after)+' more for Sharper':'All 100 complete'}</p>
     ${stored?'':'<p>Browser storage unavailable. This result lasts only until reload.</p>'}
-    ${concept&&!fail?ranked.award('m'+e.key):''}
+    ${concept&&!fail?ranked.award('m'+e.key):ranked.defeat('m'+e.key)}
     ${concept&&!fail?'<button class="primary" onclick="course.open('+m+','+rec.i+')">Recommended · #'+(rec.i+1)+' '+esc(rec.title)+'</button>':''}`
    box.scrollIntoView({block:'nearest'})
  }
 }
-return {explainSample,list,open,overview,summary,status,count,catalog,fixtures,code,quiz,mark,describe,readingFor}
+return {hasPass:id=>!!progress[id]?.passed,explainSample,list,open,overview,summary,status,count,catalog,fixtures,code,quiz,mark,describe,readingFor}
 })()

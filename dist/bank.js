@@ -110,6 +110,7 @@ const bank=(()=>{
         record.streak=0
         delete record.due
         feedback.innerHTML=`<p class="error">${checks.filter(c=>c.pass).length} / ${checks.length} · <span>Try this concept again</span></p><p>Input</p><code>${esc(fail.input.replaceAll('\n',' ↵ '))}</code><p>Expected</p><code>${esc(fail.expected)}</code><p>Actual</p><code>${esc(fail.actual||'∅')}</code><p>${esc(report[2])}</p><button class="outline" id="replayFailure">Debug this case</button>`
+        feedback.innerHTML+=ranked.defeat('d'+id)
         $('#replayFailure').onclick=()=>{
           const input=$('#ideInput')
           input.value=fail.input;input.dispatchEvent(new Event('input'));$('#ideRun').click()
@@ -131,5 +132,5 @@ const bank=(()=>{
     }
     scrollTo(0,0)
   }
-  return {show,open,banner,resume:()=>open(historyData.last||recommendation().id),turn:step=>{pageIndex+=step;list()}}
+  return {hasPass:id=>!!historyData[id]?.passed,show,open,banner,resume:()=>open(historyData.last||recommendation().id),turn:step=>{pageIndex+=step;list()}}
 })()

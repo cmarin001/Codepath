@@ -1118,11 +1118,11 @@ Structural|Estructurales
 Behavioral|De comportamiento`)
 add(`Ranked journey|Camino de ligas
 Choose your character|Elige tu personaje
-Start in Wood II. Solve challenges to climb the leagues.|Empieza en Madera II. Supera retos para ascender de liga.
+Start in Wood V. Solve challenges to climb the leagues.|Empieza en Madera V. Supera retos para ascender de liga.
 Enter league|Entrar a la liga
 Play ranked|Jugar en liga
 Character select|Selección de personaje
-Every character starts in Wood II. Switch anytime without losing progress.|Todos empiezan en Madera II. Puedes cambiar de personaje sin perder el progreso.
+Every character starts in Wood V. Switch anytime without losing progress.|Todos empiezan en Madera V. Puedes cambiar de personaje sin perder el progreso.
 Fox mage|Mago zorro
 Panda guard|Guardián panda
 Owl scholar|Búho sabio
@@ -1182,6 +1182,66 @@ Diamond II|Diamante II
 Diamond I|Diamante I
 Master II|Maestro II
 Master I|Maestro I`)
+add(`Sovereign reached|Llegaste a Soberano
+All 36 promotions complete. Keep earning Legendary stars.|Completaste los 36 ascensos. Sigue ganando estrellas legendarias.
+Reach level 10|Alcanza el nivel 10
+Training camp|Campo de entrenamiento
+Pass nine different module exercises or drills to unlock Ranked at level 10. Previous passes count.|Supera nueve ejercicios o prácticas diferentes para desbloquear las ligas en el nivel 10. Los anteriores cuentan.
+Train|Entrenar
+Level|Nivel
+Ends|Termina
+Ranked season|Temporada de ligas
+Rank Marks|Marcas de liga
+Fortitude|Fortaleza
+Loss shields|Escudos de protección
+Ranked Rewards Track|Ruta de recompensas
+season marks|marcas de temporada
+Equipped|Equipado
+Equip title|Equipar título
+Three-month seasons reset rank to Wood V, marks, stars and shields. Keep your level, unlocked titles and course progress.|Cada tres meses vuelves a Madera V y se reinician marcas, estrellas y escudos. Conservas tu nivel, títulos y progreso del curso.
+Legendary Ranked|Liga legendaria
+Unlock at Master|Se desbloquea en Maestro
+Star earned · New match tomorrow|Estrella ganada · Nueva partida mañana
+Play for a star|Jugar por una estrella
+One separate Hard challenge per day. Earn a star instead of a Rank Mark.|Un reto difícil adicional al día. Gana una estrella en lugar de una marca.
+Season history|Historial de temporadas
+First miss risks one mark|El primer fallo puede costarte una marca
+No marks at risk|Sin marcas en riesgo
+Fortitude shield used|Escudo de fortaleza usado
+One Rank Mark lost|Perdiste una marca
+Retries are safe|Reintentos sin penalización
+Legendary star earned|Estrella legendaria ganada
+A daily win can fill one slot. Only your first failed daily submission can cost one current mark. Retries and regular practice are safe.|Una victoria diaria puede llenar una casilla. Solo el primer fallo del reto diario puede costarte una marca. Los reintentos y la práctica normal no tienen penalización.
+Each new Rank Mark adds 20 Fortitude. Every 100 protects one mark, up to two shields. Recovering a lost mark grants no extra rewards. Module approval still needs 50 distinct passes.|Cada nueva marca suma 20 de fortaleza. Cada 100 protege una marca, hasta dos escudos. Recuperar una marca no da recompensas extra. Aprobar un módulo requiere 50 ejercicios diferentes.
+Master|Maestro
+Grandmaster|Gran Maestro
+Challenger|Retador
+Sovereign|Soberano
+Trailblazer|Pionero
+Ironheart|Corazón de hierro
+Code artisan|Artesano del código
+Goldsmith|Orfebre
+Mastermind|Mente maestra
+Crown keeper|Guardián de la corona
+Wood V|Madera V
+Wood IV|Madera IV
+Wood III|Madera III
+Iron IV|Hierro IV
+Iron III|Hierro III
+Iron II|Hierro II
+Iron I|Hierro I
+Bronze IV|Bronce IV
+Bronze III|Bronce III
+Silver IV|Plata IV
+Silver III|Plata III
+Gold IV|Oro IV
+Gold III|Oro III
+Platinum IV|Platino IV
+Platinum III|Platino III
+Emerald IV|Esmeralda IV
+Emerald III|Esmeralda III
+Diamond IV|Diamante IV
+Diamond III|Diamante III`)
 function translate(s) {
  if(/^\d+ of 12 modules approved$/.test(s)) return s.split(' ')[0]+' de 12 módulos aprobados'
  if(/^\d+\/50 to approve$/.test(s))return s.split(' ')[0]+' para aprobar'
