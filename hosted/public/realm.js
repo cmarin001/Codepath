@@ -16,15 +16,47 @@ const realmRules=(()=>{
    "King Mango drew a second chair up to the council table. Together they signed the Peace of the Twelve Lands. The old war tolls would pay for seed, apprenticeships and a refuge in every town. That winter, for the first time, every family had grain to spare.",
    "Years later, the greatest Grandmaster in the history of the kingdoms still took the night shift at the Little Lamp. One stormy evening he tapped a trembling kitten’s paw three times. Four taps came back. Limón bowed his head. “Thank you, Lord. I remember her voice.”"
  ]
+ const mangoOpening=[
+   "The queen of Aurelia made up a little song the night Mango was born. Five notes meant “Where is my little one?” She always sang the sixth herself. He was still too small to answer.",
+   "When the bells announced the heir, Veyr the Unwriter opened the royal book. He drew a line through Mango’s name. In the nursery, the king stared at the cradle and asked his wife why she was crying.",
+   "The queen felt her son’s name slipping away. She fastened half her locket to his blanket and lowered him into a basket on the millstream. She followed along the bank, singing the five notes until she forgot whom she was singing to.",
+   "A miller found the little orange and white kitten asleep against the waterwheel. He raised him as the youngest of eight. When Mango asked where he came from, the miller took him down to the water. “Here,” he said, “is where I became your father.”",
+   "While his older brothers worked the mill, Mango kept the sheep. He carved a harp from a broken flour scoop. His paws knew five notes he could never quite finish.",
+   "One winter a lamb went missing. Mango found her in a ravine, too cold to stand. He tucked her inside his coat and prayed, “Lord, do You come looking for me like this, too?” He stayed with her until morning.",
+   "That same morning, a prophet came to the mill carrying a horn of oil. The Lord had sent her to anoint a king. The miller called his seven eldest sons. By the time they had all passed before her, the oil was still in the horn.",
+   "“Is there another?” she asked. The miller looked toward the hills. They found Mango asleep against the gate, one paw still resting on the lamb to feel her breathing.",
+   "God had seen what happened in the ravine. The prophet poured the oil over Mango’s head. He looked down at the mud on his feet. “What do I do tomorrow?” he asked.",
+   "“The sheep will be hungry,” she said. So the future king got up before dawn and fed them. Years passed before anyone called him Your Majesty. In those years, he learned the name of every sheep he was given to keep."
+ ]
+ const mangoEnding=[
+   "When Veyr’s last line vanished, the palace rose beside the millstream. An older woman stood on the bank, turning half a locket in her paw. She looked straight at Mango. For one terrible moment she did not know him.",
+   "The two halves of the locket clicked together. He took out his little harp and played the five notes. The queen drew a sharp breath. This time, before she could finish the song, Mango sang the sixth. “Here I am, Mama.”",
+   "She held him until the bells fell quiet. Over her shoulder he saw the miller standing at the edge of the crowd, cap in hand, already turning for home. “Papa,” Mango called. “Where are you going?”",
+   "The miller stopped. Mango took him by the paw and brought him to the queen. She folded both his flour-dusted hands in hers. “Tell me,” she said, “what was he like when he was little?”",
+   "On the day of his coronation, King Mango pulled a second chair up to the table for Grandmaster Limón. Together they signed the Peace of the Twelve Lands. Their first order sent the royal grain wagons to the villages winter had cut off.",
+   "That evening the queen heard a harp in the courtyard. Her son was counting the wagons as they came home. One was missing. She brought him his coat, and together they went out to find it."
+ ]
  const tales=[
  ['Ember','The Last Hearth','Cinderfen','On the coldest night of the war, Ember carried the last living flame in a cracked teacup. It spoke in the voice of her missing sister.','The Ash Regent sealed every chimney in the valley and made a law against dawn. Ember must find the names of the twelve stolen fires.','The teacup trembles. A familiar pawprint appears in the soot.','Her sister steps out of the kiln carrying a tray of bread. Ember lights the first public hearth, where even a stranger can come in from the cold.'],
  ['Moss','The Mountain That Walked','Verdant Gate','Moss woke inside his father’s armor. The city that he had promised to defend was walking away on twelve enormous stone legs.','A glass general stole the command bells. If the city crosses the salt flats, its gardens and everyone inside will turn to dust.','One bell rings under the road. A garden sprouts through the stones.','Moss returns the bells to the gardeners. The city kneels at the river, and his father opens the gate from inside.'],
  ['Vesper','The Atlas of Unborn Stars','The Sky Archive','Every owl in the Archive was born beneath a named star. Vesper hatched beneath a hole in the sky.','An ink serpent has been eating tomorrow’s pages. To write her own constellation, Vesper must read the letters hiding in the margins.','A new pinprick of light opens in the midnight atlas.','The lost pages scatter across the sky. Vesper leaves one page blank so that the next child can choose a star.'],
  ['Nova','Courier of the Broken Moon','Tideglass','Nova delivered a sealed letter to the moon. When she broke the wax, the moon split in two and the sea stood still.','A false postmaster switched her letter with a curse. Twelve witnesses are trapped between the frozen waves.','A drop of salt water slides down the face of a wave.','The two halves meet in the reflection of a single drop. Nova delivers the real letter, and the tide carries the witnesses home.'],
- ['Mango','The King Who Never Was','Aurelia','The night Mango was born, the royal orchard bloomed in winter. The bells named him the future king. Beneath the nursery, a prisoner heard them too.','Veyr, the Unwriter, tore the prince from every memory, even his own. His mother tied half her locket to his blanket and set him adrift before the palace disappeared.','A miller raised the kitten beyond the border. Years later he found a portrait of a family with an empty space between their arms. Your hand alone can mend the missing lines.','The final seal breaks. His mother remembers a song, then a face. Mango fits the two halves of the locket together. He brings the miller to the palace and sets two places of honor beside the throne. Aurelia has its king.'],
+ ['Mango','The Shepherd and the Sixth Note','Aurelia',...mangoOpening.slice(0,3),mangoEnding.join(' ')],
  ['Limón','The House of the Little Lamp','Saffron Quay',...limonOpening.slice(0,3),limonEnding.join(' ')]
  ]
- const memories=['The silver thread in your blanket spells a name. Mango.','A ferryman remembers carrying a queen to the river.','The miller kept your tiny crown hidden inside a flour tin.','The locket bears a map that appears only in moonlight.','A kitchen maid remembers baking a cake for a birthday nobody celebrated.','Your father carved your height into a door before the spell took him.','A green mirror shows your mother searching the banks each spring.','The palace returns for a heartbeat. Seven roads lead to its gates.','You remember the lullaby that opens the royal vault.','The missing half of the locket is warm. Someone is holding it.','Through the last wall you hear your mother whisper your name.']
+ const memories=[
+   "Briar Jack’s thorns came loose from a scrap of wool. Inside its hem, a silver thread spelled Mango. He had always thought the miller chose his name. Someone had loved him enough to sew it there before the river.",
+   "The Iron Sexton rang five bells. Mango dropped his grain sack. “Who taught you that song?” The old cat pointed across the water. “A woman who comes here every spring. She pays me to play it toward the hills.”",
+   "Admiral Verdigris sent a bronze giant to bar the grain ships. The soldiers laughed when Mango took off their heavy armor. He chose five smooth stones from the stream and prayed to the Lord who had kept him safe among the sheep. One stone struck the latch in the giant’s breastplate. The iron gears fell still.",
+   "The crowd sang Mango’s name all the way home. That night the Regent, afraid of losing his crown, sent riders to kill him. Mango fled into the caves with his harp. He had never felt so lonely as on the night everyone knew his name.",
+   "The Tithe King drove the indebted families into the hills. They found Mango in the cave. He had enough bread for one supper. By morning someone had built an oven, someone had found grain, and the cave had become a village.",
+   "While hunting Mango, the Regent entered the cave alone. Mango’s companions urged him to end the chase. He quietly cut a corner from the royal cloak instead. Even that troubled him. At dawn he returned the cloth. “I will wait for God’s time.”",
+   "In the orchard mirror Mango saw his mother running beside the basket. All his life he had pictured her walking away. He sat beneath the branches and wept for the years he had spent believing she had let him go easily.",
+   "At the Sevenfold Spire, Mango met Limón. The prince showed him half a locket. The Grandmaster-to-be unfolded a scrap of blanket. “I saw my mother running, too,” Limón said. They stayed up until dawn, each helping the other remember.",
+   "The Glass General promised a quick victory. Eager to prove himself, Mango took the village carts for his army. A little girl came to ask how her father would get to the healer. For the first time, Mango heard the Regent’s voice coming out of his own mouth.",
+   "Mango stood before the village. “I was wrong. You told me what would happen, and I would not listen.” He returned the carts, sold his silver saddle to pay for the lost harvest and walked beside the girl’s father all the way to the healer.",
+   "The bridge gave way under Mango. Through the ash he heard footsteps coming back. Limón lay flat on the broken stones and reached for him. As their paws met, Mango heard the five notes rising from the far bank. The missing half of his locket was singing."
+ ]
  const bosses=[
  ['Briar Jack','Whisperwood','Untangle the gate’s counting vines','A thorn uncurls into a trail.'],
  ['The Iron Sexton','Bell Foundry','Repair the register of stolen bells','A buried bell tolls once.'],
@@ -86,7 +118,7 @@ const realmRules=(()=>{
    s.coins+=gain
    return {gain,chapter}
  }
- return {start,limonOpening,limonEnding,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
+ return {start,mangoOpening,mangoEnding,limonOpening,limonEnding,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
 })()
 
 // Specializations are independent of marks. Each lab models one engineering decision.
@@ -202,7 +234,7 @@ globalThis.saga=(()=>{
    <g fill="#2b2252">${[290,335,375,422,462].map((x,i)=>`<path transform="translate(${x} ${[125,99,58,92,132][i]})" d="M0 150V35H-6L20 0 46 35H40V150Z"/><path fill="#ffd890" d="M${x+16} ${[125,99,58,92,132][i]+45}h7v17h-7Z"/>`).join('')}<path d="M395 60V23L439 29 396 43" fill="#db597c"/><path d="M0 260V113L135 190 263 165 414 202 525 165 701 178 800 112V270Z"/></g>
    <path fill="#17142f" d="M0 166Q252 249 396 215T800 168V270H0Z"/><path d="M395 207Q489 237 356 270H235Q435 229 395 207" fill="#806493"/>
    </svg>${Array.from({length:26},(_,i)=>`<i style="left:${i*37%99}%;top:${i*51%85}%;animation-delay:-${i*.2}s"></i>`).join('')}
-   ${h==null?'':ranked.avatar(h)}${lamp?'<svg aria-hidden="true" viewBox="0 0 64 96" style="position:absolute;bottom:1%;left:45%;width:10%;max-height:43%;filter:drop-shadow(0 0 14px #ffb242)"><path d="M23 21V14a9 9 0 1 1 18 0v7" stroke="#ffbc57" stroke-width="5" fill="none"/><path d="M6 36 23 18H41L58 36 52 83H12Z" fill="#542c3e" stroke="#ffce66" stroke-width="3"/><path fill="#ffae46" d="M15 39H49L45 76H19Z"/><path fill="#fffbd4" d="M32 74Q16 68 34 44Q31 54 39 58Q47 70 32 74"/></svg>':''}${together?ranked.avatar(4).replace('class="rgFace"','class="rgFace" style="left:auto;right:8%"'):n<0?'':foe(n)}</div>`
+   ${h==null?'':ranked.avatar(h)}${lamp?'<svg aria-hidden="true" viewBox="0 0 64 96" style="position:absolute;bottom:1%;left:45%;width:10%;max-height:43%;filter:drop-shadow(0 0 14px #ffb242)"><path d="M23 21V14a9 9 0 1 1 18 0v7" stroke="#ffbc57" stroke-width="5" fill="none"/><path d="M6 36 23 18H41L58 36 52 83H12Z" fill="#542c3e" stroke="#ffce66" stroke-width="3"/><path fill="#ffae46" d="M15 39H49L45 76H19Z"/><path fill="#fffbd4" d="M32 74Q16 68 34 44Q31 54 39 58Q47 70 32 74"/></svg>':''}${together?ranked.avatar(h===4?5:4).replace('class="rgFace"','class="rgFace" style="left:auto;right:8%"'):n<0?'':foe(n)}</div>`
  }
  function draw(content){
    clearTimeout(clock)
@@ -245,11 +277,15 @@ globalThis.saga=(()=>{
    const h=player()
    if(h===null)return prologue()
    const [name,title,land,first,second,third,last]=tales[h],n=s.chapters[h]
-   const script=h===5?[...R.limonOpening,...(n===12?R.limonEnding:[n?memory(h,n-1):'Will you walk with him? Briar Jack has sealed the road to the refuge. Help Limón repair the gatehouse register before nightfall.'])]:[first,second,third,n===12?last:n?memory(h,n-1):`${name} needs a guide. Each program you repair opens a road through the twelve lands. Your first enemy, Briar Jack, waits in Whisperwood.`]
+   const opening=h===4?R.mangoOpening:h===5?R.limonOpening:[first,second,third]
+   const ending=h===4?R.mangoEnding:h===5?R.limonEnding:[last]
+   const call=h===4?'Will you guide Mango home? Briar Jack has hidden a scrap of his blanket in the thorn gate. Count the thorns to recover the first thread of his story.':h===5?'Will you walk with him? Briar Jack has sealed the road to the refuge. Help Limón repair the gatehouse register before nightfall.':`${name} needs a guide. Each program you repair opens a road through the twelve lands. Your first enemy, Briar Jack, waits in Whisperwood.`
+   const script=[...opening,...(n===12?ending:[n?memory(h,n-1):call])]
    const final=i===script.length-1
    const enemy=final&&n<12?n:i===1?11:-1
-   const together=h===5&&(i>=10&&(n===12||n===8))
+   const together=i>=opening.length&&(h===5&&(n===12||n===8)||h===4&&(n===8||n===11||n===12&&i===opening.length+4))
    draw(`${scene(h,enemy,together,h===5&&i>=3)}<div class="folio"><small>${land} · ${name} · ${i+1} / ${script.length}</small><h1>${title}</h1><p class="narration">${script[i]}</p>
+   ${h===4&&i===opening.length-1?'<p><small>Inspired by David’s story · 1 Samuel 16–17, 24 · Psalm 23</small></p>':''}
    <div class="tools">${i?btn('Back','story('+(i-1)+',true)'):''}${final?btn('Enter the kingdom','finish()','bright'):btn('Next scene →','story('+(i+1)+','+paused+')','bright')}${!final?btn(paused?'Play':'Pause','story('+i+','+!paused+')'):''}${btn('Skip','finish(true)')}</div></div>`)
    if(!final&&!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)clock=setTimeout(()=>story(i+1),Math.max(10500,script[i].split(/\s+/).length*360))
  }
@@ -280,9 +316,9 @@ globalThis.saga=(()=>{
  ]
  ]
  const riddles=[
- 'A seal has x rows of y thorns. Print the number of thorns to clear the gate.',
+ 'Briar Jack has woven a scrap of Mango’s blanket into x rows of y thorns. Count every thorn to free it.',
  'The sexton hid y bells on each of x shelves. Restore the missing multiplication rule.',
- 'The admiral numbered crates from zero, eight per row. Check the predicted address of row x, column y.',
+ 'The bronze giant’s armor has eight plates per row, numbered from zero. Check the predicted position of the latch at row x, column y.',
  'Each mirror shows x villagers and y guards. Combine the populations behind the two mirrors.',
  'Subtract tribute y from harvest x in each village. How far apart are their remaining stores?',
  'Each clock spends x beats asleep and y awake. Count clocks with the exact target cycle length.',
@@ -290,7 +326,7 @@ globalThis.saga=(()=>{
  'A prism fuses x red and y blue sparks. Find the brightest combined flash.',
  'Each sentry returns 1 when strength x meets threshold y. Find the highest signal.',
  'Ink flows through two pipes in series. Each pair yields its smaller capacity. Find the strongest pair.',
- 'A bridge stone glows with 1 when its two markings match, otherwise 0. Find the longest run of the target glow.',
+ 'Guide Limón back across the bridge to Mango. A stone glows with 1 when its markings match, otherwise 0. Find the longest run of the target glow.',
  'Veyr forged the second entry in each birth record. Read only the first. The longest consecutive run of the target reveals the true royal line.'
  ]
  function clue(h,n){
@@ -322,10 +358,11 @@ globalThis.saga=(()=>{
    const n=s.chapters[h],b=bosses[n],ready=n<=s.peak
    const done=n===12,lead=done?tales[h][6]:n?memory(h,n-1):h===5?'At the Little Lamp, Mara put the register in his paws. “When you have counted the beds,” she said, “go out and count the people waiting.”':tales[h][3]
    const task=done?'':ladder.byKey.get(R.challenge(h,n))
-   draw(nav(0)+scene(h,done?-1:n,h===5&&done,h===5)+`<div class="folio">
-   <small>${tales[h][0]} · ${tales[h][1]} · ${n} / 12 victories</small><h1>${done?(h===5?'The Peace of the Twelve Lands':'A kingdom restored'):b[1]}</h1><p>${lead}</p>
+   draw(nav(0)+scene(h,done?-1:n,h>=4&&done,h===5)+`<div class="folio">
+   <small>${tales[h][0]} · ${tales[h][1]} · ${n} / 12 victories</small><h1>${done?(h===5?'The Peace of the Twelve Lands':h===4?'The sixth note':'A kingdom restored'):b[1]}</h1><p>${lead}</p>
    ${done?'':`<div class="call"><small>${ladder.leagues[n][0]} · ${ladder.levels[task.tier]} · ${coin(40+5*n)} bounty</small>
-   <h2>${b[0]}</h2>${h===5?limonTasks[n]:b[2]+'.'} <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
+   <h2>${b[0]}</h2>${h===5?limonTasks[n]:h===4?riddles[n]:b[2]+'.'} <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
+   ${done&&h===4?btn('Watch the homecoming','story('+R.mangoOpening.length+')','bright'):''}
    <div class="tools">${btn('Switch hero','switchHero()')}${btn('Ranked play','league()')}${btn(s.track===-1?'Explore paths':G.paths[s.track][1],'open(2)')}</div>
    <details><summary>Atlas of the twelve lands</summary>${bosses.map(([enemy,land],i)=>`<div class="land"><b>${i<n?'✓':i===n?'◆':'◇'} ${land}</b> · ${enemy} · ${ladder.leagues[i][0]}${i<n?'<p>'+memory(h,i)+'</p>':''}</div>`).join('')}</details></div>`)
  }
@@ -349,7 +386,7 @@ globalThis.saga=(()=>{
    if(n>=0&&typeof document!=='undefined')document.getElementById('bossBrief')?.remove()
    if(!gain)return ''
    save()
-   return `<div class="siege">${h==null?'':ranked.avatar(h)}<div>${coin('+'+gain)} ${n<0?'First clear':`<b>${bosses[n][0]} defeated!</b><p>${memory(h,n)}</p>`} ${btn(n<0?'Market':'Continue the story',n<0?'open(1)':'open()')}</div></div>`
+   return `<div class="siege">${h==null?'':ranked.avatar(h)}<div>${coin('+'+gain)} ${n<0?'First clear':`<b>${bosses[n][0]} defeated!</b><p>${n===11&&h===4?'The palace has returned. Someone is waiting by the river.':memory(h,n)}</p>`} ${btn(n<0?'Market':n===11&&h===4?'Watch the homecoming':'Continue the story',n<0?'open(1)':n===11&&h===4?'story('+R.mangoOpening.length+')':'open()')}</div></div>`
  }
  function shortcuts(){
    const h=player()

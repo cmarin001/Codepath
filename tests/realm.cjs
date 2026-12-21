@@ -73,16 +73,32 @@ assert.equal(reloaded.looks[5].Hat,5)
 assert.equal(reloaded.looks[4].Hat,5)
 console.log('Season reset preserves access and rewards. Shared items retain separate outfits.')
 // Replay does not change the hero, victories, coins or equipment.
-for(const count of [0,8,10,12]){
+for(const hero of [4,5])for(let count=0;count<=12;count++){
  const box={setAttribute(){},showModal(){this.open=true}}
- const state={...R.start(),coins:123,chapters:[0,0,0,0,0,count],looks:{5:{Hat:5}}}
- const local=new Map([['codepath-ranked-v1',JSON.stringify({...ladder.start(),hero:5})],['codepath-saga-v1',JSON.stringify(state)]])
+ const state={...R.start(),coins:123,chapters:R.start().chapters.map((_,h)=>h===hero?count:0),looks:{[hero]:{Hat:5}}}
+ const local=new Map([['codepath-ranked-v1',JSON.stringify({...ladder.start(),hero})],['codepath-saga-v1',JSON.stringify(state)]])
  const story=vm.runInNewContext(src+'\n;saga',{document:{createElement:()=>box,body:{append(){}}},clearTimeout(){},localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v)}})
  const frames=[]
- for(let i=0;i<(count===12?12:11);i++){
+ for(let i=0;i<(count===12?(hero===4?16:12):11);i++){
    story.story(i,true)
    frames.push(box.innerHTML)
    assert(!box.innerHTML.includes('undefined'))
+ }
+ assert.match(frames.at(-1),/Enter the kingdom/)
+ assert.equal(local.get('codepath-saga-v1'),JSON.stringify(state))
+ if(hero===4){
+   assert.match(frames[7],/lamb/)
+   assert.match(frames[9],/1 Samuel/)
+   if(count<12)assert(!frames.join('').includes('Here I am, Mama'))
+   if(count===3)assert.match(frames.at(-1),/five smooth stones/)
+   if(count===6)assert.match(frames.at(-1),/cloak/)
+   if(count===8)assert.match(frames.at(-1),/aria-label="Limón"/)
+   if(count===12){
+     assert.match(frames[11],/Here I am, Mama/)
+     assert.match(frames[14],/aria-label="Limón"/)
+     assert.match(frames[15],/went out to find it/)
+   }
+   continue
  }
  assert.match(frames[6],/Psalm 27:10/)
  assert.match(frames[7],/James 1:5/)
@@ -97,4 +113,4 @@ for(const count of [0,8,10,12]){
  }
  assert.equal(local.get('codepath-saga-v1'),JSON.stringify(state))
 }
-console.log('Limón prologue, Grandmaster, shared reign and spoiler-safe replay passed.')
+console.log('Mango and Limón prologues, Grandmaster, shared reign and spoiler-safe replay passed.')
