@@ -72,3 +72,29 @@ assert.equal(reloaded.coins,25)
 assert.equal(reloaded.looks[5].Hat,5)
 assert.equal(reloaded.looks[4].Hat,5)
 console.log('Season reset preserves access and rewards. Shared items retain separate outfits.')
+// Replay does not change the hero, victories, coins or equipment.
+for(const count of [0,8,10,12]){
+ const box={setAttribute(){},showModal(){this.open=true}}
+ const state={...R.start(),coins:123,chapters:[0,0,0,0,0,count],looks:{5:{Hat:5}}}
+ const local=new Map([['codepath-ranked-v1',JSON.stringify({...ladder.start(),hero:5})],['codepath-saga-v1',JSON.stringify(state)]])
+ const story=vm.runInNewContext(src+'\n;saga',{document:{createElement:()=>box,body:{append(){}}},clearTimeout(){},localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v)}})
+ const frames=[]
+ for(let i=0;i<(count===12?12:11);i++){
+   story.story(i,true)
+   frames.push(box.innerHTML)
+   assert(!box.innerHTML.includes('undefined'))
+ }
+ assert.match(frames[6],/Psalm 27:10/)
+ assert.match(frames[7],/James 1:5/)
+ assert.match(frames.at(-1),/Enter the kingdom/)
+ if(count===0)assert.match(frames.at(-1),/Briar Jack/)
+ if(count===8)assert.match(frames.at(-1),/met Mango/)
+ if(count===10)assert.match(frames.at(-1),/named Limón Grandmaster/)
+ if(count===12){
+   assert.match(frames.at(-2),/King Mango/)
+   assert.match(frames.at(-1),/Four taps came back/)
+   assert.match(frames.at(-1),/aria-label="Mango"/)
+ }
+ assert.equal(local.get('codepath-saga-v1'),JSON.stringify(state))
+}
+console.log('Limón prologue, Grandmaster, shared reign and spoiler-safe replay passed.')

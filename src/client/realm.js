@@ -1,12 +1,28 @@
 // Persistent adventures are separate from the quarterly ladder.
 const realmRules=(()=>{
+ const limonOpening=[
+   "When thunder shook the windows of Saffron Quay, his mother would tap his paw three times. It meant “I’m here.” Little Limón always tapped back four times. The extra one meant “I know.”",
+   "The night Veyr’s men emptied the quay, they lifted him into a wagon bound for the hills. His mother ran beside it, tapping the boards. He pushed his paw through a gap. The wheels were too loud for her to hear his answer.",
+   "For weeks he practiced saying every name in his family so he could tell the search parties. Then a boatman brought the list of those who had died at the flooded quay. Limón knew how to read every name on it.",
+   "At the House of the Little Lamp, a woman named Mara warmed his paws in her apron. The refuge had one bed left. He slept on its very edge, leaving room for his brothers.",
+   "A family took him home in spring. He learned which stair creaked and whose lap was warmest. For a whole summer he slept in the middle of the bed.",
+   "In autumn they left him outside the refuge with his blanket. “Wait here.” He sat facing the bend in the road until the blanket was white with frost. For years afterward, he hated how quickly his ears lifted at the sound of wheels.",
+   "Mara sat beside him and read Psalm 27:10. Even if his father and mother forsook him, the Lord would take him in. Limón whispered, “I know my mother tried to keep up. I saw her running.”",
+   "That night he prayed to the God of Abraham, Isaac and Jacob. “Lord, I don’t know how to live with this.” Remembering the promise in James 1:5, he asked God for wisdom. It was the first time in months he had asked for anything.",
+   "God answered with a calling. Limón would become the wisest Grandmaster the twelve kingdoms had ever known. Beside King Mango, he would govern so that families could live in peace, earn a living and raise their little ones safely.",
+   "At dawn a basket appeared on the refuge steps. Inside, a frightened kitten would not let anyone near. Limón lay down beside the basket and tapped the wicker three times. After a long silence, one small paw came through."
+ ]
+ const limonEnding=[
+   "King Mango drew a second chair up to the council table. Together they signed the Peace of the Twelve Lands. The old war tolls would pay for seed, apprenticeships and a refuge in every town. That winter, for the first time, every family had grain to spare.",
+   "Years later, the greatest Grandmaster in the history of the kingdoms still took the night shift at the Little Lamp. One stormy evening he tapped a trembling kitten’s paw three times. Four taps came back. Limón bowed his head. “Thank you, Lord. I remember her voice.”"
+ ]
  const tales=[
  ['Ember','The Last Hearth','Cinderfen','On the coldest night of the war, Ember carried the last living flame in a cracked teacup. It spoke in the voice of her missing sister.','The Ash Regent sealed every chimney in the valley and made a law against dawn. Ember must find the names of the twelve stolen fires.','The teacup trembles. A familiar pawprint appears in the soot.','Her sister steps out of the kiln carrying a tray of bread. Ember lights the first public hearth, where even a stranger can come in from the cold.'],
  ['Moss','The Mountain That Walked','Verdant Gate','Moss woke inside his father’s armor. The city that he had promised to defend was walking away on twelve enormous stone legs.','A glass general stole the command bells. If the city crosses the salt flats, its gardens and everyone inside will turn to dust.','One bell rings under the road. A garden sprouts through the stones.','Moss returns the bells to the gardeners. The city kneels at the river, and his father opens the gate from inside.'],
  ['Vesper','The Atlas of Unborn Stars','The Sky Archive','Every owl in the Archive was born beneath a named star. Vesper hatched beneath a hole in the sky.','An ink serpent has been eating tomorrow’s pages. To write her own constellation, Vesper must read the letters hiding in the margins.','A new pinprick of light opens in the midnight atlas.','The lost pages scatter across the sky. Vesper leaves one page blank so that the next child can choose a star.'],
  ['Nova','Courier of the Broken Moon','Tideglass','Nova delivered a sealed letter to the moon. When she broke the wax, the moon split in two and the sea stood still.','A false postmaster switched her letter with a curse. Twelve witnesses are trapped between the frozen waves.','A drop of salt water slides down the face of a wave.','The two halves meet in the reflection of a single drop. Nova delivers the real letter, and the tide carries the witnesses home.'],
  ['Mango','The King Who Never Was','Aurelia','The night Mango was born, the royal orchard bloomed in winter. The bells named him the future king. Beneath the nursery, a prisoner heard them too.','Veyr, the Unwriter, tore the prince from every memory, even his own. His mother tied half her locket to his blanket and set him adrift before the palace disappeared.','A miller raised the kitten beyond the border. Years later he found a portrait of a family with an empty space between their arms. Your hand alone can mend the missing lines.','The final seal breaks. His mother remembers a song, then a face. Mango fits the two halves of the locket together. He brings the miller to the palace and sets two places of honor beside the throne. Aurelia has its king.'],
- ['Limón','The Sunstreet Rebellion','Saffron Quay','Limón was a market cat with no title, just a knack for finding lost things. One morning the whole harbor vanished, leaving a single wet boot.','A tax collector sold the sunrise to a fleet of shadows. Twelve false receipts are all that stands between the alleys and the sea.','A fishing boat becomes visible at the edge of the street.','Limón tears up the final receipt. The docks return with a roar of gulls. The people elect their orange alley cat captain of the free harbor.']
+ ['Limón','The House of the Little Lamp','Saffron Quay',...limonOpening.slice(0,3),limonEnding.join(' ')]
  ]
  const memories=['The silver thread in your blanket spells a name. Mango.','A ferryman remembers carrying a queen to the river.','The miller kept your tiny crown hidden inside a flour tin.','The locket bears a map that appears only in moonlight.','A kitchen maid remembers baking a cake for a birthday nobody celebrated.','Your father carved your height into a door before the spell took him.','A green mirror shows your mother searching the banks each spring.','The palace returns for a heartbeat. Seven roads lead to its gates.','You remember the lullaby that opens the royal vault.','The missing half of the locket is warm. Someone is holding it.','Through the last wall you hear your mother whisper your name.']
  const bosses=[
@@ -70,7 +86,7 @@ const realmRules=(()=>{
    s.coins+=gain
    return {gain,chapter}
  }
- return {start,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
+ return {start,limonOpening,limonEnding,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
 })()
 
 // Specializations are independent of marks. Each lab models one engineering decision.
@@ -178,7 +194,7 @@ globalThis.saga=(()=>{
    ]
    return `<svg class="foe" viewBox="0 0 150 150" aria-label="${bosses[n][0]}" role="img"><g stroke="${c}" stroke-width="3" fill="#191233"><path d="M8 142Q11 96 48 94L13 76 36 69 13 18 59 49 75 18 91 49 137 18 114 69 137 76 102 94Q139 96 142 142Z"/><path d="${sigils[n]}" fill="#432f61"/><path d="M40 62 75 38 110 62 100 99 75 119 50 99Z" fill="#372450"/><path d="M49 68 69 76 61 82ZM101 68 81 76 89 82Z" fill="${c}"/><path d="M65 99 75 89 85 99" fill="none"/><path fill="${c}" d="M75 7 84 29 75 49 66 29Z"/>${Array.from({length:n+1},(_,i)=>`<circle cx="${75+56*Math.cos(Math.PI*i/12)}" cy="${73-55*Math.sin(Math.PI*i/12)}" r="2"/>`).join('')}</g></svg>`
  }
- function scene(h,n=-1){
+ function scene(h,n=-1,together=false,lamp=false){
    return `<div class="vista" style="--sky:${ladder.leagues[Math.max(0,n)][1]}">
    <svg viewBox="0 0 800 270" preserveAspectRatio="xMidYMax slice" class="hills" aria-hidden="true">
    <circle cx="404" cy="116" r="98" fill="#fff0bb" opacity=".13"/><circle cx="404" cy="116" r="78" fill="#ffedbc"/>
@@ -186,7 +202,7 @@ globalThis.saga=(()=>{
    <g fill="#2b2252">${[290,335,375,422,462].map((x,i)=>`<path transform="translate(${x} ${[125,99,58,92,132][i]})" d="M0 150V35H-6L20 0 46 35H40V150Z"/><path fill="#ffd890" d="M${x+16} ${[125,99,58,92,132][i]+45}h7v17h-7Z"/>`).join('')}<path d="M395 60V23L439 29 396 43" fill="#db597c"/><path d="M0 260V113L135 190 263 165 414 202 525 165 701 178 800 112V270Z"/></g>
    <path fill="#17142f" d="M0 166Q252 249 396 215T800 168V270H0Z"/><path d="M395 207Q489 237 356 270H235Q435 229 395 207" fill="#806493"/>
    </svg>${Array.from({length:26},(_,i)=>`<i style="left:${i*37%99}%;top:${i*51%85}%;animation-delay:-${i*.2}s"></i>`).join('')}
-   ${h==null?'':ranked.avatar(h)}${n<0?'':foe(n)}</div>`
+   ${h==null?'':ranked.avatar(h)}${lamp?'<svg aria-hidden="true" viewBox="0 0 64 96" style="position:absolute;bottom:1%;left:45%;width:10%;max-height:43%;filter:drop-shadow(0 0 14px #ffb242)"><path d="M23 21V14a9 9 0 1 1 18 0v7" stroke="#ffbc57" stroke-width="5" fill="none"/><path d="M6 36 23 18H41L58 36 52 83H12Z" fill="#542c3e" stroke="#ffce66" stroke-width="3"/><path fill="#ffae46" d="M15 39H49L45 76H19Z"/><path fill="#fffbd4" d="M32 74Q16 68 34 44Q31 54 39 58Q47 70 32 74"/></svg>':''}${together?ranked.avatar(4).replace('class="rgFace"','class="rgFace" style="left:auto;right:8%"'):n<0?'':foe(n)}</div>`
  }
  function draw(content){
    clearTimeout(clock)
@@ -211,14 +227,31 @@ globalThis.saga=(()=>{
  }
  function pick(h){ranked.select(h,true);story(0)}
  function skip(){s.dismissed=true;save();close()}
+ const limonTasks=[
+   "When the gatehouse reports zero beds, use the refuge’s spare count. Repair the rule so a family has somewhere to sleep.",
+   "Choose the first shelter’s bed count unless it is zero. Then return the backup shelter’s count.",
+   "Rescue boats and landing crews each have a capacity. Verify the predicted number of safe arrivals using the smaller capacity.",
+   "Two refuges each have x rooms with y beds per room. Find their combined capacity.",
+   "Each village earns two seed sacks for every unit above its quota. Find the absolute difference between their awards.",
+   "Count the clocks whose remaining time meets or exceeds the evacuation time.",
+   "Each road can carry only as much as its narrower section. Find the last road with the requested capacity.",
+   "Each hall has x tables seating y people. Find the largest gathering the council can host.",
+   "Each village signals 1 if its grain meets its needs and 0 otherwise. Find the highest signal.",
+   "Each refuge houses x people in rooms of capacity y. Include partly filled rooms. Find the largest room count needed.",
+   "Add the travelers from both banks each day. Find the longest stretch with the target total.",
+   "Each town sends 1 if its harvest meets its needs and 0 otherwise. Find the longest uninterrupted run of the requested signal."
+ ]
  function story(i=0,paused=false){
    const h=player()
    if(h===null)return prologue()
    const [name,title,land,first,second,third,last]=tales[h],n=s.chapters[h]
-   const script=[first,second,third,n===12?last:n?memory(h,n-1):`${name} needs a guide. Each program you repair opens a road through the twelve lands. Your first enemy, Briar Jack, waits in Whisperwood.`]
-   draw(`${scene(h,i===1?11:i===3&&n<12?n:-1)}<div class="folio"><small>${land} · ${name} · ${i+1} / 4</small><h1>${title}</h1><p class="narration">${script[i]}</p>
-   <div class="tools">${i?btn('Back','story('+(i-1)+',true)'):''}${i===3?btn('Enter the kingdom','finish()','bright'):btn('Next scene →','story('+(i+1)+','+paused+')','bright')}${i<3?btn(paused?'Play':'Pause','story('+i+','+!paused+')'):''}${btn('Skip','finish(true)')}</div></div>`)
-   if(i<3&&!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)clock=setTimeout(()=>story(i+1),10500)
+   const script=h===5?[...R.limonOpening,...(n===12?R.limonEnding:[n?memory(h,n-1):'Will you walk with him? Briar Jack has sealed the road to the refuge. Help Limón repair the gatehouse register before nightfall.'])]:[first,second,third,n===12?last:n?memory(h,n-1):`${name} needs a guide. Each program you repair opens a road through the twelve lands. Your first enemy, Briar Jack, waits in Whisperwood.`]
+   const final=i===script.length-1
+   const enemy=final&&n<12?n:i===1?11:-1
+   const together=h===5&&(i>=10&&(n===12||n===8))
+   draw(`${scene(h,enemy,together,h===5&&i>=3)}<div class="folio"><small>${land} · ${name} · ${i+1} / ${script.length}</small><h1>${title}</h1><p class="narration">${script[i]}</p>
+   <div class="tools">${i?btn('Back','story('+(i-1)+',true)'):''}${final?btn('Enter the kingdom','finish()','bright'):btn('Next scene →','story('+(i+1)+','+paused+')','bright')}${!final?btn(paused?'Play':'Pause','story('+i+','+!paused+')'):''}${btn('Skip','finish(true)')}</div></div>`)
+   if(!final&&!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)clock=setTimeout(()=>story(i+1),Math.max(10500,script[i].split(/\s+/).length*360))
  }
  function finish(skip=false){
    const h=player()
@@ -232,7 +265,19 @@ globalThis.saga=(()=>{
  ['A pinhole in a leaf reveals the first missing star.','The sexton kept a letter inside a hollow bell.','A compass points straight up.','Vesper sees a younger version of herself drawing the sky.','The king’s vault contains the index of forgotten names.','A frozen minute gives her time to copy a constellation.','The roots form an arrow toward the Spire.','Light reveals a sentence written in invisible ink.','A guard returns the lost atlas cover.','The serpent coughs up tomorrow’s first page.','Vesper dips her feather in the last drop of living ink.'],
  ['A drop falls from the frozen tide.','The sexton admits he forged a postal stamp.','Nova finds the first witness inside a glass bottle.','The reflection of the seal reads backwards.','A receipt proves the postmaster paid for a second envelope.','Nova rewinds the moment when the letters changed hands.','The first wave breaks over the gardens.','The seven lights reveal a path across the water.','The general surrenders a bag of undelivered mail.','A washed-out address reappears in blue ink.','Nova holds the true letter against the broken moon.'],
  R.memories,
- ['The boot contains a receipt signed with a claw.','A buoy rings under the cobblestones.','An anchor rises from the dry market square.','A puddle reflects a whole fleet.','The king admits he taxed the sun twice.','A shadow ship runs aground on the clock tower.','Saltwater flowers bloom along the old pier.','A beam of light reveals the collector’s false signature.','Limón frees the dockworkers from a glass warehouse.','Eleven receipts dissolve in the first returning wave.','One last debt stands between the harbor and the dawn.']
+ [
+   "Briar Jack’s thorns fell away. Beyond them stood six families in the rain. The gatekeeper wanted their papers. Limón fetched six blankets first.",
+   "The Iron Sexton rang the closing bell while a mother was still on the road. Limón stayed on the steps with her son. When she arrived, he asked her to teach him the safest way through the hills.",
+   "The admiral’s ships could carry twice as many people as the docks could receive. Limón nearly sent them all. A deckhand stopped him. He thanked her in front of the fleet and gave her command of the landing.",
+   "In the marsh, Limón saw the family who had left him. All these years he had wondered what he had done wrong. This time he looked at the little orange face in the glass. “You were a child,” he said. “They were meant to come back.”",
+   "The Tithe King had fined families for borrowing grain during the flood. Limón found his mother’s name in the ledger. He read every other name before closing the book. By morning the council had forgiven every flood debt.",
+   "The Pale Mechanist offered him one hour with his mother in exchange for a year from every child in the refuge. Limón put his paw on the dial. He stood there a long time before he let go.",
+   "The Empress’s orchards were heavy with fruit while the hillside villages went hungry. Limón gave the growers carts and paid the villagers to mend the roads. By harvest both sides had work.",
+   "At the Sevenfold Spire he met Mango. The prince carried half a locket. Limón carried a scrap of blanket. They sat up till dawn telling each other the small things they feared they might forget.",
+   "The Glass General demanded a border fortress. Limón brought the two villages to the river and listened until sundown. Both needed the same broken mill. They rebuilt it together and divided the flour.",
+   "The twelve teachers named Limón Grandmaster. Asked for his first decree, he unfolded a letter from Mara. “We turned away a family last night.” He took off his ceremonial cloak, handed it to a cold child and went to find them.",
+   "The Ash Regent offered Limón the throne if he would abandon Mango at the bridge. “Someone once told me to wait,” he said. “I know how long that road can be.” He crossed back for his friend."
+ ]
  ]
  const riddles=[
  'A seal has x rows of y thorns. Print the number of thorns to clear the gate.',
@@ -249,6 +294,7 @@ globalThis.saga=(()=>{
  'Veyr forged the second entry in each birth record. Read only the first. The longest consecutive run of the target reveals the true royal line.'
  ]
  function clue(h,n){
+   if(h===5)return limonTasks[n]
    if(h===4)return riddles[n]
    const stage=Math.floor(ladder.byKey.get(R.challenge(h,n)).i/10)
    const moves=['Remove the false adjustment','Restore the lost rule','Verify a prophecy','Join two fragments','Compare the two fragments','Count the matching signals','Locate the final signal','Sum the hidden values','Find the strongest signal','Trace the longest uninterrupted signal']
@@ -274,12 +320,12 @@ globalThis.saga=(()=>{
    if(tab===1)return market()
    if(tab===2)return paths()
    const n=s.chapters[h],b=bosses[n],ready=n<=s.peak
-   const done=n===12,lead=done?tales[h][6]:n?memory(h,n-1):tales[h][3]
+   const done=n===12,lead=done?tales[h][6]:n?memory(h,n-1):h===5?'At the Little Lamp, Mara put the register in his paws. “When you have counted the beds,” she said, “go out and count the people waiting.”':tales[h][3]
    const task=done?'':ladder.byKey.get(R.challenge(h,n))
-   draw(nav(0)+scene(h,done?-1:n)+`<div class="folio">
-   <small>${tales[h][0]} · ${tales[h][1]} · ${n} / 12 victories</small><h1>${done?'A kingdom restored':b[1]}</h1><p>${lead}</p>
+   draw(nav(0)+scene(h,done?-1:n,h===5&&done,h===5)+`<div class="folio">
+   <small>${tales[h][0]} · ${tales[h][1]} · ${n} / 12 victories</small><h1>${done?(h===5?'The Peace of the Twelve Lands':'A kingdom restored'):b[1]}</h1><p>${lead}</p>
    ${done?'':`<div class="call"><small>${ladder.leagues[n][0]} · ${ladder.levels[task.tier]} · ${coin(40+5*n)} bounty</small>
-   <h2>${b[0]}</h2>${b[2]}. <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
+   <h2>${b[0]}</h2>${h===5?limonTasks[n]:b[2]+'.'} <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
    <div class="tools">${btn('Switch hero','switchHero()')}${btn('Ranked play','league()')}${btn(s.track===-1?'Explore paths':G.paths[s.track][1],'open(2)')}</div>
    <details><summary>Atlas of the twelve lands</summary>${bosses.map(([enemy,land],i)=>`<div class="land"><b>${i<n?'✓':i===n?'◆':'◇'} ${land}</b> · ${enemy} · ${ladder.leagues[i][0]}${i<n?'<p>'+memory(h,i)+'</p>':''}</div>`).join('')}</details></div>`)
  }
