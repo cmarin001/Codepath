@@ -9,15 +9,15 @@ const realmRules=(()=>{
    "In autumn they left him outside the refuge with his blanket. “Wait here.” He sat facing the bend in the road until the blanket was white with frost. For years afterward, he hated how quickly his ears lifted at the sound of wheels.",
    "Mara sat beside him and read Psalm 27:10. Even if his father and mother forsook him, the Lord would take him in. Limón whispered, “I know my mother tried to keep up. I saw her running.”",
    "That night he prayed to the God of Abraham, Isaac and Jacob. “Lord, I don’t know how to live with this.” Remembering the promise in James 1:5, he asked God for wisdom. It was the first time in months he had asked for anything.",
-   "God answered with a calling. Limón would become the wisest Grandmaster the twelve kingdoms had ever known. Beside King Mango, he would govern so that families could live in peace, earn a living and raise their little ones safely.",
+   "God answered with a calling. Limón would become the wisest Grandmaster the twelve kingdoms had ever known. Beside King Mango, he would govern MOTIFF so that families could live in peace, earn a living and raise their little ones safely.",
    "At dawn a basket appeared on the refuge steps. Inside, a frightened kitten would not let anyone near. Limón lay down beside the basket and tapped the wicker three times. After a long silence, one small paw came through."
  ]
  const limonEnding=[
-   "King Mango drew a second chair up to the council table. Together they signed the Peace of the Twelve Lands. The old war tolls would pay for seed, apprenticeships and a refuge in every town. That winter, for the first time, every family had grain to spare.",
+   "King Mango drew a second chair up to the council table. From that day, he and Grandmaster Limón governed MOTIFF, the principal kingdom of the Twelve Lands. They signed the Peace of the Twelve Lands. The old war tolls would pay for seed, apprenticeships and a refuge in every town. That winter, for the first time, every family had grain to spare.",
    "Years later, the greatest Grandmaster in the history of the kingdoms still took the night shift at the Little Lamp. One stormy evening he tapped a trembling kitten’s paw three times. Four taps came back. Limón bowed his head. “Thank you, Lord. I remember her voice.”"
  ]
  const mangoOpening=[
-   "The queen of Aurelia made up a little song the night Mango was born. Five notes meant “Where is my little one?” She always sang the sixth herself. He was still too small to answer.",
+   "The queen of MOTIFF made up a little song the night Mango was born. Five notes meant “Where is my little one?” She always sang the sixth herself. He was still too small to answer.",
    "When the bells announced the heir, Veyr the Unwriter opened the royal book. He drew a line through Mango’s name. In the nursery, the king stared at the cradle and asked his wife why she was crying.",
    "The queen felt her son’s name slipping away. She fastened half her locket to his blanket and lowered him into a basket on the millstream. She followed along the bank, singing the five notes until she forgot whom she was singing to.",
    "A miller found the little orange and white kitten asleep against the waterwheel. He raised him as the youngest of eight. When Mango asked where he came from, the miller took him down to the water. “Here,” he said, “is where I became your father.”",
@@ -33,7 +33,7 @@ const realmRules=(()=>{
    "The two halves of the locket clicked together. He took out his little harp and played the five notes. The queen drew a sharp breath. This time, before she could finish the song, Mango sang the sixth. “Here I am, Mama.”",
    "She held him until the bells fell quiet. Over her shoulder he saw the miller standing at the edge of the crowd, cap in hand, already turning for home. “Papa,” Mango called. “Where are you going?”",
    "The miller stopped. Mango took him by the paw and brought him to the queen. She folded both his flour-dusted hands in hers. “Tell me,” she said, “what was he like when he was little?”",
-   "On the day of his coronation, King Mango pulled a second chair up to the table for Grandmaster Limón. Together they signed the Peace of the Twelve Lands. Their first order sent the royal grain wagons to the villages winter had cut off.",
+   "On the day of his coronation, King Mango pulled a second chair up to the table for Grandmaster Limón. Together they would govern MOTIFF, the principal kingdom of the Twelve Lands. They signed the Peace of the Twelve Lands. Their first order sent the royal grain wagons to the villages winter had cut off.",
    "That evening the queen heard a harp in the courtyard. Her son was counting the wagons as they came home. One was missing. She brought him his coat, and together they went out to find it."
  ]
  const tales=[
@@ -41,7 +41,7 @@ const realmRules=(()=>{
  ['Moss','The Mountain That Walked','Verdant Gate','Moss woke inside his father’s armor. The city that he had promised to defend was walking away on twelve enormous stone legs.','A glass general stole the command bells. If the city crosses the salt flats, its gardens and everyone inside will turn to dust.','One bell rings under the road. A garden sprouts through the stones.','Moss returns the bells to the gardeners. The city kneels at the river, and his father opens the gate from inside.'],
  ['Vesper','The Atlas of Unborn Stars','The Sky Archive','Every owl in the Archive was born beneath a named star. Vesper hatched beneath a hole in the sky.','An ink serpent has been eating tomorrow’s pages. To write her own constellation, Vesper must read the letters hiding in the margins.','A new pinprick of light opens in the midnight atlas.','The lost pages scatter across the sky. Vesper leaves one page blank so that the next child can choose a star.'],
  ['Nova','Courier of the Broken Moon','Tideglass','Nova delivered a sealed letter to the moon. When she broke the wax, the moon split in two and the sea stood still.','A false postmaster switched her letter with a curse. Twelve witnesses are trapped between the frozen waves.','A drop of salt water slides down the face of a wave.','The two halves meet in the reflection of a single drop. Nova delivers the real letter, and the tide carries the witnesses home.'],
- ['Mango','The Shepherd and the Sixth Note','Aurelia',...mangoOpening.slice(0,3),mangoEnding.join(' ')],
+ ['Mango','The Shepherd and the Sixth Note','MOTIFF',...mangoOpening.slice(0,3),mangoEnding.join(' ')],
  ['Limón','The House of the Little Lamp','Saffron Quay',...limonOpening.slice(0,3),limonEnding.join(' ')]
  ]
  const memories=[
@@ -236,13 +236,18 @@ globalThis.saga=(()=>{
    </svg>${Array.from({length:26},(_,i)=>`<i style="left:${i*37%99}%;top:${i*51%85}%;animation-delay:-${i*.2}s"></i>`).join('')}
    ${h==null?'':ranked.avatar(h)}${lamp?'<svg aria-hidden="true" viewBox="0 0 64 96" style="position:absolute;bottom:1%;left:45%;width:10%;max-height:43%;filter:drop-shadow(0 0 14px #ffb242)"><path d="M23 21V14a9 9 0 1 1 18 0v7" stroke="#ffbc57" stroke-width="5" fill="none"/><path d="M6 36 23 18H41L58 36 52 83H12Z" fill="#542c3e" stroke="#ffce66" stroke-width="3"/><path fill="#ffae46" d="M15 39H49L45 76H19Z"/><path fill="#fffbd4" d="M32 74Q16 68 34 44Q31 54 39 58Q47 70 32 74"/></svg>':''}${together?ranked.avatar(h===4?5:4).replace('class="rgFace"','class="rgFace" style="left:auto;right:8%"'):n<0?'':foe(n)}</div>`
  }
+ function language(){
+   const selector=document.getElementById('language')
+   selector.value=selector.value==='es'?'en':'es'
+   selector.dispatchEvent(new Event('change',{bubbles:true}))
+ }
  function draw(content){
    clearTimeout(clock)
    if(!box){
      box=document.createElement('dialog');box.className='realm';box.setAttribute('aria-label','Kingdoms of the Lost Sun')
      document.body.append(box);box.oncancel=e=>{e.preventDefault();close()}
    }
-   box.innerHTML=content+(offline?'<p>Storage unavailable · progress lasts for this tab.</p>':'')
+   box.innerHTML='<div class="realmLanguage" translate="no"><strong>MOTIFF</strong><button onclick="saga.language()" lang="en" aria-label="English / Español">English / Español</button></div>'+content+(offline?'<p>Storage unavailable · progress lasts for this tab.</p>':'')
    if(!box.open)box.showModal()
    box.scrollTop=0
  }
@@ -253,7 +258,7 @@ globalThis.saga=(()=>{
    else if(page===0&&!document.querySelector('#rgContext')&&!d.open)render()
  }
  function prologue(){
-   draw(`${scene(null)}<div class="folio"><small>THE CHRONICLES OF AURELIA</small><h1>Kingdoms of the Lost Sun</h1><p>When Veyr stole the last line of history, twelve kingdoms woke without a future. Six travelers still remember a fragment. Choose whose story you will restore.</p>
+   draw(`${scene(null)}<div class="folio"><small>THE CHRONICLES OF MOTIFF</small><h1>Kingdoms of the Lost Sun</h1><p>MOTIFF is the heart of the Twelve Lands. When Veyr stole the last line of history, twelve kingdoms woke without a future. Six travelers still remember a fragment. Choose whose story you will restore.</p>
    <div class="cast">${tales.map(([name,title],i)=>btn(ranked.avatar(i)+'<b>'+name+'</b><small>'+title+'</small>','pick('+i+')')).join('')}</div>
    ${btn('Skip opening','skip()')}</div>`)
  }
@@ -336,6 +341,119 @@ globalThis.saga=(()=>{
    const moves=['Remove the false adjustment','Restore the lost rule','Verify a prophecy','Join two fragments','Compare the two fragments','Count the matching signals','Locate the final signal','Sum the hidden values','Find the strongest signal','Trace the longest uninterrupted signal']
    return moves[stage]+' to recover the next fragment of '+tales[h][1]+'.'
  }
+ // Register the original English text with the live language switcher.
+ if(typeof spanish!=='undefined'){
+   const pair=(source,translations)=>{
+     if(source.length!==translations.length)throw Error('Incomplete MOTIFF translation')
+     source.forEach((line,i)=>spanish.register(line,translations[i]))
+   }
+   const mangoEnd=[
+    'Cuando desapareció el último trazo de Veyr, el palacio volvió a alzarse junto al arroyo del molino. En la orilla, una mujer ya mayor daba vueltas a la mitad de un relicario entre sus patas. Miró a Mango a los ojos. Durante un instante terrible, no lo reconoció.',
+    'Las dos mitades del relicario encajaron con un clic. Mango sacó su pequeña arpa y tocó las cinco notas. La reina contuvo el aliento. Esta vez, antes de que ella pudiera terminar la canción, Mango cantó la sexta. «Aquí estoy, mamá».',
+    'Ella lo abrazó hasta que las campanas callaron. Por encima de su hombro, Mango vio al molinero al borde de la multitud. Con la gorra en la mano, ya se daba la vuelta para volver a casa. «Papá —lo llamó Mango—, ¿adónde vas?»',
+    'El molinero se detuvo. Mango lo tomó de la pata y lo llevó ante la reina. Ella le tomó las dos manos, todavía cubiertas de harina. «Cuénteme —le pidió—, ¿cómo era de pequeño?»',
+    'El día de su coronación, el rey Mango acercó una segunda silla a la mesa para el gran maestro Limón. Juntos gobernarían MOTIFF, el reino principal de las Doce Tierras. Firmaron la Paz de las Doce Tierras. Su primera orden fue enviar los carros reales de grano a las aldeas aisladas por el invierno.',
+    'Esa tarde, la reina oyó un arpa en el patio. Su hijo contaba los carros que volvían a casa. Faltaba uno. Ella le llevó su abrigo y juntos salieron a buscarlo.'
+   ]
+   const limonEnd=[
+    'El rey Mango acercó una segunda silla a la mesa del consejo. Desde aquel día, él y el gran maestro Limón gobernaron juntos MOTIFF, el reino principal de las Doce Tierras. Firmaron la Paz de las Doce Tierras. Los antiguos peajes de guerra pagarían semillas, formación en oficios y un refugio en cada pueblo. Aquel invierno, por primera vez, a todas las familias les sobró grano.',
+    'Años después, el mayor gran maestro en la historia de los reinos seguía haciendo el turno de noche en la Pequeña Lámpara. Una noche de tormenta dio tres golpecitos en la pata de un gatito que temblaba. El gatito respondió con cuatro. Limón inclinó la cabeza. «Gracias, Señor. Recuerdo su voz».'
+   ]
+   pair(R.mangoEnding,mangoEnd)
+   pair(R.limonEnding,limonEnd)
+   pair([tales[4][6],tales[5][6]],[mangoEnd.join(' '),limonEnd.join(' ')])
+   pair(R.mangoOpening,[
+    'La noche en que nació Mango, la reina de MOTIFF inventó una canción. Cinco notas preguntaban «¿Dónde está mi pequeño?». La sexta siempre la cantaba ella. Él aún era demasiado pequeño para responder.',
+    'Cuando las campanas anunciaron al heredero, Veyr, el que borra la historia, abrió el libro real. Tachó el nombre de Mango. En la habitación del bebé, el rey miró la cuna y le preguntó a su esposa por qué lloraba.',
+    'La reina sintió que el nombre de su hijo se le escapaba de la memoria. Sujetó la mitad de su relicario a la manta del pequeño y lo dejó en una cesta sobre el arroyo del molino. Lo siguió por la orilla cantando las cinco notas hasta que olvidó a quién le cantaba.',
+    'Un molinero encontró al gatito blanco y naranja dormido junto a la rueda del molino. Lo crio como al menor de sus ocho hijos. Cuando Mango le preguntó de dónde venía, lo llevó al arroyo. «Aquí —le dijo— fue donde me convertí en tu papá».',
+    'Mientras sus hermanos mayores trabajaban en el molino, Mango cuidaba las ovejas. Talló un arpa en una vieja pala de harina rota. Sus patas conocían cinco notas, pero nunca lograba terminar la melodía.',
+    'Un invierno se perdió una corderita. Mango la encontró en un barranco, tan helada que no podía levantarse. La cobijó bajo su abrigo y oró. «Señor, ¿tú también sales a buscarme así cuando me pierdo?». Se quedó con ella hasta el amanecer.',
+    'Esa misma mañana llegó al molino una profetisa con un cuerno lleno de aceite. El Señor la había enviado a ungir a un rey. El molinero llamó a sus siete hijos mayores. Cuando todos pasaron ante ella, el cuerno seguía lleno.',
+    '«¿Queda alguno más?», preguntó. El molinero miró hacia las colinas. Encontraron a Mango dormido junto a la cerca, con una pata sobre la corderita para sentirla respirar.',
+    'Dios había visto lo que ocurrió en el barranco. La profetisa derramó el aceite sobre la cabeza de Mango. Él se miró las patas llenas de barro. «¿Y mañana qué hago?», preguntó.',
+    '«Las ovejas tendrán hambre», le dijo. Así que el futuro rey se levantó antes del amanecer y les dio de comer. Pasarían años antes de que alguien lo llamara Su Majestad. En ese tiempo aprendió el nombre de cada oveja que le confiaron.'
+   ])
+   pair(R.limonOpening,[
+    'Cuando los truenos sacudían las ventanas del Muelle del Azafrán, su mamá le daba tres golpecitos en la pata. Querían decir «Aquí estoy». El pequeño Limón siempre respondía con cuatro. El último significaba «Lo sé».',
+    'La noche en que los hombres de Veyr desalojaron el muelle, lo subieron a un carro rumbo a las colinas. Su mamá corrió a su lado, golpeando las tablas. Él sacó una patita por una rendija. El ruido de las ruedas no dejó que ella oyera su respuesta.',
+    'Durante semanas repitió los nombres de todos los suyos para poder decírselos a quienes los buscaban. Después, un barquero trajo la lista de los que habían muerto en la inundación del muelle. Limón sabía leer cada nombre de aquella lista.',
+    'En la Casa de la Pequeña Lámpara, una mujer llamada Mara le calentó las patas con su delantal. Solo quedaba una cama en el refugio. Durmió en la orilla, dejando espacio para sus hermanos.',
+    'Una familia lo llevó a casa en primavera. Aprendió qué escalón crujía y en qué regazo se sentía más abrigado. Durante todo un verano durmió en el centro de la cama.',
+    'En otoño lo dejaron a las puertas del refugio con su manta. «Espera aquí». Se quedó mirando la curva del camino hasta que la escarcha le cubrió la manta. Años después aún le dolía que sus orejas se alzaran tan rápido al oír unas ruedas.',
+    'Mara se sentó a su lado y leyó el Salmo 27:10. Aunque su padre y su madre lo abandonaran, el Señor lo acogería. Limón susurró «Yo sé que mamá intentó alcanzarme. La vi correr».',
+    'Esa noche oró al Dios de Abraham, de Isaac y de Jacob. «Señor, no sé cómo vivir con este dolor». Recordó la promesa de Santiago 1:5 y le pidió sabiduría a Dios. Era la primera vez en meses que pedía algo.',
+    'Dios le respondió con un llamado. Limón se convertiría en el gran maestro más sabio que los doce reinos hubieran conocido. Junto al rey Mango gobernaría MOTIFF para que las familias pudieran vivir en paz, ganarse el sustento y criar a sus pequeños a salvo.',
+    'Al amanecer apareció una cesta en los escalones del refugio. Dentro había un gatito asustado que no dejaba acercarse a nadie. Limón se acostó junto a la cesta y dio tres golpecitos en el mimbre. Tras un largo silencio, asomó una patita.'
+   ])
+   pair(R.memories,[
+    'Las espinas de Jack soltaron un retazo de lana. En el dobladillo, un hilo de plata formaba el nombre de Mango. Siempre creyó que lo había elegido el molinero. Alguien lo había amado tanto que lo bordó antes de dejarlo en el río.',
+    'El Sacristán de Hierro hizo sonar cinco campanas. A Mango se le cayó el saco de grano. «¿Quién te enseñó esa canción?». El anciano señaló la otra orilla. «Una mujer que viene cada primavera. Me paga para que la toque hacia las colinas».',
+    'El almirante envió un gigante de bronce para bloquear los barcos de grano. Los soldados se rieron cuando Mango se quitó la pesada armadura. Escogió cinco piedras lisas del arroyo y oró al Señor que lo había protegido entre las ovejas. Una piedra golpeó el cerrojo del pecho del gigante. Los engranajes se detuvieron.',
+    'La multitud cantó el nombre de Mango hasta llegar a casa. Esa noche el regente, temeroso de perder la corona, envió jinetes a matarlo. Mango huyó a las cuevas con su arpa. Nunca se había sentido tan solo como la noche en que todos conocían su nombre.',
+    'El Rey del Diezmo desterró a las familias endeudadas. Encontraron a Mango en la cueva. Solo tenía pan para una cena. Al amanecer alguien había hecho un horno, otro había encontrado grano y la cueva se había convertido en una aldea.',
+    'Mientras perseguía a Mango, el regente entró solo en la cueva. Sus compañeros le pidieron que acabara con la persecución. Mango cortó en silencio una esquina del manto real. Hasta eso le pesó en la conciencia. Al amanecer devolvió el trozo de tela. «Esperaré el tiempo de Dios».',
+    'En el espejo del huerto Mango vio a su mamá corriendo junto a la cesta. Toda su vida la había imaginado alejándose. Se sentó bajo las ramas y lloró por los años que pasó creyendo que para ella había sido fácil dejarlo ir.',
+    'En la Torre de los Siete Destellos, Mango conoció a Limón. El príncipe le mostró medio relicario. El futuro gran maestro desplegó un retazo de manta. «Yo también vi a mi mamá correr», dijo Limón. Hablaron hasta el amanecer, ayudándose a recordar.',
+    'El General de Cristal prometió una victoria rápida. Ansioso por demostrar su valor, Mango tomó los carros de la aldea para su ejército. Una niña le preguntó cómo llegaría ahora su papá hasta el curandero. Por primera vez, Mango oyó la voz del regente salir de su propia boca.',
+    'Mango se presentó ante la aldea. «Me equivoqué. Me dijeron lo que pasaría y no escuché». Devolvió los carros, vendió su silla de plata para pagar la cosecha perdida y acompañó a pie al padre de la niña hasta el curandero.',
+    'El puente cedió bajo Mango. Entre las cenizas oyó pasos que regresaban. Limón se tendió sobre las piedras rotas y le tendió la pata. Al tocarse, Mango oyó las cinco notas desde la otra orilla. La mitad perdida de su relicario estaba cantando.'
+   ])
+   pair(fragments[5],[
+    'Cayeron las espinas de Jack. Al otro lado esperaban seis familias bajo la lluvia. El guardia pidió sus documentos. Limón fue primero por seis mantas.',
+    'El Sacristán de Hierro tocó la campana de cierre cuando una madre seguía en camino. Limón esperó con su hijo en las escaleras. Cuando llegó, le pidió que le enseñara la ruta más segura por las colinas.',
+    'Los barcos del almirante podían llevar el doble de personas de las que cabían en los muelles. Limón casi los envió a todos. Una marinera lo detuvo. Él le dio las gracias ante la flota y le confió el desembarco.',
+    'En el pantano, Limón vio a la familia que lo había dejado. Durante años se había preguntado qué hizo mal. Esta vez miró la carita naranja en el espejo. «Eras un niño —dijo—. Ellos tenían que volver por ti».',
+    'El Rey del Diezmo había multado a las familias por pedir grano durante la inundación. Limón encontró el nombre de su mamá en el libro. Leyó todos los demás antes de cerrarlo. Al amanecer, el consejo había perdonado cada deuda de la inundación.',
+    'El Mecánico Pálido le ofreció una hora con su mamá a cambio de un año de vida de cada niño del refugio. Limón puso la pata en la esfera del reloj. Pasó mucho tiempo antes de retirarla.',
+    'Los árboles de la emperatriz se doblaban bajo el peso de la fruta mientras las aldeas pasaban hambre. Limón dio carros a los agricultores y pagó a los aldeanos por reparar los caminos. Al llegar la cosecha, todos tenían trabajo.',
+    'En la Torre de los Siete Destellos conoció a Mango. El príncipe llevaba medio relicario. Limón, un retazo de manta. Pasaron la noche contándose esas pequeñas cosas que temían olvidar.',
+    'El General de Cristal exigía una fortaleza en la frontera. Limón reunió a las dos aldeas junto al río y escuchó hasta el atardecer. Ambas necesitaban el mismo molino en ruinas. Lo reconstruyeron juntas y se repartieron la harina.',
+    'Los doce maestros nombraron gran maestro a Limón. Al pedirle su primer decreto, desplegó una carta de Mara. «Anoche tuvimos que rechazar a una familia». Se quitó la capa ceremonial, abrigó a un niño y salió a buscarla.',
+    'El Regente de Ceniza le ofreció el trono si abandonaba a Mango en el puente. «Una vez alguien me dijo que esperara —respondió—. Sé lo largo que puede hacerse ese camino». Volvió a cruzar por su amigo.'
+   ])
+   pair(riddles,[
+    'Jack entretejió un retazo de la manta de Mango en x filas de y espinas. Cuenta todas las espinas para liberarlo.',
+    'El sacristán escondió y campanas en cada uno de los x estantes. Restaura la multiplicación que falta.',
+    'La armadura del gigante de bronce tiene ocho placas por fila, numeradas desde cero. Verifica la posición prevista del cerrojo en la fila x y columna y.',
+    'Cada espejo muestra x aldeanos y y guardias. Suma las poblaciones de los dos espejos.',
+    'En cada aldea resta el tributo y de la cosecha x. ¿Cuál es la diferencia absoluta entre las reservas restantes?',
+    'Cada reloj pasa x pulsos dormido y otros y despierto. Cuenta los relojes cuyo ciclo dura exactamente lo indicado.',
+    'Cada rama tiene x hojas de ámbar y otras y de esmeralda. Encuentra la última rama con el total solicitado.',
+    'Un prisma combina x chispas rojas con y chispas azules. Encuentra el destello combinado más brillante.',
+    'Cada centinela devuelve 1 si la fuerza x alcanza el umbral y. Encuentra la señal más alta.',
+    'La tinta pasa por dos tuberías en serie. Cada par aporta su menor capacidad. Encuentra el mayor de esos valores.',
+    'Guía a Limón de vuelta a Mango por el puente. Una piedra emite 1 si coinciden sus marcas y 0 en caso contrario. Halla la racha más larga del valor solicitado.',
+    'Veyr falsificó el segundo dato de cada acta de nacimiento. Lee solo el primero. La racha más larga del valor buscado revela el verdadero linaje real.'
+   ])
+   pair(limonTasks,[
+    'Cuando la entrada registre cero camas, usa la reserva del refugio. Corrige la regla para que una familia tenga dónde dormir.',
+    'Usa el número de camas del primer refugio, salvo si es cero. En ese caso devuelve el número del refugio de respaldo.',
+    'Los barcos de rescate y los equipos de desembarco tienen capacidades distintas. Verifica la predicción de llegadas seguras usando la menor capacidad.',
+    'Dos refugios tienen cada uno x habitaciones con y camas por habitación. Calcula la capacidad total.',
+    'Cada aldea gana dos sacos de semillas por unidad que supera su cuota. Calcula la diferencia absoluta entre los premios.',
+    'Cuenta los relojes cuyo tiempo restante sea igual o superior al tiempo de evacuación.',
+    'La capacidad de cada camino es la del tramo más estrecho. Encuentra el último camino con la capacidad solicitada.',
+    'Cada salón tiene x mesas con y plazas por mesa. Encuentra el mayor número de personas que puede reunir el consejo.',
+    'Cada aldea envía 1 si tiene suficiente grano y 0 en caso contrario. Encuentra la señal más alta.',
+    'Cada refugio aloja x personas en habitaciones de capacidad y. Incluye las habitaciones parcialmente ocupadas. Encuentra el mayor número de habitaciones necesarias.',
+    'Suma los viajeros de ambas orillas cada día. Encuentra la racha más larga con el total solicitado.',
+    'Cada pueblo envía 1 si su cosecha cubre sus necesidades y 0 en caso contrario. Encuentra la racha más larga de la señal indicada.'
+   ])
+   const enemies=['Jack el Espinoso','El Sacristán de Hierro','El Almirante Verdín','Hermana Argenta','El Rey del Diezmo','El Mecánico Pálido','La Emperatriz de las Espinas','El Guardián del Prisma','El General de Cristal','La Serpiente de Tinta','El Regente de Ceniza','Veyr, el que borra la historia']
+   const lands=['Bosque de los Susurros','Fundición de Campanas','Bahía de Cobre','Pantano de los Espejos','Escalinata Dorada','Confines del Reloj','Cámara de las Orquídeas','Torre de los Siete Destellos','Ciudadela Hueca','Estuario Negro','Puente del Eclipse','El Trono sin Historia']
+   const tiers=['Madera','Hierro','Bronce','Plata','Oro','Platino','Esmeralda','Diamante','Maestro','Gran Maestro','Retador','Soberano']
+   bosses.forEach(([enemy,land],i)=>{
+     const league=ladder.leagues[i][0]
+     pair([enemy,land,'Challenge '+enemy,enemy+' defeated!',league,'Reach '+league],[enemies[i],lands[i],'Desafiar a '+enemies[i],'¡Victoria sobre '+enemies[i]+'!',tiers[i],'Alcanza '+tiers[i]])
+   })
+   for(const [hero] of tales)spanish.register('Pass the concept check and every code test to break the seal for '+hero+'.','Supera la pregunta conceptual y todas las pruebas de código para romper el sello de '+hero+'.')
+   for(let i=0;i<=12;i++)spanish.register(i+' / 12 victories',i+' / 12 victorias')
+   pair(gear.map(item=>item[1]),['Espíritu glaciar','Ocaso rosado','Aurora real','Corona del alba','Capucha astral','Boina del bosque','Corazón de rubí','Cristal marino','Amatista','Seda del ocaso','Terciopelo de pavo real','Brocado de medianoche','Gafas lunares','Gafas de tormenta','Báculo estelar','Varita del solsticio','Escudo del bastión','Martillo de palo de hierro','Lanzarrayos de cometa','Pistola de rayos solares'])
+   pair(['Skin','Hat','Gem','Cape','Glasses','Relic'],['Aspecto','Sombrero','Gema','Capa','Gafas','Reliquia'])
+   for(const [slot] of gear)spanish.register('Remove '+slot,'Quitar '+spanish.translate(slot).toLowerCase())
+   for(let n=1;n<=145;n++)spanish.register('Earn '+n+' more coins','Consigue '+n+' monedas más')
+ }
  function memory(h,n){return n===11?tales[h][6]:fragments[h][n]}
 
  function onSelect(h){if(!s.seen.includes(h))story()}
@@ -364,7 +482,7 @@ globalThis.saga=(()=>{
    <h2>${b[0]}</h2>${h===5?limonTasks[n]:h===4?riddles[n]:b[2]+'.'} <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
    ${done&&h===4?btn('Watch the homecoming','story('+R.mangoOpening.length+')','bright'):''}
    <div class="tools">${btn('Switch hero','switchHero()')}${btn('Ranked play','league()')}${btn(s.track===-1?'Explore paths':G.paths[s.track][1],'open(2)')}</div>
-   <details><summary>Atlas of the twelve lands</summary>${bosses.map(([enemy,land],i)=>`<div class="land"><b>${i<n?'✓':i===n?'◆':'◇'} ${land}</b> · ${enemy} · ${ladder.leagues[i][0]}${i<n?'<p>'+memory(h,i)+'</p>':''}</div>`).join('')}</details></div>`)
+   <details><summary>Atlas of the twelve lands</summary>${bosses.map(([enemy,land],i)=>`<div class="land"><b>${i<n?'✓':i===n?'◆':'◇'} <span>${land}</span></b> · ${enemy} · ${ladder.leagues[i][0]}${i<n?'<p>'+memory(h,i)+'</p>':''}</div>`).join('')}</details></div>`)
  }
  function league(){box.close();ranked.show()}
  function switchHero(){box.close();ranked.show(true)}
@@ -377,7 +495,7 @@ globalThis.saga=(()=>{
  }
  function banner(key){
    const a=s.active
-   return a&&a.key===key&&a.h===player()?`<div class="siege" id="bossBrief">${foe(a.n)}<div><b>${bosses[a.n][0]} · ${bosses[a.n][1]}</b><br>${clue(a.h,a.n)} Pass the concept check and every code test to break the seal for ${tales[a.h][0]}. ${btn('Kingdom','open()')}</div></div>`:''
+   return a&&a.key===key&&a.h===player()?`<div class="siege" id="bossBrief">${foe(a.n)}<div><b>${bosses[a.n][0]} · ${bosses[a.n][1]}</b><br><span>${clue(a.h,a.n)}</span> Pass the concept check and every code test to break the seal for ${tales[a.h][0]}. ${btn('Kingdom','open()')}</div></div>`:''
  }
  function reward(key){
    const h=player(),e=ladder.byKey.get(key)
@@ -444,5 +562,5 @@ globalThis.saga=(()=>{
    }
  }
  function returnPath(){go(0);open(2)}
- return {open,close,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
+ return {open,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
 })()

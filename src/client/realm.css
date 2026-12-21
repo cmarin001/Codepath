@@ -54,3 +54,6 @@
 .realm .folio{padding:16px}.realm .narration{min-height:140px}
 }
 @media(prefers-reduced-motion:reduce){.realm *{animation:none!important;transition:none!important}}
+
+.realm .realmLanguage{display:flex;align-items:center;justify-content:space-between;padding:8px 16px;background:#17142f;color:#ffda86;font-size:14px;letter-spacing:.2em}
+.realm .realmLanguage button{padding:5px 12px;font-size:13px}

@@ -1,5 +1,5 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
-const src=['kotlin','ide','data','topics','patterns','course','drills','ranked','realm'].map(k=>fs.readFileSync(__dirname+'/../public/'+k+'.js','utf8')).join('\n;')
+const src=['es','kotlin','ide','data','topics','patterns','course','drills','ranked','realm'].map(k=>fs.readFileSync(__dirname+'/../public/'+k+'.js','utf8')).join('\n;')
 const storage=new Map()
 const boot=(prefix='')=>vm.runInNewContext(src+'\n;({R:realmRules,G:guilds,ladder,ranked,saga,liveIDE})',{accountPrefix:prefix,localStorage:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}})
 const {R,G,ladder,ranked,saga,liveIDE}=boot()
@@ -77,11 +77,18 @@ for(const hero of [4,5])for(let count=0;count<=12;count++){
  const box={setAttribute(){},showModal(){this.open=true}}
  const state={...R.start(),coins:123,chapters:R.start().chapters.map((_,h)=>h===hero?count:0),looks:{[hero]:{Hat:5}}}
  const local=new Map([['codepath-ranked-v1',JSON.stringify({...ladder.start(),hero})],['codepath-saga-v1',JSON.stringify(state)]])
- const story=vm.runInNewContext(src+'\n;saga',{document:{createElement:()=>box,body:{append(){}}},clearTimeout(){},localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v)}})
+ const {story,translate}=vm.runInNewContext(src+'\n;({story:saga,translate:spanish.translate})',{document:{createElement:()=>box,body:{append(){}}},clearTimeout(){},localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v)}})
  const frames=[]
  for(let i=0;i<(count===12?(hero===4?16:12):11);i++){
    story.story(i,true)
    frames.push(box.innerHTML)
+   const narration=box.innerHTML.split('class="narration">')[1].split('</p>')[0]
+   assert.notEqual(translate(narration),narration)
+   assert.match(box.innerHTML,/English \/ Español/)
+   if(count===12&&i===(hero===4?14:10)){
+     assert.match(narration,/MOTIFF/)
+     assert.match(translate(narration),/MOTIFF, el reino principal de las Doce Tierras/)
+   }
    assert(!box.innerHTML.includes('undefined'))
  }
  assert.match(frames.at(-1),/Enter the kingdom/)
@@ -114,3 +121,14 @@ for(const hero of [4,5])for(let count=0;count<=12;count++){
  assert.equal(local.get('codepath-saga-v1'),JSON.stringify(state))
 }
 console.log('Mango and Limón prologues, Grandmaster, shared reign and spoiler-safe replay passed.')
+
+const es=vm.runInNewContext(src+'\n;spanish.translate',{localStorage:{getItem:()=>null}})
+assert.equal(es('THE CHRONICLES OF MOTIFF'),'LAS CRÓNICAS DE MOTIFF')
+assert.equal(es('The Shepherd and the Sixth Note'),'El pastor y la sexta nota')
+assert.equal(es('The House of the Little Lamp'),'La Casa de la Pequeña Lámpara')
+for(const h of [4,5]){
+ assert.match(R.tales[h][6],/MOTIFF/)
+ assert.match(es(R.tales[h][6]),/MOTIFF/)
+ assert(!R.tales[h].join(' ').includes('Aurelia'))
+}
+console.log('English and Spanish MOTIFF titles, scenes, chapter reveals and endings passed.')

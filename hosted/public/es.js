@@ -1242,6 +1242,52 @@ Emerald IV|Esmeralda IV
 Emerald III|Esmeralda III
 Diamond IV|Diamante IV
 Diamond III|Diamante III`)
+add(`THE CHRONICLES OF MOTIFF|LAS CRÓNICAS DE MOTIFF
+Kingdoms of the Lost Sun|Reinos del Sol Perdido
+MOTIFF is the heart of the Twelve Lands. When Veyr stole the last line of history, twelve kingdoms woke without a future. Six travelers still remember a fragment. Choose whose story you will restore.|MOTIFF es el corazón de las Doce Tierras. Cuando Veyr robó la última línea de la historia, doce reinos despertaron sin futuro. Seis viajeros aún recuerdan un fragmento. Elige qué historia vas a recuperar.
+The Shepherd and the Sixth Note|El pastor y la sexta nota
+The House of the Little Lamp|La Casa de la Pequeña Lámpara
+The Last Hearth|El último hogar
+The Mountain That Walked|La montaña que caminaba
+The Atlas of Unborn Stars|El atlas de las estrellas por nacer
+Courier of the Broken Moon|Mensajera de la Luna Rota
+Saffron Quay|Muelle del Azafrán
+Skip opening|Omitir introducción
+Next scene →|Escena siguiente →
+Enter the kingdom|Entrar al reino
+Inspired by David’s story|Inspirado en la historia de David
+Psalm 23|Salmo 23
+Will you guide Mango home? Briar Jack has hidden a scrap of his blanket in the thorn gate. Count the thorns to recover the first thread of his story.|¿Guiarás a Mango a casa? Jack el Espinoso escondió un retazo de su manta en la puerta de espinas. Cuenta las espinas para recuperar el primer hilo de su historia.
+Will you walk with him? Briar Jack has sealed the road to the refuge. Help Limón repair the gatehouse register before nightfall.|¿Lo acompañarás? Jack el Espinoso cerró el camino al refugio. Ayuda a Limón a reparar el registro de la entrada antes de que anochezca.
+At the Little Lamp, Mara put the register in his paws. “When you have counted the beds,” she said, “go out and count the people waiting.”|En la Pequeña Lámpara, Mara puso el registro entre sus patas. «Cuando termines de contar las camas —le dijo—, sal y cuenta a las personas que esperan».
+The Peace of the Twelve Lands|La Paz de las Doce Tierras
+The sixth note|La sexta nota
+Watch the homecoming|Ver el regreso a casa
+The palace has returned. Someone is waiting by the river.|El palacio ha vuelto. Alguien espera junto al río.
+Kingdom|Reino
+Market|Mercado
+Paths|Rutas
+Story|Historia
+Close ×|Cerrar ×
+Switch hero|Cambiar de héroe
+Ranked play|Jugar en liga
+Explore paths|Explorar rutas
+Career paths|Rutas profesionales
+Choose a hero|Elige un héroe
+Atlas of the twelve lands|Atlas de las Doce Tierras
+Continue the story|Continuar la historia
+First clear|Primera victoria
+bounty|de recompensa
+View leagues|Ver ligas
+THE NIGHT BAZAAR|EL BAZAR NOCTURNO
+Outfit your hero|Viste a tu héroe
+Current outfit|Atuendo actual
+Buy & equip|Comprar y equipar
+Equip|Equipar
+Unequip|Quitar
+Owned|En tu colección
+Preview any item before buying. Compatible heroes share purchases and keep separate outfits. Relics depend on the hero’s role. All gear is cosmetic.|Prueba cada artículo antes de comprarlo. Los héroes compatibles comparten compras y conservan sus propios atuendos. Las reliquias dependen del rol. El equipo solo cambia la apariencia.
+Earn ◈ 10 / 15 / 25 on the first clear of each Easy / Medium / Hard challenge, plus boss bounties. No real money.|Gana ◈ 10 / 15 / 25 al superar por primera vez un reto fácil, intermedio o difícil, además de las recompensas de los jefes. No se usa dinero real.`)
 function translate(s) {
  if(/^\d+ of 12 modules approved$/.test(s)) return s.split(' ')[0]+' de 12 módulos aprobados'
  if(/^\d+\/50 to approve$/.test(s))return s.split(' ')[0]+' para aprobar'
@@ -1288,5 +1334,5 @@ function translate(s) {
     .replace(' is true. Everything to its left is also too small.',' es verdadero. Todo a la izquierda también es demasiado pequeño.')
     .replace(' is false. This could be the first qualifying value. Check earlier positions.',' es falso. Podría ser la primera coincidencia. Revisa las posiciones anteriores.')
 }
-return {translate}
+return {translate,register:(en,es)=>dictionary.set(en,es)}
 })()
