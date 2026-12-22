@@ -1,6 +1,8 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm')
 const source=fs.readFileSync(__dirname+'/../public/tutor.js','utf8')
 for(const language of ['en','es']){
+const seen={}
+for(let selected=0;selected<6;selected++){
 for(const [answers,expected] of [[[0,0,0,0],0],[[0,0,2,0],0],[[0,0,3,0],0],[[1,2,0,1],4],[[2,3,0,2],5],[[2,2,1,1],2],[[1,1,2,0],3],[[1,1,1,2],1]]){
  let hero=null
  const storage=new Map(),root={querySelector:()=>null},main={}
@@ -17,12 +19,18 @@ for(const [answers,expected] of [[[0,0,0,0],0],[[0,0,2,0],0],[[0,0,3,0],0],[[1,2
  assert.equal(m.state().phase,'choose')
  assert.equal(main.innerHTML.match(/data-hero=/g).length,6)
  assert(!main.innerHTML.includes('<pre>'))
- root.onclick({target:{closest:()=>({dataset:{hero:'5'}})}})
- assert.equal(hero,5)
+ root.onclick({target:{closest:()=>({dataset:{hero:String(selected)}})}})
+ assert.equal(hero,selected)
+ assert(main.innerHTML.includes(m.voice(hero,'hello')))
+ for(const event of ['trait','hello','plan','ok','retry','pause','recall','win','play','trace','tip','analogy']){
+ const text=m.voice(hero,event,expected)
+ assert(text&&!text.includes('|'))
+ ;(seen[event]??=new Set()).add(text)
+ }
  for(const [j,a] of answers.entries()){
  assert.equal(m.state().phase,'profile')
  assert.equal(m.state().step,j)
- assert(main.innerHTML.includes('Limón'))
+ assert(main.innerHTML.includes(['Ember','Moss','Vesper','Nova','Mango','Limón'][selected]))
  assert(!main.innerHTML.includes('<pre>'))
  click('pick'+a)
  if(j===1)m=boot()
@@ -40,10 +48,10 @@ for(const [answers,expected] of [[[0,0,0,0],0],[[0,0,2,0],0],[[0,0,3,0],0],[[1,2
  assert.equal(JSON.parse(storage.get('codepath-tutor-v1')).answers,0)
  if(answers[3]===2){const html=main.innerHTML;click('modify');assert.notEqual(main.innerHTML,html)}
  const correct=()=>{const {i,row}=m.state();m.answer(m.topics[i][9+row][1])}
- m.answer('wrong');m.answer('wrong');assert.equal(m.state().row,1)
+ m.answer('wrong');assert(main.innerHTML.includes(m.voice(hero,'retry')));m.answer('wrong');assert.equal(m.state().row,1)
  correct();correct();assert.equal(m.state().phase,'reason')
  correct();assert.equal(m.state().phase,'transfer')
- correct();assert.equal(m.state().phase,'close')
+ correct();assert.equal(m.state().phase,'close');assert(main.innerHTML.includes(m.voice(hero,'recall')))
  const p=JSON.parse(storage.get('codepath-tutor-v1'))
  assert.deepEqual(p.profile,answers)
  assert(p.log.length===2&&p.skills.some(t=>t.transfer))
@@ -51,5 +59,12 @@ for(const [answers,expected] of [[[0,0,0,0],0],[[0,0,2,0],0],[[0,0,3,0],0],[[1,2
  m.evidence(10,'Ownership',true,true)
  assert.equal(JSON.parse(storage.get('codepath-tutor-v1')).log.at(-1).kind,'code')
  m=boot();assert.equal(m.state().phase,'open')
+ const before=storage.get('codepath-tutor-v1')
+ click('switch');const other=(selected+1)%6
+ root.onclick({target:{closest:()=>({dataset:{hero:String(other)}})}})
+ assert.equal(hero,other);assert(main.innerHTML.includes(m.voice(other,'plan')))
+ assert.equal(storage.get('codepath-tutor-v1'),before)
 }
+}
+for(const [event,lines] of Object.entries(seen))assert.equal(lines.size,event==='analogy'?36:6,event)
 }

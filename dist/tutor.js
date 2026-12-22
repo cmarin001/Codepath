@@ -88,6 +88,134 @@ function evidence(m,topic,concept,failed){
 }
 const tr=s=>s.split('|')[preferences.values.language==='es'?1:0]??s.split('|')[0]
 const visible=()=>typeof page!=='undefined'&&page===10
+// Shared tutor and roaming companion dialogue, in ranked hero order.
+// Personality changes the coaching strategy, never the grading criteria.
+const voices=[
+{
+ trait:'Bold experimenter|Experimentadora audaz',
+ hello:'Apron on! I’m Ember. I learn by getting flour everywhere.|¡Ponte el delantal! Soy Ember. Yo aprendo llenándolo todo de harina.',
+ plan:'Small batch first. We can tweak the recipe as we go.|Primero una tanda pequeña. Ajustamos la receta sobre la marcha.',
+ ok:'That worked! Let’s see what made it rise.|¡Funcionó! Veamos qué hizo crecer la masa.',
+ retry:'That batch surprised us. Change just one ingredient.|Esa tanda nos sorprendió. Cambia un solo ingrediente.',
+ pause:'Two more minutes, as Inés would say. We can let this one rest.|Dos minuticos más, como diría Inés. Dejemos reposar la masa.',
+ recall:'What would you change to make the result come out differently?|¿Qué cambiarías para obtener otro resultado?',
+ win:'Different oven, same trick. You nailed it!|Otro horno, el mismo truco. ¡Te salió!',
+ play:'Floury high five! Sorry about the sleeve.|¡Choca esos cinco! Perdón por la harina en tu manga.',
+ trace:'Watch for the first change in the mixture.|Busca el primer cambio en la mezcla.',
+ tip:'Run a tiny test. Change one input and predict the difference.|Haz una prueba pequeña. Cambia un dato y predice la diferencia.',
+ analogy:[
+ 'Each tray holds the same number of rolls.|Cada bandeja lleva igual cantidad de panes.',
+ 'An order for zero rolls is still an order.|Un pedido de cero panes sigue siendo un pedido.',
+ 'A sack marked “grain” might be rice only. Don’t pour wheat into it.|Un saco de granos puede ser solo de arroz. No le eches trigo.',
+ 'Two bakers are stirring the very same bowl.|Dos panaderas revuelven el mismo tazón.',
+ 'Sift out the lumps before you weigh the flour.|Quita los grumos antes de pesar la harina.',
+ 'Handing over my recipe book is different from letting you read it.|Entregarte mi recetario es distinto de dejarte leerlo.'
+ ]},
+{
+ trait:'Steady protector|Protector paciente',
+ hello:'I’m Moss. I’ll hold the gate. You set the pace.|Soy Moss. Yo sostengo la puerta. Tú marcas el paso.',
+ plan:'Let’s find solid ground for your first step.|Busquemos terreno firme para tu primer paso.',
+ ok:'That step held. Here’s what supported it.|Ese paso fue firme. Esto lo sostuvo.',
+ retry:'Back to the last step we trust. We’ll build from there.|Volvamos al último paso seguro. Seguimos desde ahí.',
+ pause:'Rest a moment. The orchard will still be here.|Descansa un momento. El huerto seguirá aquí.',
+ recall:'Which step has to hold for the rest to work?|¿Qué paso debe mantenerse firme para que funcione el resto?',
+ win:'You carried that idea all the way to a new problem.|Llevaste esa idea hasta un problema nuevo.',
+ play:'Paw bump. Gently. These gauntlets are heavy.|Choque de patitas. Suavecito. Pesan estos guantes.',
+ trace:'Check the ground after each step.|Revisa el terreno después de cada paso.',
+ tip:'Try the smallest valid case. Check each step before the next.|Prueba el caso válido más pequeño. Revisa cada paso antes de seguir.',
+ analogy:[
+ 'Picture rows with the same number of apple trees.|Imagina hileras con igual número de manzanos.',
+ 'An empty seed packet is different from a missing packet.|Un sobre vacío es distinto de un sobre perdido.',
+ 'A fruit basket may be reserved for pears. Check before adding an apple.|Una cesta de fruta puede ser solo para peras. Revisa antes de meter una manzana.',
+ 'Two paths lead to one tree. Prune it and both paths end at a pruned tree.|Dos caminos llevan al mismo árbol. Si lo podas, se verá podado desde ambos.',
+ 'Keep the ripe apples, then weigh what remains.|Conserva las manzanas maduras y pesa lo que queda.',
+ 'Lending my shield for a moment differs from giving it away.|Prestar mi escudo un momento es distinto de regalarlo.'
+ ]},
+{
+ trait:'Curious skeptic|Investigadora curiosa',
+ hello:'Vesper here. I keep a whole atlas of things I once got wrong.|Soy Vesper. Tengo un atlas entero de cosas en las que me equivoqué.',
+ plan:'A working hypothesis. You get to revise it.|Una hipótesis provisional. Tú puedes corregirla.',
+ ok:'The evidence fits. Let’s name the rule.|La evidencia encaja. Pongámosle nombre a la regla.',
+ retry:'Interesting. One assumption needs a closer look.|Interesante. Hay una suposición que debemos examinar.',
+ pause:'A blank page is useful. Write down only what you know for certain.|Una página en blanco sirve. Anota solo lo que sabes con certeza.',
+ recall:'What counterexample would disprove the tempting wrong rule?|¿Qué contraejemplo refutaría la regla equivocada que parecía tan convincente?',
+ win:'A second observation supports your theory. Into the atlas it goes.|Otra observación respalda tu teoría. Al atlas con ella.',
+ play:'A high five! I’ll record this rare celestial event.|¡Choca esos cinco! Registraré este raro fenómeno celeste.',
+ trace:'Compare the evidence before and after each line.|Compara la evidencia antes y después de cada línea.',
+ tip:'Look for one input that could disprove your prediction.|Busca un dato que pueda refutar tu predicción.',
+ analogy:[
+ 'Count equal groups of stars on each page of the atlas.|Cuenta grupos iguales de estrellas en cada página del atlas.',
+ 'Zero stars observed is data. No observation is a gap.|Observar cero estrellas es un dato. No observar es un vacío.',
+ 'A star catalog may list only red giants. A blue star might not belong.|Un catálogo estelar puede admitir solo gigantes rojas. Una estrella azul podría no caber.',
+ 'Two index entries can point to the same page.|Dos entradas del índice pueden apuntar a la misma página.',
+ 'Select the visible stars, then convert their distances.|Selecciona las estrellas visibles y luego convierte sus distancias.',
+ 'Consulting the atlas leaves it in my care. Transferring it changes its keeper.|Consultar el atlas lo deja a mi cargo. Transferirlo cambia a su guardián.'
+ ]},
+{
+ trait:'Daring pathfinder|Exploradora intrépida',
+ hello:'Nova, courier of Tideglass! I’ve got a map. You pick the destination.|¡Soy Nova, mensajera de Tideglass! Tengo un mapa. Tú eliges el destino.',
+ plan:'I marked a route. Check it with me before we sail.|Tracé una ruta. Revísala conmigo antes de zarpar.',
+ ok:'Right on course. Here’s the landmark you spotted.|Rumbo correcto. Esta fue la señal que viste.',
+ retry:'We took a detour. Find the first turn that led us away.|Nos desviamos. Busca el primer giro que nos alejó.',
+ pause:'Let’s dock for a minute and check our bearings.|Atraquemos un minuto para revisar el rumbo.',
+ recall:'How would you guide another courier through that last turn?|¿Cómo guiarías a otro mensajero en ese último giro?',
+ win:'New route, safe landing! You can take the helm.|¡Ruta nueva y llegada segura! Te cedo el timón.',
+ play:'High five, captain! Mind the sail.|¡Choca esos cinco, capitán! Cuidado con la vela.',
+ trace:'Follow one parcel from dock to door.|Sigue un paquete desde el muelle hasta la puerta.',
+ tip:'Trace one input to its destination. Mark where it changes course.|Sigue un dato hasta su destino. Marca dónde cambia de rumbo.',
+ analogy:[
+ 'Each boat carries the same number of parcels.|Cada barco lleva la misma cantidad de paquetes.',
+ 'A ship with no cargo still arrived. A missing ship didn’t.|Un barco sin carga sí llegó. Uno desaparecido no.',
+ 'A mailbag might take only postcards. Don’t slip a parcel inside.|Una saca puede admitir solo postales. No metas un paquete.',
+ 'Two addresses can lead to the same front door.|Dos direcciones pueden llevar a la misma puerta.',
+ 'Sort out local mail before stamping the remaining letters.|Separa el correo local antes de sellar las cartas restantes.',
+ 'Reading the address leaves the parcel with me. Delivery hands it over.|Leer la dirección me deja el paquete. Entregarlo lo pone en otras manos.'
+ ]},
+{
+ trait:'Gentle musician|Músico sensible',
+ hello:'I’m Mango. My guitar has a loose string. We can still make music.|Soy Mango. Mi guitarra tiene una cuerda floja. Aun así podemos hacer música.',
+ plan:'Let’s try the first few notes together. Tell me how they sound.|Probemos juntos las primeras notas. Dime cómo te suenan.',
+ ok:'You caught the rhythm. Here’s the pattern I hear.|Captaste el ritmo. Este es el patrón que escucho.',
+ retry:'I hear where the rhythm slipped. Let’s play that part slowly.|Oigo dónde perdimos el ritmo. Toquemos esa parte despacio.',
+ pause:'Every song has rests. I’ll keep your place.|Toda canción tiene silencios. Te guardo el lugar.',
+ recall:'If you had to teach me this pattern without the code, what would you say?|Si tuvieras que enseñarme este patrón sin el código, ¿qué me dirías?',
+ win:'You heard the same melody in a different song.|Reconociste la misma melodía en otra canción.',
+ play:'Tap a beat with me. I’ll take the next bar.|Marca el ritmo conmigo. Yo sigo el próximo compás.',
+ trace:'Read it slowly, one line per beat.|Lee despacio, una línea por pulso.',
+ tip:'Read the lines aloud. Listen for what repeats and what changes.|Lee las líneas en voz alta. Escucha qué se repite y qué cambia.',
+ analogy:[
+ 'Each bar of the song has the same number of beats.|Cada compás de la canción tiene el mismo número de pulsos.',
+ 'A written rest belongs in the song. A missing bar leaves a gap.|Un silencio escrito pertenece a la canción. Un compás perdido deja un hueco.',
+ 'A music case may fit only a flute. My guitar is an instrument too, but it won’t fit.|Un estuche puede ser solo para flauta. Mi guitarra también es un instrumento, pero no cabe.',
+ 'Two musicians share one guitar. Tune it and we both hear the change.|Dos músicos compartimos una guitarra. Si la afinas, ambos oímos el cambio.',
+ 'Keep the high notes, then play them an octave lower.|Conserva las notas agudas y luego tócalas una octava más abajo.',
+ 'You can play my guitar for a song or take it home as yours.|Puedes tocar mi guitarra una canción o llevártela a casa como tuya.'
+ ]},
+{
+ trait:'Compassionate mentor|Mentor compasivo',
+ hello:'I’m Limón. I saved you a seat by the lamp. You can ask me anything.|Soy Limón. Te guardé un puesto junto a la lámpara. Puedes preguntarme lo que quieras.',
+ plan:'Here’s where I’d begin if we were sharing a desk.|Si compartiéramos pupitre, yo empezaría aquí.',
+ ok:'You noticed a detail that matters. Let’s put it into words.|Viste un detalle importante. Pongámoslo en palabras.',
+ retry:'I’ve made that guess too. Let’s give the confusing part a name.|Yo también pensé eso alguna vez. Pongámosle nombre a lo que nos confundió.',
+ pause:'We have time. I’ll hold the lamp while you find your words.|Tenemos tiempo. Sostengo la lámpara mientras encuentras las palabras.',
+ recall:'How would you explain this to someone on their very first day?|¿Cómo se lo explicarías a alguien en su primer día?',
+ win:'Now you have something you can teach someone else.|Ahora tienes algo que puedes enseñarle a otra persona.',
+ play:'Paw to paw. I’m glad you’re here.|Patita con patita. Me alegra que estés aquí.',
+ trace:'Pause at each line and say what it does in plain words.|Detente en cada línea y di con palabras sencillas qué hace.',
+ tip:'Explain the line as if I’d never seen code before.|Explícame la línea como si nunca hubiera visto código.',
+ analogy:[
+ 'Every table at the shelter needs the same number of bowls.|Cada mesa del refugio necesita la misma cantidad de platos.',
+ 'Zero beds available tells us something. A missing report doesn’t.|Cero camas disponibles nos dice algo. Un informe ausente no.',
+ 'A donation box may be for blankets only. Check before adding shoes.|Una caja de donaciones puede ser solo para cobijas. Revisa antes de meter zapatos.',
+ 'Two people read by one lamp. Turn it down and both notice.|Dos personas leen con una lámpara. Si bajas la luz, ambas lo notan.',
+ 'Find the families who need dinner, then count their portions.|Busca a las familias que necesitan cenar y luego cuenta sus porciones.',
+ 'Sharing the light leaves me holding the lamp. Giving you the lamp changes who carries it.|Compartir la luz deja la lámpara en mis manos. Entregártela cambia quién la lleva.'
+ ]}
+]
+function voice(hero,event,topic){
+ const line=voices[hero][event]
+ return tr(Array.isArray(line)?line[topic]:line)
+}
 const cast=['Ember','Moss','Vesper','Nova','Mango','Limón']
 const roles=['Fox mage|Mago zorro','Panda guard|Panda guardián','Owl scholar|Búho erudito','Cat scout|Gato explorador','Shepherd of MOTIFF|Pastor de MOTIFF','Keeper of the lamp|Guardián de la lámpara']
 const interview=[
@@ -116,7 +244,7 @@ function chooseStart(profile,answers){
  return path.find(i=>!profile.skills[i].transfer)||path[0]
 }
 function chooseHero(s){
- main.innerHTML='<section id="mt" translate="no"><div class="mtChoose"><small>MOTIFF</small><h1>'+tr('Choose your companion|Elige a tu compañero')+'</h1><div class="mtCast">'+cast.map((n,i)=>'<button data-hero="'+i+'">'+ranked.avatar(i)+'<strong>'+n+'</strong><small>'+tr(roles[i])+'</small></button>').join('')+'</div></div></section>'
+ main.innerHTML='<section id="mt" translate="no"><div class="mtChoose"><small>MOTIFF</small><h1>'+tr('Choose your companion|Elige a tu compañero')+'</h1><div class="mtCast">'+cast.map((n,i)=>'<button data-hero="'+i+'">'+ranked.avatar(i)+'<strong>'+n+'</strong><small>'+tr(roles[i])+'</small><span class="mtTrait">'+voice(i,'trait')+'</span></button>').join('')+'</div></div></section>'
  document.querySelector('#mt').onclick=e=>{
  const id=e.target.closest('[data-hero]')?.dataset.hero
  if(id==null||!cast[id])return
@@ -201,7 +329,7 @@ function draw(){
  clearTimeout(timer)
  const s=session,{phase,i}=s,c=topics[i],h=ranked.player().hero
  if(phase==='choose'||h==null)return chooseHero(s)
- const name=cast[h]
+ const name=cast[h],say=event=>voice(h,event,i)
  const button=(label,action,primary=false)=>'<button type="button" class="'+(primary?'mtGreen':'mtOption')+'" data-do="'+action+'">'+tr(label)+'</button>'
  const code=x=>'<pre dir="ltr">'+esc(x)+'</pre>'
  const stat=p.skills.filter(a=>a.transfer&&a.p>=.7).length
@@ -210,14 +338,14 @@ function draw(){
  if(phase==='profile'){
  const q=interview[s.step]
  tag=tr('Getting to know you|Para conocerte')+' · '+(s.step+1)+'/4'
- content='<h1>'+(s.step===0?tr('Hi, I’m |Hola, soy ')+name+'. ':'')+tr(q[0])+'</h1><div class="mtAnswers">'+q.slice(1).map((label,j)=>button(label,'pick'+j)).join('')+'</div>'+button('Back|Volver','back')
+ content=(s.step===0?'<p class="mtHello">'+say('hello')+'</p>':'')+'<h1>'+tr(q[0])+'</h1><div class="mtAnswers">'+q.slice(1).map((label,j)=>button(label,'pick'+j)).join('')+'</div>'+button('Back|Volver','back')
  }else if(first){
  const [level,goal,lang,format]=s.draft
  tag=tr('Your starting point|Tu punto de partida')
  const path=routeFor(s.draft)
  const bridge=level===0&&i===0
  const next=path.find(k=>k!==i&&!p.skills[k].transfer)
- content='<h1>'+languageFor(i,s.draft)+' · '+tr(c[1])+'</h1><ul>'+s.draft.slice(0,3).map((x,j)=>'<li>'+tr(interview[j][x+1])+'</li>').join('')+'</ul><p class="mtNote">'+(bridge?tr('We’ll use a shopping total to learn how a program runs, one line at a time.|Usaremos el total de una compra para aprender cómo se ejecuta un programa, línea por línea.'):tr(rationale[i]))+' '+tr(approach[format])+'</p>'+(next!=null?'<small>'+tr('Next|Después')+' · '+topics[next][0]+' · '+tr(topics[next][1])+'</small>':'')+'<p>'+tr('Does this match where you are, or should I adjust?|¿Coincide con tu nivel o lo ajustamos?')+'</p>'+button('Start my lesson|Empezar mi lección','start',true)+button('Adjust my plan|Ajustar mi plan','adjust')+button('Change companion|Cambiar de compañero','switch')
+ content='<p class="mtHello">'+say('plan')+'</p><h1>'+languageFor(i,s.draft)+' · '+tr(c[1])+'</h1><ul>'+s.draft.slice(0,3).map((x,j)=>'<li>'+tr(interview[j][x+1])+'</li>').join('')+'</ul><p class="mtNote">'+(bridge?tr('We’ll use a shopping total to learn how a program runs, one line at a time.|Usaremos el total de una compra para aprender cómo se ejecuta un programa, línea por línea.'):tr(rationale[i]))+' '+tr(approach[format])+'</p>'+(next!=null?'<small>'+tr('Next|Después')+' · '+topics[next][0]+' · '+tr(topics[next][1])+'</small>':'')+'<p>'+tr('Does this match where you are, or should I adjust?|¿Coincide con tu nivel o lo ajustamos?')+'</p>'+button('Start my lesson|Empezar mi lección','start',true)+button('Adjust my plan|Ajustar mi plan','adjust')+button('Change companion|Cambiar de compañero','switch')
  }else if(phase==='done'){
  tag=tr('Session complete|Sesión completa')
  content='<h1>'+tr('Your own words|En tus palabras')+'</h1><p>'+esc(p.note)+'</p>'+button('Next session|Siguiente sesión','new',true)
@@ -225,18 +353,18 @@ function draw(){
  tag=languageFor(i,p.profile)+' · '+tr(c[1])+' / '+(end?tr('Recall|Recuerdo'):phase==='reason'?tr('Reasoning|Razonamiento'):phase==='transfer'?tr('Transfer|Transferencia'):tr('Practice|Práctica'))
  if(s.feedback&&!(s.row===5&&s.feedback.ok)){
  const f=s.feedback,t=topics[f.i]
- content+='<p class="mtNote">'+(f.ok?tr('That fits. |Encaja. ')+tr(t[4]):tr('Let’s check a common trap. |Revisemos una confusión frecuente. ')+tr(t[4]))+'</p>'
+ content+='<p class="mtNote">'+(say(f.ok?'ok':'retry')+' '+tr(t[4]))+'</p>'
  }
  if(end){
- content+='<h1>'+tr('You applied this in a new case.|Lo aplicaste en un caso nuevo.')+'</h1><p>'+tr('You practiced|Practicaste')+' · '+tr(c[2])+' · '+tr(c[3])+'</p><p>'+tr('Up next|A continuación')+' · '+tr(topics[s.next][1])+'</p><label for="mtRecall">'+tr('In your own words, what rule made the last case work?|En tus palabras, ¿qué regla explica el último caso?')+'</label><textarea id="mtRecall" maxlength="600" rows="3"></textarea>'+button('Save reflection|Guardar reflexión','save',true)
+ content+='<h1>'+say('win')+'</h1><p>'+tr('You practiced|Practicaste')+' · '+tr(c[2])+' · '+tr(c[3])+'</p><p>'+tr('Up next|A continuación')+' · '+tr(topics[s.next][1])+'</p><label for="mtRecall">'+say('recall')+'</label><textarea id="mtRecall" maxlength="600" rows="3"></textarea>'+button('Save reflection|Guardar reflexión','save',true)
  }else{
  const r=c[9+s.row],binary=typeof r[1]==='boolean'
  if(s.beginner&&i===0&&phase==='practice')content+='<p>'+tr('Read from top to bottom. A name holds a number. The star multiplies and the last line shows the result.|Lee de arriba abajo. Un nombre guarda un número. El asterisco multiplica y la última línea muestra el resultado.')+'</p>'
  content+='<small>'+tr(c[2])+' · '+tr(c[3])+'</small>'
- if(s.pause)content+='<p>'+tr('Take your time. Let’s try one smaller step.|Sin prisa. Probemos un paso más pequeño.')+'</p>'
+ if(s.pause)content+='<p>'+say('pause')+'</p>'
  if(s.hints||s.pause||phase==='practice'){
  s.shown=true
- content+='<div class="mtHelp">'+(s.hints>=2?code(c[7]):s.mode===0?tr(c[5]):s.mode===2?tryExample(i):code(c[6]))+'<br>'+tr(c[8])+'</div>'
+ content+='<div class="mtHelp">'+(s.hints>=2?code(c[7]):s.mode===0?say('analogy'):s.mode===2?tryExample(i):code(c[6]))+'<br>'+tr(c[8])+'</div>'
  }
  if(s.row===5){
  content+='<h1>'+tr('Which rule explains your prediction?|¿Qué regla explica tu predicción?')+'</h1>'
@@ -253,7 +381,7 @@ function draw(){
  if(!s.pause)timer=setTimeout(()=>{if(visible()&&session===s&&!document.querySelector('#mtForm input')?.value){s.pause=true;s.mode=1;draw()}},90000)
  }
  }
- main.innerHTML='<section id="mt" translate="no"><div class="mtStats">'+p.xp+' XP <span>✦ '+p.streak+' '+tr('days|días')+'</span><span>◉ '+stat+'/6 '+tr('mastered|dominados')+'</span></div><div class="mtStage"><div class="mtFace '+mood+'">'+ranked.avatar(h)+'<b>'+({support:'♡',challenge:'↗',joy:'✦',curious:'?'})[mood]+'</b></div><strong>'+name+'</strong><small>'+tag+'</small></div><article aria-live="polite">'+content+'</article><button class="mtBack" data-do="exit">'+tr('Explore curriculum|Explorar el plan de estudios')+' →</button></section>'
+ main.innerHTML='<section id="mt" translate="no"><div class="mtStats">'+p.xp+' XP <span>✦ '+p.streak+' '+tr('days|días')+'</span><span>◉ '+stat+'/6 '+tr('mastered|dominados')+'</span></div><div class="mtStage" data-guide="'+h+'"><div class="mtFace '+mood+'">'+ranked.avatar(h)+'<b>'+({support:'♡',challenge:'↗',joy:'✦',curious:'?'})[mood]+'</b></div><strong>'+name+'</strong><small>'+tag+'</small></div><article aria-live="polite">'+content+'</article><button class="mtBack" data-do="exit">'+tr('Explore curriculum|Explorar el plan de estudios')+' →</button></section>'
  const root=document.querySelector('#mt')
  if(first||phase==='profile')root.querySelector('.mtBack')?.remove()
  root.onclick=e=>{
@@ -297,6 +425,6 @@ function draw(){
  if(form)form.onsubmit=e=>{e.preventDefault();answer(form.querySelector('input').value)}
 }
 function show(){if(!session||p!==undefined&&p.last&&Date.now()-p.last>86400000&&session.phase==='done')start();else draw()}
-return {show,evidence,topics,Profiler,Diagnoser,Evaluator,Adapter,Planner,fresh}
+return {show,evidence,voice,topics,Profiler,Diagnoser,Evaluator,Adapter,Planner,fresh}
 })()
 globalThis.mentor=mentor

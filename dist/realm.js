@@ -880,12 +880,13 @@ function createStudyPal({read,write,hero,avatar}){
  const isFree=()=>mode==='free'&&(!reduced.matches||motionAllowed)
  const moving=()=>isFree()&&panel.hidden&&!drag&&!document.hidden
  const name=()=>names[identity]
+ const speak=(event,fallback)=>globalThis.mentor?.voice(identity,event)??fallback
  function tip(){
    const host=root.parentElement
    const has=selector=>!!host?.querySelector(selector)
    if(has('#gcType'))return t('Does this type go in, come out, or both?','¿Este tipo entra, sale o hace ambas cosas?')
    if(has('#gcSrc'))return t('Try the empty list. Which step changes the result type?','Prueba con una lista vacía. ¿Qué paso cambia el tipo del resultado?')
-   if(has('#ideCode, #lessonIDE'))return t('Pick one test case. Predict its output before running it.','Elige una prueba. Predice la salida antes de ejecutarla.')
+   if(has('#ideCode, #lessonIDE'))return speak('tip',t('Predict one result.','Predice un resultado.'))
    if(has('.study'))return t('Try today’s project task before opening the reading.','Intenta la tarea de hoy antes de abrir la lectura.')
    if(has('.script, .narration'))return t('Which detail would you save from this scene?','¿Qué detalle guardarías de esta escena?')
    if(has('.shop'))return t('Equip a piece and I’ll wear it on our next adventure.','Equipa un accesorio y lo llevaré en nuestra próxima aventura.')
@@ -894,7 +895,7 @@ function createStudyPal({read,write,hero,avatar}){
    if(has('#wform,.blueprint'))return t('Where would requests wait if one worker slowed down?','¿Dónde esperarían las solicitudes si un trabajador se retrasara?')
    if(has('#readingList'))return t('Close the book and explain one idea in your own words.','Cierra el libro y explica una idea con tus palabras.')
    if(has('form'))return t('Find a small example that would disprove your answer.','Busca un ejemplo pequeño que contradiga tu respuesta.')
-   return t('Choose one small goal. We can work through it together.','Elige una meta pequeña. Podemos resolverla juntos.')
+   return speak('tip',t('Choose one small goal.','Elige una meta pequeña.'))
  }
  function labels(){
    const paused=!isFree(),action=paused?t('Set free','Liberar'):t('Pause companion','Pausar acompañante')
@@ -953,7 +954,7 @@ function createStudyPal({read,write,hero,avatar}){
      play:()=>t('High five!','¡Choca esos cinco!'),tip,
      trace:()=>t('Watch what changes at each step.','Observa qué cambia en cada paso.')
    }
-   message=lines[kind]
+   message=lines[kind]&&(()=>kind==='tip'?tip():speak(kind,lines[kind]()))
    if(message){bubble.textContent=message();bubble.hidden=false}
    rest=setTimeout(clear,kind==='tip'?6500:message?3200:1500)
  }

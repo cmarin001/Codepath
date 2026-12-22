@@ -1,6 +1,6 @@
 # Codepath on ChatGPT Sites
 
-This dashboard edition includes the tutor from Sites revision `0430caaa2a632c7a71ce317e194b60488a1a64b2` alongside the repository’s Masterclass UI. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
+This dashboard edition includes the tutor from Sites revision `fcc4cca7d3fd16a8de0c3e0fcb73540afc94b1e0` alongside the repository’s Masterclass UI. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
 
 ## Build locally
 

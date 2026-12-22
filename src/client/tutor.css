@@ -48,3 +48,20 @@ body:has(#mt) .cp-top{background:transparent}
 #mt .mtAnswers button{margin:0;max-width:100%;text-align:left;padding:14px 18px}
 #mt .mtAnswers button:is(:hover,:focus-visible){border-color:#198458}
 @media(max-width:540px){.mtCast{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mtChoose{padding:5px 0}#mt .mtCast button{padding:9px 4px}}
+
+#mt .mtTrait{font-size:13px;display:block;padding:4px 8px;margin-top:6px;border-radius:14px;background:var(--dew);line-height:1.25}
+#mt .mtHello{font-size:17px;max-width:34ch;margin:0 auto 16px}
+@media(prefers-reduced-motion:no-preference){
+ #mt [data-guide="0"] .mtFace svg{animation:emberSpark 3s ease-in-out infinite}
+ #mt [data-guide="1"] .mtFace svg{animation:mossBreathe 5s ease-in-out infinite}
+ #mt [data-guide="2"] .mtFace svg{animation:vesperStudy 5s ease-in-out infinite}
+ #mt [data-guide="3"] .mtFace svg{animation:novaSail 4s ease-in-out infinite}
+ #mt [data-guide="4"] .mtFace svg{animation:mangoBeat 2.5s ease-in-out infinite}
+ #mt [data-guide="5"] .mtFace svg{animation:limonLight 4s ease-in-out infinite}
+}
+@keyframes emberSpark{12%,24%{transform:translateY(-6px)}18%,30%{transform:translateY(0)}}
+@keyframes mossBreathe{50%{transform:scale(1.04,1.025)}}
+@keyframes vesperStudy{25%,40%{transform:rotate(9deg)}60%,80%{transform:rotate(-4deg)}}
+@keyframes novaSail{30%{transform:translateX(6px) rotate(5deg)}70%{transform:translateX(-6px) rotate(-5deg)}}
+@keyframes mangoBeat{15%,50%,85%{transform:translateY(3px) rotate(3deg)}32%,67%{transform:translateY(-2px)}}
+@keyframes limonLight{50%{filter:drop-shadow(0 0 9px #ffbd4b99)}}
