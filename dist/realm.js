@@ -865,7 +865,8 @@ function createStudyPal({read,write,hero,avatar}){
    <button type="button" data-pal="mode"></button><button type="button" data-pal="hide"></button>
  </div>
  <button type="button" class="palFace" data-pal="open" aria-expanded="false">
-   <span class="palShadow"></span><span class="palActor"><span class="palSkin"></span><i></i><i></i></span>
+   <span class="palShadow"></span><span class="palToy" aria-hidden="true"></span><span class="palActor"><span class="palSkin"></span><i></i><i></i></span>
+   <span class="palFeel" aria-hidden="true"><i></i><i></i><b></b><s></s><s></s></span>
    <span class="palEffects" aria-hidden="true"></span>
  </button>
  <button type="button" class="palToggle" data-pal="mode"></button>
@@ -876,7 +877,30 @@ function createStudyPal({read,write,hero,avatar}){
  const cheers=[['The hearth is glowing!','¡El hogar vuelve a brillar!'],['Another step for our city!','¡Otro paso para nuestra ciudad!'],['A new star for the atlas!','¡Una estrella más para el atlas!'],['Delivered, safe and sound!','¡Entrega completada!'],['One more note for our song!','¡Una nota más para nuestra canción!'],['Our little lamp shines brighter!','¡Nuestra lámpara brilla más!']]
  const symbols=['✦','❧','★','☾','♫','☀']
  const colors=['#ffb36a','#7cedc7','#d2b3ff','#89ddff','#ffd17b','#bbed84']
- let mode=read(),identity,skin='',anchor=1,offset=.88,drag=null,moved=false,rest,lastInput=0,pose='idle',message=null,frame,motionAllowed=false
+ const who=['ember','moss','vesper','nova','mango','limon']
+ const recover=[['Ember’s flame jumps back up!','¡La llama de Ember vuelve a saltar!'],['Moss bounces. The guard is back.','Moss rebota. El guardia ha vuelto.'],['Vesper’s eyes brighten.','Los ojos de Vesper se iluminan.'],['Nova flicks a signal. Onward.','Nova hace una señal. Adelante.'],['Mango is happy again!','¡Mango está feliz otra vez!'],['Limón’s lamp burns bright.','La lámpara de Limón brilla fuerte.']]
+ const worry=[
+  [['Ember’s flame flickers. Try a smaller step.','La llama de Ember parpadea. Prueba un paso más pequeño.'],['Ember’s tail goes still.','La cola de Ember se queda quieta.'],['Ember curls up. The hearth is low.','Ember se acurruca. El hogar está bajo.'],['Ember is trying not to cry.','Ember intenta no llorar.']],
+  [['Moss hugs the bamboo tighter.','Moss abraza más fuerte el bambú.'],['Moss looks at the floor.','Moss mira al suelo.'],['Moss’s shoulders slump.','Los hombros de Moss se hunden.'],['A tear rolls into Moss’s fur.','Una lágrima rueda por el pelaje de Moss.']],
+  [['Vesper blinks slowly.','Vesper parpadea despacio.'],['Vesper tucks his head.','Vesper esconde la cabeza.'],['Vesper’s wings droop.','Las alas de Vesper caen.'],['Vesper hides his face in a wing.','Vesper esconde la cara en un ala.']],
+  [['Nova’s tail stops signaling.','La cola de Nova deja de señalar.'],['Nova crouches and goes quiet.','Nova se agacha y se queda en silencio.'],['Nova will not scout ahead.','Nova no quiere explorar delante.'],['Nova’s eyes shine with tears.','Los ojos de Nova brillan con lágrimas.']],
+  [['Mango’s ears dip. One smaller step.','Las orejas de Mango bajan. Un paso más pequeño.'],['Mango sits down. That one stung.','Mango se sienta. Eso dolió.'],['Mango will not look at the page.','Mango no quiere mirar la página.'],['Mango’s eyes are wet. He needs a win.','Los ojos de Mango están húmedos. Necesita un acierto.']],
+  [['Limón’s lamp dims a little.','La lámpara de Limón se apaga un poco.'],['Limón holds the lamp with both paws.','Limón sujeta la lámpara con las dos patas.'],['The little lamp flickers.','La pequeña lámpara parpadea.'],['Limón sniffles. The flame is almost out.','Limón solloza. La llama casi se apaga.']]
+ ]
+ const antics=[['sniff','dig','cinder','tail'],['bamboo','roll','tumble','yawn'],['tilt','preen','swoop','perch'],['stalk','signal','leap','watch'],['scratch','ball','jump','hunt'],['polish','moth','glow','doze']]
+ const toys=['<b class="spark"></b><b class="dirt"></b>','<b class="bamboo"></b>','<b class="feather"></b><b class="perch"></b>','<b class="ledge"></b><b class="moon"></b>','<b class="post"></b><b class="yarn"></b><b class="mouse"></b>','<b class="lamp"></b><b class="moth"></b>']
+ const playLine={
+  sniff:['Ember sniffs the trail.','Ember olfatea el rastro.'],dig:['Ember digs for a spark.','Ember escarba buscando una chispa.'],cinder:['Ember chases a cinder.','Ember persigue una brasa.'],tail:['Ember spins after that tail.','Ember gira tras su cola.'],
+  bamboo:['Moss munches a stalk.','Moss mordisquea un tallo.'],roll:['Moss rolls over.','Moss rueda.'],tumble:['Moss tumbles onto his back.','Moss se deja caer de espaldas.'],yawn:['Moss yawns on duty.','Moss bosteza de guardia.'],
+  tilt:['Vesper turns his head.','Vesper gira la cabeza.'],preen:['Vesper preens a feather.','Vesper se arregla una pluma.'],swoop:['Vesper swoops at a crumb.','Vesper se lanza a una migaja.'],perch:['Vesper settles on the branch.','Vesper se posa en la rama.'],
+  stalk:['Nova stalks the margin.','Nova acecha el margen.'],signal:['Nova raises a scout signal.','Nova levanta una señal de explorador.'],leap:['Nova leaps to the ledge.','Nova salta a la cornisa.'],watch:['Nova watches the path.','Nova vigila el camino.'],
+  scratch:['Mango scratches the post.','Mango araña el poste.'],ball:['Mango bats the yarn.','Mango juega con el ovillo.'],jump:['Mango jumps at a speck.','Mango salta hacia una mota.'],hunt:['Mango hunts the toy mouse.','Mango caza el ratón de juguete.'],
+  polish:['Limón polishes the lamp.','Limón pule la lámpara.'],moth:['Limón chases a moth.','Limón persigue una polilla.'],glow:['Limón lifts the little lamp.','Limón alza la pequeña lámpara.'],doze:['Limón dozes beside the flame.','Limón dormita junto a la llama.']
+ }
+ const hold={tip:6500,scratch:4200,ball:4800,jump:2400,hunt:4600,sniff:3400,dig:4000,cinder:4200,tail:3600,bamboo:4500,roll:3200,tumble:3400,yawn:4000,tilt:3000,preen:3600,swoop:3000,perch:3800,stalk:4400,signal:2800,leap:2600,watch:4000,polish:4000,moth:4600,glow:3200,doze:4800,cry:5200,mope:4200}
+ const playful=new Set(antics.flat())
+ const moodNote=['',['A little worried. A correct step helps.','Un poco preocupado. Un acierto ayuda.'],['Feeling down. A correct step helps.','Está decaído. Un acierto ayuda.'],['Quite sad now.','Ahora está bastante triste.'],['Trying not to cry.','Intenta no llorar.']]
+ let mode=read(),identity,skin='',anchor=1,offset=.88,drag=null,moved=false,rest,lastInput=Date.now(),pose='idle',message=null,frame,motionAllowed=false,mood=0,playAt=0,cried=false
  const isFree=()=>mode==='free'&&(!reduced.matches||motionAllowed)
  const moving=()=>isFree()&&panel.hidden&&!drag&&!document.hidden
  const name=()=>names[identity]
@@ -905,7 +929,7 @@ function createStudyPal({read,write,hero,avatar}){
    label(toggle,action);toggle.textContent=paused?'▶':'Ⅱ'
    label(show,t('Show companion','Mostrar acompañante'));show.textContent='✦'
    el('strong').textContent=name()+' · '+(paused?t('Paused','En pausa'):t('Free','Libre'))
-   el('p').textContent=t('Drag me to either side.','Arrástrame a cualquier lado.')
+   el('p').textContent=mood?t(...moodNote[mood]):t('Drag me to either side.','Arrástrame a cualquier lado.')
    el('[data-pal=tip]').textContent=t('Give me a hint','Dame una pista')
    el('[data-pal=play]').textContent=t('High five!','¡Choca esos cinco!')
    el('[data-pal=mode]').textContent=action
@@ -924,7 +948,33 @@ function createStudyPal({read,write,hero,avatar}){
    panel.style.maxHeight=Math.max(100,Math.max(y,h-y-size)-15)+'px'
  }
  function clear(){
-   clearTimeout(rest);bubble.hidden=true;message=null;pose='idle';root.dataset.pose=pose
+   clearTimeout(rest);bubble.hidden=true;bubble.removeAttribute?.('aria-hidden');message=null;pose='idle';root.dataset.pose=pose
+ }
+ function paintMood(){root.dataset.mood=String(mood)}
+ function act(kind){
+   if(!moving()&&!(kind==='tip'&&mode!=='hidden'))return
+   if(['type','think','run'].includes(kind)&&['win','retry','tip','play','cry','mope'].includes(pose))return
+   if(pose===kind&&kind==='type'){clearTimeout(rest);rest=setTimeout(clear,1500);return}
+   if(kind==='retry'){mood=Math.min(4,mood+1);cried=false}
+   const wasSad=mood>0
+   if(kind==='win'){mood=0;cried=false}
+   if(kind==='cry'||kind==='mope')cried=true
+   paintMood()
+   clear()
+   pose=kind;root.dataset.pose=pose
+   const hero=identity??4
+   const lines={
+     win:()=>wasSad?t(...recover[hero]):speak('win',t(...cheers[hero])),
+     retry:()=>t(...worry[hero][Math.min(3,Math.max(0,mood-1))]),
+     play:()=>speak('play',t('High five!','¡Choca esos cinco!')),tip,
+     trace:()=>speak('trace',t('Watch what changes at each step.','Observa qué cambia en cada paso.')),
+     cry:()=>t(...worry[hero][3]),
+     mope:()=>t(...worry[hero][2])
+   }
+   if(playLine[kind])lines[kind]=()=>t(...playLine[kind])
+   message=lines[kind]&&(()=>kind==='tip'?tip():lines[kind]())
+   if(message){bubble.textContent=message();bubble.hidden=false;if(playful.has(kind))bubble.setAttribute('aria-hidden','true')}
+   rest=setTimeout(clear,hold[kind]||(kind==='tip'?6500:message?3200:1500))
  }
  function menu(open){
    clear()
@@ -942,22 +992,6 @@ function createStudyPal({read,write,hero,avatar}){
    position(true);labels()
    if(remember)(face.hidden?show:face).focus({preventScroll:true})
  }
- function act(kind){
-   if(!moving()&&!(kind==='tip'&&mode!=='hidden'))return
-   if(['type','think','run'].includes(kind)&&['win','retry','tip','play'].includes(pose))return
-   if(pose===kind&&kind==='type'){clearTimeout(rest);rest=setTimeout(clear,1500);return}
-   clear()
-   pose=kind;root.dataset.pose=pose
-   const lines={
-     win:()=>t(...cheers[identity]),
-     retry:()=>t('Let’s try a smaller example together.','Probemos juntos un ejemplo más pequeño.'),
-     play:()=>t('High five!','¡Choca esos cinco!'),tip,
-     trace:()=>t('Watch what changes at each step.','Observa qué cambia en cada paso.')
-   }
-   message=lines[kind]&&(()=>kind==='tip'?tip():speak(kind,lines[kind]()))
-   if(message){bubble.textContent=message();bubble.hidden=false}
-   rest=setTimeout(clear,kind==='tip'?6500:message?3200:1500)
- }
  function sync(){
    const dialogs=[...document.querySelectorAll('dialog[open]')]
    const host=dialogs.at(-1)||document.body
@@ -968,8 +1002,11 @@ function createStudyPal({read,write,hero,avatar}){
    }
    if(identity!==h||skin!==next){
      identity=h;skin=next
+     root.dataset.who=who[h]
+     paintMood()
      root.style.setProperty('--pal-color',colors[h]);root.style.setProperty('--paw',['#ffe1b8','#fcf8ef','#dacbff','#ffe39f','#fff9ef','#ffb953'][h])
      el('.palSkin').innerHTML=skin
+     el('.palToy').innerHTML=toys[h]
      el('.palEffects').innerHTML=[0,1,2,3,4].map((_,i)=>`<b style="--i:${i}">${symbols[h]}</b>`).join('')
      el('.palSkin svg').setAttribute('aria-hidden','true')
      el('.palSkin svg').querySelectorAll('g[transform="translate(41 53)"],g[transform="translate(79 53)"],ellipse[cy="53"][rx="6.5"],circle[cy="49"][r="2.7"]').forEach(n=>n.classList.add('palEye'))
@@ -982,11 +1019,12 @@ function createStudyPal({read,write,hero,avatar}){
    if(frame)return
    frame=requestAnimationFrame(()=>{frame=0;sync()})
  }
- function stroll(){
-   if(!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<4000)return
-   const spot=[.21,.42,.65,.87][Math.floor(Math.random()*4)]
-   if(Math.abs(spot-offset)<.1){act('stretch');return}
-   offset=spot;position();act('walk')
+ function idle(){
+   if(!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<7000)return
+   if(mood>=4){if(!cried)act('cry');return}
+   if(mood===3){if(!cried)act('mope');return}
+   const list=antics[identity]||antics[4]
+   act(list[playAt++%list.length])
  }
  root.addEventListener('click',e=>{
    const b=e.target.closest('[data-pal]')
@@ -1029,7 +1067,17 @@ function createStudyPal({read,write,hero,avatar}){
  root.addEventListener('keydown',e=>{
    if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();menu(false);face.focus()}
  })
- document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!root.contains(e.target))menu(false)},true)
+ document.addEventListener('pointerdown',e=>{
+   if(root.contains(e.target))return
+   lastInput=Date.now()
+   if(playful.has(pose))clear()
+   if(!panel.hidden)menu(false)
+ },true)
+ document.addEventListener('keydown',e=>{
+   if(root.contains(e.target))return
+   lastInput=Date.now()
+   if(playful.has(pose))clear()
+ },true)
  document.addEventListener('input',e=>{
    if(root.contains(e.target))return
    lastInput=Date.now()
@@ -1064,7 +1112,7 @@ function createStudyPal({read,write,hero,avatar}){
  reduced.addEventListener('change',()=>{motionAllowed=false;setMode(mode,false)})
  document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();else schedule()})
  sync()
- setInterval(stroll,13500)
+ setInterval(idle,2500)
  return {act,schedule}
 }
 

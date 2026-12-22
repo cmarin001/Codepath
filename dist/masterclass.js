@@ -765,6 +765,7 @@ const masterclass = (() => {
   function answer(i) {
     picked = i
     const c = current()
+    globalThis.saga?.react?.(c.quiz.choices[i]?.ok ? 'win' : 'retry')
     if (c.quiz.choices[i]?.ok) {
       const saved = load()
       saved[c.id] = 1

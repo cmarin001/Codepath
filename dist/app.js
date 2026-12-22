@@ -98,7 +98,7 @@ d.oninput=e=>{if(e.target.closest('#ide'))return;s.code=$('#code').value;s.refle
 form.onsubmit=e=>{
 e.preventDefault()
 let v=new FormData(form).get('answer'),value=recall?v:options[+v],norm=x=>x.toLowerCase().replace(/[\s.()]/g,'').replace(/^&/,'').replace(/^(y|sí|si)$/,'yes').replace(/^n$/,'no'),ok=recall?[norm(l.answer),norm(localeText(l.answer,'es'))].includes(norm(v)):value===l.right,t=Date.now()
-if(ok&&form.querySelector('.test:not(:checked)')){$('#feedback').innerHTML='<p class=error>Concept correct. Complete the unchecked tests'+(rub.length?' and rubric criteria':'')+' above, then check again to record your pass.</p>';return}
+if(ok&&form.querySelector('.test:not(:checked)')){$('#feedback').innerHTML='<p class=error>Concept correct. Complete the unchecked tests'+(rub.length?' and rubric criteria':'')+' above, then check again to record your pass.</p>';globalThis.saga?.react?.('retry');return}
 globalThis.saga?.react?.(ok?'win':'retry')
 s.log.push({t,value,ok})
 if(ok){

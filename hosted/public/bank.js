@@ -104,6 +104,7 @@ const bank=(()=>{
       const code=$('#ideCode').value
       const checks=liveIDE.check(code,[...drills.fixtures(item),...drills.fixtures(item,true)])
       const fail=checks.find(r=>!r.pass)
+      globalThis.saga?.react?.(fail?'retry':'win')
       record.attempts++
       record.retry=!!fail
       if(fail){

@@ -276,6 +276,7 @@ function open(m,i){
    if(!choice){box.textContent='Answer the concept check above, then submit both parts.';$('.cpQuiz').scrollIntoView();$('.cpQuiz input').focus();return}
    const concept=Number(choice.value)===e.t
    const cases=liveIDE.check($('#ideCode').value,visible.concat(fixtures(e,true))),fail=cases.find(c=>!c.pass)
+   globalThis.saga?.react?.(concept&&!fail?'win':'retry')
    const before=count(m)
    mark(e,concept&&!fail)
    globalThis.mentor?.evidence(m,e.topic.name,concept,!!fail)
