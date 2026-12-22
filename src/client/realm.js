@@ -638,6 +638,146 @@ const guilds=(()=>{
  }
  return {paths,labs,fixtures,order,next,complete}
 })()
+// Self-assessed project milestones are separate from graded Diamond trials.
+const studyPlan=(()=>{
+ const resources={
+  "0":["https://developer.android.com/courses/pathways/android-basics-compose-unit-1-pathway-1", "https://developer.android.com/courses/pathways/android-basics-compose-unit-1-pathway-1?hl=es-419", "Kotlin basics", "Fundamentos de Kotlin"],
+  "40":["https://developer.android.com/courses/pathways/android-basics-compose-unit-2-pathway-1", "https://developer.android.com/courses/pathways/android-basics-compose-unit-2-pathway-1?hl=es-419", "Kotlin classes", "Clases en Kotlin"],
+  "41":["https://developer.android.com/courses/pathways/android-basics-compose-unit-3-pathway-1", "https://developer.android.com/courses/pathways/android-basics-compose-unit-3-pathway-1?hl=es-419", "Kotlin collections", "Colecciones en Kotlin"],
+  "1":["https://git-scm.com/book/en/v2", "https://git-scm.com/book/es/v2", "Pro Git", "Pro Git"],
+  "11":["https://www.debian.org/doc/manuals/debian-reference/ch01.en.html", "https://www.debian.org/doc/manuals/debian-reference/ch01.es.html", "Debian · 1", "Debian · 1"],
+  "2":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Overview", "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Overview", "HTTP overview", "Fundamentos de HTTP"],
+  "27":["https://www.debian.org/doc/manuals/debian-reference/ch04.en.html", "https://www.debian.org/doc/manuals/debian-reference/ch04.es.html", "Debian · 4", "Debian · 4"],
+  "26":["https://www.debian.org/doc/manuals/debian-reference/ch09.en.html", "https://www.debian.org/doc/manuals/debian-reference/ch09.es.html", "Debian · 9", "Debian · 9"],
+  "12":["https://www.debian.org/doc/manuals/debian-reference/ch05.en.html", "https://www.debian.org/doc/manuals/debian-reference/ch05.es.html", "Debian · 5", "Debian · 5"],
+  "23":["https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring", "https://learn.microsoft.com/es-es/azure/architecture/patterns/health-endpoint-monitoring", "Health checks", "Controles de estado"],
+  "24":["https://refactoring.guru/design-patterns", "https://refactoring.guru/es/design-patterns", "Design patterns", "Patrones de diseño"],
+  "3":["https://learn.microsoft.com/en-us/training/modules/introduction-to-transact-sql/", "https://learn.microsoft.com/es-es/training/modules/introduction-to-transact-sql/", "SQL queries", "Consultas SQL"],
+  "28":["https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-design", "https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-design", "API design", "Diseño de API"],
+  "4":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status", "https://developer.mozilla.org/es/docs/Web/HTTP/Reference/Status", "Status codes", "Códigos de estado"],
+  "5":["https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Authentication", "https://developer.mozilla.org/es/docs/Web/HTTP/Guides/Authentication", "HTTP authentication", "Autenticación HTTP"],
+  "19":["https://learn.microsoft.com/en-us/security/zero-trust/zero-trust-overview", "https://learn.microsoft.com/es-es/security/zero-trust/zero-trust-overview", "Zero trust", "Confianza cero"],
+  "29":["https://learn.microsoft.com/en-us/azure/architecture/best-practices/api-implementation", "https://learn.microsoft.com/es-es/azure/architecture/best-practices/api-implementation", "API implementation", "Implementación de API"],
+  "30":["https://docs.github.com/en/actions/tutorials/build-and-test-code/java-with-gradle", "https://docs.github.com/es/actions/tutorials/build-and-test-code/java-with-gradle", "Java + Gradle", "Java + Gradle"],
+  "48":["https://dev.java/learn/api/streams/", "https://www.ibm.com/es-es/think/topics/java", "Java", "Java"],
+  "42":["https://developer.android.com/kotlin/coroutines", "https://developer.android.com/kotlin/coroutines?hl=es-419", "Kotlin coroutines", "Corrutinas de Kotlin"],
+  "43":["https://developer.android.com/kotlin/flow", "https://developer.android.com/kotlin/flow?hl=es-419", "Kotlin Flow", "Kotlin Flow"],
+  "6":["https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside", "https://learn.microsoft.com/es-es/azure/architecture/patterns/cache-aside", "Cache-aside", "Caché bajo demanda"],
+  "7":["https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling", "https://learn.microsoft.com/es-es/azure/architecture/patterns/queue-based-load-leveling", "Queue leveling", "Nivelación de carga"],
+  "49":["https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber", "https://learn.microsoft.com/es-es/azure/architecture/patterns/publisher-subscriber", "Publish and subscribe", "Publicación y suscripción"],
+  "8":["https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker", "https://learn.microsoft.com/es-es/azure/architecture/patterns/circuit-breaker", "Circuit breaker", "Disyuntor"],
+  "39":["https://learn.microsoft.com/en-us/azure/architecture/patterns/retry", "https://learn.microsoft.com/es-es/azure/architecture/patterns/retry", "Retry pattern", "Patrón de reintento"],
+  "9":["https://learn.microsoft.com/en-us/azure/architecture/patterns/saga", "https://learn.microsoft.com/es-es/azure/architecture/patterns/saga", "Saga", "Saga"],
+  "47":["https://google.github.io/comprehensive-rust/", "https://google.github.io/comprehensive-rust/es/", "Comprehensive Rust", "Comprehensive Rust"],
+  "13":["https://docs.python.org/3/tutorial/", "https://docs.python.org/es/3/tutorial/", "Python tutorial", "Tutorial de Python"],
+  "37":["https://developers.google.com/edu/python/lists", "https://developers.google.com/edu/python/lists?hl=es-419", "Python lists", "Listas de Python"],
+  "34":["https://developers.google.com/machine-learning/crash-course/overfitting/overfitting", "https://developers.google.com/machine-learning/crash-course/overfitting/overfitting?hl=es-419", "Overfitting", "Sobreajuste"],
+  "14":["https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall", "https://developers.google.com/machine-learning/crash-course/classification/accuracy-precision-recall?hl=es-419", "Classification metrics", "Métricas de clasificación"],
+  "15":["https://huggingface.co/learn/llm-course/chapter1/1", "https://huggingface.co/learn/llm-course/es/chapter1/1", "LLM course", "Curso de modelos de lenguaje"],
+  "35":["https://learn.microsoft.com/en-us/azure/search/retrieval-augmented-generation-overview", "https://learn.microsoft.com/es-es/azure/search/retrieval-augmented-generation-overview", "Retrieval and generation", "Recuperación y generación"],
+  "16":["https://developer.mozilla.org/en-US/docs/Learn_web_development", "https://developer.mozilla.org/es/docs/Learn_web_development", "Web development", "Desarrollo web"],
+  "17":["https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide", "https://developer.mozilla.org/es/docs/Web/JavaScript/Guide", "JavaScript guide", "Guía de JavaScript"],
+  "38":["https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise", "https://developer.mozilla.org/es/docs/Web/JavaScript/Reference/Global_Objects/Promise", "Promises", "Promesas"],
+  "18":["https://react.dev/learn", "https://es.react.dev/learn", "React quick start", "Inicio rápido de React"],
+  "31":["https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility", "https://developer.mozilla.org/es/docs/Learn_web_development/Core/Accessibility", "Web accessibility", "Accesibilidad web"],
+  "32":["https://developer.mozilla.org/en-US/docs/Web/Performance", "https://developer.mozilla.org/es/docs/Web/Performance", "Web performance", "Rendimiento web"],
+  "20":["https://learn.microsoft.com/en-us/azure/architecture/patterns/gatekeeper", "https://learn.microsoft.com/es-es/azure/architecture/patterns/gatekeeper", "Gatekeeper", "Guardián"],
+  "36":["https://docs.github.com/en/code-security/getting-started/securing-your-repository", "https://docs.github.com/es/code-security/getting-started/securing-your-repository", "Repository security", "Seguridad del repositorio"],
+  "21":["https://docs.github.com/en/actions/get-started/understand-github-actions", "https://docs.github.com/es/actions/get-started/understand-github-actions", "GitHub Actions", "GitHub Actions"],
+  "33":["https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling", "https://learn.microsoft.com/es-es/azure/architecture/patterns/throttling", "Throttling", "Limitación de tráfico"],
+  "45":["https://kubernetes.io/docs/concepts/containers/", "https://kubernetes.io/es/docs/concepts/containers/", "Containers", "Contenedores"],
+  "22":["https://kubernetes.io/docs/concepts/overview/", "https://kubernetes.io/es/docs/concepts/overview/", "Kubernetes", "Kubernetes"]
+ }
+ const groups={
+  "core":[
+   {"area": "core", "id": "core-0", "lab": "0.0", "minutes": 30, "title": ["Your first Kotlin program", "Tu primer programa en Kotlin"], "task": ["Predict the price of three tickets, then write a function using val and Int. Test zero tickets and reject negative counts.", "Predice el costo de tres entradas y escribe una función con val e Int. Prueba con cero entradas y rechaza cantidades negativas."], "refs": [0], "optional": false, "book": ["Kotlin in Action (1 ed.)", "2"]},
+   {"area": "core", "id": "core-1", "lab": "0.15", "minutes": 45, "title": ["Decisions and missing data", "Decisiones y datos ausentes"], "task": ["Use when and nullable types to price a delivery. Show why a missing distance must give a different result from zero.", "Usa when y tipos anulables para calcular un envío. Demuestra por qué una distancia desconocida debe dar un resultado distinto de cero."], "refs": [40], "optional": false, "book": ["Kotlin in Action (1 ed.)", "2"]},
+   {"area": "core", "id": "core-2", "lab": "1.1", "minutes": 60, "title": ["Collections and complexity", "Colecciones y complejidad"], "task": ["Count duplicate order IDs with a list, then a map. Double the input and compare the number of lookups.", "Cuenta pedidos duplicados con una lista y luego con un mapa. Duplica la entrada y compara la cantidad de búsquedas."], "refs": [41], "optional": false, "book": ["Kotlin in Action (1 ed.)", "3"]},
+   {"area": "core", "id": "core-3", "lab": "terminal", "minutes": 40, "title": ["Version control", "Control de versiones"], "task": ["Read Pro Git chapters 1–3. In a local repository, commit two changes on a branch and undo one without losing the other.", "Lee los capítulos 1 a 3 de Pro Git. En un repositorio local guarda dos cambios en una rama y revierte uno sin perder el otro."], "refs": [1], "optional": false},
+   {"area": "core", "id": "core-4", "lab": "terminal", "minutes": 40, "title": ["Shell and files", "Consola y archivos"], "task": ["In the terminal, locate a project, list hidden files and filter a log. Explain the working directory before each command.", "En la terminal localiza un proyecto, lista archivos ocultos y filtra un registro. Explica el directorio de trabajo antes de cada comando."], "refs": [11], "optional": false},
+   {"area": "core", "id": "core-5", "lab": "architecture", "minutes": 45, "title": ["From browser to server", "Del navegador al servidor"], "task": ["Draw DNS lookup, connection, HTTP request and response. Label the method, path, headers and status of one request.", "Dibuja la consulta DNS, la conexión, la solicitud HTTP y la respuesta. Identifica método, ruta, cabeceras y estado de una solicitud."], "refs": [2], "optional": false}
+  ],
+  "linux":[
+   {"area": "linux", "id": "linux-0", "lab": "terminal", "minutes": 45, "title": ["Users and permissions", "Usuarios y permisos"], "task": ["Read Debian Reference `4. Give a service read access to one file. Explain why it cannot edit it and check with a second user in a sandbox.", "Lee la sección 4 de la Referencia de Debian. Da a un servicio permiso de lectura sobre un archivo. Explica por qué no puede editarlo y compruébalo con otro usuario en un entorno de prueba."], "refs": [27], "optional": false},
+   {"area": "linux", "id": "linux-1", "lab": "terminal", "minutes": 50, "title": ["Processes and logs", "Procesos y registros"], "task": ["Identify a process by PID, find its log and write down the first error before restarting it in a test VM.", "Identifica un proceso por PID, ubica su registro y anota el primer error antes de reiniciarlo en una máquina virtual de prueba."], "refs": [26], "optional": false},
+   {"area": "linux", "id": "linux-2", "lab": "terminal", "minutes": 50, "title": ["Network diagnosis", "Diagnóstico de red"], "task": ["Trace a failed local request. Check address resolution, listening port and HTTP status separately. Name the failed layer.", "Rastrea una solicitud local fallida. Comprueba por separado resolución de nombres, puerto y estado HTTP. Identifica la capa que falló."], "refs": [12], "optional": false},
+   {"area": "linux", "id": "linux-3", "lab": "terminal", "minutes": 45, "title": ["Storage and recovery", "Almacenamiento y recuperación"], "task": ["Compare df and du on a test directory. Archive it, restore to another path and compare the files.", "Compara df y du en un directorio de prueba. Empaquétalo, restaura en otra ruta y compara los archivos."], "refs": [11], "optional": false},
+   {"area": "linux", "id": "linux-4", "lab": "terminal", "minutes": 90, "title": ["Project · Restore a service", "Proyecto · Recuperar un servicio"], "task": ["Write a runbook for a stopped service. Have someone follow it in a VM and confirm recovery with a health request and a log entry.", "Redacta una guía para recuperar un servicio detenido. Pide que la prueben en una máquina virtual y confirma la recuperación con una solicitud de estado y una entrada de registro."], "refs": [23], "optional": false}
+  ],
+  "backend":[
+   {"area": "backend", "id": "backend-0", "lab": "2.5", "minutes": 50, "title": ["Model the domain", "Modelar el dominio"], "task": ["Define Order, Money and a payment interface. Prevent negative totals and substitute a fake payment provider in a test.", "Define Pedido, Dinero y una interfaz de pago. Impide totales negativos y sustituye al proveedor por uno simulado en una prueba."], "refs": [40], "optional": false, "book": ["Kotlin in Action (1 ed.)", "4"]},
+   {"area": "backend", "id": "backend-1", "lab": "3.3", "minutes": 50, "title": ["Functional transformations", "Transformaciones funcionales"], "task": ["Filter paid orders, group by customer and reduce to totals. Verify the input list is unchanged and the empty case works.", "Filtra pedidos pagados, agrupa por cliente y suma sus valores. Comprueba que la lista original quedó intacta y que funciona el caso vacío."], "refs": [41], "optional": false, "book": ["Kotlin in Action (1 ed.)", "5"]},
+   {"area": "backend", "id": "backend-2", "lab": "6.0", "minutes": 55, "title": ["Design patterns", "Patrones de diseño"], "task": ["Read Strategy and Factory Method. Replace a discount conditional with two interchangeable rules. Explain who chooses the rule and who creates it.", "Lee Estrategia y Método Fábrica. Sustituye una condición de descuentos por dos reglas intercambiables. Explica quién escoge la regla y quién la crea."], "refs": [24], "optional": false, "book": ["Head First Design Patterns", "1"]},
+   {"area": "backend", "id": "backend-3", "lab": "7.6", "minutes": 80, "title": ["Relational data and SQL", "Datos relacionales y SQL"], "task": ["Create customers and orders with primary and foreign keys. Compare INNER JOIN and LEFT JOIN for a customer with no orders. Check totals against a hand count.", "Crea clientes y pedidos con claves primarias y foráneas. Compara INNER JOIN y LEFT JOIN para un cliente sin pedidos. Contrasta los totales con un cálculo manual."], "refs": [3], "optional": false},
+   {"area": "backend", "id": "backend-4", "lab": "8.1", "minutes": 90, "title": ["Build a Spring Boot API", "Crear una API con Spring Boot"], "task": ["Implement POST and GET for orders with a controller, service and repository. Show 201, 400 and 404 responses using three requests.", "Implementa POST y GET de pedidos con controlador, servicio y repositorio. Demuestra las respuestas 201, 400 y 404 con tres solicitudes."], "refs": [28, 4], "optional": false},
+   {"area": "backend", "id": "backend-5", "lab": "8.2", "minutes": 60, "title": ["Identity and ownership", "Identidad y propiedad"], "task": ["Separate authentication from authorization. Test an anonymous request, an owner and a second account. Only the owner may read the order.", "Separa autenticación de autorización. Prueba una solicitud anónima, el propietario y otra cuenta. Solo el propietario debe poder leer el pedido."], "refs": [5, 19], "optional": false},
+   {"area": "backend", "id": "backend-6", "lab": "8.9", "minutes": 75, "title": ["Integration tests and Java", "Pruebas de integración y Java"], "task": ["Run a Gradle build on a clean checkout. Test invalid input, persistence and rollback. Break a validation rule and confirm the test fails.", "Ejecuta Gradle desde una copia limpia. Prueba entradas inválidas, persistencia y reversión. Rompe una regla de validación y confirma que la prueba falla."], "refs": [29, 30], "optional": false},
+   {"area": "backend", "id": "backend-7", "lab": "9.3", "minutes": 60, "title": ["Java streams and Kotlin collections", "Flujos de Java y colecciones de Kotlin"], "task": ["Implement the same customer report in Java and Kotlin. Compare stream filtering with Kotlin sequences and verify both totals on duplicate rows.", "Implementa el mismo informe de clientes en Java y Kotlin. Compara el filtrado de flujos con las secuencias de Kotlin y verifica ambos totales con filas duplicadas."], "refs": [48, 41], "optional": false, "book": ["Modern Java in Action", "4"]},
+   {"area": "backend", "id": "backend-8", "lab": "4.5", "minutes": 75, "title": ["Coroutines and cancellation", "Corrutinas y cancelación"], "task": ["Fetch two independent quotes inside a structured scope. Delay one source and prove a timeout releases its resources.", "Consulta dos cotizaciones independientes en un ámbito estructurado. Retrasa una fuente y demuestra que al vencer el plazo se liberan sus recursos."], "refs": [42, 43], "optional": false},
+   {"area": "backend", "id": "backend-9", "lab": "5.1", "minutes": 75, "title": ["Threads and race conditions", "Hilos y condiciones de carrera"], "task": ["Trace two withdrawals reading the same balance. Force the interleaving with a barrier, protect the update and rerun the test.", "Rastrea dos retiros que leen el mismo saldo. Fuerza el intercalado con una barrera, protege la actualización y repite la prueba."], "refs": [42], "optional": false, "book": ["Java Concurrency in Practice", "2"]},
+   {"area": "backend", "id": "backend-10", "lab": "7.8", "minutes": 60, "title": ["Indexes and caching", "Índices y caché"], "task": ["Compare a query plan before and after adding an index. Cache the result, update the order and verify the next read is fresh.", "Compara el plan de consulta antes y después de agregar un índice. Guarda el resultado en caché, actualiza el pedido y verifica la siguiente lectura."], "refs": [6], "optional": false},
+   {"area": "backend", "id": "backend-11", "lab": "messages", "minutes": 75, "title": ["Queues and event delivery", "Colas y entrega de eventos"], "task": ["Trace one order through Kafka, RabbitMQ and NATS in the simulator. Replay a delivery and show how an event ID prevents a second charge.", "Sigue un pedido por Kafka, RabbitMQ y NATS en el simulador. Repite una entrega y muestra cómo el identificador del evento evita un segundo cobro."], "refs": [7, 49], "optional": false},
+   {"area": "backend", "id": "backend-12", "lab": "flow", "minutes": 60, "title": ["Timeouts and circuit breakers", "Tiempos de espera y disyuntores"], "task": ["Slow the payment service. Compare retries with an open circuit and record queue depth, latency and the recovery condition.", "Retrasa el servicio de pagos. Compara reintentos con un circuito abierto y registra la cola, la latencia y la condición de recuperación."], "refs": [8, 39], "optional": false},
+   {"area": "backend", "id": "backend-13", "lab": "flow", "minutes": 150, "title": ["Project · Reliable checkout", "Proyecto · Compra confiable"], "task": ["Connect orders, stock and payment with a saga. Fail payment after reserving stock. Show compensation, a safe duplicate retry and an observable final state.", "Conecta pedidos, inventario y pagos con una saga. Provoca un fallo de pago después de reservar inventario. Demuestra compensación, reintento seguro y estado final observable."], "refs": [9, 23], "optional": false},
+   {"area": "backend", "id": "backend-14", "lab": "10.6", "minutes": 60, "title": ["Extension · Rust ownership", "Ampliación · Propiedad en Rust"], "task": ["Port the order parser to Rust. Borrow its input and return Result. Demonstrate a valid order and malformed data without a panic.", "Pasa el lector de pedidos a Rust. Toma la entrada prestada y devuelve Result. Demuestra un pedido válido y datos mal formados sin provocar un pánico."], "refs": [47], "optional": true, "book": ["The Rust Programming Language", "4"]},
+   {"area": "backend", "id": "backend-15", "lab": "11.0", "minutes": 75, "title": ["Extension · Rust workers", "Ampliación · Trabajadores en Rust"], "task": ["Decode a binary order ID, send it through a channel and join the worker. Test shutdown when the sender closes.", "Decodifica un identificador binario, envíalo por un canal y espera al hilo trabajador. Prueba el cierre al desconectar el emisor."], "refs": [47], "optional": true, "book": ["The Rust Programming Language", "16"]}
+  ],
+  "ai-engineer":[
+   {"area": "ai-engineer", "id": "ai-engineer-0", "lab": "ide", "minutes": 60, "title": ["Python for datasets", "Python para conjuntos de datos"], "task": ["Read Python tutorial sections 3–5. Parse labeled support tickets into lists and dictionaries. Report missing labels separately.", "Lee las secciones 3 a 5 del tutorial de Python. Convierte solicitudes etiquetadas en listas y diccionarios. Informa por separado las etiquetas ausentes."], "refs": [13, 37], "optional": false},
+   {"area": "ai-engineer", "id": "ai-engineer-1", "lab": "ide", "minutes": 60, "title": ["Training and validation", "Entrenamiento y validación"], "task": ["Split tickets by customer before training. Build a majority baseline and confirm no customer appears in both sets.", "Divide las solicitudes por cliente antes de entrenar. Crea una referencia con la clase mayoritaria y confirma que ningún cliente aparece en ambos grupos."], "refs": [34], "optional": false},
+   {"area": "ai-engineer", "id": "ai-engineer-2", "lab": "ide", "minutes": 50, "title": ["Evaluate a classifier", "Evaluar un clasificador"], "task": ["Build a confusion matrix for 20 tickets. Compute precision and recall, then justify which error is costlier.", "Construye una matriz de confusión para 20 solicitudes. Calcula precisión y exhaustividad y justifica qué error cuesta más."], "refs": [14], "optional": false},
+   {"area": "ai-engineer", "id": "ai-engineer-3", "lab": "ide", "minutes": 75, "title": ["Tokens and inference", "Tokens e inferencia"], "task": ["Compare two prompts on five fixed tickets. Reserve output space and record input length, latency and wrong labels.", "Compara dos instrucciones con cinco solicitudes fijas. Reserva espacio de salida y registra longitud de entrada, latencia y errores."], "refs": [15], "optional": false},
+   {"area": "ai-engineer", "id": "ai-engineer-4", "lab": "architecture", "minutes": 120, "title": ["Project · Grounded assistant", "Proyecto · Asistente con fuentes"], "task": ["Index five help articles. Test ten questions including three with no answer. Require a matching source or an explicit abstention and record failures.", "Indexa cinco artículos de ayuda. Prueba diez preguntas, tres sin respuesta. Exige una fuente pertinente o una abstención explícita y registra los errores."], "refs": [35], "optional": false}
+  ],
+  "frontend":[
+   {"area": "frontend", "id": "frontend-0", "lab": "ide", "minutes": 60, "title": ["HTML and responsive CSS", "HTML y CSS adaptable"], "task": ["Build an order form with semantic labels and a grid. Check at 320 and 1024 pixels without horizontal scrolling.", "Construye un formulario de pedidos con etiquetas semánticas y una cuadrícula. Comprueba anchos de 320 y 1024 píxeles sin desplazamiento horizontal."], "refs": [16], "optional": false},
+   {"area": "frontend", "id": "frontend-1", "lab": "ide", "minutes": 55, "title": ["JavaScript and events", "JavaScript y eventos"], "task": ["Render the order list from an array. Handle submit and prevent duplicate rows on a second click.", "Muestra pedidos desde un arreglo. Gestiona el envío y evita filas duplicadas al hacer clic dos veces."], "refs": [17], "optional": false},
+   {"area": "frontend", "id": "frontend-2", "lab": "ide", "minutes": 55, "title": ["Asynchronous requests", "Solicitudes asíncronas"], "task": ["Fetch orders and show loading, empty, success and error states. Test an offline request and a retry.", "Consulta pedidos y muestra los estados de carga, vacío, éxito y error. Prueba sin conexión y reintenta."], "refs": [38, 4], "optional": false},
+   {"area": "frontend", "id": "frontend-3", "lab": "ide", "minutes": 75, "title": ["React components and state", "Componentes y estado en React"], "task": ["Split the screen into a filter, list and detail view. Keep a single selected ID and test selection after filtering.", "Divide la pantalla en filtro, lista y detalle. Mantén un único identificador seleccionado y prueba la selección después de filtrar."], "refs": [18], "optional": false},
+   {"area": "frontend", "id": "frontend-4", "lab": "ide", "minutes": 100, "title": ["Project · Accessible dashboard", "Proyecto · Panel accesible"], "task": ["Finish an order dashboard. Complete a search with the keyboard, announce failures and compare render times before and after one change.", "Termina un panel de pedidos. Completa una búsqueda con el teclado, anuncia los errores y compara tiempos de renderizado antes y después de un cambio."], "refs": [31, 32], "optional": false}
+  ],
+  "cyber-security":[
+   {"area": "cyber-security", "id": "cyber-security-0", "lab": "architecture", "minutes": 45, "title": ["Trust boundaries", "Límites de confianza"], "task": ["Diagram the browser, API and database. Mark where identity, sensitive data and requests cross each boundary.", "Dibuja navegador, API y base de datos. Marca dónde cruzan cada límite la identidad, los datos sensibles y las solicitudes."], "refs": [12, 2], "optional": false},
+   {"area": "cyber-security", "id": "cyber-security-1", "lab": "terminal", "minutes": 50, "title": ["Least privilege", "Privilegio mínimo"], "task": ["Make an access matrix for a reader, editor and service. Remove one unused permission and prove the allowed task still works.", "Crea una matriz de acceso para lector, editor y servicio. Retira un permiso innecesario y demuestra que la tarea permitida sigue funcionando."], "refs": [19, 27], "optional": false},
+   {"area": "cyber-security", "id": "cyber-security-2", "lab": "8.2", "minutes": 55, "title": ["Sessions and access checks", "Sesiones y controles de acceso"], "task": ["Write tests for expired sessions, logout and cross-account access using synthetic data. Confirm denials reveal no private fields.", "Prueba sesiones vencidas, cierre de sesión y acceso entre cuentas con datos ficticios. Confirma que los rechazos no muestran campos privados."], "refs": [5, 20], "optional": false},
+   {"area": "cyber-security", "id": "cyber-security-3", "lab": "terminal", "minutes": 55, "title": ["Repository safeguards", "Protección del repositorio"], "task": ["Review a practice repository for dependency alerts and CI permissions. Document who reviews updates and how to roll back.", "Revisa alertas de dependencias y permisos de integración continua en un repositorio de práctica. Documenta quién revisa actualizaciones y cómo revertirlas."], "refs": [36, 21], "optional": false},
+   {"area": "cyber-security", "id": "cyber-security-4", "lab": "architecture", "minutes": 100, "title": ["Project · Incident exercise", "Proyecto · Simulacro de incidentes"], "task": ["Use simulated alerts to reconstruct a timeline. Identify false positives and write containment, recovery and verification steps without logging secrets.", "Reconstruye una cronología con alertas simuladas. Identifica falsos positivos y redacta pasos de contención, recuperación y verificación sin registrar secretos."], "refs": [23, 33], "optional": false}
+  ],
+  "devops":[
+   {"area": "devops", "id": "devops-0", "lab": "terminal", "minutes": 45, "title": ["Service operations", "Operación de servicios"], "task": ["Document how to start a local service, locate logs, check its port and stop it cleanly. Repeat from a fresh shell.", "Documenta cómo iniciar un servicio local, localizar registros, verificar el puerto y detenerlo. Repite desde otra consola."], "refs": [26, 12], "optional": false},
+   {"area": "devops", "id": "devops-1", "lab": "terminal", "minutes": 60, "title": ["Continuous integration", "Integración continua"], "task": ["Run a Gradle test job on pull requests. Demonstrate one failing build and one passing build for the same test.", "Ejecuta pruebas de Gradle al proponer cambios. Demuestra una compilación fallida y otra exitosa para la misma prueba."], "refs": [21, 30], "optional": false},
+   {"area": "devops", "id": "devops-2", "lab": "terminal", "minutes": 65, "title": ["Containers and images", "Contenedores e imágenes"], "task": ["Package the service with a versioned image. Start it twice with different configuration and verify the image stays unchanged.", "Empaqueta el servicio en una imagen versionada. Inícialo dos veces con distinta configuración y verifica que la imagen no cambie."], "refs": [45], "optional": false},
+   {"area": "devops", "id": "devops-3", "lab": "architecture", "minutes": 80, "title": ["Kubernetes and rollouts", "Kubernetes y despliegues graduales"], "task": ["Sketch a deployment, service and readiness check. Calculate how many replicas must stay ready during an update.", "Dibuja un despliegue, un servicio y un control de disponibilidad. Calcula cuántas réplicas deben estar listas durante una actualización."], "refs": [22], "optional": false},
+   {"area": "devops", "id": "devops-4", "lab": "flow", "minutes": 120, "title": ["Project · Recovery drill", "Proyecto · Ensayo de recuperación"], "task": ["Set an availability target and calculate its error budget. Simulate a bad release, roll back and prove recovery against the target.", "Define un objetivo de disponibilidad y calcula su presupuesto de errores. Simula una versión defectuosa, revierte el despliegue y comprueba la recuperación."], "refs": [23, 8], "optional": false}
+  ],
+  "legend":[
+   {"area": "legend", "id": "legend-0", "lab": "architecture", "minutes": 180, "title": ["Project · MOTIFF service desk", "Proyecto · Centro de ayuda de MOTIFF"], "task": ["Connect a web client, API, knowledge assistant and Linux deployment. Demonstrate a denied request, a failed release and recovery. Hand over a diagram, tests and runbook.", "Integra cliente web, API, asistente y despliegue Linux. Demuestra una solicitud denegada, una versión fallida y la recuperación. Entrega diagrama, pruebas y guía operativa."], "refs": [9, 35], "optional": false}
+  ]
+ }
+ const roles=['linux','backend','ai-engineer','frontend','cyber-security','devops','legend']
+ const links=['linux','backend','ai-engineer','frontend','cyber-security','devops','system-design']
+ const words=[
+ ['Study routes','Rutas de estudio'],['Explore study route','Explorar ruta de estudio'],['Shared foundations','Bases comunes'],['Resume study','Continuar estudiando'],['Next project task','Siguiente tarea del proyecto'],['Study plan complete','Plan de estudio completado'],['Completed steps','Pasos completados'],['Mark task complete','Marcar tarea completada'],['Undo completion','Desmarcar tarea'],['Try first, read in either language, then repeat without notes. Mark a task when you can demonstrate the result.','Intenta primero, lee en el idioma que prefieras y repite sin apuntes. Marca la tarea cuando puedas demostrar el resultado.'],
+ ['Open related exercise','Abrir ejercicio relacionado'],['Terminal simulator','Simulador de terminal'],['Design lab','Laboratorio de diseño'],['Message simulator','Simulador de mensajes'],['Workflow simulator','Simulador de flujos'],['Exercise passed','Ejercicio aprobado'],['Study time','Tiempo de estudio'],['Required steps','Pasos obligatorios'],['Optional extensions','Ampliaciones opcionales'],['Book chapter','Capítulo del libro'],['Roadmap sources','Mapas de referencia'],['Available from day one. Self-checks do not award coins or unlock ranks. Diamond IV unlocks the graded trials.','Disponible desde el primer día. Las autoevaluaciones no otorgan monedas ni desbloquean rangos. Diamante IV habilita las pruebas calificadas.'],
+ ['Use the linked exercise or simulator for practice. Build full projects in your own environment.','Practica con el ejercicio o simulador enlazado. Desarrolla los proyectos completos en tu propio entorno.'],['Study resources','Recursos de estudio'],['View next step','Ver siguiente paso'],['Back to career paths','Volver a las rutas profesionales'],['All six specialties share one foundation. Completed tasks count across plans.','Las seis especialidades comparten las bases. Las tareas completadas cuentan en todos los planes.'],['Close study plan','Cerrar plan de estudio'],['English','Inglés'],['Spanish','Español'],['Practice online','Practicar en línea'],['Spring guide','Guía de Spring'],['Route','Ruta'],['Open plan','Abrir plan'],['Show all steps','Mostrar todos los pasos']
+ ]
+ const entries=Object.values(groups).flat()
+ if(typeof spanish!=='undefined'){
+   for(const [,,en,es] of Object.values(resources))spanish.register(en,es)
+   for(const [en,es] of words)spanish.register(en,es)
+   for(const {title,task} of entries){spanish.register(...title);spanish.register(...task)}
+ }
+ function stages(t){
+   return [groups.core,...(t===6?[0,1,3,5,4,2,6]:[t]).map(k=>groups[roles[k]])].flat()
+ }
+ function summary(t,done=[]){
+   const list=stages(t),required=list.filter(x=>!x.optional)
+   return {list,required,count:required.filter(x=>done.includes(x.id)).length,next:required.find(x=>!done.includes(x.id))}
+ }
+ return {summary,resources,roles,links}
+})()
+
+
 globalThis.saga=(()=>{
  const R=realmRules,G=guilds,{gear,tales,bosses}=R
  const storeKey=(globalThis.accountPrefix||'')+'codepath-saga-v1'
@@ -1074,6 +1214,7 @@ globalThis.saga=(()=>{
  function onSelect(h){if(!s.seen.includes(h))story()}
  function start(){
    const h=player()
+   if(location.hash==='#roadmaps')return study()
    if(!s.dismissed&&(!location.hash||location.hash==='#realm')){if(h==null)prologue();else story()}
    else if(location.hash==='#realm')open()
  }
@@ -1148,7 +1289,7 @@ globalThis.saga=(()=>{
  }
  function shortcuts(){
    const h=player()
-   return `<div class="realmLinks">${btn(h==null?'Choose a hero':'Kingdom · '+s.chapters[h]+'/12','open()')}${btn('Market · ◈ '+s.coins,'open(1)')}${btn(s.track<0?'Career paths':G.paths[s.track][1],'open(2)')}</div>`
+   return `<div class="realmLinks">${btn("Study routes","study()","bright")}${btn(h==null?'Choose a hero':'Kingdom · '+s.chapters[h]+'/12','open()')}${btn('Market · ◈ '+s.coins,'open(1)')}${btn(s.track<0?'Career paths':G.paths[s.track][1],'open(2)')}</div>`
  }
  function market(){
    const h=player(),look=s.looks[h]||{},item=gear[preview],owned=s.owned.includes(preview),on=look[slot]===preview
@@ -1165,19 +1306,84 @@ globalThis.saga=(()=>{
  function tryOn(i){if(R.fit(player(),i)){preview=i;market()}}
  function trade(){if(R.buy(s,player(),preview))save();preview=undefined;market()}
  function remove(){const h=player();if(s.looks[h])delete s.looks[h][slot];preview=undefined;save();market()}
+ const P=studyPlan
+ const defaultPlan=()=>s.studyRoute??(s.track>=0?s.track:1)
+ const studyDone=()=>Array.isArray(s.studyDone)?s.studyDone:[]
+ const external=(url,label,lang='en')=>`<a href="${url}" hreflang="${lang}" target="_blank" rel="noopener noreferrer"><span>${label}</span> ↗</a>`
+ function study(t=defaultPlan(),focus){
+   if(!Number.isInteger(t)||!P.roles[t])return
+   const done=studyDone(),{list,required,count,next}=P.summary(t,done)
+   const current=list.find(x=>x.id===focus)||next||required.at(-1)
+   const row=x=>{
+     const i=list.indexOf(x),checked=done.includes(x.id),module=x.lab.includes('.')
+     const linkLabel={terminal:'Terminal simulator',architecture:'Design lab',messages:'Message simulator',flow:'Workflow simulator'}
+     const [m,j]=x.lab.split('.').map(Number)
+     const online=x.id==='core-3'?external('https://roadmap.sh/git-github','roadmap.sh/git-github'):x.lab==='ide'?external(x.area==='frontend'?'https://playcode.io/javascript':'https://colab.research.google.com/','Practice online'):m===8?external('https://spring.io/guides/gs/rest-service','Spring guide'):m>=10?external('https://play.rust-lang.org/','Practice online'):''
+     return `<details class="studyStep" id="step-${x.id}" ${current===x?'open':''}>
+       <summary><b>${checked?'✓':String(i+1).padStart(2,'0')}</b><span>${x.title[0]}</span><small>${x.minutes} min</small></summary>
+       <div><p>${x.task[0]}</p>
+       ${x.book?`<p><small>Book chapter</small> · <em>${x.book[0]}</em> · ${x.book[1]}</p>`:''}
+       ${x.refs.map(id=>{const [en,es,topic]=P.resources[id];return `<div class="studyRef"><strong><span>${topic}</span> · ${en.split("/")[2]}</strong>${external(en,'English')}${external(es,'Spanish','es')}</div>`}).join('')}
+       <div class="tools">${x.lab==='ide'||x.id==='core-3'?'':btn(module?'Open related exercise':linkLabel[x.lab],`studyPractice(${t},${i})`)}${online}${module&&course.hasPass(m+'-'+j)?'<small>Exercise passed</small>':''}</div>
+       ${btn(checked?'Undo completion':'Mark task complete',`studyCheck(${t},${i})`,checked?'':'bright')}</div></details>`
+   }
+   const sections=list.map((x,i)=>{
+     const prev=list[i-1],heading=x.area==='core'?'Shared foundations':G.paths[P.roles.indexOf(x.area)][1]
+     return (prev?.area!==x.area||prev?.optional!==x.optional?`<h2>${x.optional?'Optional extensions':heading}</h2>`:'')+row(x)
+   }).join('')
+   const maps=['kotlin','git-github',P.links[t],...(t===1?['sql','spring-boot','java','system-design','rust']:t===6?P.links.slice(0,6):t===5?['docker']:[])]
+   draw(`<div class="folio study"><div class="tools">${btn('Close study plan','close()')}${player()!=null?btn('Back to career paths','open(2)'):''}</div>
+     <small>Study routes</small><h1>${G.paths[t][1]}</h1>
+     <div class="tools">${G.paths.map((p,k)=>btn(p[1],`study(${k})`,t===k?'bright':'')).join('')}</div>
+     <div class="call"><small>Required steps</small> · ${count}/${required.length}<progress max="${required.length}" value="${count}"></progress>
+     ${next?`<small>Next project task</small><h3>${next.title[0]}</h3>${btn('View next step',`study(${t},'${next.id}')`,'bright')}`:'<h3>Study plan complete</h3>'}</div>
+     ${t===6?'<p>All six specialties share one foundation. Completed tasks count across plans.</p>':''}
+     <p>Try first, read in either language, then repeat without notes. Mark a task when you can demonstrate the result.</p>
+     <p>Use the linked exercise or simulator for practice. Build full projects in your own environment.</p>
+     <details class="mapSources"><summary>Roadmap sources</summary>${maps.map(slug=>external('https://roadmap.sh/'+slug,'roadmap.sh/'+slug)).join(' ')}</details>
+     ${sections}<p>Available from day one. Self-checks do not award coins or unlock ranks. Diamond IV unlocks the graded trials.</p></div>`)
+   if(s.studyRoute!==t){s.studyRoute=t;save()}
+   if(focus){
+     const el=box.querySelector('#step-'+current.id)
+     el?.querySelector('summary').focus({preventScroll:true})
+     el?.scrollIntoView({block:'start'})
+   }
+ }
+ function studyCheck(t,i){
+   if(!P.roles[t])return
+   const {list}=P.summary(t),x=list[i]
+   if(!x)return
+   const d=new Set(studyDone()),undo=d.has(x.id)
+   if(undo)d.delete(x.id);else d.add(x.id)
+   s.studyDone=[...d];save()
+   study(t,undo||x.optional?x.id:P.summary(t,s.studyDone).next?.id)
+ }
+ function studyPractice(t,i){
+   if(!P.roles[t])return
+   const x=P.summary(t).list[i]
+   if(!x||x.lab==='ide')return
+   box.close()
+   if(x.lab.includes('.'))return course.open(...x.lab.split('.').map(Number))
+   if(x.lab==='terminal')return go(6)
+   go(5)
+   if(x.lab==='messages')campaign.messages()
+   if(x.lab==='flow')campaign.flow()
+ }
+
  function paths(){
    const ready=s.peak>=7,next=G.next(s)
    draw(nav(2)+`<div class="folio"><small>THE SEVEN ORDERS · ${s.skills.length}/18</small><h1>Choose your calling</h1>
    <p>${ready?'Choose a parallel curriculum. Change orders anytime and keep your victories.':'Reach Diamond IV to open the orders. Preview their trials below.'} League challenges continue independently.</p>
+   ${btn('Study routes','study()','bright')}
    ${btn('Leagues only','join(-1)',s.track===-1?'bright':'')}
    ${s.track>=0?`<div class="call"><small>${G.paths[s.track][0]}</small><h2>${next==null?'Order mastered':G.labs[next][0]}</h2>${next!=null?btn('Begin trial · ◈ 30','trial()','bright'):''}</div>`:''}
    <div class="orders">${G.paths.map(([name,role,desc],t)=>{
     const list=G.order(t),count=list.filter(i=>s.skills.includes(i)).length
     return `<article><small>${role} · ${count}/${list.length}</small><h3>${name}</h3><p>${desc}</p><progress max="${list.length}" value="${count}"></progress>
-    <details><summary>Trials</summary>${list.map(i=>'<p>'+(s.skills.includes(i)?'✓ ':'◇ ')+G.labs[i][0]+'</p>').join('')}</details>${ready?btn(s.track===t?'Active':'Join order','join('+t+')',s.track===t?'bright':''):''}</article>`
+    ${btn('Explore study route','study('+t+')')}<details><summary>Trials</summary>${list.map(i=>'<p>'+(s.skills.includes(i)?'✓ ':'◇ ')+G.labs[i][0]+'</p>').join('')}</details>${ready?btn(s.track===t?'Active':'Join order','join('+t+')',s.track===t?'bright':''):''}</article>`
    }).join('')}</div></div>`)
  }
- function join(t){if(R.choose(s,t)){save();paths()}}
+ function join(t){if(R.choose(s,t)){if(t>=0)s.studyRoute=t;save();paths()}}
  function trial(){
    const i=G.next(s)
    if(i==null)return
@@ -1202,5 +1408,5 @@ globalThis.saga=(()=>{
    }
  }
  function returnPath(){go(0);open(2)}
- return {mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
+ return {study,studyCheck,studyPractice,mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
 })()

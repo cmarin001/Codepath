@@ -229,3 +229,50 @@ for(const [hero,arc] of R.journeys.entries()){
  }
 }
 console.log('48 bilingual missions and chapter reveals match the atlas and replay without spoilers.')
+
+{
+ const saved=new Map(),box={setAttribute(){},showModal(){this.open=true},querySelector(){return null},close(){this.open=false}}
+ const env={localStorage:{getItem:k=>saved.get(k),setItem:(k,v)=>saved.set(k,v)},document:{createElement:()=>box,body:{append(){}}},clearTimeout(){},location:{hash:'#roadmaps'}}
+ const bootPlan=()=>vm.runInNewContext(src+'\n;({saga,studyPlan,course})',{...env})
+ const {saga,studyPlan,course}=bootPlan()
+ saga.start()
+ assert.match(box.innerHTML,/roadmap.sh\/backend/)
+ assert.equal(studyPlan.summary(6).list.length,48)
+ for(let t=0;t<=6;t++){
+   const {list,required,next}=studyPlan.summary(t)
+   assert.equal(next.id,'core-0')
+   assert.equal(new Set(list.map(x=>x.id)).size,list.length)
+   assert(!studyPlan.summary(t,required.map(x=>x.id)).next)
+   saga.study(t)
+   assert.equal(box.innerHTML.match(/class="studyStep"/g).length,list.length)
+   assert(!box.innerHTML.includes('undefined'))
+   for(const x of list){
+     assert.equal(es(x.task[0]),x.task[1])
+     assert.equal(es(x.title[0]),x.title[1])
+     if(x.lab.includes('.')){
+       const [m,i]=x.lab.split('.')
+       assert(course.catalog[m][i])
+     }
+     for(const ref of x.refs){
+       const [a,b,title,translated]=studyPlan.resources[ref]
+       assert.equal(es(title),translated)
+       assert.notEqual(a,b)
+       for(const link of [a,b]){
+         assert.match(link,/^https:\/\//)
+         assert(box.innerHTML.includes('href="'+link+'"'))
+       }
+     }
+   }
+ }
+ saga.studyCheck(1,0)
+ const loadPlan=()=>JSON.parse(saved.get('codepath-saga-v1'))
+ assert.deepEqual(loadPlan().studyDone,['core-0'])
+ bootPlan().saga.study(3)
+ assert.match(box.innerHTML,/id="step-core-1" open/)
+ saga.studyCheck(3,0)
+ assert.deepEqual(loadPlan().studyDone,[])
+ assert.equal(loadPlan().track,-1)
+ assert.equal(loadPlan().coins,R.start().coins)
+ assert.deepEqual(loadPlan().skills,[])
+ console.log('All seven plans, 48 activities, bilingual links, saved progress and independent ranked state passed.')
+}

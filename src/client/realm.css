@@ -160,3 +160,19 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 }
 @keyframes starPulse{from{opacity:.35}to{opacity:1}}
 @keyframes mailTide{from{translate:0 -4px}to{translate:0 5px}}
+
+.realm .study .call{margin:18px 0;padding:18px}
+.realm .study progress{display:block;width:100%;height:9px;margin:9px 0 18px;accent-color:#ffd27b}
+.realm .study h2{margin:26px 0 12px;font-size:23px}
+.realm .studyStep{margin:7px 0;border:1px solid #8174ac55;border-radius:13px;background:#17152f;overflow:hidden;scroll-margin-top:10px}
+.realm .studyStep[open]{border-color:#e9bd75aa;background:#282047}
+.realm .studyStep summary{display:grid;grid-template-columns:32px 1fr auto;align-items:center;gap:10px;padding:14px;cursor:pointer;font-weight:650;color:#fff4e2}
+.realm .studyStep summary:focus-visible{outline:2px solid #ffce85;outline-offset:-4px}
+.realm .studyStep summary b{border-radius:50%;background:#483769;text-align:center;line-height:32px;color:#ffdf92}
+.realm .studyStep>div{padding:0 16px 17px}
+.realm .studyRef{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:9px 0;border-block-start:1px solid #ffffff22;font-size:14px}
+.realm .studyRef strong{margin-right:auto;color:#ebe0f5}
+.realm .study a{color:#a8eef2;text-decoration:underline;text-underline-offset:3px;display:inline-block;padding:5px 0}
+.realm .mapSources a{margin-right:16px}
+.realm .studyStep .tools{margin:10px 0 15px}
+@media(max-width:500px){.realm .studyRef strong{width:100%}.realm .studyStep summary{padding:12px 9px;font-size:14px}.realm .studyStep small{letter-spacing:0}}
