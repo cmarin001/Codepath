@@ -882,6 +882,145 @@ function companionBody(h,portrait){
 }
 globalThis.companionBody=companionBody
 
+// Mango's pocket upright. Chord-based piano arrangements, no streamed recordings.
+// Intro harmony: Jaz Jacob, Danny Berríos, Danilo Montero and Marcos Witt (LaCuerda).
+const mangoPiano=(()=>{
+ const titles=['Perfume a tus pies','Himno de victoria','Al estar aquí','Será la tierra llena']
+ const choose=(last,random=Math.random)=>{const pool=[0,1,2,3].filter(i=>i!==last);return pool[Math.floor(random()*pool.length)]}
+ function score(id){
+  const events=[],beat=60/[74,82,70,96][id]
+  function note(b,n,d,v,hand=1){
+    events.push({time:.92+b*beat,n,d:d*beat,v,hand})
+  }
+  function bass(b,n){note(b,n,1.9,.58,0);note(b+.035,n+12,1.38,.27,0)}
+  function chord(b,ns,d,v){ns.forEach((n,j)=>note(b+j*.027,n,d,v*(j===ns.length-1?1:.63)))}
+  if(id===0){
+    // E, B, C#m, A. A soft broken-chord figure with a lifted second pass.
+    const harmony=[[40,59,64,68],[35,59,63,66],[37,56,61,64],[33,57,61,64]]
+    const top=[[76,75,71],[75,71,66],[73,71,68],[69,68,66],[80,78,76],[78,75,71],[76,73,71],[73,71,69]]
+    top.forEach(([a,c,e],i)=>{
+      const [low,x,y,z]=harmony[i%4],b=i*4
+      bass(b,low);note(b+.5,x,1.6,.34,0);note(b+1,y,1.5,.36)
+      note(b+1.5,z,1.4,.43);note(b+.04,a,1.85,.75)
+      note(b+2,c,.95,.6);note(b+2.53,y,.9,.28,0);note(b+3,e,1,.51)
+    })
+    bass(32,40);chord(32,[59,64,68,76],1.9,.64)
+  }else if(id===1){
+    const A=[45,59,64,69],Dm=[45,57,62,65,76],Fs=[42,57,61,64],E=[40,56,59,66],D=[38,57,62,64,69]
+    ;[A,Dm,A,A,Dm,A,Fs,E,D].forEach(([low,...ns],i)=>{
+      const b=i*4;bass(b,low);chord(b+.08,ns,1.75,.66)
+      note(b+1.48,ns[0],1,.36,0);chord(b+2,ns.slice(1),1.3,.49)
+      if(i===6)note(b+3,73,.94,.8)
+      else if(i===7){note(b+3,78,.45,.72);note(b+3.5,76,.48,.63)}
+      else if(i<8)note(b+3,ns[1],.85,.39)
+    })
+  }else if(id===2){
+    // A descending bass under sustained voicings.
+    const h=[[42,57,62,69],[40,57,61,64],[38,57,62,66],[37,57,61,64],[35,54,57,62],[31,55,59,62],[40,57,59,64],[40,56,59,64],[45,61,64,69],[43,61,64,69],[42,57,62,69],[41,57,62,69],[40,57,61,64],[40,57,59,62,64],[45,57,61,64,69]]
+    h.forEach(([low,...ns],i)=>{
+      const b=i*2;bass(b,low);chord(b+.055,ns,1.81,.65)
+      if(i<14){note(b+.72,ns[0]+12,1.05,.41);note(b+1.45,ns[1],.51,.3)}
+    })
+  }else{
+    const h=[[45,60,64,69],[43,59,62,67],[41,57,60,65],[40,55,59,64]]
+    const riff=[69,72,67,69,72,null,67,67,69,72,null,67,69,null,null,null]
+    for(let i=0;i<11;i++){
+      const [low,...ns]=h[i%4],b=i*4
+      note(b,low,1.22,.68,0);note(b+2.5,low+7,.72,.46,0)
+      for(const off of [.53,1.53,2.53,3.53])chord(b+off,ns,.24,.38)
+      riff.slice((i%2)*8,(i%2+1)*8).forEach((n,j)=>{if(n)note(b+j*.5,n+(i>=4&&i<8?12:0),.42,.62)})
+    }
+    bass(44,45);chord(44,[60,64,69,72],1.6,.66)
+  }
+  return events.sort((a,b)=>a.time-b.time)
+ }
+ // A struck string has a short bright attack and a slower, slightly detuned unison.
+ function keyBuffer(ctx,n){
+   const rate=ctx.sampleRate,len=Math.ceil(rate*3.4),buf=ctx.createBuffer(2,len,rate)
+   const f=440*2**((n-69)/12),tau=1.55*(220/f)**.32
+   for(let ch=0;ch<2;ch++){
+     const data=buf.getChannelData(ch)
+     for(let k=1;k<=10;k++){
+       const freq=f*k*Math.sqrt(1+.000095*k*k)*(1+(ch?1:-1)*.00046)
+       const phase=2*Math.PI*freq/rate,fall=Math.exp(-(1+.31*(k-1)**1.24)/(rate*tau))
+       let amp=[0,.53,.31,.19,.098,.075,.044,.028,.011,.013,.006][k]
+       // Recurrence keeps note preparation inexpensive on phones.
+       let a=0,b=Math.sin(phase),factor=2*Math.cos(phase)
+       for(let j=0;j<len;j++){data[j]+=a*amp;const next=b*factor-a;a=b;b=next;amp*=fall}
+     }
+     for(let j=0;j<len;j++)data[j]*=Math.min(1,j/(rate*.004))*(1+(ch?1:-1)*(n-60)/145)
+   }
+   return buf
+ }
+ const keyboard=Array.from({length:22},(_,i)=>'<i data-key="'+i+'"></i>').join('')
+ const instrument='<span class="mpInstrument" aria-hidden="true"><span class="mpTitle"></span><span class="mpBoard">'+keyboard+'</span><span class="mpPaw bass"></span><span class="mpPaw treble"></span></span>'
+ function player(root){
+   let ctx,master,notes=new Map(),last=-1,raf=0,voices=[],enabled=true
+   try{enabled=localStorage.getItem('motiff-piano-muted')!=='1'}catch{}
+   function unlock(){
+     if(!enabled)return
+     try{
+       const Audio=globalThis.AudioContext||globalThis.webkitAudioContext
+       if(!Audio)return
+       ctx??=new Audio()
+       if(ctx.state==='suspended')ctx.resume().catch(()=>{})
+     }catch{}
+   }
+   function stop(){
+     if(raf)cancelAnimationFrame(raf)
+     raf=0
+     if(!master)return
+     const now=ctx.currentTime
+     master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.012)
+     for(const src of voices)src.stop(now+.07)
+     voices=[];master=null
+   }
+   function play(){
+     stop();unlock()
+     last=choose(last)
+     const list=score(last),title=titles[last],audio=enabled&&ctx&&ctx.state!=='closed'
+     root.querySelector('.mpTitle').textContent=(audio?'♫ ':'♩ ')+title
+     const keys=root.querySelectorAll('.mpBoard i'),paws=root.querySelectorAll('.mpPaw')
+     if(audio){
+       for(const {n} of list)if(!notes.has(n))notes.set(n,keyBuffer(ctx,n))
+       master=ctx.createGain();master.gain.value=.26
+       const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-12;limiter.ratio.value=4
+       master.connect(limiter);limiter.connect(ctx.destination)
+       const delay=ctx.createDelay(),room=ctx.createGain(),tone=ctx.createBiquadFilter()
+       delay.delayTime.value=.073;room.gain.value=.14;tone.frequency.value=2900
+       master.connect(delay);delay.connect(tone);tone.connect(room);room.connect(limiter)
+     }
+     const clock=()=>audio?ctx.currentTime:performance.now()/1000
+     const start=clock()
+     if(audio){
+       for(const e of list){
+         const t=start+e.time,src=ctx.createBufferSource(),gain=ctx.createGain()
+         src.buffer=notes.get(e.n);gain.gain.setValueAtTime(e.v,t)
+         gain.gain.setTargetAtTime(0,t+e.d,.095)
+         src.connect(gain);gain.connect(master);src.start(t);src.stop(t+e.d+.54);voices.push(src)
+       }
+       master.gain.setValueAtTime(.26,start+28);master.gain.linearRampToValueAtTime(0,start+29.8)
+     }
+     let cursor=0
+     function frame(){
+       const now=clock()-start
+       while(cursor<list.length&&list[cursor].time<=now){
+         const e=list[cursor++],idx=Math.max(0,Math.min(21,Math.round((e.n-31)*.42)))
+         const paw=paws[e.hand],key=keys[idx]
+         paw.style.left=(5+idx*4.25)+'%'
+         paw.animate([{translate:'0 -3px'},{translate:'0 3px',offset:.35},{translate:'0 -3px'}],{duration:245})
+         key.animate([{backgroundColor:'#ffbb52',transform:'translateY(2px)'},{backgroundColor:'#fff6de',transform:'none'}],{duration:320})
+       }
+       if(cursor<list.length)raf=requestAnimationFrame(frame)
+     }
+     raf=requestAnimationFrame(frame)
+     return title
+   }
+   return {play,stop,unlock,enabled:()=>enabled,toggle(){enabled=!enabled;try{localStorage.setItem('motiff-piano-muted',enabled?'0':'1')}catch{};if(enabled)unlock();else stop()}}
+ }
+ return {titles,choose,score,keyBuffer,instrument,player}
+})()
+
 function createStudyPal({read,write,hero,avatar}){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const root=document.createElement('aside')
@@ -891,12 +1030,13 @@ function createStudyPal({read,write,hero,avatar}){
  <div class="palPanel" hidden>
    <strong></strong><p></p>
    <button type="button" data-pal="tip"></button><button type="button" data-pal="play"></button>
+   <button type="button" data-pal="piano"></button><button type="button" data-pal="sound"></button>
    <button type="button" data-pal="mode"></button><button type="button" data-pal="hide"></button>
  </div>
  <button type="button" class="palFace" data-pal="open" aria-expanded="false">
    <span class="palShadow"></span><span class="palToy" aria-hidden="true"></span><span class="palActor"><span class="palSkin"></span><i></i><i></i></span>
    <span class="palFeel" aria-hidden="true"><i></i><i></i><b></b><s></s><s></s></span>
-   <span class="palEffects" aria-hidden="true"></span>
+   ${mangoPiano.instrument}<span class="palEffects" aria-hidden="true"></span>
  </button>
  <button type="button" class="palToggle" data-pal="mode"></button>
  <button type="button" class="palShow" data-pal="show" hidden></button>`
@@ -916,7 +1056,8 @@ function createStudyPal({read,write,hero,avatar}){
   [['Mango’s ears dip. One smaller step.','Las orejas de Mango bajan. Un paso más pequeño.'],['Mango sits down. That one stung.','Mango se sienta. Eso dolió.'],['Mango will not look at the page.','Mango no quiere mirar la página.'],['Mango’s eyes are wet. He needs a win.','Los ojos de Mango están húmedos. Necesita un acierto.']],
   [['Limón’s lamp dims a little.','La lámpara de Limón se apaga un poco.'],['Limón holds the lamp with both paws.','Limón sujeta la lámpara con las dos patas.'],['The little lamp flickers.','La pequeña lámpara parpadea.'],['Limón sniffles. The flame is almost out.','Limón solloza. La llama casi se apaga.']]
  ]
- const antics=[['sniff','dig','cinder','tail'],['bamboo','roll','tumble','yawn'],['tilt','preen','swoop','perch'],['stalk','signal','leap','watch'],['scratch','ball','jump','hunt'],['polish','moth','glow','doze']]
+ const piano=mangoPiano.player(root)
+ const antics=[['sniff','dig','cinder','tail'],['bamboo','roll','tumble','yawn'],['tilt','preen','swoop','perch'],['stalk','signal','leap','watch'],['scratch','ball','jump','hunt','piano'],['polish','moth','glow','doze']]
  const toys=['<b class="spark"></b><b class="dirt"></b>','<b class="bamboo"></b>','<b class="feather"></b><b class="perch"></b>','<b class="ledge"></b><b class="moon"></b>','<b class="post"></b><b class="yarn"></b><b class="mouse"></b>','<b class="lamp"></b><b class="moth"></b>']
  const playLine={
   sniff:['Ember sniffs the trail.','Ember olfatea el rastro.'],dig:['Ember digs for a spark.','Ember escarba buscando una chispa.'],cinder:['Ember chases a cinder.','Ember persigue una brasa.'],tail:['Ember spins after that tail.','Ember gira tras su cola.'],
@@ -987,6 +1128,11 @@ function createStudyPal({read,write,hero,avatar}){
    el('[data-pal=tip]').textContent=t('Give me a hint','Dame una pista')
    el('[data-pal=play]').textContent=t('High five!','¡Choca esos cinco!')
    el('[data-pal=mode]').textContent=action
+   const song=el('[data-pal=piano]'),sound=el('[data-pal=sound]')
+   song.hidden=sound.hidden=identity!==4
+   song.disabled=paused||!piano.enabled()
+   song.textContent=t('♫ Play a random intro','♫ Tocar una intro al azar')
+   sound.textContent=piano.enabled()?t('Mute piano','Silenciar piano'):t('Enable piano sound','Activar sonido del piano')
    el('[data-pal=hide]').textContent=t('Hide companion','Ocultar acompañante')
    if(!bubble.hidden&&message)bubble.textContent=message()
  }
@@ -1002,6 +1148,7 @@ function createStudyPal({read,write,hero,avatar}){
    panel.style.maxHeight=Math.max(100,Math.max(y,h-y-size)-15)+'px'
  }
  function clear(){
+   if(pose==='piano')piano.stop()
    stopFlight()
    clearTimeout(rest);bubble.hidden=true;bubble.removeAttribute?.('aria-hidden');message=null;pose='idle';root.dataset.pose=pose
  }
@@ -1026,10 +1173,24 @@ function createStudyPal({read,write,hero,avatar}){
      cry:()=>t(...worry[hero][3]),
      mope:()=>t(...worry[hero][2])
    }
+   if(kind==='piano'){
+     const title=piano.play()
+     lines.piano=()=>t('Mango at the piano','Mango al piano')+' · '+title
+   }
    if(playLine[kind])lines[kind]=()=>t(...playLine[kind])
    message=lines[kind]&&(()=>kind==='tip'?tip():lines[kind]())
    if(message){bubble.textContent=message();bubble.hidden=false;if(playful.has(kind))bubble.setAttribute('aria-hidden','true')}
-   if(playful.has(kind)){explore();rest=setTimeout(clear,activityMs);return}
+   if(playful.has(kind)){
+     if(kind==='piano'){
+       const rect=root.getBoundingClientRect(),vv=window.visualViewport
+       const x=(vv?.offsetLeft||0)+((vv?.width||innerWidth)-rect.width)*.5-rect.left
+       const y=(vv?.offsetTop||0)+((vv?.height||innerHeight)-rect.height)*.67-rect.top
+       const stage='translate3d('+x+'px,'+y+'px,0) scale(1.42)'
+       root.dataset.roam='on'
+       flight=face.animate([{transform:'none'},{transform:stage,offset:.03},{transform:stage,offset:.966},{transform:'none'}],{duration:activityMs,easing:'linear'})
+       captionTimer=setTimeout(()=>{bubble.hidden=true},2600)
+     }else explore()
+     rest=setTimeout(clear,activityMs);return}
    rest=setTimeout(clear,(kind==='tip'?6500:message?3200:1500))
  }
  function menu(open){
@@ -1082,7 +1243,7 @@ function createStudyPal({read,write,hero,avatar}){
    if(mood>=4){if(!cried)act('cry');return}
    if(mood===3){if(!cried)act('mope');return}
    const list=antics[identity]||antics[4]
-   const pool=list.filter(k=>k!==previous)
+   const pool=list.filter(k=>k!==previous&&(k!=='piano'||piano.enabled()))
    previous=pool[Math.floor(Math.random()*pool.length)]
    act(previous)
  }
@@ -1091,6 +1252,8 @@ function createStudyPal({read,write,hero,avatar}){
    if(!b)return
    if(moved&&e.detail&&b===face){moved=false;return}
    switch(b.dataset.pal){
+     case 'sound':piano.toggle();labels();break
+     case 'piano':if(identity===4&&piano.enabled()){menu(false);previous='piano';act('piano')}break
      case 'open': menu(panel.hidden);break
      case 'mode':setMode(isFree()?'paused':'free');break
      case 'hide':beforeHide=isFree()?'free':'paused';setMode('hidden');break
@@ -1127,6 +1290,9 @@ function createStudyPal({read,write,hero,avatar}){
  root.addEventListener('keydown',e=>{
    if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();menu(false);face.focus()}
  })
+ for(const type of ['pointerdown','touchend','keydown','click']){
+   document.addEventListener(type,()=>{if(identity===4&&hero()===4&&isFree())piano.unlock()},{capture:true,passive:true})
+ }
  for(const event of ['pointermove','pointerdown','keydown','wheel','scroll','touchstart','touchmove','input','click','focusin']){
    document.addEventListener(event,wake,{capture:true,passive:true})
  }

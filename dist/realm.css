@@ -433,3 +433,23 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 .studyPal[data-roam=on]:is([data-pose=roll],[data-pose=tumble]) .palActor{transform-origin:50% 55%}
 .studyPal[data-roam=on]:is([data-pose=hunt],[data-pose=dig],[data-pose=scratch]) .palActor{animation-duration:1.5s}
 .studyPal[data-roam=on][data-pose=jump] .palShadow{animation-duration:2.8s}
+
+/* Mango unfolds a walnut piano, then follows the score with both paws. */
+.studyPal .mpInstrument{display:none;position:absolute;z-index:6;left:-11%;width:122%;height:35%;bottom:-2%;border:2px solid #281b32;border-radius:7px 7px 4px 4px;background:linear-gradient(#79462f,#452339 46%,#bd813f 48%,#4a2534 57%,#281a2c);transform-origin:50% 100%;box-shadow:inset 0 2px #f4c987,0 5px 7px #1f152955;pointer-events:none}
+.studyPal[data-pose=piano] .mpInstrument{display:block;animation:mpOpen .85s cubic-bezier(.2,.72,.34,1.13) both}
+.studyPal .mpInstrument:after,.studyPal .mpInstrument:before{content:"";position:absolute;bottom:-22%;height:23%;width:6%;background:linear-gradient(90deg,#392039,#7a4736);border-radius:0 0 3px 3px;border-bottom:2px solid #ecbb69}
+.studyPal .mpInstrument:before{left:5%}
+.studyPal .mpInstrument:after{right:5%}
+.studyPal .mpTitle{position:absolute;bottom:294%;left:50%;transform:translateX(-50%);white-space:nowrap;color:#ffe5ab;background:#2b1c36ed;border:1px solid #eab96e;padding:3px 8px;border-radius:20px;font:600 10px/1.3 system-ui}
+.studyPal .mpBoard{display:flex;position:absolute;inset:42% 3% 9%;border-top:2px solid #ac3850;transform:perspective(100px) rotateX(15deg)}
+.studyPal .mpBoard i{display:block;position:relative;flex:1;background:#fff6de;border-right:1px solid #5d4952;border-radius:0 0 1px 1px;box-shadow:inset 0 -2px #bba69e}
+.studyPal .mpBoard i:not(:nth-child(7n+3),:nth-child(7n),:last-child):after{content:"";position:absolute;right:-28%;width:58%;height:60%;top:0;background:#251827;z-index:2;border-radius:0 0 2px 2px}
+.studyPal .mpPaw{position:absolute;width:13%;height:48%;top:12%;border-radius:48%;border:1.5px solid #261d42;background:radial-gradient(ellipse at 54% 90%,#ffc27b 0 6%,transparent 7%),linear-gradient(#fff,#fff6ec);box-shadow:0 2px 2px #2a1d3255;transform:translateX(-50%);transition:left .14s ease-out}
+.studyPal .mpPaw.bass{left:22%}
+.studyPal .mpPaw.treble{left:74%}
+.studyPal[data-pose=piano] .cpArm{visibility:hidden}
+.studyPal[data-pose=piano] .cpHead{animation:mpNod 1.55s ease-in-out infinite}
+.studyPal[data-pose=piano] .palActor{animation:mpSway 3.4s ease-in-out infinite}
+@keyframes mpOpen{0%{transform:translateY(20%) scale(.1) rotate(-12deg);opacity:0}55%{opacity:1}100%{transform:none}}
+@keyframes mpSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes mpNod{0%,100%{transform:translateY(0)}50%{transform:translateY(4px) rotate(3deg)}}

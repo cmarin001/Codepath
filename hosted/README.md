@@ -1,6 +1,6 @@
 # Codepath on ChatGPT Sites
 
-This directory tracks Sites revision `d1efe0e74a104eaa534c491791f62f048881c385` with the dashboard, Masterclass and full-body companions. Free companions start roaming after seven seconds of inactivity. Each random activity lasts 30 seconds unless interrupted by input. The pause control stays docked. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
+This directory tracks Sites revision `b960f9c393867452ada9566ed7ed73670828cb3c` with the dashboard, Masterclass and full-body companions. Free companions start roaming after seven seconds of inactivity. Each random activity lasts 30 seconds unless interrupted by input. The pause control stays docked. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
 
 ## Build locally
 
@@ -30,3 +30,5 @@ Use the URL printed by the local server. Local anonymous practice uses browser s
 - `.openai/hosting.json` identifies the original project and its DB binding. Configure your own project identity for a separate deployment. Set the private runtime secret `LEARNERS` to the two comma-separated email addresses, experienced learner first and beginner second. Never commit these addresses or authentication credentials.
 
 Publishing requires access to the Sites project and a separate deployment. GitHub pushes do not automatically publish this copy. No learner records, runtime secrets or database backups are included.
+
+Mango’s piano uses Web Audio after a user gesture. Click Mango to play a random intro or mute future performances. Run `node tests/piano.cjs` to render and check all four arrangements.

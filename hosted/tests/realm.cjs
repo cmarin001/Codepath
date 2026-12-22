@@ -333,13 +333,14 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  let active=4,mode='free',queued,open=false
  const doc={...element(),documentElement:{lang:'en'},body,querySelectorAll:()=>open?[modal]:[],createElement:()=>root}
  let tick,clock=0,flight,stops=0
+ root.querySelectorAll=()=>[]
  root.matches=()=>false
  root.getBoundingClientRect=()=>({left:256,top:550})
  get('.palFace').animate=(frames,options)=>{flight={frames,options};return {cancel(){stops++}}}
  const factory=vm.runInNewContext(src+'\n;createStudyPal',{
    localStorage:{getItem:()=>null},document:doc,window:{...element(),setInterval(){}},innerWidth:360,innerHeight:720,
    matchMedia:()=>media,MutationObserver:class{observe(){}},requestAnimationFrame:fn=>{queued=fn;return 1},
-   Date:class extends Date{static now(){return clock}},setInterval(fn){tick=fn},clearTimeout(){},setTimeout(){}
+   performance:{now:()=>clock},cancelAnimationFrame(){},Date:class extends Date{static now(){return clock}},setInterval(fn){tick=fn},clearTimeout(){},setTimeout(){}
  })
  const pal=factory({read:()=>mode,write:v=>{mode=v},hero:()=>active,avatar:i=>ranked.avatar(i)})
  const click=pal=>root.events.click({target:{closest:()=>({dataset:{pal}})}})
@@ -357,6 +358,9 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  tick();assert.equal(root.dataset.roam,'off')
  clock+=7000;tick();assert.notEqual(root.dataset.pose,first)
  doc.events.wheel({});assert.equal(stops,2)
+ click('piano');assert.equal(root.dataset.pose,'piano');assert(get('.mpTitle').textContent)
+ doc.events.pointermove({});assert.equal(root.dataset.pose,'idle')
+ click('sound');click('piano');assert.equal(root.dataset.pose,'idle');click('sound')
  for(active=0;active<6;active++){
    sync()
    assert(get('.palSkin').innerHTML.includes(R.tales[active][0]))
