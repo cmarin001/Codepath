@@ -169,20 +169,63 @@ for(const h of [4,5]){
 }
 console.log('English and Spanish MOTIFF titles, scenes, chapter reveals and endings passed.')
 
-for(const hero of [null,0,1,2,3,4,5]){
- const store=new Map([['codepath-ranked-v1',JSON.stringify({...ladder.start(),hero})]])
- const api=vm.runInNewContext(src+'\n;({saga,ranked})',{localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}})
- if(hero!==4&&hero!==5){assert.equal(api.saga.invocation(),'');continue}
- for(const id of ['d0','m0-0']){
-   const html=api.saga.banner(id)
-   const verses=Array.from(html.matchAll(/<blockquote>(.*?)<\/blockquote>/g),m=>es(m[1]))
-   assert.equal(verses.length,2)
-   if(hero===5)verses.reverse()
-   assert.deepEqual(verses,[
-     'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia',
-     'Y reposará sobre él el Espíritu de Jehová; espíritu de sabiduría y de inteligencia, espíritu de consejo y de poder, espíritu de conocimiento y de temor de Jehová'
-   ])
-   assert.equal(html.indexOf('Isaiah 41:10')<html.indexOf('Isaiah 11:2'),hero===4)
+const citations=['Isaiah 58:7','Psalm 46:1','Psalm 147:4','Zechariah 8:16','Isaiah 41:10','Isaiah 11:2']
+const spanishRefs=['Isaías 58:7','Salmo 46:1','Salmo 147:4','Zacarías 8:16','Isaías 41:10','Isaías 11:2']
+const exact=[
+ 'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia',
+ 'Y reposará sobre él el Espíritu de Jehová; espíritu de sabiduría y de inteligencia, espíritu de consejo y de poder, espíritu de conocimiento y de temor de Jehová'
+]
+const switched=new Map()
+const sameSession=vm.runInNewContext(src+'\n;({saga,ranked})',{localStorage:{getItem:k=>switched.get(k),setItem:(k,v)=>switched.set(k,v)}})
+for(const hero of [null,4,5,0,1,2,3,5,4]){
+ switched.set('codepath-ranked-v1',JSON.stringify({...ladder.start(),hero}))
+ if(hero===null){assert.equal(sameSession.saga.invocation(),'');continue}
+ for(const html of [sameSession.saga.invocation(),sameSession.saga.banner('d0'),sameSession.ranked.banner('m0-0')]){
+   const verses=Array.from(html.matchAll(/<blockquote>(.*?)<\/blockquote>/g),m=>m[1])
+   assert.equal(verses.length,1)
+   assert.notEqual(es(verses[0]),verses[0])
+   if(hero>=4)assert.equal(es(verses[0]),exact[hero-4])
+   assert.deepEqual(Array.from(html.matchAll(/<cite>(.*?)<\/cite>/g),m=>m[1]),[citations[hero]])
+   assert.equal(es(citations[hero]),spanishRefs[hero])
+   assert(html.includes('<strong>'+R.tales[hero][0]+'</strong>'))
+   for(let other=0;other<6;other++)if(other!==hero)assert(!html.includes(citations[other]))
  }
 }
-console.log('Bilingual challenge openings, speaker order and other heroes passed.')
+console.log('Each selected hero receives one bilingual passage, including after switching.')
+for(const [hero,arc] of R.journeys.entries()){
+ assert.equal(arc.intro.length,3)
+ assert.equal(arc.chapters.length,12)
+ assert.equal(arc.missions.length,12)
+ for(const [line,translation] of [...arc.intro,...arc.missions,...arc.chapters])assert.equal(es(line),translation)
+ for(let n=0;n<=12;n++){
+   const box={setAttribute(){},showModal(){this.open=true}}
+   const state=R.start()
+   state.chapters[hero]=n
+   state.peak=n
+   if(n<12)assert(R.begin(state,hero))
+   const store=new Map([['codepath-ranked-v1',JSON.stringify({...ladder.start(),hero})],['codepath-saga-v1',JSON.stringify(state)]])
+   const api=vm.runInNewContext(src+'\n;saga',{esc:String,document:{createElement:()=>box,body:{append(){}}},clearTimeout(){},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}})
+   api.open()
+   if(n<12){
+     assert(box.innerHTML.includes(arc.missions[n][0]))
+     assert(api.banner(state.active.key).includes(arc.missions[n][0]))
+     assert(!box.innerHTML.includes(arc.chapters[n][0]))
+   }
+   for(let i=0;i<3;i++){
+     api.story(i,true)
+     assert(box.innerHTML.includes(arc.intro[i][0]))
+   }
+   api.story(n?n+2:3,true)
+   if(n){
+     assert(box.innerHTML.includes(arc.chapters[n-1][0]))
+     api.replay(n)
+     assert(box.innerHTML.includes(arc.chapters[n-1][0]))
+     assert(box.innerHTML.includes('data-light="'+n+'"'))
+   }
+   const prev=box.innerHTML
+   api.replay(n+1)
+   assert.equal(box.innerHTML,prev)
+   assert.equal(store.get('codepath-saga-v1'),JSON.stringify(state))
+ }
+}
+console.log('48 bilingual missions and chapter reveals match the atlas and replay without spoilers.')

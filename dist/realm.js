@@ -34,11 +34,495 @@ const realmRules=(()=>{
  const scriptText=scene=>scene.slice(3).map(line=>line[0]).join(' ')
  const mangoOpening=book[0].scenes.map(scriptText)
  const mangoEnding=book[12].scenes.map(scriptText)
+ // Each localized pair is [English, Spanish]. Missions precede their chapter reveals.
+ const journeys=[
+  {
+    "hero": [
+      "Ember",
+      "The Last Hearth",
+      "Cinderfen"
+    ],
+    "intro": [
+      [
+        "On the night Veyr closed the public ovens of MOTIFF, Ember and her sister Inés slept in shifts. One fox kept the fire alive. The other tucked her cold paws under her sister’s ribs.",
+        "La noche en que Veyr cerró los hornos públicos de MOTIFF, Ember e Inés durmieron por turnos. Una zorrita mantenía vivo el fuego. La otra se calentaba las patas contra el pecho de su hermana."
+      ],
+      [
+        "In the morning Inés was gone. In a cracked teacup a flame whispered, “Two more minutes.” The exact words Inés used every morning when Ember shook her awake.",
+        "Por la mañana Inés había desaparecido. Dentro de una taza agrietada, una llama susurró «Dos minuticos más». Justo lo que decía Inés cada mañana cuando Ember la sacudía para despertarla."
+      ],
+      [
+        "The Ash Regent had taken twelve bakers to feed the palace. Ember read the words about sharing bread on the oven door. She packed one roll for the journey. At the gate a boy was staring at it.",
+        "El Regente de Ceniza se había llevado a doce panaderos para alimentar al palacio. Ember leyó en la puerta del horno las palabras sobre compartir el pan. Empacó un pan para el viaje. En la entrada un niño lo miraba fijamente."
+      ]
+    ],
+    "missions": [
+      [
+        "Check the ration count at Jack’s gate.",
+        "Revisa la cuenta de raciones en la puerta de Jack."
+      ],
+      [
+        "Restore the oven shifts in the bell register.",
+        "Recupera los turnos del horno en el registro de campanas."
+      ],
+      [
+        "Verify the admiral’s flour shipment.",
+        "Verifica el envío de harina del almirante."
+      ],
+      [
+        "Piece together the two halves of the oven plan.",
+        "Une las dos mitades del plano del horno."
+      ],
+      [
+        "Compare the bread counts on the two ledgers.",
+        "Compara los panes de ambos libros de cuentas."
+      ],
+      [
+        "Count the minutes when the guards change shifts.",
+        "Cuenta los minutos en que cambia la guardia."
+      ],
+      [
+        "Find the last chimney that still draws air.",
+        "Encuentra la última chimenea por la que aún sale aire."
+      ],
+      [
+        "Combine the light from the furnace windows.",
+        "Suma la luz de las ventanas de los hornos."
+      ],
+      [
+        "Find the strongest knock behind the glass.",
+        "Busca el golpe más fuerte detrás del vidrio."
+      ],
+      [
+        "Recover the clearest signature on the work orders.",
+        "Recupera la firma más clara de las órdenes de trabajo."
+      ],
+      [
+        "Trace an unbroken route for the bakers.",
+        "Traza una ruta continua para los panaderos."
+      ],
+      [
+        "Trace the shifts that kept all twelve ovens open.",
+        "Rastrea los turnos que mantuvieron abiertos los doce hornos."
+      ]
+    ],
+    "chapters": [
+      [
+        "Ember broke the roll. The boy took his half, then turned to the thorns. “My dad’s behind there.” Together they counted twelve aprons caught on the barbs. One had a crooked pocket Ember had sewn herself.",
+        "Ember partió el pan. El niño tomó su mitad y se volvió hacia las espinas. «Mi papá está allá». Contaron doce delantales enganchados. Uno tenía un bolsillo torcido que Ember había cosido."
+      ],
+      [
+        "The Iron Sexton rang for the night shift. A voice rose through the cup. “Too hot. Open the vent.” Ember turned the cup over. Its maker’s mark matched the clay lining of the palace ovens.",
+        "El Sacristán de Hierro anunció el turno nocturno. De la taza salió una voz. «Hace mucho calor. Abran el tiro». Ember le dio la vuelta. El sello del alfarero coincidía con el del revestimiento de los hornos de palacio."
+      ],
+      [
+        "The admiral swore every sack went to the palace. Flour on the pier led the other way, to a ferry full of hungry families. Ember washed the trail away before his patrol returned.",
+        "El almirante juró que todos los sacos iban al palacio. Un rastro de harina llevaba en dirección contraria, hasta un ferry lleno de familias hambrientas. Ember lo lavó antes de que volviera la patrulla."
+      ],
+      [
+        "Sister Argent held the plans against a mirror. Twelve ovens shared one flue. The cup carried sound both ways. “Inés?” A spoon dropped. Then a breath. “Did you remember to eat?”",
+        "La Hermana Argenta puso los planos frente al espejo. Doce hornos compartían una chimenea. La taza transmitía en ambos sentidos. «¿Inés?». Cayó una cuchara. Una respiración. «¿Te acordaste de comer?»."
+      ],
+      [
+        "The Tithe King offered to release one baker. Ember circled Inés before he finished speaking. Outside, the boy was still saving half his bread for his father. She went back for the paper.",
+        "El Rey del Diezmo ofreció soltar a un panadero. Ember marcó a Inés antes de que terminara de hablar. Afuera, el niño aún guardaba medio pan para su papá. Ember volvió por el papel."
+      ],
+      [
+        "The ink had dried. At midnight Inés walked out alone. “You chose me?” Ember nodded. Inés sat beside her on the steps. For an hour the sisters listened to eleven people working.",
+        "La tinta estaba seca. A medianoche Inés salió sola. «¿Me escogiste a mí?». Ember asintió. Inés se sentó junto a ella en la escalera. Durante una hora escucharon trabajar a once personas."
+      ],
+      [
+        "Inés ran a rosemary sprig through a crack in the greenhouse wall. Its leaves bent toward a buried vent. “I spent every shift trying to remember how your hair smells after we bake.”",
+        "Inés pasó una ramita de romero por una grieta del invernadero. Las hojas se inclinaron hacia un respiradero enterrado. «Me pasé los turnos tratando de recordar cómo te huele el pelo cuando horneamos»."
+      ],
+      [
+        "The prism scattered firelight across the ceiling. Eleven shadows lifted eleven spoons. Ember held the cup close. “I signed for one of you. I’m sorry.” A long silence. Then a man asked her to find his son.",
+        "El prisma esparció la luz del fuego por el techo. Once sombras levantaron once cucharas. Ember acercó la taza. «Firmé por una sola persona. Perdónenme». Un largo silencio. Después un hombre le pidió que buscara a su hijo."
+      ],
+      [
+        "The boy knocked their breakfast rhythm against the glass. His father answered. The Glass General ordered the guards to seal the vent. One guard put down his tools. His wife had answered too.",
+        "El niño golpeó el vidrio al ritmo que usaban para llamar a desayunar. Su padre respondió. El General de Cristal ordenó sellar el conducto. Un guardia soltó las herramientas. Su esposa también había respondido."
+      ],
+      [
+        "The Ink Serpent left Veyr’s signature intact. His order said a baker could leave when a replacement took the shift. By morning the line of volunteers ran all the way to the pier.",
+        "La Serpiente de Tinta dejó intacta la firma de Veyr. La orden permitía salir con un relevo. Al amanecer la fila de voluntarios llegaba hasta el muelle."
+      ],
+      [
+        "The Ash Regent blocked the bridge. Ember tipped the last flame into the first volunteer’s lamp. He lit the next. By the time the Regent crossed to put it out, eleven bakers had walked past him in the light.",
+        "El Regente de Ceniza cerró el puente. Ember volcó la última llama en la lámpara del primer voluntario. Él encendió la siguiente. Cuando el regente cruzó para apagarla, once panaderos ya habían pasado a su lado bajo esa luz."
+      ],
+      [
+        "Veyr demanded the name of the new owner. Twelve floury paws signed the deed to MOTIFF’s first public bakery. At dawn Ember went to wake her sister. “Two more minutes,” Inés murmured. Ember pulled the quilt over them both. Someone else had already started the bread.",
+        "Veyr exigió el nombre del nuevo dueño. Doce patas enharinadas firmaron la escritura de la primera panadería comunitaria de MOTIFF. Al alba Ember fue a despertar a su hermana. «Dos minuticos más», murmuró Inés. Ember las tapó a las dos. Alguien ya había puesto a hacer el pan."
+      ]
+    ]
+  },
+  {
+    "hero": [
+      "Moss",
+      "The Mountain That Walked",
+      "Verdant Gate"
+    ],
+    "intro": [
+      [
+        "Moss woke inside his father’s armor. The panda had padded the helmet with folded seed packets so it would fit his son. Through the visor Moss watched his whole city walk away.",
+        "Moss despertó dentro de la armadura de su padre. El panda había rellenado el casco con sobres de semillas para ajustarlo a la cabeza de su hijo. Por la visera Moss vio alejarse a su ciudad entera."
+      ],
+      [
+        "Twelve stone legs carried Verdant Gate toward the salt flats. Inside its walls his father tended the last orchard in MOTIFF. The Glass General had taken the steering bells.",
+        "Doce patas de piedra llevaban a Puerta Verde hacia las salinas. Dentro de sus muros su padre cuidaba el último huerto de MOTIFF. El General de Cristal se había llevado las campanas del timón."
+      ],
+      [
+        "On the smallest envelope Dad had written, “God is our refuge.” Moss tried to stand. The armor pitched him face first into the dirt. From underground someone knocked twice.",
+        "En el sobre más pequeño papá había escrito «Dios es nuestro refugio». Moss intentó levantarse. La armadura lo tumbó de cara al suelo. Desde abajo alguien dio dos golpes."
+      ]
+    ],
+    "missions": [
+      [
+        "Check the city’s footprint count.",
+        "Revisa la cuenta de huellas de la ciudad."
+      ],
+      [
+        "Restore the steering bell sequence.",
+        "Restablece la secuencia de las campanas del timón."
+      ],
+      [
+        "Check the water depth at the old ford.",
+        "Comprueba la profundidad del agua en el viejo vado."
+      ],
+      [
+        "Join the reflections of the western gate.",
+        "Une los reflejos de la puerta occidental."
+      ],
+      [
+        "Compare the water reserves on either side.",
+        "Compara las reservas de agua de ambos lados."
+      ],
+      [
+        "Count the pauses between stone footsteps.",
+        "Cuenta las pausas entre las pisadas de piedra."
+      ],
+      [
+        "Locate the last root reaching fresh water.",
+        "Localiza la última raíz que llega al agua dulce."
+      ],
+      [
+        "Combine the signals from the garden towers.",
+        "Suma las señales de las torres del jardín."
+      ],
+      [
+        "Find the strongest signal from a steering bell.",
+        "Busca la señal más fuerte de las campanas del timón."
+      ],
+      [
+        "Recover the clearest instruction in the margin.",
+        "Recupera la instrucción más clara del margen."
+      ],
+      [
+        "Trace the longest stretch of firm riverbank.",
+        "Rastrea el tramo más largo de orilla firme."
+      ],
+      [
+        "Find a continuous landing place for twelve feet.",
+        "Busca un lugar continuo donde apoyar las doce patas."
+      ]
+    ],
+    "chapters": [
+      [
+        "Briar Jack pulled a thorn from a buried bell. Two knocks meant slow down. Moss answered with his helmet. A stone heel stopped inches from a family of field mice.",
+        "Jack el Espinoso sacó una espina de una campana enterrada. Dos golpes querían decir «más despacio». Moss respondió con el casco. Un talón de piedra se detuvo a centímetros de una familia de ratones."
+      ],
+      [
+        "The sexton taught him three commands. One ring for forward, two for slow, three to kneel. “How do I turn?” The old man pointed at the seed packets. “Ask the roots.”",
+        "El sacristán le enseñó tres órdenes. Un toque para avanzar, dos para frenar, tres para arrodillarse. «¿Cómo giro?». El anciano señaló los sobres de semillas. «Pregúntales a las raíces»."
+      ],
+      [
+        "The admiral had marked the ford safe. Moss sank a measuring rod into the mud. It came up crusted white. The river had changed course while the city slept.",
+        "El almirante había marcado el vado como seguro. Moss hundió una vara en el barro. Salió cubierta de sal. El río había cambiado de rumbo mientras la ciudad dormía."
+      ],
+      [
+        "In the marsh mirror Dad waved from a window. Moss waved back. Dad kept waving, both arms now. Behind Moss the last stone foot was coming down.",
+        "En el espejo del pantano papá saludaba desde una ventana. Moss devolvió el saludo. Papá siguió agitando los dos brazos. Detrás de Moss bajaba la última pata de piedra."
+      ],
+      [
+        "Moss rolled clear. His armor crushed the irrigation pipe. Water poured into the Tithe King’s empty cisterns. He could leave before anyone noticed. Instead he walked up to the gardeners and handed over his wrench.",
+        "Moss rodó a un lado. La armadura aplastó la tubería de riego. El agua se fue a las cisternas vacías del Rey del Diezmo. Podía irse sin que lo vieran. Se acercó a los jardineros y les entregó su llave inglesa."
+      ],
+      [
+        "They had six breaths between steps. Moss took off the breastplate and bent it around the broken pipe. For the first time he could breathe all the way in.",
+        "Tenían seis respiraciones entre pisadas. Moss se quitó la coraza y la dobló alrededor de la tubería rota. Por primera vez pudo llenar los pulmones."
+      ],
+      [
+        "Under the Empress’s orchids a single root ran west. Moss opened the packets. Every seed was labeled with a street. His father had packed a way to grow their neighborhood again.",
+        "Bajo las orquídeas de la Emperatriz una raíz se extendía al oeste. Moss abrió los sobres. Cada semilla llevaba el nombre de una calle. Su padre había empacado una forma de volver a sembrar el barrio."
+      ],
+      [
+        "Through the prism twelve gardeners flashed their mirrors. Each could steer one leg by shifting soil. Moss rang once. Twelve feet lurched in twelve directions. A roof slid off.",
+        "Por el prisma doce jardineros enviaron destellos. Cada uno podía dirigir una pata moviendo tierra. Moss tocó una vez. Doce patas se fueron en doce direcciones. Se desprendió un techo."
+      ],
+      [
+        "The Glass General showed him Veyr’s evacuation order. Only the palace was to survive the crossing. Moss passed the bell to the gardener whose roof had fallen. “You set the pace.”",
+        "El General de Cristal le mostró la orden de evacuación de Veyr. Solo el palacio debía sobrevivir al cruce. Moss le pasó la campana a la jardinera que había perdido el techo. «Usted marca el paso»."
+      ],
+      [
+        "Rain lifted the serpent’s ink from a seed packet. Dad’s tiny writing appeared. “If the bells fail, son, put your ear to the ground.” Below him a dozen slow heartbeats found one rhythm.",
+        "La lluvia levantó la tinta de la serpiente de un sobre. Apareció la letra diminuta de papá. «Si fallan las campanas, hijo, pon el oído en el suelo». Debajo de él doce latidos lentos encontraron un mismo ritmo."
+      ],
+      [
+        "One last step and the bridge would give way. Moss put his helmet down. The mice climbed inside and hammered twice with their spoons. The whole mountain listened.",
+        "Un paso más y caería el puente. Moss puso el casco en el suelo. Los ratones se metieron dentro y golpearon dos veces con sus cucharas. La montaña entera escuchó."
+      ],
+      [
+        "Veyr rang once. The gardeners rang three times together. Verdant Gate knelt by the river. Dad opened the western gate and reached for the buckle he always undid for Moss. His paws met a cotton shirt. “You grew,” he said. They planted their street first.",
+        "Veyr tocó una vez. Los jardineros tocaron tres veces al unísono. Puerta Verde se arrodilló junto al río. Papá abrió la puerta occidental y buscó la hebilla que siempre le soltaba a Moss. Sus patas encontraron una camiseta de algodón. «Creciste», dijo. Sembraron primero su calle."
+      ]
+    ]
+  },
+  {
+    "hero": [
+      "Vesper",
+      "The Atlas of Unborn Stars",
+      "The Sky Archive"
+    ],
+    "intro": [
+      [
+        "Every owl in the Sky Archive of MOTIFF received a star at birth. In Vesper’s photograph her mother points proudly at a patch of empty sky. For years Vesper kept the photograph face down.",
+        "Cada búho del Archivo Celeste de MOTIFF recibía una estrella al nacer. En la foto de Vesper su mamá señala orgullosa un pedazo de cielo vacío. Durante años Vesper guardó la foto boca abajo."
+      ],
+      [
+        "When her mother died, Vesper inherited a desk and a letter opener. Inside the desk the Ink Serpent was eating tomorrow’s birth notices. It had already swallowed her own.",
+        "Cuando murió su mamá, Vesper heredó un escritorio y un abrecartas. Dentro del escritorio la Serpiente de Tinta se comía los anuncios de los nacimientos de mañana. El suyo ya se lo había tragado."
+      ],
+      [
+        "“He calls them all by name,” her mother used to say when they counted stars. Vesper opened the atlas. Twelve children were due before dawn. Every space for a name was gone.",
+        "«A todas llama por su nombre», decía su mamá cuando contaban estrellas. Vesper abrió el atlas. Antes del amanecer nacerían doce niños. Habían desaparecido todos los espacios para los nombres."
+      ]
+    ],
+    "missions": [
+      [
+        "Check Jack’s count of missing stars.",
+        "Comprueba la cuenta de estrellas perdidas de Jack."
+      ],
+      [
+        "Restore the order of the birth bells.",
+        "Restaura el orden de las campanas de nacimiento."
+      ],
+      [
+        "Verify the course recorded by the admiral.",
+        "Verifica el rumbo registrado por el almirante."
+      ],
+      [
+        "Join the two sides of the photograph.",
+        "Une las dos partes de la fotografía."
+      ],
+      [
+        "Compare the price of a name in both registers.",
+        "Compara el precio de un nombre en ambos registros."
+      ],
+      [
+        "Count the seconds before the next page disappears.",
+        "Cuenta los segundos antes de que desaparezca la siguiente página."
+      ],
+      [
+        "Find the last leaf marked by the archivist.",
+        "Busca la última hoja marcada por la archivista."
+      ],
+      [
+        "Combine the seven beams over the atlas.",
+        "Suma los siete rayos sobre el atlas."
+      ],
+      [
+        "Recover the strongest light from the harbor.",
+        "Recupera la luz más intensa del puerto."
+      ],
+      [
+        "Find the darkest ink on the recovered page.",
+        "Identifica la tinta más oscura de la página recuperada."
+      ],
+      [
+        "Trace the longest chain of lights across the bridge.",
+        "Rastrea la cadena de luces más larga sobre el puente."
+      ],
+      [
+        "Find room for every newborn in the atlas.",
+        "Encuentra espacio para todos los recién nacidos en el atlas."
+      ]
+    ],
+    "chapters": [
+      [
+        "Jack held a leaf to the sky. Starlight came through twelve pinholes. “I’ve been making these since your mother ran out of paper.” He saved the smallest leaf for her.",
+        "Jack levantó una hoja hacia el cielo. Por doce agujeritos entró luz de estrellas. «Las hago desde que a tu mamá se le acabó el papel». Le había guardado la hoja más pequeña."
+      ],
+      [
+        "Inside the first bell Vesper found a letter addressed to “the owl at my desk.” She recognized the way her mother pressed so hard with the pen that the words came through the back.",
+        "En la primera campana Vesper encontró una carta para «la búha de mi escritorio». Reconoció la costumbre de su mamá de apretar tanto el bolígrafo que las palabras se sentían al dorso."
+      ],
+      [
+        "The admiral’s compass pointed straight up. Every ship in the harbor was steering by a different child’s star. One by one their lights blinked out. Vesper lit her desk lamp on the pier.",
+        "La brújula del almirante apuntaba hacia arriba. Cada barco del puerto se guiaba por la estrella de un niño distinto. Una a una se apagaron. Vesper encendió la lámpara del escritorio en el muelle."
+      ],
+      [
+        "The marsh reflected the back of her photograph. A second set of eyes looked out through the paper. Her mother had taken two exposures. In the first, she was crying.",
+        "El pantano reflejó el dorso de la foto. Otro par de ojos asomaba por el papel. Su mamá había hecho dos exposiciones. En la primera estaba llorando."
+      ],
+      [
+        "The Tithe King charged one month’s wages for a star. The receipt in his vault said Vesper’s mother had paid twelve times. Under child’s name, twelve strangers.",
+        "El Rey del Diezmo cobraba un mes de sueldo por estrella. El recibo de la bóveda decía que la mamá de Vesper había pagado doce veces. En el espacio para el nombre, doce desconocidos."
+      ],
+      [
+        "The Pale Mechanist lent her a minute. Vesper spent it writing her own name in the first empty space. A newborn’s light went out above the harbor. She scraped the letters off until the paper tore.",
+        "El Mecánico Pálido le prestó un minuto. Vesper lo gastó escribiendo su nombre en el primer espacio. Sobre el puerto se apagó la luz de un recién nacido. Raspó las letras hasta romper el papel."
+      ],
+      [
+        "In the greenhouse she laid Jack’s leaf over the tear. A little light came through. She ran a claw over the letter’s raised words. “Turn the page toward the lamp.”",
+        "En el invernadero puso la hoja de Jack sobre el desgarrón. Pasó un poquito de luz. Recorrió con una garra las letras en relieve de la carta. «Vuelve la página hacia la lámpara»."
+      ],
+      [
+        "The prism lit up writing between the lines. “I could afford one star for you. I paid for twelve others on credit. I thought I’d have more time.” Vesper put the letter down and let herself be angry.",
+        "El prisma iluminó una frase entre renglones. «Me alcanzaba para una estrella para ti. Saqué otras doce a crédito. Creí que tendría más tiempo». Vesper dejó la carta y se permitió sentir rabia."
+      ],
+      [
+        "The general brought twelve sailors to arrest her. The oldest carried a leaf with a pinhole. The youngest had her mother’s handwriting stitched inside his coat. They had come to pay a debt.",
+        "El general trajo a doce marineros para arrestarla. El mayor llevaba una hoja perforada. El menor tenía bordadas dentro del abrigo unas palabras de su mamá. Venían a pagar una deuda."
+      ],
+      [
+        "The serpent spat out a page. Veyr had written the price in ink that ate everything beside it. Vesper cut out the price with her mother’s letter opener. The page stopped shrinking.",
+        "La serpiente escupió una página. Veyr había escrito el precio con tinta que devoraba todo a su alrededor. Vesper recortó el precio con el abrecartas de su mamá. La página dejó de encogerse."
+      ],
+      [
+        "The sailors held their leaves above the bridge. Twelve points of light drew the outline of an owl at a desk. Vesper turned the photograph over. Her mother had been pointing at the chair.",
+        "Los marineros alzaron sus hojas sobre el puente. Doce puntos de luz dibujaron una búha ante un escritorio. Vesper volteó la fotografía. Su mamá señalaba la silla."
+      ],
+      [
+        "Veyr offered her the brightest star if she kept the price list. Vesper opened the archive windows. Families wrote their own names in the margins until the sky filled up. At her desk she signed the first free chart “Vesper” and stood the photograph beside the lamp, facing her.",
+        "Veyr le ofreció la estrella más brillante si conservaba la lista de precios. Vesper abrió las ventanas del archivo. Las familias escribieron sus nombres en los márgenes hasta llenar el cielo. En su escritorio firmó «Vesper» en el primer mapa gratuito y dejó la foto junto a la lámpara, de cara a ella."
+      ]
+    ]
+  },
+  {
+    "hero": [
+      "Nova",
+      "Courier of the Broken Moon",
+      "Tideglass"
+    ],
+    "intro": [
+      [
+        "At eight, Nova learned to read addresses upside down across her grandfather’s post office counter. At eighteen, the young cat took his route. He still came down in slippers to wave her boat out.",
+        "A los ocho años Nova aprendió a leer direcciones al revés desde el otro lado del mostrador del correo de su abuelo. A los dieciocho la gatita heredó su ruta. Él todavía bajaba en pantuflas a despedir la lancha."
+      ],
+      [
+        "On her first night alone a substitute postmaster handed her a letter addressed to the moon. She broke the wax at the lighthouse. The moon split. The tide froze with twelve people inside it. She could see a pair of slippers.",
+        "La primera noche que salió sola, un jefe de correos suplente le entregó una carta para la luna. Rompió el lacre en el faro. La luna se partió. La marea quedó inmóvil con doce personas dentro. Alcanzó a ver unas pantuflas."
+      ],
+      [
+        "“Speak the truth to one another,” Grandpa had painted above the counter. When Veyr asked if she had checked the seal, Nova heard herself say yes.",
+        "«Hablen con verdad unos a otros», había pintado el abuelo sobre el mostrador. Cuando Veyr le preguntó si había revisado el sello, Nova se oyó decir que sí."
+      ]
+    ],
+    "missions": [
+      [
+        "Check the number of seals on Jack’s mailbag.",
+        "Comprueba la cantidad de sellos de la valija de Jack."
+      ],
+      [
+        "Restore the timestamp on the night delivery.",
+        "Restaura la hora de la entrega nocturna."
+      ],
+      [
+        "Verify the admiral’s passenger list.",
+        "Verifica la lista de pasajeros del almirante."
+      ],
+      [
+        "Reassemble the mirrored postmark.",
+        "Reconstruye el matasellos reflejado."
+      ],
+      [
+        "Compare the two postage receipts.",
+        "Compara los dos recibos de envío."
+      ],
+      [
+        "Count the seconds between the swapped letters.",
+        "Cuenta los segundos entre los cambios de carta."
+      ],
+      [
+        "Locate the last drop of moving water.",
+        "Encuentra la última gota de agua en movimiento."
+      ],
+      [
+        "Combine the prism beams over the sorting room.",
+        "Suma los rayos del prisma sobre la sala de clasificación."
+      ],
+      [
+        "Identify the strongest distress light.",
+        "Identifica la luz de auxilio más intensa."
+      ],
+      [
+        "Find the clearest surviving address.",
+        "Busca la dirección que mejor se conserva."
+      ],
+      [
+        "Follow the longest clear route to the lighthouse.",
+        "Sigue la ruta despejada más larga hasta el faro."
+      ],
+      [
+        "Trace the uninterrupted tide signal back to shore.",
+        "Rastrea la señal continua de la marea hasta la orilla."
+      ]
+    ],
+    "chapters": [
+      [
+        "Jack pulled two broken seals out of the thorns. Both bore her grandfather’s initials. One had the little nick Nova made the day he let her use the stamp. The one she’d delivered was smooth.",
+        "Jack sacó dos sellos rotos de las espinas. Ambos tenían las iniciales de su abuelo. Uno tenía la muesca que Nova le hizo el día que él la dejó usar el sello. El que había entregado era liso."
+      ],
+      [
+        "The sexton had cast a copy of the stamp from bell metal. “The postmaster said your grandfather lost his.” Nova slid the copy into her pocket, where nobody would find it.",
+        "El sacristán había fundido una copia con metal de campana. «El jefe dijo que tu abuelo había perdido el suyo». Nova escondió la copia en el bolsillo, donde nadie la encontraría."
+      ],
+      [
+        "The admiral listed eleven passengers. A diver passed Nova a bottle from inside the wave. A child’s drawing showed a twelfth person holding the boat rope with both paws. Grandpa had gone in after them.",
+        "El almirante anotó once pasajeros. Un buzo le pasó a Nova una botella desde la ola. Un dibujo infantil mostraba a un duodécimo pasajero aferrado a la cuerda con ambas patas. El abuelo había entrado a rescatarlos."
+      ],
+      [
+        "Sister Argent turned the stamp toward the mirror. In the metal, backwards, was the address of Veyr’s office. “Why haven’t you filed a report?” Nova looked down at her pocket.",
+        "La Hermana Argenta giró el sello hacia el espejo. Grabada al revés en el metal estaba la dirección de la oficina de Veyr. «¿Por qué no has puesto la denuncia?». Nova miró su bolsillo."
+      ],
+      [
+        "The Tithe King had charged for two letters. A clerk was being led away for losing one. Nova recognized the girl who always saved her a window seat on the ferry. She let the guards pass.",
+        "El Rey del Diezmo había cobrado dos cartas. Se llevaban detenida a una empleada por perder una. Nova reconoció a la muchacha que siempre le guardaba un puesto junto a la ventana del ferry. Dejó pasar a los guardias."
+      ],
+      [
+        "The Mechanist replayed six seconds at the counter. The substitute switched envelopes while Nova waved to Grandpa. She ran to the station. “I lied. Check my pocket.” They released the clerk and took Nova’s badge.",
+        "El Mecánico repitió seis segundos en el mostrador. El suplente cambió los sobres mientras Nova saludaba al abuelo. Corrió a la comisaría. «Mentí. Revisen mi bolsillo». Soltaron a la empleada y le quitaron la placa a Nova."
+      ],
+      [
+        "A drop slid down the orchids. The clerk caught it in a thimble. “I’m still angry. I also know where they send undelivered mail.” Nova followed her through the greenhouse.",
+        "Una gota resbaló por las orquídeas. La empleada la recogió en un dedal. «Todavía estoy furiosa. También sé adónde mandan el correo sin entregar». Nova la siguió por el invernadero."
+      ],
+      [
+        "Inside the drop the two halves of the moon touched. Seven beams made a path over the frozen sea. At the far end hung a canvas bag with the old post office knot.",
+        "Dentro de la gota se tocaron las dos mitades de la luna. Siete rayos trazaron un camino sobre el mar inmóvil. Al final colgaba una valija con el viejo nudo del correo."
+      ],
+      [
+        "The Glass General held up the mailbag. “Badge?” Nova shook her head. The clerk held hers out. “I’ll sign for it.” Nova untied the knot with shaking paws.",
+        "El General de Cristal levantó la valija. «¿Placa?». Nova negó con la cabeza. La empleada mostró la suya. «Yo firmo». A Nova le temblaban las patas al desatar el nudo."
+      ],
+      [
+        "The serpent had washed the address away. A drop of seawater brought it back in blue. “To the moon, from the twelve tide keepers of MOTIFF.” The last signature sloped downhill like Grandpa’s shopping lists.",
+        "La serpiente había lavado la dirección. Una gota de mar la devolvió en azul. «Para la luna, de los doce guardianes de las mareas de MOTIFF». La última firma iba cuesta abajo como las listas de mercado del abuelo."
+      ],
+      [
+        "The Regent offered to erase her statement and give the badge back. Nova pinned the statement to the lighthouse door where the morning queue would see it. Then she checked the nick in the seal twice.",
+        "El Regente ofreció borrar su declaración y devolverle la placa. Nova fijó la declaración en la puerta del faro, a la vista de la fila de la mañana. Luego revisó dos veces la muesca del sello."
+      ],
+      [
+        "Veyr reached for the letter. Nova read it aloud into the drop. “You may come in now. We’re all clear.” The moon closed over its seam. Twelve people stumbled onto the sand. Grandpa sat beside her, wringing out his slippers. “Start at the beginning,” he said. This time she did.",
+        "Veyr intentó tomar la carta. Nova leyó en voz alta sobre la gota. «Ya puedes entrar. Estamos a salvo». Se cerró la costura de la luna. Doce personas salieron a tumbos a la arena. El abuelo se sentó a su lado a escurrir las pantuflas. «Empieza por el principio», dijo. Esta vez lo hizo."
+      ]
+    ]
+  }
+]
  const tales=[
- ['Ember','The Last Hearth','Cinderfen','On the coldest night of the war, Ember carried the last living flame in a cracked teacup. It spoke in the voice of her missing sister.','The Ash Regent sealed every chimney in the valley and made a law against dawn. Ember must find the names of the twelve stolen fires.','The teacup trembles. A familiar pawprint appears in the soot.','Her sister steps out of the kiln carrying a tray of bread. Ember lights the first public hearth, where even a stranger can come in from the cold.'],
- ['Moss','The Mountain That Walked','Verdant Gate','Moss woke inside his father’s armor. The city that he had promised to defend was walking away on twelve enormous stone legs.','A glass general stole the command bells. If the city crosses the salt flats, its gardens and everyone inside will turn to dust.','One bell rings under the road. A garden sprouts through the stones.','Moss returns the bells to the gardeners. The city kneels at the river, and his father opens the gate from inside.'],
- ['Vesper','The Atlas of Unborn Stars','The Sky Archive','Every owl in the Archive was born beneath a named star. Vesper hatched beneath a hole in the sky.','An ink serpent has been eating tomorrow’s pages. To write her own constellation, Vesper must read the letters hiding in the margins.','A new pinprick of light opens in the midnight atlas.','The lost pages scatter across the sky. Vesper leaves one page blank so that the next child can choose a star.'],
- ['Nova','Courier of the Broken Moon','Tideglass','Nova delivered a sealed letter to the moon. When she broke the wax, the moon split in two and the sea stood still.','A false postmaster switched her letter with a curse. Twelve witnesses are trapped between the frozen waves.','A drop of salt water slides down the face of a wave.','The two halves meet in the reflection of a single drop. Nova delivers the real letter, and the tide carries the witnesses home.'],
+ ...journeys.map(({hero,intro,chapters})=>[...hero,...intro.map(pair=>pair[0]),chapters.at(-1)[0]]),
  ['Mango','The Shepherd and the Sixth Note','MOTIFF',...mangoOpening.slice(0,3),book[12].scenes.at(-2)[3][0]],
  ['Limón','The House of the Little Lamp','Saffron Quay',...limonOpening.slice(0,3),limonEnding.join(' ')]
  ]
@@ -104,7 +588,7 @@ const realmRules=(()=>{
    s.coins+=gain
    return {gain,chapter}
  }
- return {book,start,mangoOpening,mangoEnding,limonOpening,limonEnding,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
+ return {journeys,book,start,mangoOpening,mangoEnding,limonOpening,limonEnding,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
 })()
 // Specializations are independent of marks. Each lab models one engineering decision.
 const guilds=(()=>{
@@ -243,11 +727,16 @@ globalThis.saga=(()=>{
    <svg class="keepsake" viewBox="0 0 180 98" aria-hidden="true">
    ${motif==='tap'||motif==='bus'?many(motif==='bus'?6:7,i=>`<circle class="tap" style="animation-delay:${i*.39+(i>2?.6:0)}s" cx="${20+i*22+(i>2?9:0)}" cy="56" r="6" fill="${i<3?'#ffb269':'#fff6c3'}"/>`):
    motif==='song'||motif==='answer'?many(motif==='song'?5:6,i=>`<path class="note" style="animation-delay:${i*.62}s" fill="#ffe7a1" d="M${22+i*26} ${67-i*7%22}v-24l13-4v6l-10 3v19a7 5-20 1 1-3-5Z"/>`):
+   motif==='cup'?'<path d="M110 49q32-6 16 13l-18 5" fill="none" stroke="#ffdea3" stroke-width="5"/><path d="M62 45h55q-2 41-27 40T62 45" fill="#ffe6b7"/><path d="M90 46l-6 10 9 3-7 13" stroke="#985443" fill="none"/><path class="flame" fill="#ff9837" d="M89 46Q74 41 88 22L93 5Q119 42 89 46"/>' :
+   motif==='bell'?'<g transform="translate(90 14)"><g class="steeringBell"><circle cy="63" r="9" fill="#ffc67b"/><path d="M-30 58Q-21 47-20 25C-20-6 20-6 20 25Q21 47 30 58Z" fill="#ffda86" stroke="#9f5433" stroke-width="3"/></g></g>':
+   motif==='star'?many(Math.max(1,stage),i=>`<path class="atlasStar" style="animation-delay:-${i*.22}s" transform="translate(${25+i*31%135} ${18+i*27%64})" d="M0-12L3-3 10 0 3 3 0 12-3 3-10 0-3-3Z" fill="#fff5b2"/>`):
+   motif==='letter'?`<g class="moonMail"><path fill="#fff4bd" d="M${stage===12?90:84} 7a28 28 0 0 0 0 56ZM${stage===12?90:96} 7a28 28 0 0 1 0 56Z"/><rect x="57" y="43" width="66" height="40" rx="4" fill="#fff1d7"/><path d="M57 44l33 21 33-21" fill="none" stroke="#b58054" stroke-width="3"/><circle cx="90" cy="65" r="7" fill="#b54350"/></g>`:
    motif==='voice'?many(19,i=>`<rect class="signal" style="animation-delay:-${i*.17}s" x="${17+i*8}" y="${31+i*19%21}" rx="2" width="4" height="${48-2*(i*19%21)}" fill="#ffefa8"/>`):
    motif==='heart'||motif==='join'?[-1,1].map(d=>`<g transform="translate(90 0) scale(${d} 1)"><path class="${motif==='join'?'join':'split'}" fill="#ffc85c" stroke="#fff3cb" stroke-width="3" d="M0 82L29 53C52 26 15 9 0 34Z"/></g>`).join(''):''}
    </svg>`
  }
  function scene(h,n=-1,together=false,lamp=false,stage=h==null?0:s.chapters[h],motif='',grieving=false){
+   if(h!=null&&h<4)motif=['cup','bell','star','letter'][h]
    let hero=h==null?'':ranked.avatar(h)
    if(h>=4){
      hero=hero.replace(/<g transform="translate\((41|79) 53\)">/g,'<g class="catEyes" transform="translate($1 53)">')
@@ -379,7 +868,6 @@ globalThis.saga=(()=>{
    if(auto&&next&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)clock=setTimeout(()=>mangoScene(...next,true),Math.max(8000,lines.map(l=>l[1]).join(' ').split(' ').length*430))
  }
  function stopSong(){quiet();const out=box.querySelector('.lyric');if(out)out.textContent='Peace in the Storm';box.querySelectorAll('.staff i').forEach(el=>el.classList.remove('ring'))}
-
  function draw(content){
    quiet();resolved=false;clearTimeout(clock)
    if(!box){
@@ -421,7 +909,8 @@ globalThis.saga=(()=>{
    const h=player()
    if(h==null||!Number.isInteger(chapter)||chapter<1||chapter>s.chapters[h])return
    if(h===4)return mangoScene(chapter)
-   if(chapter===12)return story(h>=4?10:3)
+   if(h<4)return story(2+chapter,true)
+   if(chapter===12)return story(10)
    const partner=h>=4&&[8,11].includes(chapter)
    const motif=h===5?['','tap','','voice','','tap','','voice','','','tap'][chapter-1]:''
    draw(scene(h,-1,partner,h===5,chapter,motif)+`<div class="folio"><small>${tales[h][0]} · ${chapter} / 12</small><h1>${place(h,chapter-1)}</h1><p class="narration">${memory(h,chapter-1)}</p><div class="tools">${chapter>1?btn('Back','replay('+(chapter-1)+')'):''}${chapter<s.chapters[h]?btn('Next scene →','replay('+(chapter+1)+')','bright'):''}${btn('Kingdom','open()')}</div></div>`)
@@ -433,17 +922,18 @@ globalThis.saga=(()=>{
    const [name,title,land,first,second,third,last]=tales[h],n=s.chapters[h]
    const opening=h===5?R.limonOpening:[first,second,third]
    const ending=h===5?R.limonEnding:[last]
-   const call=h===5?'Will you walk with him? Briar Jack has sealed the road to the refuge. Help Limón repair the gatehouse register before nightfall.':`${name} needs a guide. Each program you repair opens a road through the twelve lands. Your first enemy, Briar Jack, waits in Whisperwood.`
-   const script=[...opening,...(n===12?ending:[n?memory(h,n-1):call])]
+   const call=h===5?'Will you walk with him? Briar Jack has sealed the road to the refuge. Help Limón repair the gatehouse register before nightfall.':clue(h,0)
+   const unlocked=h<4?R.journeys[h].chapters.slice(0,n).map(([line])=>line):n===12?ending:[memory(h,n-1)]
+   const script=[...opening,...(n?unlocked:[call])]
    if(!Number.isInteger(i)||i<0||i>=script.length)return
    const final=i===script.length-1
    const intro=i<opening.length
-   const light=intro?0:n
+   const light=intro?0:h<4&&n?i-2:n
    const motif=h===5?['tap','bus','voice','','voice','voice','','','','tap','','tap'][i]:''
    const cue=!intro&&n<12?'':motif||''
-   const enemy=final&&n<12?n:i===1?11:-1
+   const enemy=h<4?(light?light-1:intro?-1:0):final&&n<12?n:i===1?11:-1
    const together=i>=opening.length&&h===5&&[8,11,12].includes(n)
-   draw(`${scene(h,enemy,together,h===5&&i>=3,light,cue,intro&&(h===5&&[1,2,3,5,6,7].includes(i)))}<div class="folio"><small>${land} · ${name} · ${i+1} / ${script.length}</small><h1>${title}</h1><p class="narration">${script[i]}</p>
+   draw(`${scene(h,enemy,together,h===5&&i>=3,light,cue,intro&&(h===5&&[1,2,3,5,6,7].includes(i)))}<div class="folio"><small><span>${light&&h<4?place(h,light-1):land}</span> · ${name} · ${i+1} / ${script.length}${light&&h<4?` · <span>${ladder.leagues[light-1][0]}</span> · <span>${bosses[light-1][0]}</span>`:''}</small><h1>${title}</h1><p class="narration">${script[i]}</p>
    <div class="tools">${i?btn('Back','story('+(i-1)+',true)'):''}${final?btn('Enter the kingdom','finish()','bright'):btn('Next scene →','story('+(i+1)+','+paused+')','bright')}${!final?btn(paused?'Play':'Pause','story('+i+','+!paused+')'):''}${btn('Skip','finish(true)')}</div></div>`)
    if(!final&&!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)clock=setTimeout(()=>story(i+1),Math.max(10500,script[i].split(/\s+/).length*360))
  }
@@ -454,10 +944,7 @@ globalThis.saga=(()=>{
    if(skip){close();go(0)}else open()
  }
  const fragments=[
- ['Ember finds the first spark under a loaf of frozen bread.','The bells ring in her sister’s four-note rhythm.','A smuggler returns the broken handle of the teacup.','The mirror shows a hand knocking on the inside of a kiln.','A coin melts into a tiny copper key.','A stolen hour thaws the baker’s ovens.','The orchard gives up a basket of warm coals.','A prism splits one flame into twelve colors.','Her sister’s handwriting covers the kiln door.','The missing recipe calls for a fire freely shared.','Eleven fires are awake. The last one is inside the teacup.'],
- ['Moss finds a seed caught in his father’s visor.','The first command bell orders the city to slow down.','A captain saw someone waving from inside the western gate.','The glass shows a crack in the general’s armor.','The road tax bought a thousand barrels of fresh water.','Moss changes the rhythm of the city’s enormous feet.','A root points toward the last river.','The city turns. Its shadow falls across the flats.','The general’s glass heart opens like a flower.','A note from his father reads “Ring the low bell twice.”','One step from the water, the city raises its final foot.'],
- ['A pinhole in a leaf reveals the first missing star.','The sexton kept a letter inside a hollow bell.','A compass points straight up.','Vesper sees a younger version of herself drawing the sky.','The king’s vault contains the index of forgotten names.','A frozen minute gives her time to copy a constellation.','The roots form an arrow toward the Spire.','Light reveals a sentence written in invisible ink.','A guard returns the lost atlas cover.','The serpent coughs up tomorrow’s first page.','Vesper dips her feather in the last drop of living ink.'],
- ['A drop falls from the frozen tide.','The sexton admits he forged a postal stamp.','Nova finds the first witness inside a glass bottle.','The reflection of the seal reads backwards.','A receipt proves the postmaster paid for a second envelope.','Nova rewinds the moment when the letters changed hands.','The first wave breaks over the gardens.','The seven lights reveal a path across the water.','The general surrenders a bag of undelivered mail.','A washed-out address reappears in blue ink.','Nova holds the true letter against the broken moon.'],
+ ...R.journeys.map(j=>j.chapters.slice(0,11).map(([line])=>line)),
  R.memories,
  [
    "Briar Jack’s thorns fell away. Beyond them stood six families in the rain. The gatekeeper wanted their papers. Limón fetched six blankets first.",
@@ -490,9 +977,7 @@ globalThis.saga=(()=>{
  function clue(h,n){
    if(h===5)return limonTasks[n]
    if(h===4)return riddles[n]
-   const stage=Math.floor(ladder.byKey.get(R.challenge(h,n)).i/10)
-   const moves=['Remove the false adjustment','Restore the lost rule','Verify a prophecy','Join two fragments','Compare the two fragments','Count the matching signals','Locate the final signal','Sum the hidden values','Find the strongest signal','Trace the longest uninterrupted signal']
-   return moves[stage]+' to recover the next fragment of '+tales[h][1]+'.'
+   return R.journeys[h].missions[n][0]
  }
  // Register the original English text with the live language switcher.
  if(typeof spanish!=='undefined'){
@@ -500,6 +985,8 @@ globalThis.saga=(()=>{
      if(source.length!==translations.length)throw Error('Incomplete MOTIFF translation')
      source.forEach((line,i)=>spanish.register(line,translations[i]))
    }
+   for(const {intro,missions,chapters} of R.journeys)
+     for(const line of [...intro,...missions,...chapters])spanish.register(...line)
    spanish.register('Replay chapter','Repetir capítulo')
    for(const [en,es] of labels)spanish.register(en,es)
    for(const {title,scenes} of book){
@@ -606,7 +1093,7 @@ globalThis.saga=(()=>{
    draw(nav(0)+scene(h,done?-1:n,h>=4&&done,h===5)+`<div class="folio">
    <small>${tales[h][0]} · ${tales[h][1]} · ${n} / 12 victories</small><h1>${done?(h===5?'The Peace of the Twelve Lands':h===4?'The sixth note':'A kingdom restored'):place(h,n)}</h1><p>${lead}</p>${h===4?`<small>0417 · <span>Recovered threads</span> · ${n}/12</small>${n&&!done?btn('Replay chapter','replay('+n+')'):''}`:''}
    ${done?'':`<div class="call"><small>${ladder.leagues[n][0]} · ${ladder.levels[task.tier]} · ${coin(40+5*n)} bounty</small>
-   <h2>${b[0]}</h2>${h===5?limonTasks[n]:h===4?riddles[n]:b[2]+'.'} <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
+   <h2>${b[0]}</h2><span>${clue(h,n)}</span> <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
    ${done&&h===4?btn('Watch the homecoming','replay(12)','bright'):''}
    <div class="tools">${btn('Switch hero','switchHero()')}${btn('Ranked play','league()')}${btn(s.track===-1?'Explore paths':G.paths[s.track][1],'open(2)')}</div>
    <details><summary>Atlas of the twelve lands</summary>${bosses.map(([enemy,land],i)=>`<div class="land"><b>${i<n?'✓':i===n?'◆':'◇'} <span>${place(h,i)}</span></b> · ${enemy} · ${ladder.leagues[i][0]}${i<n?'<p>'+memory(h,i)+'</p>'+btn('Replay chapter','replay('+(i+1)+')'):''}</div>`).join('')}</details></div>`)
@@ -620,7 +1107,12 @@ globalThis.saga=(()=>{
    const e=ladder.byKey.get(s.active.key)
    course.open(e.m,e.i)
  }
+ // Short thematic excerpts for Ember and Nova, paired with each hero’s journey.
  const passages=[
+   ['Isaiah 58:7','Isaías 58:7','Is it not to share your bread with the hungry and bring the homeless poor into your house?','¿No es que compartas tu pan con el hambriento y recibas en tu casa a los pobres sin hogar?'],
+   ['Psalm 46:1','Salmo 46:1','God is our refuge and strength, an ever-present help in trouble.','Dios es nuestro refugio y nuestra fuerza, nuestra ayuda siempre presente en la angustia.'],
+   ['Psalm 147:4','Salmo 147:4','He counts the stars and calls them all by name.','Él cuenta las estrellas y a todas llama por su nombre.'],
+   ['Zechariah 8:16','Zacarías 8:16','Speak the truth to one another. Render true judgments that lead to peace at your gates.','Hablen con verdad unos a otros. En las puertas de su ciudad, dicten sentencias justas que conduzcan a la paz.'],
    ['Isaiah 41:10','Isaías 41:10',
     'Do not fear, for I am with you. Do not lose heart, for I am your God. I will strengthen you, I will always help you, and I will always uphold you with my righteous right hand.',
     'No temas, porque yo estoy contigo; no desmayes, porque yo soy tu Dios que te esfuerzo; siempre te ayudaré, siempre te sustentaré con la diestra de mi justicia'],
@@ -637,11 +1129,9 @@ globalThis.saga=(()=>{
  }
  function invocation(){
    const h=ranked.player().hero
-   if(h!==4&&h!==5)return ''
-   return `<details class="motiffPrayer" open><summary>Before the challenge</summary><div>${[h,9-h].map(id=>{
-     const [ref,,verse]=passages[id-4]
-     return `<figure>${ranked.avatar(id)}<figcaption><strong>${tales[id][0]}</strong> · <cite>${ref}</cite></figcaption><blockquote>${verse}</blockquote></figure>`
-   }).join('')}</div></details>`
+   if(!Number.isInteger(h)||!passages[h])return ''
+   const [ref,,verse]=passages[h]
+   return `<details class="motiffPrayer" open><summary>Before the challenge</summary><div><figure>${ranked.avatar(h)}<figcaption><strong>${tales[h][0]}</strong> · <cite>${ref}</cite></figcaption><blockquote>${verse}</blockquote></figure></div></details>`
  }
  function banner(key){
    const a=s.active
