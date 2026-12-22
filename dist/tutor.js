@@ -402,6 +402,11 @@ function draw(){
  if(s.beginner&&i===0&&phase==='practice')content+='<p>'+tr('Read from top to bottom. A name holds a number. The star multiplies and the last line shows the result.|Lee de arriba abajo. Un nombre guarda un número. El asterisco multiplica y la última línea muestra el resultado.')+'</p>'
  content+='<small>'+tr(c[2])+' · '+tr(c[3])+'</small>'
  if(phase==='practice'||s.hints||s.pause)content+=s.row===0||s.hints||s.pause?explain(i):'<details><summary>'+tr('Review the example|Repasar el ejemplo')+'</summary>'+explain(i)+'</details>'
+ if(typeof pdfLink==='function'){
+ const ref=[0,3,4,26,27,29][i]
+ const book=i===0?({Java:'E',Rust:'R'}[languageFor(i,p.profile)]||'K'):['K','K','K','E','M','R'][i]
+ content+=pdfLink(book,i===2||i===3||book!==readings[ref][1]?'':ref)
+ }
  if(s.pause)content+='<p>'+say('pause')+'</p>'
  if(s.hints||s.pause||phase==='practice'){
  s.shown=true

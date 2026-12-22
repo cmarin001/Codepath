@@ -31,6 +31,7 @@
    if(!response.ok)throw Error()
    const profile=await response.json(),{account,email}=profile
    if(!hosted&&globalThis.accountPrefix!=='learner:'+account+':'){location.reload();return}
+   globalThis.readerAccount=account
    const identity=document.createElement('b');identity.textContent=email;bar.prepend(identity)
    const prefix=globalThis.accountPrefix||'',pending='cp-pending:'+account
    let {revision,values}=profile,dirty=false,running=null,timer,blocked=false

@@ -1,5 +1,6 @@
 // Folder hints follow the learner's inventory. Each locator is independent of lesson progress.
 const shelf = {
+GoF:['Design Patterns: Elements of Reusable Object-Oriented Software','architecture','Gamma, Helm, Johnson & Vlissides','design patterns elements of reusable'],
 JS:['You Don’t Know JS: Scope & Closures','js/youDontKnowJSYetSeries','Simpson','you dont know js scope closures'],
 CSS:['CSS Master','css','Brown','css master'],
 Angular:['Angular in Action','angular','Wilken','angular in action','angular-in-action'],
@@ -110,7 +111,7 @@ Networks and deployment|Server|Index · Reverse proxy|proxy_pass|Draw the route 
 Programming foundations|Fn|Index · Evaluating expressions|reduction|Substitute an argument into a lambda by hand. Compare with invoking a Kotlin function value.
 Programming foundations|Game|Index · Updating state|game loop|Separate input, update and rendering in a small simulation. Explain how replay depends on deterministic updates.`
 const readings=routeText.split('\n').map((row,i)=>[modules[lessons[i].m],...row.split('|')]).concat(extras.split('\n').map(r=>r.split('|')))
-const readKey='codepath-read-v1',finished=new Set(JSON.parse((globalThis.progressStore||localStorage).getItem(readKey)||'[]')),pdfs=new Map()
+const readKey='codepath-read-v1',finished=new Set(JSON.parse((globalThis.progressStore||localStorage).getItem(readKey)||'[]'))
 let routeFilter='',bookFilter=''
 function markRead(i,checked){
 if(checked)finished.add(i);else finished.delete(i)
@@ -122,20 +123,9 @@ let n=lessons.filter(l=>finished.has(l.i)).length
 $('#readcount').textContent=n+' of '+lessons.length+' core readings · '+(finished.size-n)+' extensions'
 $('#readmeter').value=n
 }
-function attachBooks(files){
-for(let file of files){
-if(!/\.pdf$/i.test(file.name))continue
-let clean=file.name.toLowerCase().replace(/[^a-z0-9]+/g,' ')
-for(let [k,b] of Object.entries(shelf))if(clean.includes(b[3]) && !clean.includes('solutions guide to accompany'))pdfs.set(k,file)
-}
-$('#matchcount').textContent=pdfs.size+' books matched. Open a matched PDF from its reading card.';document.querySelectorAll('[data-local]').forEach(el=>el.innerHTML=pdfLink(el.dataset.local))
-}
-function pdfLink(k){
-let file=pdfs.get(k)
-return file?`<button type=button class="purple localfile" onclick="openLocal('${k}')">Open PDF · <span translate="no">${esc(file.name)}</span></button>`:''
-}
-function openLocal(k){
-let url=URL.createObjectURL(pdfs.get(k));window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),300000)
+function pdfLink(k,i=''){
+ const label=typeof preferences!=='undefined'&&preferences.values.language==='es'?'Leer en el libro':'Read in book'
+ return `<button type="button" class="purple localfile" data-book="${k}" data-reading="${i}">${label}</button>`
 }
 function reading(i,detail=false){
 let [path,k,location,term,goal,ch]=readings[i], [name,folder,author,,url]=shelf[k]
@@ -144,11 +134,12 @@ let link=url&&ch?'https://livebook.manning.com/book/'+url+'/chapter-'+ch:k==='A'
 return `<article class="reading ${detail?'block':'card pad'}">${detail?'':'<div class=eyebrow>'+esc(path)+'</div><h3>'+(lessons[i]?(i+1)+'. ':'')+esc(title)+'</h3>'}
 <b>${esc(name)}</b><div class=small>${esc(author)} · Folder <code>${esc(folder)}</code></div>
 <div class=locator>${esc(location)}</div><div class=small>Find in book <code>${esc(term)}</code></div>
-<div data-local="${k}">${pdfLink(k)}</div>
+<div data-local="${k}">${pdfLink(k,i)}</div>
 ${link?'<a href="'+link+'" target="_blank" rel="noopener">'+(k==='R'?'Current online edition':k==='J'||k==='S'?'Publisher contents':'Online chapter')+'</a>':''}
 <p><b>After reading</b> · ${esc(goal)}</p><div class="flex between wraptext"><label><input type=checkbox data-read="${i}" ${finished.has(i)?'checked':''} onchange="markRead(${i},this.checked)"> Reading complete</label>${!detail&&lessons[i]?'<button class="outline" onclick="practice('+i+')">Practice</button>':''}</div></article>`
 }
 function readingList(){
+ globalThis.libraryView?.refresh()
 let old=''
 $('#readingList').innerHTML=readings.map(([p,k],i)=>{
 if((routeFilter&&routeFilter!==p)&&(routeFilter!=='core'||!lessons[i])||bookFilter&&k!==bookFilter)return ''
@@ -159,8 +150,8 @@ function readingHome(){
 return `<section class="card pad readingHead"><h2>Read alongside your exercises</h2>
 <p>Try the problem for 5 minutes. Read the indicated section for 15–20 minutes. Close the book, explain the idea and test your solution. Finish the 34 core readings in order, then choose an extension.</p>
 <p class=small>Use the folder and search term to find your copy. Section numbers follow the stated editions. If yours differs, search by topic. Online previews may require access. Printed page numbers can differ from PDF positions.</p>
-<div class="flex wraptext"><label class="outline picker">Choose local PDFs<input type=file accept=".pdf" multiple onchange="attachBooks(this.files)"></label><small>Optional · Matched by filename for this session only. Files stay on this device.</small></div>
-<div class=small role=status id=matchcount></div><div class="flex wraptext selectors"><label>Topic<select onchange="routeFilter=this.value;readingList()"><option value="">All topics</option><option value=core ${routeFilter==="core"?"selected":""}>Core route</option>${[...new Set(readings.map(r=>r[0]))].map(p=>'<option value="'+esc(p)+'" '+(p===routeFilter?'selected':'')+'>'+esc(p)+'</option>').join('')}</select></label>
+<div id="personalShelf" translate="no"></div>
+<div class="flex wraptext selectors"><label>Topic<select onchange="routeFilter=this.value;readingList()"><option value="">All topics</option><option value=core ${routeFilter==="core"?"selected":""}>Core route</option>${[...new Set(readings.map(r=>r[0]))].map(p=>'<option value="'+esc(p)+'" '+(p===routeFilter?'selected':'')+'>'+esc(p)+'</option>').join('')}</select></label>
 <label>Book<select onchange="bookFilter=this.value;readingList()"><option value="">All books</option>${Object.entries(shelf).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,b])=>'<option value="'+k+'" '+(k===bookFilter?'selected':'')+'>'+esc(b[0])+'</option>').join('')}</select></label>
 <button class=purple onclick="routeFilter=bookFilter='';render()">Clear filters</button></div></section><div id=readingList></div>`
 }

@@ -283,6 +283,7 @@ function open(m,i){
  ${ranked.banner("m"+e.key)}<p class="eyebrow">${modules[m]} · #${i+1} / 100 · ${e.level} · ${8+s*3} min</p>
  <h1>${esc(e.title)}</h1><p id="cpAttempts">${r.passed?'✓ Passed · ':''}${r.tries||0} attempts</p>
  ${e.duel?'<p class="card pad">'+esc(e.duel[2])+' Compare '+wrong.name+' and '+p.name+'.</p>':''}
+ ${m===6?'<button type="button" class="purple localfile" data-book="GoF" data-print="'+p.page+'">'+(preferences.values.language==='es'?'Leer en el libro':'Read in book')+'</button>':pdfLink(readings[p.ref][1],p.ref)}
  ${describe(e)}
  ${wrong?'<details class="card pad"><summary>Compare with '+wrong.name+'</summary><p>'+esc(wrong.why)+'</p><p>'+esc(wrong.caution)+'</p></details>':''}
  <section class="card pad cpQuiz"><h2>1 · Concept check</h2><p>${esc(q.question)}</p>

@@ -1,6 +1,6 @@
 # Codepath on ChatGPT Sites
 
-This directory tracks Sites revision `3f667362b8c4841714bb67b1d56c933d53ec78e6` with the dashboard, Masterclass and full-body companions. Free companions start roaming after five minutes of inactivity. Each random activity lasts 30 seconds unless interrupted by input. The pause control stays docked. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
+This directory tracks Sites revision `bd05c0fb5a67b114d83e343eee649dfd607e50ff` with the dashboard, Masterclass and full-body companions. Free companions start roaming after five minutes of inactivity. Each random activity lasts 30 seconds unless interrupted by input. The pause control stays docked. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
 
 ## Build locally
 
@@ -32,3 +32,12 @@ Use the URL printed by the local server. Local anonymous practice uses browser s
 Publishing requires access to the Sites project and a separate deployment. GitHub pushes do not automatically publish this copy. No learner records, runtime secrets or database backups are included.
 
 Mango’s piano uses Web Audio after a user gesture. Click Mango to play a random intro or mute future performances. Run `node tests/piano.cjs` to render and check all four arrangements.
+
+
+## Embedded reader
+
+Library → My PDFs associates a local PDF with a book. Open a lesson and use Read in book. The reader tries PDF outline destinations or printed page labels where available. Set section start overrides the destination for your edition. Search requires a text layer and returns the first 50 matching pages. Companion guidance comes from curriculum explanations and reading prompts.
+
+Signed-in users keep files, page locations and annotations in account-scoped IndexedDB on the current browser and origin. Guest files are tab memory only. No PDF data travels to the progress endpoint. Browser data can be cleared or evicted. Use separate browser profiles on shared devices. Removing a book from the reader also removes its local notes and marks.
+
+The local ES modules pdf-engine.js and pdf-worker.js are unmodified pdf.min.mjs and pdf.worker.min.mjs from pdfjs-dist 5.4.624 under Apache 2.0. See PDFJS-LICENSE.txt. Both modules load on demand.

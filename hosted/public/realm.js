@@ -1263,7 +1263,7 @@ function createStudyPal({read,write,hero,avatar}){
    frame=requestAnimationFrame(()=>{frame=0;sync()})
  }
  function idle(){
-   if(document.querySelector?.('#mt:not([data-session=lesson])')||!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<quietMs)return
+   if(document.querySelector?.('#bookReader')||document.querySelector?.('#mt:not([data-session=lesson])')||!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<quietMs)return
    if(mood>=4){if(!cried)act('cry');return}
    if(mood===3){if(!cried)act('mope');return}
    const list=antics[identity]||antics[4]
@@ -1929,7 +1929,7 @@ globalThis.saga=(()=>{
      <div id="gcResult" aria-live="polite"></div>
      <details><summary>Hint</summary>${type?'<p>'+q.reason[0]+'</p>':'<p><span>First operation</span> · <code>'+safeCode(L.run('xs'+q.solution,[]).steps[1][0])+'</code></p>'}</details>
      <p><small>Reflection</small><br><span>${type?'Which assignment would become unsafe if you changed the type?':'Which input would break a different solution?'}</span></p>
-     <p>Kotlin in Action · 2017 · <span>Chapter</span> ${l.chapter}</p>
+     <p>Kotlin in Action · 2017 · <span>Chapter</span> ${l.chapter}</p>${typeof pdfLink==='function'?pdfLink('K'):''}
      <a href="https://kotlinlang.org/docs/${doc}.html" target="_blank" rel="noopener noreferrer">Official reference</a>
      <div class="tools">${id?btn('Back','collections('+(id-1)+')'):''}${id<49?btn('Next exercise','collections('+(id+1)+')'):btn('Return to lessons','collections()')}</div></div>`)
    if(!type)labEdit()

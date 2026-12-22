@@ -248,5 +248,5 @@ function terminal(i){
  const refs=[['N',2],['N',3],['N',4],['N',17],['N',9],['N',6],['N',6],['N',20],['N',10],['N',10],['N',10],['J',8],['F',4],['X',11],['X',11]]
  return panel([shellNotes[i],...refs[i]])
 }
-return {moduleIntro,lesson,more,drill,terminal,architecture:i=>panel([design[i],missions[i].ref[0],missions[i].ref[1].split(' · ')[0].slice(4)]),flow:i=>panel(flows[i]),message:i=>panel(brokers[i])}
+return {explanation:i=>notes[i]?.slice(),moduleIntro,lesson,more,drill,terminal,architecture:i=>panel([design[i],missions[i].ref[0],missions[i].ref[1].split(' · ')[0].slice(4)]),flow:i=>panel(flows[i]),message:i=>panel(brokers[i])}
 })()

@@ -1,0 +1,30 @@
+#bookReader,#personalShelf{--br-bg:#fff;--br-fg:#172c2b;--br-line:#cbd9d6;--br-tint:#eaf5f0;--br-action:#115945;font:14px/1.45 system-ui,sans-serif;color:var(--br-fg);text-align:left}
+[data-theme=dark] :is(#bookReader,#personalShelf){--br-bg:#16242b;--br-fg:#ecf6f4;--br-line:#44565d;--br-tint:#273e42;--br-action:#8ae6c9}
+#personalShelf{padding:16px;border:1px solid var(--br-line);border-radius:14px;margin:16px 0;background:var(--br-bg)}
+#bookReader{position:fixed;z-index:2147483600;inset:0 0 0 auto;width:43vw;height:100dvh;background:var(--br-bg);display:flex;flex-direction:column;box-shadow:-6px 0 32px #13214021;border-left:1px solid var(--br-line);overflow:auto;overscroll-behavior:contain}
+#bookReader>*:not(#brScroll){padding:6px 14px;flex:none}
+:is(#bookReader,#personalShelf) .brRow{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin:6px 0}
+#bookReader header strong{flex:1;font-size:16px}
+:is(#bookReader,#personalShelf) :is(button,select,input,textarea){font:inherit;color:inherit;background:var(--br-bg);border:1px solid var(--br-line);border-radius:8px;min-height:34px;min-width:0;max-width:100%;padding:5px 9px;cursor:pointer;white-space:normal;margin:0}
+:is(#bookReader,#personalShelf) button{color:var(--br-action);font-weight:600}
+:is(#bookReader,#personalShelf) button:is(:hover,[aria-pressed=true]),#bookReader header{background:var(--br-tint)}
+#bookReader #brPage{width:65px}#bookReader #brQuery{flex:1;min-width:92px}
+#brStatus{font-size:12px;color:var(--br-action)}
+#brResults{max-height:15dvh;overflow:auto}#brResults button{display:block;text-align:left;width:100%;font-size:12px}
+#brScroll{background:#dfe6e6;overflow:auto;flex:1;min-height:160px;padding:8px;scrollbar-gutter:stable}
+#brPaper{position:relative;margin:auto;box-shadow:0 2px 8px #0002}
+#brPaper canvas{width:100%;display:block}
+#brPaper i{position:absolute;pointer-events:none;background:#faca266b}
+.brPen #brPaper{touch-action:none;cursor:crosshair}
+#brFoot details{max-height:32dvh;overflow:auto;margin:0;padding:7px 0;color:inherit;background:transparent}
+#brFoot summary{cursor:pointer;color:var(--br-action);font-weight:650}
+#brFoot #brNote{display:block;margin:8px 0;width:100%;cursor:text}
+[data-theme=dark] #brScroll{background:#0e171c}
+[data-theme=dark] #brPaper canvas{filter:invert(.9) hue-rotate(180deg)}
+@media(min-width:1000px){
+ body.brActive{padding-right:43vw}
+ body.brActive dialog[open]{width:55vw;max-width:55vw;margin-left:1vw;margin-right:auto}
+ body.brActive .cp-frame{width:100%;min-width:0}
+ body.brActive .studyPal{visibility:hidden}
+}
+@media(max-width:999px){#bookReader{width:100vw}#bookReader .brRow{gap:4px}#bookReader button{font-size:13px}}

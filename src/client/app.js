@@ -22,7 +22,7 @@ function save(){try{(globalThis.progressStore||localStorage).setItem(key,JSON.st
 function status(l){return weak(l)?'Struggling':due(l)?'Due now':master(l)?'Mastered':done(l)?'Revisit':record(l).started?'In progress':'New'}
 function row(l,detail=false){let active=l===next()&&!detail,s=record(l)
 return `<button class="row ${active?'current':''}" onclick="practice(${l.i})"><span class="flex ${weak(l)?'error':done(l)?'done':''}">${icon(weak(l)||due(l)?'review':done(l)?'check':active?'play':'circle',19)}</span><span class=title>${l.title}${detail?'<br><small>'+status(l)+(s.due&&!due(l)?' · '+date(s.due):'')+' · '+(s.log||[]).length+' attempts'+(s.log?.some(x=>!x.ok)?' · Previously missed':'')+'</small>':''}</span>${l.rubric?icon('flag'):''}<span class="tag ${l.level}">${l.level}</span><span class=meta>${icon('clock',16)} ${l.time} min</span>${icon('next',16)}</button>`}
-function go(n){history.replaceState(null,'',location.pathname+location.search+(n===10?'#tutor':n===8?'#practice':n===7?'#ide':n===6?'#terminal':n===5?'#architecture':n===3?'#reading':''));page=n;filter='';render();scrollTo(0,0)}
+function go(n){globalThis.libraryView?.close();history.replaceState(null,'',location.pathname+location.search+(n===10?'#tutor':n===8?'#practice':n===7?'#ide':n===6?'#terminal':n===5?'#architecture':n===3?'#reading':''));page=n;filter='';render();scrollTo(0,0)}
 function toggle(m){openSet.has(m)?openSet.delete(m):openSet.add(m);render()}
 function render(){liveIDE.stop();campaign.clean();stopTrace();masterclass.halt();if(page===4){drawLab();return}
 let n=next(),count=lessons.filter(done).length,total=lessons.length,ready=lessons.filter(due).sort(byDue),all=openSet.size===modules.length
@@ -77,6 +77,7 @@ let options=[l.right,l.a,l.c],pos=(i*7+1+s.log.length)%3
 options.push(...options.splice(0,pos))
 shell(l,`${globalThis.saga?.invocation?.()||''}<div class=meta>${icon('clock')}${l.time} min · ${l.level} · ${status(l)}</div>
 <div class=block><b>Target skill</b><br>${esc(l.skill)}</div>
+${pdfLink(readings[i][1],i)}
 ${guide.lesson(i)}
 <h3>${l.rubric?'Capstone project':'Your exercise'}</h3><p>${esc(l.task)}</p>
 <div class="flex wraptext"><button class=primary onclick="document.getElementById('ideCode').focus()">Edit code</button>
