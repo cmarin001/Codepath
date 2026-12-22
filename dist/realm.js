@@ -851,6 +851,222 @@ const collectionLab=(()=>{
  return {lessons,tasks,samples,names,run,check,format}
 })()
 
+// A single companion moves between the page and the active modal. Only
+// preferences persist. Typing, pointer positions and messages stay ephemeral.
+function createStudyPal({read,write,hero,avatar}){
+ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+ const root=document.createElement('aside')
+ root.className='studyPal'
+ root.setAttribute('translate','no')
+ root.innerHTML=`<div class="palBubble" role="status" hidden></div>
+ <div class="palPanel" hidden>
+   <strong></strong><p></p>
+   <button type="button" data-pal="tip"></button><button type="button" data-pal="play"></button>
+   <button type="button" data-pal="mode"></button><button type="button" data-pal="hide"></button>
+ </div>
+ <button type="button" class="palFace" data-pal="open" aria-expanded="false">
+   <span class="palShadow"></span><span class="palActor"><span class="palSkin"></span><i></i><i></i></span>
+   <span class="palEffects" aria-hidden="true"></span>
+ </button>
+ <button type="button" class="palToggle" data-pal="mode"></button>
+ <button type="button" class="palShow" data-pal="show" hidden></button>`
+ const el=q=>root.querySelector(q),face=el('.palFace'),panel=el('.palPanel'),bubble=el('.palBubble'),toggle=el('.palToggle'),show=el('.palShow')
+ const t=(a,b)=>document.documentElement.lang==='es'?b:a
+ const names=['Ember','Moss','Vesper','Nova','Mango','Limón']
+ const cheers=[['The hearth is glowing!','¡El hogar vuelve a brillar!'],['Another step for our city!','¡Otro paso para nuestra ciudad!'],['A new star for the atlas!','¡Una estrella más para el atlas!'],['Delivered, safe and sound!','¡Entrega completada!'],['One more note for our song!','¡Una nota más para nuestra canción!'],['Our little lamp shines brighter!','¡Nuestra lámpara brilla más!']]
+ const symbols=['✦','❧','★','☾','♫','☀']
+ const colors=['#ffb36a','#7cedc7','#d2b3ff','#89ddff','#ffd17b','#bbed84']
+ let mode=read(),identity,skin='',anchor=1,offset=.88,drag=null,moved=false,rest,lastInput=0,pose='idle',message=null,frame,motionAllowed=false
+ const isFree=()=>mode==='free'&&(!reduced.matches||motionAllowed)
+ const moving=()=>isFree()&&panel.hidden&&!drag&&!document.hidden
+ const name=()=>names[identity]
+ function tip(){
+   const host=root.parentElement
+   const has=selector=>!!host?.querySelector(selector)
+   if(has('#gcType'))return t('Does this type go in, come out, or both?','¿Este tipo entra, sale o hace ambas cosas?')
+   if(has('#gcSrc'))return t('Try the empty list. Which step changes the result type?','Prueba con una lista vacía. ¿Qué paso cambia el tipo del resultado?')
+   if(has('#ideCode, #lessonIDE'))return t('Pick one test case. Predict its output before running it.','Elige una prueba. Predice la salida antes de ejecutarla.')
+   if(has('.study'))return t('Try today’s project task before opening the reading.','Intenta la tarea de hoy antes de abrir la lectura.')
+   if(has('.script, .narration'))return t('Which detail would you save from this scene?','¿Qué detalle guardarías de esta escena?')
+   if(has('.shop'))return t('Equip a piece and I’ll wear it on our next adventure.','Equipa un accesorio y lo llevaré en nuestra próxima aventura.')
+   if(has('#tform'))return t('Check the working directory and the last exit code.','Revisa el directorio actual y el último código de salida.')
+   if(has('#mplay'))return t('Follow one message from publication to acknowledgment.','Sigue un mensaje desde la publicación hasta la confirmación.')
+   if(has('#wform,.blueprint'))return t('Where would requests wait if one worker slowed down?','¿Dónde esperarían las solicitudes si un trabajador se retrasara?')
+   if(has('#readingList'))return t('Close the book and explain one idea in your own words.','Cierra el libro y explica una idea con tus palabras.')
+   if(has('form'))return t('Find a small example that would disprove your answer.','Busca un ejemplo pequeño que contradiga tu respuesta.')
+   return t('Choose one small goal. We can work through it together.','Elige una meta pequeña. Podemos resolverla juntos.')
+ }
+ function labels(){
+   const paused=!isFree(),action=paused?t('Set free','Liberar'):t('Pause companion','Pausar acompañante')
+   const label=(b,v)=>{b.title=v;b.setAttribute('aria-label',v)}
+   label(root,t('Study companion','Acompañante de estudio'))
+   label(face,name()+' · '+t('Companion controls','Controles del acompañante'))
+   label(toggle,action);toggle.textContent=paused?'▶':'Ⅱ'
+   label(show,t('Show companion','Mostrar acompañante'));show.textContent='✦'
+   el('strong').textContent=name()+' · '+(paused?t('Paused','En pausa'):t('Free','Libre'))
+   el('p').textContent=t('Drag me to either side.','Arrástrame a cualquier lado.')
+   el('[data-pal=tip]').textContent=t('Give me a hint','Dame una pista')
+   el('[data-pal=play]').textContent=t('High five!','¡Choca esos cinco!')
+   el('[data-pal=mode]').textContent=action
+   el('[data-pal=hide]').textContent=t('Hide companion','Ocultar acompañante')
+   if(!bubble.hidden&&message)bubble.textContent=message()
+ }
+ function position(instant=false){
+   const vv=window.visualViewport,w=vv?.width||innerWidth,h=vv?.height||innerHeight
+   const size=mode==='hidden'?38:w<600?61:85
+   const x=anchor?Math.max(4,w-size-12):10,y=Math.max(4,Math.min(h-size-12,offset*(h-size)))
+   root.style.setProperty('--pal-size',size+'px')
+   root.dataset.edge=anchor?'right':'left'
+   root.dataset.side=y>h/2?'above':'below'
+   root.classList.toggle('palInstant',instant||!isFree())
+   root.style.transform=`translate3d(${Math.round(x+(vv?.offsetLeft||0))}px,${Math.round(y+(vv?.offsetTop||0))}px,0)`
+   panel.style.maxHeight=Math.max(100,Math.max(y,h-y-size)-15)+'px'
+ }
+ function clear(){
+   clearTimeout(rest);bubble.hidden=true;message=null;pose='idle';root.dataset.pose=pose
+ }
+ function menu(open){
+   clear()
+   panel.hidden=!open
+   face.setAttribute('aria-expanded',String(open))
+   if(open){labels();el('[data-pal=tip]').focus({preventScroll:true})}
+ }
+ function setMode(value,remember=true){
+   mode=value
+   if(remember){motionAllowed=mode==='free';write(mode,beforeHide)}
+   menu(false)
+   root.dataset.mode=mode==='hidden'?'hidden':isFree()?'free':'paused'
+   face.hidden=toggle.hidden=mode==='hidden';show.hidden=!face.hidden
+   el('[data-pal=play]').disabled=!isFree()
+   position(true);labels()
+   if(remember)(face.hidden?show:face).focus({preventScroll:true})
+ }
+ function act(kind){
+   if(!moving()&&!(kind==='tip'&&mode!=='hidden'))return
+   if(['type','think','run'].includes(kind)&&['win','retry','tip','play'].includes(pose))return
+   if(pose===kind&&kind==='type'){clearTimeout(rest);rest=setTimeout(clear,1500);return}
+   clear()
+   pose=kind;root.dataset.pose=pose
+   const lines={
+     win:()=>t(...cheers[identity]),
+     retry:()=>t('Let’s try a smaller example together.','Probemos juntos un ejemplo más pequeño.'),
+     play:()=>t('High five!','¡Choca esos cinco!'),tip,
+     trace:()=>t('Watch what changes at each step.','Observa qué cambia en cada paso.')
+   }
+   message=lines[kind]
+   if(message){bubble.textContent=message();bubble.hidden=false}
+   rest=setTimeout(clear,kind==='tip'?6500:message?3200:1500)
+ }
+ function sync(){
+   const dialogs=[...document.querySelectorAll('dialog[open]')]
+   const host=dialogs.at(-1)||document.body
+   const h=hero()??4,next=avatar(h)
+   const initial=identity===undefined
+   if(root.parentElement!==host){
+     panel.hidden=true;face.setAttribute('aria-expanded','false');host.append(root);position(true)
+   }
+   if(identity!==h||skin!==next){
+     identity=h;skin=next
+     root.style.setProperty('--pal-color',colors[h]);root.style.setProperty('--paw',['#ffe1b8','#fcf8ef','#dacbff','#ffe39f','#fff9ef','#ffb953'][h])
+     el('.palSkin').innerHTML=skin
+     el('.palEffects').innerHTML=[0,1,2,3,4].map((_,i)=>`<b style="--i:${i}">${symbols[h]}</b>`).join('')
+     el('.palSkin svg').setAttribute('aria-hidden','true')
+     el('.palSkin svg').querySelectorAll('g[transform="translate(41 53)"],g[transform="translate(79 53)"],ellipse[cy="53"][rx="6.5"],circle[cy="49"][r="2.7"]').forEach(n=>n.classList.add('palEye'))
+     if(!initial){menu(false);act('play')}
+   }
+   if(initial)setMode(mode,false)
+   else labels()
+ }
+ function schedule(){
+   if(frame)return
+   frame=requestAnimationFrame(()=>{frame=0;sync()})
+ }
+ function stroll(){
+   if(!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<4000)return
+   const spot=[.21,.42,.65,.87][Math.floor(Math.random()*4)]
+   if(Math.abs(spot-offset)<.1){act('stretch');return}
+   offset=spot;position();act('walk')
+ }
+ root.addEventListener('click',e=>{
+   const b=e.target.closest('[data-pal]')
+   if(!b)return
+   if(moved&&e.detail&&b===face){moved=false;return}
+   switch(b.dataset.pal){
+     case 'open': menu(panel.hidden);break
+     case 'mode':setMode(isFree()?'paused':'free');break
+     case 'hide':beforeHide=isFree()?'free':'paused';setMode('hidden');break
+     case 'show':setMode(reduced.matches?'paused':beforeHide);break
+     case 'play':case 'tip':menu(false);face.focus({preventScroll:true});act(b.dataset.pal);break
+   }
+ })
+ let beforeHide=read(true)==='free'?'free':'paused'
+ face.addEventListener('pointerdown',e=>{
+   if(e.button!==0||drag)return
+   moved=false;drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+   face.setPointerCapture(e.pointerId)
+ })
+ face.addEventListener('pointermove',e=>{
+   if(drag?.id!==e.pointerId)return
+   if(!moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
+   if(!moved)menu(false)
+   moved=true
+   const vv=window.visualViewport
+   anchor=Number(e.clientX>(vv?.width||innerWidth)/2)
+   const size=root.offsetWidth
+   offset=Math.min(1,Math.max(0,(e.clientY-size/2)/Math.max(1,(vv?.height||innerHeight)-size)))
+   position(true)
+ })
+ face.addEventListener('lostpointercapture',()=>{drag=null})
+ face.addEventListener('pointercancel',()=>{drag=null;moved=false})
+ face.addEventListener('keydown',e=>{
+   if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
+   e.preventDefault()
+   if(e.key==='ArrowLeft'||e.key==='ArrowRight')anchor=Number(e.key==='ArrowRight')
+   else offset=Math.max(0,Math.min(1,offset+(e.key==='ArrowUp'?-.15:.15)))
+   position(true)
+ })
+ root.addEventListener('keydown',e=>{
+   if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();menu(false);face.focus()}
+ })
+ document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!root.contains(e.target))menu(false)},true)
+ document.addEventListener('input',e=>{
+   if(root.contains(e.target))return
+   lastInput=Date.now()
+   act(e.target.matches('textarea,input[type=text],#tinput')?'type':'think')
+ },true)
+ document.addEventListener('click',e=>{
+   if(root.contains(e.target))return
+   if(e.target.closest('#ideRun'))requestAnimationFrame(()=>{
+     const tests=e.target.closest('dialog')||document
+     act(tests.querySelector('#ideTests .error')?'retry':tests.querySelector('#ideTests .done')?'win':'run')
+   })
+   else if(e.target.closest('#idePlay,#mplay,#wfplay,#ideNext'))act('trace')
+   else if(e.target.closest('.gcOps,summary,.choices,.wnode'))act('think')
+ },true)
+ document.addEventListener('submit',e=>{if(e.target.id==='wform')act('trace')},true)
+ document.addEventListener('focusin',e=>{
+   if(!moving()||root.contains(e.target)||!e.target.getBoundingClientRect)return
+   const a=e.target.getBoundingClientRect(),b=root.getBoundingClientRect()
+   if(a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom){
+     offset=b.top>innerHeight/2 ? 0.1 : 0.88;position(true)
+   }
+ })
+ const observer=new MutationObserver(records=>{
+   if(!root.isConnected||records.some(r=>r.type==='attributes'&&r.target.nodeName==='DIALOG'))schedule()
+ })
+ observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open'],childList:true})
+ new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+ const resize=()=>position(true)
+ window.addEventListener('resize',resize)
+ window.visualViewport?.addEventListener('resize',resize)
+ window.visualViewport?.addEventListener('scroll',resize)
+ reduced.addEventListener('change',()=>{motionAllowed=false;setMode(mode,false)})
+ document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();else schedule()})
+ sync()
+ setInterval(stroll,13500)
+ return {act,schedule}
+}
+
 globalThis.saga=(()=>{
  const R=realmRules,G=guilds,{gear,tales,bosses}=R
  const storeKey=(globalThis.accountPrefix||'')+'codepath-saga-v1'
@@ -1089,7 +1305,7 @@ globalThis.saga=(()=>{
    }
    box.innerHTML='<div class="realmLanguage"><strong>MOTIFF</strong><button onclick="saga.language()" aria-label="Change language">Change language</button></div>'+content+(offline?'<p>Storage unavailable · progress lasts for this tab.</p>':'')
    if(!box.open)box.showModal()
-   box.scrollTop=0
+   box.scrollTop=0;pal?.schedule()
  }
  function close(){
    quiet();resolved=false;clearTimeout(clock);box?.close()
@@ -1102,7 +1318,7 @@ globalThis.saga=(()=>{
    <div class="cast">${tales.map(([name,title],i)=>btn(ranked.avatar(i)+'<b>'+name+'</b><small>'+title+'</small>','pick('+i+')')).join('')}</div>
    ${btn('Skip opening','skip()')}</div>`)
  }
- function pick(h){ranked.select(h,true);story(0)}
+ function pick(h){ranked.select(h,true);pal?.schedule();story(0)}
  function skip(){s.dismissed=true;save();close()}
  const limonTasks=[
    "When the gatehouse reports zero beds, use the refuge’s spare count. Repair the rule so a family has somewhere to sleep.",
@@ -1284,8 +1500,18 @@ globalThis.saga=(()=>{
    for(let n=1;n<=145;n++)spanish.register('Earn '+n+' more coins','Consigue '+n+' monedas más')
  }
  function memory(h,n){return n===11?tales[h][6]:fragments[h][n]}
- function onSelect(h){if(!s.seen.includes(h))story()}
+ let pal
+ function react(kind){pal?.act(kind)}
+ function onSelect(h){pal?.schedule();if(!s.seen.includes(h))story()}
  function start(){
+   if(!pal&&typeof window!=='undefined'&&typeof MutationObserver!=='undefined'){
+     pal=createStudyPal({
+       read:previous=>previous?s.beforeHide:s.palMode||'free',
+       write:(mode,prior)=>{s.palMode=mode;s.beforeHide=prior;save()},
+       hero:()=>ranked.player().hero,
+       avatar:h=>ranked.avatar(h)
+     })
+   }
    const h=player()
    if(location.hash==='#generics')return collections()
    if(location.hash==='#roadmaps')return study()
@@ -1430,6 +1656,7 @@ globalThis.saga=(()=>{
    const q=L.tasks[labId],result=box.querySelector('#gcResult')
    if(q.choices&&choice===null){result.innerHTML='<p>Choose a type or expression first.</p>';return}
    const {pass,cases}=L.check(labId,q.choices?choice:box.querySelector('#gcSrc').value)
+   react(pass?'win':'retry')
    s.collectionProgress={...labState(),[labId]:pass}
    save()
    const total=Object.values(labState()).filter(Boolean).length
@@ -1551,6 +1778,7 @@ globalThis.saga=(()=>{
    liveIDE.show($('#trialIDE'),['guild-'+i,'fun main() {\n    val x = readln().toInt()\n    val y = readln().toInt()\n    println(-1)\n}',cases.slice(0,3)])
    $('#resolve').onclick=()=>{
      const picked=$('input[name="judgment"]:checked'),failed=liveIDE.check($('#ideCode').value,cases).find(c=>!c.pass)
+     react(picked&&Number(picked.value)===right&&!failed?'win':'retry')
      if(!picked||Number(picked.value)!==right)$('#verdict').textContent='Revisit your decision. '+why
      else if(failed)$('#verdict').textContent='Try again. Input '+failed.input.replace('\n',', ')+' should produce '+failed.expected+'. Your result was '+failed.actual
      else if(G.complete(s,i)){
@@ -1561,5 +1789,5 @@ globalThis.saga=(()=>{
    }
  }
  function returnPath(){go(0);open(2)}
- return {collections,chooseType,labGrade,labStep,labEdit,study,studyCheck,studyPractice,mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
+ return {react,collections,chooseType,labGrade,labStep,labEdit,study,studyCheck,studyPractice,mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
 })()

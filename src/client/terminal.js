@@ -64,12 +64,14 @@ function show(){
  const line=input.value.trim()
  if(!line)return
  const cwd=s.cwd,result=shellExec(s,line)
+ globalThis.saga?.react?.(result.errors.length?'retry':'run')
  cursor=s.history.length;steps=result.steps
  if(result.clear)log=[]
  if(!result.clear||result.stdout||result.errors.length)log=[...log,{cwd,line,out:result.stdout,error:result.errors.join('\n')}].slice(-40)
  input.value=''
  if(!passed&&index>=0&&!result.errors.length&&lessons[index].check(s)){
  passed=true
+ globalThis.saga?.react?.('win')
  let old=records[index]
  if(!old||due(index)){
  const streak=hints?0:(old?.streak||0)+1

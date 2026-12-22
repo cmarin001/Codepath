@@ -318,6 +318,7 @@ const ranked=(()=>{
    const s=read();s.hero=id;ladder.prepare(s,date());save(s);show();if(!quiet)globalThis.saga?.onSelect(id)
  }
  function defeat(key){
+   globalThis.saga?.react?.('retry')
    const day=date(),s=read(day),msg=ladder.loss(s,key,day)
    if(!msg)return ''
    save(s)
@@ -326,6 +327,7 @@ const ranked=(()=>{
    return '<p class="rgReward"><b>'+msg+'</b> · <span>Retries are safe</span></p>'
  }
  function award(key){
+   globalThis.saga?.react?.('win')
    const result=rankAward(key)
    return result+(globalThis.saga?.reward(key)||'')
  }

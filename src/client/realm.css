@@ -195,3 +195,55 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 .realm .gcCases code{font-size:12px}
 .realm .gc details,.realm .gc .tools{margin-block:14px}
 @media(max-width:540px){.realm #gcTrace>div{grid-template-columns:1fr}.realm .gcCases table{min-width:460px}}
+
+/* Floating study companion. The host follows the active dialog. */
+.studyPal{position:fixed;top:0;left:0;z-index:2147483600;width:var(--pal-size);height:var(--pal-size);pointer-events:none;transition:transform 1.35s cubic-bezier(.4,0,.16,1);font:14px/1.4 system-ui,sans-serif;text-align:left;isolation:isolate;user-select:none}
+.studyPal.palInstant{transition:none}
+.studyPal [hidden]{display:none!important}
+.studyPal :is(.palFace,.palToggle,.palShow,.palPanel){pointer-events:auto}
+.studyPal button{appearance:none;box-sizing:border-box;cursor:pointer;margin:0;min-width:0;min-height:0;display:flex;align-items:center;justify-content:center;padding:0;background:#251e45;color:#fff;border:1px solid #76698f;border-radius:50%;font:600 13px/1.3 system-ui,sans-serif;letter-spacing:normal;box-shadow:none;transform:none}
+.studyPal button:hover,.realm .studyPal button:hover{transform:none;border-color:var(--pal-color)}
+.studyPal button:focus-visible{outline:3px solid #66d6ff;outline-offset:3px}
+.studyPal button.palFace,.realm .studyPal button.palFace{position:absolute;inset:0;width:100%;height:100%;cursor:grab;touch-action:none;background:transparent;border:0;box-shadow:none;-webkit-tap-highlight-color:transparent}
+.studyPal .palFace:active{cursor:grabbing}
+.studyPal .palActor,.studyPal .palSkin,.studyPal .palSkin svg.rgFace{display:block;width:100%;height:100%;position:absolute;inset:0;max-width:none;max-height:none;overflow:visible;animation:none;transform-origin:50% 88%;pointer-events:none}
+.studyPal .palSkin{filter:drop-shadow(0 2px 1px #fff9) drop-shadow(0 5px 5px #150d354d)}
+.studyPal .palShadow{position:absolute;bottom:1%;width:84%;height:14%;border-radius:50%;background:#231b4e4d;filter:blur(3px)}
+.studyPal .palActor i{position:absolute;bottom:7%;left:17%;height:16%;width:21%;background:var(--paw);border:2px solid #28213e;border-radius:55% 55% 43% 43%;transform-origin:50% 75%;box-shadow:inset 0 -3px #230e3622}
+.studyPal .palActor i+i{left:auto;right:17%}
+.studyPal .palEye{transform-box:fill-box;transform-origin:center}
+.studyPal button.palToggle{position:absolute;right:-3px;bottom:-4px;width:31px;height:31px;font-size:13px;border:2px solid var(--pal-color);box-shadow:0 2px 8px #140d393d}
+.studyPal button.palShow{width:36px;height:36px;color:var(--pal-color);border:2px solid currentColor;box-shadow:0 2px 8px #140d393d;font-size:20px}
+.studyPal .palPanel,.studyPal .palBubble{position:absolute;right:0;bottom:calc(100% + 9px);width:min(224px,calc(100vw - 30px));box-sizing:border-box;padding:13px;background:linear-gradient(140deg,#332b56,#1a1834);color:#fff;border:1px solid var(--pal-color);box-shadow:0 8px 24px #0f092e45;border-radius:18px 18px 6px 18px;font:500 14px/1.42 system-ui,sans-serif;overflow:auto}
+.studyPal .palBubble{pointer-events:none;overflow:visible;animation:palPop .28s ease-out both}
+.studyPal[data-edge=left] :is(.palPanel,.palBubble){right:auto;left:0}
+.studyPal[data-side=below] :is(.palPanel,.palBubble){bottom:auto;top:calc(100% + 8px)}
+.studyPal .palPanel strong{color:var(--pal-color);font-size:15px}
+.studyPal .palPanel p{font:400 13px/1.4 system-ui,sans-serif;margin:3px 0 10px;color:#ddd8f6}
+.studyPal .palPanel button{display:flex;width:100%;border-radius:9px;padding:9px 6px;margin-top:5px;background:#ffffff0c}
+.studyPal .palPanel button:disabled{opacity:.5;cursor:default}
+.studyPal .palEffects{position:absolute;inset:0;pointer-events:none}
+.studyPal .palEffects b{position:absolute;top:28%;left:47%;font:bold 19px/1 Georgia,serif;color:var(--pal-color);opacity:0;text-shadow:0 1px 4px #3b214e}
+.studyPal[data-mode=free] .palActor{animation:palBreathe 3.4s ease-in-out infinite}
+.studyPal[data-mode=free] .palEye{animation:palBlink 5s infinite}
+.studyPal[data-mode=free] .palFace:hover .palSkin{animation:palPeek .58s ease-out both}
+.studyPal[data-pose=type] .palActor i,.studyPal[data-pose=walk] .palActor i{animation:palTap .34s ease-in-out infinite alternate}
+.studyPal[data-pose=type] .palActor i+i,.studyPal[data-pose=walk] .palActor i+i{animation-delay:-.34s}
+.studyPal[data-pose=type] .palActor{animation:palWork .68s ease-in-out infinite}
+.studyPal:is([data-pose=think],[data-pose=retry],[data-pose=stretch]) .palActor{animation:palTilt 1.4s ease-in-out both}
+.studyPal:is([data-pose=trace],[data-pose=walk],[data-pose=run]) .palActor{animation:palTrot .42s ease-in-out 3}
+.studyPal:is([data-pose=win],[data-pose=play]) .palActor{animation:palHop .85s cubic-bezier(.4,0,.25,1) 2}
+.studyPal[data-pose=play] .palActor i+i{animation:palWave .45s ease-in-out 4 alternate}
+.studyPal:is([data-pose=win],[data-pose=play]) .palEffects b{animation:palSpark 1.25s ease-out calc(.08s * var(--i)) 2}
+.studyPal:not([data-mode=free]) *{animation:none!important;transition:none!important}
+@keyframes palBreathe{50%{transform:translateY(-3%) scale(.985,1.025)}}
+@keyframes palBlink{0%,44%,49%,100%{scale:1}46%,47%{scale:1 .08}}
+@keyframes palTilt{35%,62%{transform:rotate(-12deg) translateY(-4%)}}
+@keyframes palTap{to{transform:translateY(-50%) rotate(-13deg)}}
+@keyframes palWork{50%{transform:rotate(3deg) scaleY(.95)}}
+@keyframes palPeek{60%{scale:1.07;rotate:7deg}100%{scale:1.03;rotate:4deg}}
+@keyframes palTrot{30%{transform:rotate(-5deg) translateY(-9%)}75%{transform:rotate(4deg)}}
+@keyframes palHop{15%{transform:scale(1.08,.87)}46%{transform:translateY(-30%) rotate(9deg) scale(.96,1.04)}80%{transform:scale(1.04,.93)}}
+@keyframes palSpark{10%{opacity:1}75%{opacity:.9}100%{transform:translate(calc((var(--i) - 2)*22px),-52px) rotate(40deg) scale(.55);opacity:0}}
+@keyframes palWave{to{transform:translate(55%,-190%) rotate(40deg) scale(1.3)}}
+@keyframes palPop{from{opacity:0;translate:0 6px;scale:.94}}

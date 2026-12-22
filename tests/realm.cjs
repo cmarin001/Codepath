@@ -318,3 +318,57 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  for(const bad of ['xs.sum().size','xs.constructor()','xs;alert(1)','xs.map { x -> x }','xs'+'.distinct()'.repeat(9)])assert.equal(L.run(bad,[1]),null)
  console.log('All 50 Kotlin collection and generic exercises, 200 pipeline cases, replay, translation and unsupported syntax passed.')
 }
+
+{
+ // Exercise the companion lifecycle without starting a real animation timer.
+ function element(){
+   return {style:{setProperty(){}},dataset:{},events:{},classList:{toggle(){},add(){}},
+     setAttribute(k,v){this[k]=v},addEventListener(k,v){this.events[k]=v},
+     focus(){},matches(){return false},append(node){node.parentElement=this},querySelector(){return null}}
+ }
+ const root=element(),nodes=new Map(),body=element(),modal=element(),media={...element(),matches:false}
+ const get=k=>{if(!nodes.has(k))nodes.set(k,element());return nodes.get(k)}
+ root.querySelector=get
+ get('.palSkin svg').querySelectorAll=()=>[]
+ let active=4,mode='free',queued,open=false
+ const doc={...element(),documentElement:{lang:'en'},body,querySelectorAll:()=>open?[modal]:[],createElement:()=>root}
+ const factory=vm.runInNewContext(src+'\n;createStudyPal',{
+   localStorage:{getItem:()=>null},document:doc,window:{...element(),setInterval(){}},innerWidth:360,innerHeight:720,
+   matchMedia:()=>media,MutationObserver:class{observe(){}},requestAnimationFrame:fn=>{queued=fn;return 1},
+   setInterval(){},clearTimeout(){},setTimeout(){}
+ })
+ const pal=factory({read:()=>mode,write:v=>{mode=v},hero:()=>active,avatar:i=>ranked.avatar(i)})
+ const click=pal=>root.events.click({target:{closest:()=>({dataset:{pal}})}})
+ const sync=()=>{pal.schedule();queued()}
+ assert.equal(root.parentElement,body)
+ for(active=0;active<6;active++){
+   sync()
+   assert(get('.palSkin').innerHTML.includes(R.tales[active][0]))
+   pal.act('win')
+   assert.equal(root.dataset.pose,'win')
+   assert(!get('.palBubble').hidden)
+   pal.act('retry')
+   assert.equal(root.dataset.pose,'retry')
+ }
+ active=4
+ click('mode')
+ assert.equal(mode,'paused')
+ open=true;sync();pal.act('win')
+ assert.equal(root.parentElement,modal)
+ assert.equal(root.dataset.pose,'idle')
+ assert(get('.palBubble').hidden)
+ click('mode');assert.equal(mode,'free')
+ click('open');click('play');assert.equal(root.dataset.pose,'play')
+ click('hide');assert.equal(mode,'hidden')
+ assert(get('.palFace').hidden)
+ click('show');assert.equal(mode,'free')
+ doc.documentElement.lang='es'
+ modal.querySelector=k=>k==='#gcType'
+ click('tip');assert.match(get('.palBubble').textContent,/tipo/)
+ open=false;sync();assert.equal(root.parentElement,body)
+ media.matches=true;media.events.change()
+ assert.equal(root.dataset.mode,'paused')
+ pal.act('win');assert.equal(root.dataset.pose,'idle')
+ assert.equal(get('.palToggle').title,'Liberar')
+ console.log('Six companions, dialog transfer, bilingual tips, high five, pause, hide, restore and reduced motion passed.')
+}

@@ -20,6 +20,7 @@ let r=rec(i);r.board[n]=k||null;chosen='';feedback='';result=null;active=-1;save
 }
 function run(){
 let r=rec(i);r.attempts++;save();feedback='';active=0;result=evaluateDesign(i,r.board,mode);show()
+globalThis.saga?.react?.(result.errors.length?'retry':'trace')
 let end=result.stop??(layout(missions[i]).cols.length-1)
 let bad=result.errors[0]?.[0]
 if(bad!==undefined)end=layout(missions[i]).cols.findIndex(c=>c.some(x=>x.n===bad))
@@ -46,6 +47,7 @@ $('#connections').innerHTML='<defs><marker id="endcap" markerWidth="6" markerHei
 function answer(index){
 if(!result||result.errors.length||feedback==='win')return
 let r=rec(i),m=missions[i]
+globalThis.saga?.react?.(index===1?'win':'retry')
 if(index!==1){feedback='Try again. '+m.lesson;r.misses=(r.misses||0)+1;save();show();return}
 if(!r.level||r.reviewing){r.level++;r.due=Date.now()+[1,3,7,14,30][Math.min(4,r.level-1)]*day}
 r.reviewing=false;r.passed=true;feedback='win';save();show()
