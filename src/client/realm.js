@@ -854,7 +854,29 @@ const collectionLab=(()=>{
 // A single companion moves between the page and the active modal. Only
 // preferences persist. Typing, pointer positions and messages stay ephemeral.
 // Preserve the wardrobe and face art. Place the articulated body behind the collar.
+// Local portrait coordinates keep lids, brows and tears on the moving head.
+function companionExpressions(h){
+ const iris=['#ed8543','#84e5d8','#d88335','#48c8db','#49bfe9','#9ad65b'][h]
+ const ink='#271b3c', brow=h===1?'#342948':ink
+ return [1,2,3,4].map(level=>{
+   const closed=level===4
+   const eye=closed?`<path d="M32 51L49 56L33 60" fill="none" stroke="${h===1?'#e8fcff':ink}" stroke-width="3.8"/>`:
+    `<g stroke="none">
+      <ellipse cx="41" cy="54" rx="9.7" ry="10.6" fill="${h===1?'#fff':ink}"/>
+      <ellipse cx="41" cy="55" rx="8" ry="9" fill="${iris}"/>
+      <ellipse cx="42" cy="${53+level}" rx="6.4" ry="7.4" fill="${ink}"/>
+      <circle cx="39" cy="50" r="3" fill="white"/><circle cx="46" cy="55" r="1.5" fill="white"/>
+      ${level>=2?'<path d="M32 58Q41 63 50 58Q41 72 32 58" fill="#8de5ff"/><path d="M36 61l4 1" stroke="#fff" stroke-width="1.4"/>':''}
+     </g>`
+   const tear=level<3?'':`<g class="cpDrop"><path fill="#6bd5ff" stroke="#276596" stroke-width="1" d="M39 ${closed?57:61}q-8 12 0 12t0-12Z"/><circle cx="37.8" cy="${closed?65:69}" r="1.5" fill="white" stroke="none"/></g>`
+   const side=`<path d="${level===1?'M32 40Q40 41 47 37':'M31 42Q39 43 48 36'}" stroke="${brow}" stroke-width="3" fill="none"/>${eye}${tear}`
+   const mouth=h===2?'':closed?'<path class="cpQuiver" d="M51 76Q60 63 69 76Q60 80 51 76Z" fill="#813654" stroke-width="2"/><path d="M57 76Q60 74 63 76" stroke="#ffa4b2" stroke-width="2"/>':
+    `<path d="M52 75Q60 ${[0,70,66,65][level]} 68 75" fill="none" stroke-width="2.8"/>`
+   return `<g class="cpEmotion cpLevel${level}" stroke="${ink}"><g>${side}</g><g class="cpRight" transform="translate(120 0) scale(-1 1)">${side}</g>${mouth}</g>`
+ }).join('')
+}
 function companionBody(h,portrait){
+ portrait=portrait.replace('<!--expression-->',companionExpressions(h))
  const coat=['#ff9149','#e9fbff','#ad95ff','#58cee3','#fffcf3','#ff993e'][h]
  const trim=['#8046ec','#0a9f8b','#5641bc','#ef537f','#9c59d9','#138b78'][h]
  const accent=['#fff0d2','#334258','#ffe9b4','#ccf5ff','#ffc181','#ffe1aa'][h]
@@ -1035,7 +1057,6 @@ function createStudyPal({read,write,hero,avatar}){
  </div>
  <button type="button" class="palFace" data-pal="open" aria-expanded="false">
    <span class="palShadow"></span><span class="palToy" aria-hidden="true"></span><span class="palActor"><span class="palSkin"></span><i></i><i></i></span>
-   <span class="palFeel" aria-hidden="true"><i></i><i></i><b></b><s></s><s></s></span>
    ${mangoPiano.instrument}<span class="palEffects" aria-hidden="true"></span>
  </button>
  <button type="button" class="palToggle" data-pal="mode"></button>
@@ -1377,7 +1398,7 @@ globalThis.saga=(()=>{
      art+=`<path d="${shapes[look.Hat-3]}" fill="${color('Hat')}"/><path d="M29 23H91V30H29Z" fill="#fff1b3"/><path d="M60 16 67 25 60 32 53 25Z" fill="#ee5084"/>`
    }
    if(color('Gem'))art+=`<path fill="${color('Gem')}" d="M48 96 60 84 72 96 60 111Z"/><path d="M55 95 60 90" stroke="white"/>`
-   if(color('Glasses'))art+=`<path d="M53 52Q60 47 67 52M18 48L28 51M92 51L102 48" fill="none"/><g fill="${color('Glasses')}" fill-opacity="${look.Glasses===12?.17:.93}"><circle cx="40" cy="54" r="13"/><circle cx="80" cy="54" r="13"/></g><path stroke="white" d="M31 52 37 46M71 52 77 46"/>`
+   if(color('Glasses'))art+=`<path d="M53 52Q60 47 67 52M18 48L28 51M92 51L102 48" fill="none"/><g class="cpLenses" fill="${color('Glasses')}" fill-opacity="${look.Glasses===12?.17:.93}"><circle cx="40" cy="54" r="13"/><circle cx="80" cy="54" r="13"/></g><path class="cpGlint" stroke="white" d="M31 52 37 46M71 52 77 46"/>`
    if(color('Relic')){
      const shapes=['M103 24 107 35 119 36 110 44 113 56 103 50 93 56 96 44 87 36 99 35Z','M102 20 115 41 102 56 89 41Z','M83 62 101 55 118 62Q118 92 101 102Q83 92 83 62Z','M82 43 115 36 119 58 86 64Z','M74 71 106 61 116 63 117 74 99 80 105 99 92 103 84 83 74 83Z','M76 66H109V61H118V80H99L95 102H81L85 80H76Z']
      art+=`<g fill="${color('Relic')}">${look.Relic<18?'<path d="M102 43 91 110" stroke-width="8"/><path d="M102 43 91 110" stroke="#f5ba64" stroke-width="4"/>':''}<path d="${shapes[look.Relic-14]}"/><circle cx="100" cy="${[41,40,73,50,72,72][look.Relic-14]}" r="4" fill="white"/></g>`

@@ -348,6 +348,15 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  assert.equal(root.parentElement,body)
  root.querySelector=k=>k===':focus-visible'?null:get(k)
  for(const cls of ['cpHead','cpArm','cpFoot','cpTail'])assert(get('.palSkin').innerHTML.includes(cls))
+ const draw=vm.runInNewContext(src+'\n;companionBody',{localStorage:{getItem:()=>null}})
+ for(let i=0;i<6;i++){
+   const figure=draw(i,ranked.avatar(i))
+   const head=figure.split('class="cpHead"')[1]
+   assert.equal(head.match(/class="cpRest"/g).length,i===2?1:2)
+   for(let m=1;m<=4;m++)assert.equal(head.split('cpEmotion cpLevel'+m).length,2)
+   assert.equal(head.match(/class="cpDrop"/g).length,4)
+   assert(!figure.includes('palFeel'))
+ }
  clock=6999;tick();assert(!flight)
  clock=7000;tick();assert.equal(flight.options.duration,30000)
  const first=root.dataset.pose
