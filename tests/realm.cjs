@@ -353,15 +353,22 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
    const figure=draw(i,ranked.avatar(i))
    const head=figure.split('class="cpHead"')[1]
    assert.equal(head.match(/class="cpRest"/g).length,i===2?1:2)
-   for(let m=1;m<=4;m++)assert.equal(head.split('cpEmotion cpLevel'+m).length,2)
-   assert.equal(head.match(/class="cpDrop"/g).length,4)
+   assert.doesNotMatch(figure,/cpEmotion|cpDrop|cpQuiver/)
+   for(let m=1;m<=4;m++){
+     const face=draw(i,ranked.avatar(i),m)
+     assert.equal(face.match(/cpEmotion cpLevel./g).join(''),'cpEmotion cpLevel'+m)
+     assert.equal((face.match(/class="cpDrop"/g)||[]).length,m>=3?2:0)
+     assert.equal(face.match(/class="cpRest" display="none"/g).length,i===2?1:2)
+   }
    assert(!figure.includes('palFeel'))
  }
+ assert.doesNotMatch(get('.palSkin').innerHTML,/cpEmotion|cpDrop/)
  clock=6999;tick();assert(!flight)
  clock=7000;tick();assert.equal(flight.options.duration,30000)
  const first=root.dataset.pose
  assert.equal(root.dataset.roam,'on')
- assert(new Set(flight.frames.map(f=>f.transform)).size>=4)
+ if(first==="piano")assert.equal(new Set(flight.frames.map(f=>f.transform)).size,2)
+ else assert(new Set(flight.frames.map(f=>f.transform)).size>=4)
  clock+=29999;tick();assert.equal(root.dataset.pose,first)
  doc.events.pointermove({});assert.equal(stops,1);assert.equal(root.dataset.pose,'idle')
  tick();assert.equal(root.dataset.roam,'off')
@@ -399,10 +406,11 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  assert.equal(root.dataset.mood,'0')
  assert.equal(root.dataset.who,'mango')
  assert.match(get('.palToy').innerHTML,/yarn/)
- for(let n=1;n<=4;n++){pal.act('retry');assert.equal(root.dataset.mood,String(n));assert.equal(root.dataset.pose,'retry')}
+ for(let n=1;n<=4;n++){pal.act('retry');assert.equal(root.dataset.mood,String(n));assert.equal(root.dataset.pose,'retry');assert.equal(get('.palSkin').innerHTML.includes('cpDrop'),n>=3)}
  assert.match(get('.palBubble').textContent,/húmedos/)
  pal.act('win')
  assert.equal(root.dataset.mood,'0')
+ assert.doesNotMatch(get('.palSkin').innerHTML,/cpEmotion|cpDrop/)
  assert.match(get('.palBubble').textContent,/feliz/)
  active=0;sync();assert.equal(root.dataset.who,'ember');assert.match(get('.palToy').innerHTML,/spark/)
  active=1;sync();assert.equal(root.dataset.who,'moss')

@@ -855,10 +855,10 @@ const collectionLab=(()=>{
 // preferences persist. Typing, pointer positions and messages stay ephemeral.
 // Preserve the wardrobe and face art. Place the articulated body behind the collar.
 // Local portrait coordinates keep lids, brows and tears on the moving head.
-function companionExpressions(h){
+function companionExpression(h,level){
+ if(!level)return ''
  const iris=['#ed8543','#84e5d8','#d88335','#48c8db','#49bfe9','#9ad65b'][h]
  const ink='#271b3c', brow=h===1?'#342948':ink
- return [1,2,3,4].map(level=>{
    const closed=level===4
    const eye=closed?`<path d="M32 51L49 56L33 60" fill="none" stroke="${h===1?'#e8fcff':ink}" stroke-width="3.8"/>`:
     `<g stroke="none">
@@ -873,10 +873,11 @@ function companionExpressions(h){
    const mouth=h===2?'':closed?'<path class="cpQuiver" d="M51 76Q60 63 69 76Q60 80 51 76Z" fill="#813654" stroke-width="2"/><path d="M57 76Q60 74 63 76" stroke="#ffa4b2" stroke-width="2"/>':
     `<path d="M52 75Q60 ${[0,70,66,65][level]} 68 75" fill="none" stroke-width="2.8"/>`
    return `<g class="cpEmotion cpLevel${level}" stroke="${ink}"><g>${side}</g><g class="cpRight" transform="translate(120 0) scale(-1 1)">${side}</g>${mouth}</g>`
- }).join('')
 }
-function companionBody(h,portrait){
- portrait=portrait.replace('<!--expression-->',companionExpressions(h))
+// The picker and tutor call this without a mistake count. Never emit inactive faces.
+function companionBody(h,portrait,mood=0){
+ portrait=portrait.replace('<!--expression-->',companionExpression(h,mood))
+ if(mood)portrait=portrait.replaceAll('class="cpRest"','class="cpRest" display="none"')
  const coat=['#ff9149','#e9fbff','#ad95ff','#58cee3','#fffcf3','#ff993e'][h]
  const trim=['#8046ec','#0a9f8b','#5641bc','#ef537f','#9c59d9','#138b78'][h]
  const accent=['#fff0d2','#334258','#ffe9b4','#ccf5ff','#ffc181','#ffe1aa'][h]
@@ -1173,7 +1174,12 @@ function createStudyPal({read,write,hero,avatar}){
    stopFlight()
    clearTimeout(rest);bubble.hidden=true;bubble.removeAttribute?.('aria-hidden');message=null;pose='idle';root.dataset.pose=pose
  }
- function paintMood(){root.dataset.mood=String(mood)}
+ function paintMood(){
+   root.dataset.mood=String(mood)
+     el('.palSkin').innerHTML=companionBody(identity,skin,mood)
+     el('.palSkin svg').setAttribute('aria-hidden','true')
+     el('.palSkin svg').querySelectorAll('g[transform="translate(41 53)"],g[transform="translate(79 53)"],ellipse[cy="53"][rx="6.5"],circle[cy="49"][r="2.7"]').forEach(n=>n.classList.add('palEye'))
+ }
  function act(kind){
    if(!moving()&&!(kind==='tip'&&mode!=='hidden'))return
    if(['type','think','run'].includes(kind)&&['win','retry','tip','play','cry','mope'].includes(pose))return
@@ -1182,7 +1188,7 @@ function createStudyPal({read,write,hero,avatar}){
    const wasSad=mood>0
    if(kind==='win'){mood=0;cried=false}
    if(kind==='cry'||kind==='mope')cried=true
-   paintMood()
+   if(root.dataset.mood!==String(mood))paintMood()
    clear()
    pose=kind;root.dataset.pose=pose
    const hero=identity??4
@@ -1245,11 +1251,8 @@ function createStudyPal({read,write,hero,avatar}){
      root.dataset.who=who[h]
      paintMood()
      root.style.setProperty('--pal-color',colors[h]);root.style.setProperty('--paw',['#ffe1b8','#fcf8ef','#dacbff','#ffe39f','#fff9ef','#ffb953'][h])
-     el('.palSkin').innerHTML=companionBody(h,skin)
      el('.palToy').innerHTML=toys[h]
      el('.palEffects').innerHTML=[0,1,2,3,4].map((_,i)=>`<b style="--i:${i}">${symbols[h]}</b>`).join('')
-     el('.palSkin svg').setAttribute('aria-hidden','true')
-     el('.palSkin svg').querySelectorAll('g[transform="translate(41 53)"],g[transform="translate(79 53)"],ellipse[cy="53"][rx="6.5"],circle[cy="49"][r="2.7"]').forEach(n=>n.classList.add('palEye'))
      if(!initial){menu(false);act('play')}
    }
    if(initial)setMode(mode,false)

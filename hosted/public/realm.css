@@ -435,13 +435,7 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 @keyframes mpSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
 @keyframes mpNod{0%,100%{transform:translateY(0)}50%{transform:translateY(4px) rotate(3deg)}}
 
-/* Switch complete features atomically. Only the falling droplets move independently. */
-.studyPal .cpEmotion,
-.studyPal:is([data-mood="1"],[data-mood="2"],[data-mood="3"],[data-mood="4"]) :is(.cpRest,.cpGlint){display:none}
-.studyPal[data-mood="1"] .cpLevel1,
-.studyPal[data-mood="2"] .cpLevel2,
-.studyPal[data-mood="3"] .cpLevel3,
-.studyPal[data-mood="4"] .cpLevel4{display:inline}
+.studyPal:not([data-mood="0"]) .cpGlint{display:none}
 .studyPal:not([data-mood="0"]) .cpLenses{fill-opacity:.08}
 .studyPal .cpDrop{transform-box:fill-box;transform-origin:center top}
 @media(prefers-reduced-motion:no-preference){
