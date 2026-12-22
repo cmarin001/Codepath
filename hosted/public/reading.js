@@ -155,7 +155,7 @@ function pdfLink(k,i=''){
  const button=(book,text)=>`<button type="button" class="purple localfile" data-book="${book}" data-reading="${i}">${esc(text)}</button>`
  const primary=button(k,label+(hostedURL(k)?' · '+shelf[k][0]:''))
  if(i===''||!companionBooks[i])return primary
- const more=preferences.values.language==='es'?'Lectura complementaria':'Related reading'
+ const more=typeof preferences!=='undefined'&&preferences.values.language==='es'?'Lectura complementaria':'Related reading'
  return primary+'<div class="small">'+more+'</div>'+Object.keys(companionBooks[i]).map(book=>button(book,shelf[book][0])).join(' ')
 }
 function reading(i,detail=false){
