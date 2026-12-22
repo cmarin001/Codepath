@@ -18,7 +18,7 @@ function localizedDate(t, clock = false) {
   const language = document.getElementById('language')
   const theme = document.getElementById('theme')
   const source = new WeakMap()
-  const skip = 'code,pre,script,style,[translate=no],#listing,#memory,#cells,#tlog,#tcwd,.tkeys,.tsteps article code,#mbody'
+  const skip = 'code,pre,script,style,[translate=no],#listing,#memory,#cells,#tlog,#tcwd,.tkeys,.tsteps article code,#mbody,.mc'
   // Keep the original strings on each node. Switching language never rebuilds
   // the active form, playback state, drag board or terminal session.
   function localize(node) {
@@ -62,6 +62,7 @@ function localizedDate(t, clock = false) {
     })
     document.title = es ? 'Codepath · Práctica de programación' : 'Codepath · Programming practice'
     localize(document.body)
+    if (typeof render === 'function' && document.querySelector && document.querySelector('main .mc')) render()
   }
   language.onchange = () => { preferences.set('language', language.value); refresh() }
   theme.onchange = () => preferences.set('theme', theme.value)
