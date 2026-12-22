@@ -778,6 +778,79 @@ const studyPlan=(()=>{
 })()
 
 
+const collectionLab=(()=>{
+ const lessons=[
+  {"chapter": 6, "title": ["Lists and positions", "Listas y posiciones"], "explain": ["A list preserves order and repeated values. Positions start at zero. A missing element can be represented by null instead of an exception.", "Una lista conserva el orden y las repeticiones. Las posiciones empiezan en cero. Un elemento ausente se puede representar con null en lugar de una excepción."], "example": "listOf(8, 8, 2).getOrNull(2) // 2", "tasks": [{"solution": ".size", "prompt": ["Count all delivery attempts, including repeats.", "Cuenta todos los intentos de entrega, incluidos los repetidos."]}, {"solution": ".firstOrNull()", "prompt": ["Return the earliest reading or null if empty.", "Devuelve la primera lectura o null si no hay datos."]}, {"solution": ".lastOrNull()", "prompt": ["Return the most recent reading or null.", "Devuelve la lectura más reciente o null."]}, {"solution": ".take(3)", "prompt": ["Show at most the first three events.", "Muestra como máximo los tres primeros eventos."]}, {"solution": ".drop(2).firstOrNull()", "prompt": ["Skip two headers and return the next value or null.", "Omite dos cabeceras y devuelve el siguiente valor o null."]}]},
+  {"chapter": 9, "title": ["Type parameters", "Parámetros de tipo"], "explain": ["A type parameter gives a name to a relationship. In identity, the argument and result have the same type. Any? would lose that promise.", "Un parámetro de tipo da nombre a una relación. En identity, el argumento y el resultado tienen el mismo tipo. Any? perdería esa garantía."], "example": "fun <T> identity(x: T): T = x", "tasks": [{"code": "fun <T> echo(x: T): □ = x", "choices": ["T", "Any?", "String"], "prompt": ["Preserve the precise input type for every caller.", "Conserva el tipo exacto de la entrada para cada llamada."], "reason": ["echo(3) must still be usable as an Int.", "echo(3) debe poder usarse como Int."]}, {"code": "data class Box<T>(val value: □)", "choices": ["T", "Any", "Int"], "prompt": ["Tie the stored value to the type declared on Box.", "Vincula el valor almacenado al tipo declarado en Box."], "reason": ["Box<String> must expose a String.", "Box<String> debe exponer un String."]}, {"code": "fun <T> wrap(x: T): □ = listOf(x)", "choices": ["List<T>", "T", "List<Any?>"], "prompt": ["Return a read-only list preserving the element type.", "Devuelve una lista de solo lectura que conserve el tipo del elemento."], "reason": ["The outer type describes the container and the inner type describes x.", "El tipo externo describe el contenedor y el interno describe x."]}, {"code": "fun <A, B> flip(p: Pair<A, B>): □ = p.second to p.first", "choices": ["Pair<B, A>", "Pair<A, B>", "Pair<A, A>"], "prompt": ["Reverse a pair whose elements may have different types.", "Invierte un par cuyos elementos pueden tener tipos diferentes."], "reason": ["The first output comes from the second input.", "La primera salida viene de la segunda entrada."]}, {"code": "fun <T> head(xs: List<T>): □ = xs.firstOrNull()", "choices": ["T?", "T", "List<T>"], "prompt": ["Preserve the element type while allowing an empty list.", "Conserva el tipo del elemento y admite una lista vacía."], "reason": ["Even List<Int> can be empty, so the result can be null.", "Incluso List<Int> puede estar vacía, por lo que el resultado puede ser null."]}]},
+  {"chapter": 6, "title": ["Sets and duplicates", "Conjuntos y duplicados"], "explain": ["Use a set to represent membership. distinct returns a list in first-occurrence order. Sorting changes order, so decide when to discard duplicates.", "Usa un conjunto para representar pertenencia. distinct devuelve una lista en orden de primera aparición. Ordenar cambia ese orden, así que decide cuándo eliminar duplicados."], "example": "listOf(3, 1, 3).distinct() // [3, 1]", "tasks": [{"solution": ".distinct()", "prompt": ["Keep one copy of each ID in a list, in arrival order.", "Conserva una copia de cada identificador en una lista por orden de llegada."]}, {"solution": ".toSet()", "prompt": ["Return a set of observed IDs, not a list.", "Devuelve un conjunto de identificadores observados en lugar de una lista."]}, {"solution": ".toSet().size", "prompt": ["Count unique visitors.", "Cuenta visitantes únicos."]}, {"solution": ".distinct().sorted()", "prompt": ["List unique values from smallest to largest.", "Enumera valores únicos de menor a mayor."]}, {"solution": ".distinct().take(2)", "prompt": ["Return the first two different IDs, if available.", "Devuelve los dos primeros identificadores distintos si existen."]}]},
+  {"chapter": 6, "title": ["Read-only and mutable types", "Tipos de lectura y mutables"], "explain": ["A read-only view hides writes. It can still reflect updates through another alias. Copy a list when the caller needs a snapshot.", "Una vista de lectura oculta la escritura. Puede reflejar cambios hechos desde otra referencia. Copia la lista si necesitas una instantánea."], "example": "val source = mutableListOf(1)\nval view: List<Int> = source\nsource.add(2) // view.size == 2", "tasks": [{"code": "val items: □ = listOf(\"a\", \"b\")", "choices": ["List<String>", "MutableList<String>", "Set<String>"], "prompt": ["Expose ordered strings without write methods.", "Expón cadenas ordenadas sin métodos de escritura."], "reason": ["listOf returns a read-only List.", "listOf devuelve una List de solo lectura."]}, {"code": "val items: □ = mutableListOf(1)\nitems.add(2)", "choices": ["MutableList<Int>", "List<Int>", "MutableList<String>"], "prompt": ["Allow appending an integer to this list.", "Permite agregar un entero a esta lista."], "reason": ["val fixes the reference. The mutable interface allows add.", "val fija la referencia. La interfaz mutable permite add."]}, {"code": "val ids: □ = mutableSetOf(3)\nids.add(3)", "choices": ["MutableSet<Int>", "Set<Int>", "MutableList<Int>"], "prompt": ["Allow insertion while keeping IDs unique.", "Permite insertar sin repetir identificadores."], "reason": ["Adding an existing set member leaves the size unchanged.", "Agregar un elemento existente al conjunto no cambia su tamaño."]}, {"code": "val totals: □ = mutableMapOf(\"a\" to 1)\ntotals[\"b\"] = 2", "choices": ["MutableMap<String, Int>", "Map<String, Int>", "MutableMap<Int, String>"], "prompt": ["Write integer totals under string keys.", "Guarda totales enteros con claves de texto."], "reason": ["Map parameters are key first, value second. Assignment needs a mutable map.", "Map recibe primero la clave y después el valor. Asignar requiere un mapa mutable."]}, {"code": "fun snapshot(xs: MutableList<Int>): List<Int> = □", "choices": ["xs.toList()", "xs", "xs.asReversed()"], "prompt": ["Keep the original order and isolate the result from later edits.", "Conserva el orden original y aísla el resultado de cambios posteriores."], "reason": ["toList copies the elements. Returning xs preserves the alias.", "toList copia los elementos. Devolver xs mantiene la referencia compartida."]}]},
+  {"chapter": 5, "title": ["Filter and transform", "Filtrar y transformar"], "explain": ["filter decides which elements survive. map produces one result per surviving element. Swap the calls and compare the intermediate lists.", "filter decide qué elementos se conservan. map produce un resultado por elemento conservado. Intercambia las llamadas y compara las listas intermedias."], "example": "listOf(-2, 3).filter { it > 0 }.map { it * 2 } // [6]", "tasks": [{"solution": ".filter { it > 0 }", "prompt": ["Keep positive payments and discard refunds and zero.", "Conserva pagos positivos y descarta reembolsos y ceros."]}, {"solution": ".map { it * 2 }", "prompt": ["Double every reading, including negatives.", "Duplica cada lectura, incluidas las negativas."]}, {"solution": ".filter { it % 2 == 0 }.sorted()", "prompt": ["Sort the even readings in ascending order.", "Ordena las lecturas pares de menor a mayor."]}, {"solution": ".map { it * it }.distinct()", "prompt": ["Return distinct squares in first-occurrence order.", "Devuelve cuadrados distintos en orden de primera aparición."]}, {"solution": ".filter { it > 0 }.sum()", "prompt": ["Sum only positive credits. Empty input returns zero.", "Suma solo los abonos positivos. Una entrada vacía devuelve cero."]}]},
+  {"chapter": 9, "title": ["Bounds and transformations", "Límites y transformaciones"], "explain": ["By default T can be nullable. A bound after a colon restricts acceptable types and makes the bound’s operations available. A second parameter R lets a transformation change type.", "Por defecto T admite nulos. Un límite tras dos puntos restringe los tipos y habilita sus operaciones. Un segundo parámetro R permite cambiar el tipo."], "example": "fun <T : Number> decimal(x: T) = x.toDouble()", "tasks": [{"code": "fun <T : □> lengthOf(x: T) = x.length", "choices": ["CharSequence", "Any", "Number"], "prompt": ["Accept both String and StringBuilder and access length.", "Acepta String y StringBuilder y accede a length."], "reason": ["Both implement CharSequence, which exposes length.", "Ambos implementan CharSequence, que expone length."]}, {"code": "fun <T : □> smaller(a: T, b: T) = if (a < b) a else b", "choices": ["Comparable<T>", "Number", "Any"], "prompt": ["Require natural ordering between two values of type T.", "Exige orden natural entre dos valores de tipo T."], "reason": ["The less-than operator needs compareTo for this type.", "El operador de comparación necesita compareTo para este tipo."]}, {"code": "fun <T : □> requireValue(x: T): T = x", "choices": ["Any", "Any?", "String"], "prompt": ["Accept every non-null Kotlin type and exclude nullable types.", "Acepta cualquier tipo de Kotlin no nulo y excluye tipos anulables."], "reason": ["The default upper bound is Any?. Remove its nullability.", "El límite superior predeterminado es Any?. Elimina su nulabilidad."]}, {"code": "fun <T, R> apply(x: T, f: □): R = f(x)", "choices": ["(T) -> R", "(R) -> T", "(T) -> T"], "prompt": ["Describe a function consuming T and producing R.", "Describe una función que consume T y produce R."], "reason": ["The left side receives x. The right side must match the result.", "La izquierda recibe x. La derecha debe coincidir con el resultado."]}, {"code": "fun <K, V> lookup(m: Map<K, V>, key: K): □ = m[key]", "choices": ["V?", "K?", "V"], "prompt": ["Represent an absent key without losing the value type.", "Representa una clave ausente sin perder el tipo del valor."], "reason": ["A missing key returns null even if V excludes null.", "Una clave ausente devuelve null aunque V excluya null."]}]},
+  {"chapter": 5, "title": ["Maps and grouping", "Mapas y agrupación"], "explain": ["groupBy keeps every item under its key. associateWith keeps one value per key. groupingBy with eachCount counts occurrences without building a list for every group.", "groupBy conserva todos los elementos de cada clave. associateWith conserva un valor por clave. groupingBy con eachCount cuenta apariciones sin crear una lista por grupo."], "example": "listOf(2, 2, 1).groupingBy { it }.eachCount() // {2=2, 1=1}", "tasks": [{"solution": ".groupingBy { it }.eachCount()", "prompt": ["Count occurrences of each event code.", "Cuenta las apariciones de cada código de evento."]}, {"solution": ".groupBy { it % 2 == 0 }", "prompt": ["Group readings by whether they are even. Keep duplicates.", "Agrupa las lecturas según sean pares o no. Conserva duplicados."]}, {"solution": ".associateWith { it * it }", "prompt": ["Map each distinct reading to its square.", "Asocia cada lectura distinta con su cuadrado."]}, {"solution": ".filter { it > 0 }.groupingBy { it }.eachCount()", "prompt": ["Count only positive event codes by value.", "Cuenta por valor solo los códigos de evento positivos."]}, {"solution": ".groupBy { it > 0 }", "prompt": ["Group readings by whether they are strictly positive.", "Agrupa las lecturas según sean estrictamente positivas."]}]},
+  {"chapter": 9, "title": ["Variance and projections", "Varianza y proyecciones"], "explain": ["A producer returns T and can use out. A consumer accepts T and can use in. A mutable container generally does both, so its element type is invariant.", "Un productor devuelve T y puede usar out. Un consumidor recibe T y puede usar in. Un contenedor mutable suele hacer ambas cosas, por eso su tipo es invariante."], "example": "val ints: List<Int> = listOf(1)\nval nums: List<Number> = ints", "tasks": [{"code": "interface Source<□> { fun read(): T }", "choices": ["out T", "in T", "T"], "prompt": ["Allow Source<Int> wherever Source<Number> is expected.", "Permite usar Source<Int> donde se espera Source<Number>."], "reason": ["A producer can safely return a more specific type.", "Un productor puede devolver un tipo más específico de forma segura."]}, {"code": "interface Sink<□> { fun write(x: T) }", "choices": ["in T", "out T", "T"], "prompt": ["Allow Sink<Number> where Sink<Int> is expected.", "Permite usar Sink<Number> donde se espera Sink<Int>."], "reason": ["An object accepting all numbers can also accept integers.", "Un objeto que acepta todos los números también acepta enteros."]}, {"code": "interface Cell<□> { fun get(): T; fun set(x: T) }", "choices": ["T", "in T", "out T"], "prompt": ["Support reading and writing the same T without unsafe annotations.", "Permite leer y escribir el mismo T sin anotaciones inseguras."], "reason": ["Both positions require invariance.", "Ambas posiciones requieren invariancia."]}, {"code": "fun sum(xs: MutableList<□>) = xs.sumOf { it.toDouble() }", "choices": ["out Number", "in Number", "Number"], "prompt": ["Accept mutable lists of Int or Double for reading as numbers.", "Acepta listas mutables de Int o Double para leer como números."], "reason": ["Project the mutable list as a producer of Number.", "Proyecta la lista mutable como productora de Number."]}, {"code": "fun append(xs: MutableList<□>) = xs.add(1)", "choices": ["in Int", "out Int", "Int"], "prompt": ["Allow MutableList<Int>, MutableList<Number> and MutableList<Any>.", "Acepta MutableList<Int>, MutableList<Number> y MutableList<Any>."], "reason": ["A destination able to consume Int can accept this write.", "Un destino capaz de consumir Int admite esta escritura."]}]},
+  {"chapter": 5, "title": ["Pipeline challenges", "Retos de procesamiento"], "explain": ["Order matters. Limiting before sorting can discard the best result. Test empty lists, ties, zeros and negative values before trusting an aggregation.", "El orden importa. Limitar antes de ordenar puede descartar el mejor resultado. Prueba listas vacías, empates, ceros y negativos antes de confiar en un cálculo."], "example": "listOf(3, 8, 8, 5).distinct().sortedDescending().take(2) // [8, 5]", "tasks": [{"solution": ".sortedDescending().take(3)", "prompt": ["Select the three largest readings, keeping ties.", "Selecciona las tres lecturas mayores y conserva empates."]}, {"solution": ".distinct().sortedDescending().drop(1).firstOrNull()", "prompt": ["Return the second highest distinct value or null.", "Devuelve el segundo valor distinto más alto o null."]}, {"solution": ".filter { it % 2 == 0 }.map { it * it }.sum()", "prompt": ["Sum the squares of all even readings.", "Suma los cuadrados de las lecturas pares."]}, {"solution": ".filter { it > 0 }.distinct().sorted().take(3).sum()", "prompt": ["Total the three smallest distinct positive charges, or all available if fewer.", "Suma los tres menores cargos positivos distintos o los disponibles si hay menos."]}, {"solution": ".filter { it > 0 }.take(3).groupingBy { it }.eachCount()", "prompt": ["Count occurrences among the first three positive codes, preserving repeats until counting.", "Cuenta apariciones entre los primeros tres códigos positivos. Conserva repeticiones hasta contar."]}]},
+  {"chapter": 9, "title": ["Erasure and safe inspection", "Borrado de tipos e inspección segura"], "explain": ["At runtime a List usually loses its element type argument. Inspect unknown lists through a star projection. A reified parameter can check a runtime class but cannot restore erased nested arguments.", "En ejecución una List suele perder el argumento de tipo de sus elementos. Inspecciona listas desconocidas con una proyección estrella. Un parámetro reificado puede comprobar una clase, pero no recuperar argumentos internos borrados."], "example": "fun count(x: Any) = if (x is List<*>) x.size else 0", "tasks": [{"code": "fun isList(x: Any) = x is □", "choices": ["List<*>", "List<String>", "List<Int>"], "prompt": ["Check that x is a list regardless of its elements.", "Verifica que x sea una lista sin importar sus elementos."], "reason": ["The JVM can test the outer list class, not its erased element type.", "La JVM puede comprobar la clase externa de la lista, pero no el tipo borrado del elemento."]}, {"code": "fun peek(xs: List<*>): □ = xs.firstOrNull()", "choices": ["Any?", "String?", "Any"], "prompt": ["Give the safest result type for an unknown list.", "Elige el resultado seguro para una lista desconocida."], "reason": ["The item can have any type or be null.", "El elemento puede ser de cualquier tipo o nulo."]}, {"code": "inline fun <□> matches(x: Any) = x is T", "choices": ["reified T", "T", "out T"], "prompt": ["Make T available to the runtime type check.", "Haz que T esté disponible para la comprobación en ejecución."], "reason": ["An inline function can substitute a reified type at the call site.", "Una función en línea puede sustituir un tipo reificado en el punto de llamada."]}, {"code": "fun strings(xs: List<*>) = xs.□", "choices": ["filterIsInstance<String>()", "filterNotNull()", "distinct()"], "prompt": ["Keep only strings from a mixed list.", "Conserva solo cadenas de una lista mixta."], "reason": ["Check each element individually. Removing nulls still leaves numbers.", "Comprueba cada elemento. Eliminar nulos aún deja números."]}, {"code": "fun names(x: Any): List<String>? = (x as? List<*>)?.□", "choices": ["filterIsInstance<String>()", "toList()", "filterNotNull()"], "prompt": ["Safely return null for a non-list and only strings for a list.", "Devuelve null si no es lista y solo las cadenas si lo es."], "reason": ["The safe cast verifies the outer list. The element filter establishes List<String>.", "La conversión segura verifica la lista externa. El filtro establece List<String>."]}]}
+ ]
+ const words=[
+ ['Generics & Collections','Genéricos y colecciones'],['Kotlin practice','Práctica de Kotlin'],['Beginner','Inicial'],['Intermediate','Intermedio'],['Advanced','Avanzado'],['Next exercise','Siguiente ejercicio'],['Lesson index','Índice de lecciones'],['Load example','Cargar ejemplo'],['Check answer','Comprobar respuesta'],['Check all cases','Comprobar todos los casos'],['Completed','Completado'],['Practice again','Volver a practicar'],['Continue practice','Continuar práctica'],['Start practice','Empezar práctica'],['Type challenge','Reto de tipos'],['Pipeline challenge','Reto de operaciones'],['Expected','Esperado'],['Actual','Resultado'],['Input','Entrada'],['Example','Ejemplo'],['Why this works','Por qué funciona'],['Step through the pipeline','Recorre las operaciones'],['Hint','Pista'],['Previous step','Paso anterior'],['Next step','Paso siguiente'],['Chapter','Capítulo'],['Review mistakes','Repasar errores'],['Back to study routes','Volver a las rutas de estudio'],['Needs practice','Requiere práctica'],['Use the operation buttons or edit the expression. This simulator supports only the operations shown.','Usa los botones o edita la expresión. Este simulador solo admite las operaciones indicadas.'],['Choose a replacement for the square. This checks the requested contract, not arbitrary Kotlin code.','Elige un reemplazo para el cuadrado. Se comprueba el contrato solicitado, no código Kotlin arbitrario.'],['Check the position of T and the required return type.','Revisa la posición de T y el tipo de retorno solicitado.'],['Try another choice','Prueba otra opción'],['Compare the first mismatch and try again.','Compara la primera diferencia y vuelve a intentarlo.'],['Start with xs and use up to eight supported operations. A scalar, set or map ends the pipeline.','Comienza con xs y usa hasta ocho operaciones admitidas. Un escalar, conjunto o mapa termina la cadena.'],['Your expression','Tu expresión'],['Clear expression','Borrar expresión'],['Pass all 50 exercises for approval. Failed submissions return first.','Aprueba los 50 ejercicios para completar el módulo. Los fallos se repasan primero.'],['Module approved','Módulo aprobado'],['Which input would break a different solution?','¿Qué entrada haría fallar otra solución?'],['Which assignment would become unsafe if you changed the type?','¿Qué asignación dejaría de ser segura si cambiaras el tipo?'],['Reflection','Reflexión'],['Test cases','Casos de prueba'],['First operation','Primera operación'],['Official reference','Referencia oficial'],['Correct','Correcto'],['Run sample','Ejecutar ejemplo'],['Choose a type or expression first.','Elige primero un tipo o expresión.'],['Your choice','Tu elección'],['Read-only and mutable types','Tipos de lectura y mutables'],['Start here','Comienza aquí'],['Show the solution','Mostrar la solución'],['Read the example, then solve the task without looking at the solution.','Lee el ejemplo y resuelve la tarea sin mirar la solución.'],['Return to lessons','Volver a las lecciones']
+ ]
+ const tasks=[]
+ for(const [k,l] of lessons.entries()){
+   words.push(l.title,l.explain)
+   for(const item of l.tasks){
+     item.lesson=k
+     words.push(item.prompt)
+     if(item.reason)words.push(item.reason)
+     tasks.push(item)
+   }
+ }
+ if(typeof spanish!=='undefined')for(const pair of words)spanish.register(...pair)
+ const samples=[[3,-2,3,0,5,8,-2,4],[],[0],[7,7,7],[-3,-1,-2,-4],[4,2,5,1,2,8,6,9],[1,2,-1,-2,0,1,7],[8,0,9,-2,8,6,3,4,5]]
+ const group=(xs,key)=>{const m=new Map();for(const x of xs){const k=key(x);if(!m.has(k))m.set(k,[]);m.get(k).push(x)}return m}
+ const ops={
+   '.size':xs=>xs.length,'.firstOrNull()':xs=>xs[0]??null,'.lastOrNull()':xs=>xs.at(-1)??null,
+   '.take(2)':xs=>xs.slice(0,2),'.take(3)':xs=>xs.slice(0,3),'.drop(1)':xs=>xs.slice(1),'.drop(2)':xs=>xs.slice(2),
+   '.distinct()':xs=>[...new Set(xs)],'.toSet()':xs=>new Set(xs),'.sorted()':xs=>[...xs].sort((a,b)=>a-b),'.sortedDescending()':xs=>[...xs].sort((a,b)=>b-a),
+   '.filter { it > 0 }':xs=>xs.filter(x=>x>0),'.filter { it % 2 == 0 }':xs=>xs.filter(x=>x%2===0),
+   '.map { it * 2 }':xs=>xs.map(x=>Math.imul(x,2)),'.map { it * it }':xs=>xs.map(x=>Math.imul(x,x)),
+   '.sum()':xs=>xs.reduce((a,b)=>(a+b)|0,0),
+   '.groupingBy { it }.eachCount()':xs=>new Map([...group(xs,x=>x)].map(([k,v])=>[k,v.length])),
+   '.groupBy { it % 2 == 0 }':xs=>group(xs,x=>x%2===0),'.groupBy { it > 0 }':xs=>group(xs,x=>x>0),
+   '.associateWith { it * it }':xs=>new Map(xs.map(x=>[x,Math.imul(x,x)]))
+ }
+ const format=v=>Array.isArray(v)?'['+v.map(format).join(', ')+']':v instanceof Set?'Set('+[...v].join(', ')+')':v instanceof Map?'{'+[...v].map(([k,x])=>k+'='+format(x)).join(', ')+'}':String(v)
+ const same=(a,b)=>a instanceof Map&&b instanceof Map?a.size===b.size&&[...a].every(([k,v])=>b.has(k)&&same(v,b.get(k))):a instanceof Set&&b instanceof Set?a.size===b.size&&[...a].every(v=>b.has(v)):format(a)===format(b)
+ const names=Object.keys(ops)
+ const tokens=s=>s.match(/[a-zA-Z_]\w*|\d+|==|\S/g)||[]
+ function run(src,xs){
+   if(typeof src!=='string'||src.length>400)return null
+   const rest=tokens(src)
+   if(rest.shift()!=='xs')return null
+   let value=xs
+   const steps=[['xs',format(xs)]]
+   while(rest.length){
+     const op=names.find(k=>tokens(k).every((v,i)=>v===rest[i]))
+     if(!op||steps.length>8)return null
+     rest.splice(0,tokens(op).length)
+     if(Array.isArray(value))value=ops[op](value)
+     else if(op==='.size'&&(value instanceof Set||value instanceof Map))value=value.size
+     else return null
+     steps.push([op,format(value)])
+   }
+   return {steps,value}
+ }
+ function check(id,src){
+   const q=tasks[id]
+   if(q.choices)return {pass:q.choices[0]===src}
+   const cases=samples.map(xs=>{
+     const expected=run('xs'+q.solution,xs).value,actual=run(src,xs)
+     return {input:format(xs),expected:format(expected),actual:actual?format(actual.value):'—',pass:!!actual&&same(actual.value,expected)}
+   })
+   return {pass:cases.every(c=>c.pass),cases}
+ }
+ return {lessons,tasks,samples,names,run,check,format}
+})()
+
 globalThis.saga=(()=>{
  const R=realmRules,G=guilds,{gear,tales,bosses}=R
  const storeKey=(globalThis.accountPrefix||'')+'codepath-saga-v1'
@@ -1214,6 +1287,7 @@ globalThis.saga=(()=>{
  function onSelect(h){if(!s.seen.includes(h))story()}
  function start(){
    const h=player()
+   if(location.hash==='#generics')return collections()
    if(location.hash==='#roadmaps')return study()
    if(!s.dismissed&&(!location.hash||location.hash==='#realm')){if(h==null)prologue();else story()}
    else if(location.hash==='#realm')open()
@@ -1287,9 +1361,88 @@ globalThis.saga=(()=>{
    save()
    return `<div class="siege">${h==null?'':ranked.avatar(h)}<div>${coin('+'+gain)} ${n<0?'First clear':`<b>${bosses[n][0]} defeated!</b><p>${h===4?(n===11?'The archive is open.':place(h,n)):n===11&&h===5?R.limonEnding[0]:memory(h,n)}</p>`} ${btn(n<0?'Market':n===11&&h===4?'Watch the homecoming':'Continue the story',n<0?'open(1)':'replay('+(n+1)+')')}</div></div>`
  }
+ const L=collectionLab
+ const safeCode=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+ let labId,frame,choice,labDraft={}
+ const labState=()=>s.collectionProgress||{}
+ const labNext=()=>[false,undefined].map(v=>L.tasks.findIndex((_,i)=>labState()[i]===v)).find(i=>i>=0)??0
+ const labTitle='Generics & Collections'
+ function collections(id){
+   const state=labState(),count=L.tasks.filter((_,i)=>state[i]===true).length
+   const top=`<div class="tools head">${btn('Lesson index','collections()')}${btn('Back to study routes','study()')}${btn('Close ×','close()')}</div><div class="folio gc"><small>Kotlin practice</small> · <span id="gcCount">${count}/50</span><progress value="${count}" max="50"></progress>`
+   if(!Number.isInteger(id)||!L.tasks[id]){
+     labId=null
+     draw(top+`<h1>Generics &amp; Collections</h1><p>Pass all 50 exercises for approval. Failed submissions return first.</p>
+       ${count===50?'<h3>Module approved</h3>':''}
+       ${btn(count===50?'Practice again':count?'Continue practice':'Start practice','collections('+labNext()+')','bright')}
+       ${L.lessons.map((l,k)=>`<article><small>${k<3?'Beginner':k<7?'Intermediate':'Advanced'}</small> · ${l.tasks.filter((_,j)=>state[5*k+j]===true).length}/5
+       <h2>${k+1}. <span>${l.title[0]}</span></h2><p>${l.explain[0]}</p>
+       <div class="tools">${l.tasks.map((q,j)=>{const i=k*5+j;return btn((state[i]===true?'✓ ':state[i]===false?'↻ ':'')+(i+1),'collections('+i+')',i===labNext()?'bright':'')}).join('')}</div></article>`).join('')}</div>`)
+     return
+   }
+   labId=id;choice=null;frame=0
+   const q=L.tasks[id],l=L.lessons[q.lesson],type=!!q.choices
+   const doc=type&&q.lesson!==3?'generics':q.lesson===6?'collection-grouping':q.lesson===4?'collection-transformations':'collections-overview'
+   const options=type?q.choices.map((_,j)=>(j+[1,0,2,1,2,0,1][id%7])%3):[]
+   const editor=type?`<p>Choose a replacement for the square. This checks the requested contract, not arbitrary Kotlin code.</p>
+     <pre><code id="gcType">${safeCode(q.code)}</code></pre><div class="tools">${options.map(k=>`<button aria-pressed="false" onclick="saga.chooseType(${k},this)"><code>${safeCode(q.choices[k])}</code></button>`).join('')}</div>`:
+     `<p>Use the operation buttons or edit the expression. This simulator supports only the operations shown.</p>
+     <pre><code>val xs = listOf(${L.samples[0].join(', ')})</code></pre>
+     <label for="gcSrc">Your expression</label><textarea spellcheck="false" rows="2" maxlength="400" id="gcSrc" oninput="saga.labEdit()">${safeCode(labDraft[id]??'xs')}</textarea>
+     <div class="gcOps">${L.names.map((n,k)=>btn('<code>'+safeCode(n)+'</code>','labEdit('+k+')')).join('')}</div>
+     <div class="tools">${btn('Clear expression','labEdit(-1)')}${btn('Run sample','labStep(99)')}</div>
+     <small>Step through the pipeline</small><div id="gcTrace"></div><div class="tools">${btn('Previous step','labStep(-1)')}${btn('Next step','labStep(1)')}</div>
+     <p><span>Expected</span> · <code>${L.format(L.run('xs'+q.solution,L.samples[0]).value)}</code></p>`
+   draw(top+`<h1>${l.title[0]}</h1><small>${type?'Type challenge':'Pipeline challenge'}</small> · ${id+1}/50 · ${q.lesson<3?5:q.lesson<7?10:15} min
+     <p>${l.explain[0]}</p><details><summary>Example</summary><pre><code>${safeCode(l.example)}</code></pre></details>
+     ${invocation()}<h2>${q.prompt[0]}</h2>${editor}
+     ${btn(type?'Check answer':'Check all cases','labGrade()','bright')}
+     <div id="gcResult" aria-live="polite"></div>
+     <details><summary>Hint</summary>${type?'<p>'+q.reason[0]+'</p>':'<p><span>First operation</span> · <code>'+safeCode(L.run('xs'+q.solution,[]).steps[1][0])+'</code></p>'}</details>
+     <p><small>Reflection</small><br><span>${type?'Which assignment would become unsafe if you changed the type?':'Which input would break a different solution?'}</span></p>
+     <p>Kotlin in Action · 2017 · <span>Chapter</span> ${l.chapter}</p>
+     <a href="https://kotlinlang.org/docs/${doc}.html" target="_blank" rel="noopener noreferrer">Official reference</a>
+     <div class="tools">${id?btn('Back','collections('+(id-1)+')'):''}${id<49?btn('Next exercise','collections('+(id+1)+')'):btn('Return to lessons','collections()')}</div></div>`)
+   if(!type)labEdit()
+ }
+ function chooseType(k,button){
+   const q=L.tasks[labId]
+   choice=q.choices[k]
+   for(const b of button.parentElement.children)b.setAttribute('aria-pressed',String(button===b))
+   box.querySelector('#gcType').textContent=q.code.replace('□',choice)
+   box.querySelector('#gcResult').innerHTML=''
+ }
+ function labEdit(k){
+   const el=box.querySelector('#gcSrc')
+   if(k===-1)el.value='xs'
+   else if(L.names[k]&&el.value.length+L.names[k].length<=400)el.value+=L.names[k]
+   labDraft[labId]=el.value
+   box.querySelector('#gcResult').innerHTML=''
+   labStep(99)
+ }
+ function labStep(delta){
+   const trace=box.querySelector('#gcTrace'),run=L.run(box.querySelector('#gcSrc').value,L.samples[0])
+   if(!run){trace.innerHTML='<p>Start with xs and use up to eight supported operations. A scalar, set or map ends the pipeline.</p>';return}
+   frame=Math.max(0,Math.min(run.steps.length-1,frame+delta))
+   trace.innerHTML=run.steps.map(([op,value],i)=>`<div class="${i===frame?'gcActive':''}"><code>${safeCode(op)}</code><code>${i<=frame?safeCode(value):'…'}</code></div>`).join('')
+ }
+ function labGrade(){
+   const q=L.tasks[labId],result=box.querySelector('#gcResult')
+   if(q.choices&&choice===null){result.innerHTML='<p>Choose a type or expression first.</p>';return}
+   const {pass,cases}=L.check(labId,q.choices?choice:box.querySelector('#gcSrc').value)
+   s.collectionProgress={...labState(),[labId]:pass}
+   save()
+   const total=Object.values(labState()).filter(Boolean).length
+   box.querySelector('.gc progress').value=total
+   box.querySelector('#gcCount').textContent=total+'/50'
+   result.innerHTML=`<h3>${pass?'Correct':cases?'Compare the first mismatch and try again.':'Try another choice'}</h3>
+     ${cases?`<div class="gcCases"><table><thead><tr><th>Input</th><th>Expected</th><th>Actual</th></tr></thead><tbody>${cases.map(c=>`<tr><td><code>${c.input}</code></td><td><code>${c.expected}</code></td><td>${c.pass?'✓':'✕'} <code>${c.actual}</code></td></tr>`).join('')}</tbody></table></div>`:'<p>'+q.reason[0]+'</p>'}
+     ${total===50?'<h3>Module approved</h3>':pass?btn('Continue practice','collections('+labNext()+')','bright'):''}`
+ }
+
  function shortcuts(){
    const h=player()
-   return `<div class="realmLinks">${btn("Study routes","study()","bright")}${btn(h==null?'Choose a hero':'Kingdom · '+s.chapters[h]+'/12','open()')}${btn('Market · ◈ '+s.coins,'open(1)')}${btn(s.track<0?'Career paths':G.paths[s.track][1],'open(2)')}</div>`
+   return `<div class="realmLinks">${btn("Study routes","study()","bright")}${btn(labTitle,"collections()")}${btn(h==null?'Choose a hero':'Kingdom · '+s.chapters[h]+'/12','open()')}${btn('Market · ◈ '+s.coins,'open(1)')}${btn(s.track<0?'Career paths':G.paths[s.track][1],'open(2)')}</div>`
  }
  function market(){
    const h=player(),look=s.looks[h]||{},item=gear[preview],owned=s.owned.includes(preview),on=look[slot]===preview
@@ -1324,7 +1477,7 @@ globalThis.saga=(()=>{
        <div><p>${x.task[0]}</p>
        ${x.book?`<p><small>Book chapter</small> · <em>${x.book[0]}</em> · ${x.book[1]}</p>`:''}
        ${x.refs.map(id=>{const [en,es,topic]=P.resources[id];return `<div class="studyRef"><strong><span>${topic}</span> · ${en.split("/")[2]}</strong>${external(en,'English')}${external(es,'Spanish','es')}</div>`}).join('')}
-       <div class="tools">${x.lab==='ide'||x.id==='core-3'?'':btn(module?'Open related exercise':linkLabel[x.lab],`studyPractice(${t},${i})`)}${online}${module&&course.hasPass(m+'-'+j)?'<small>Exercise passed</small>':''}</div>
+       <div class="tools">${x.lab==='ide'||x.id==='core-3'?'':btn(module?'Open related exercise':linkLabel[x.lab],`studyPractice(${t},${i})`)}${['core-2','backend-0','backend-1','backend-7'].includes(x.id)?btn(labTitle,'collections()'):''}${online}${module&&course.hasPass(m+'-'+j)?'<small>Exercise passed</small>':''}</div>
        ${btn(checked?'Undo completion':'Mark task complete',`studyCheck(${t},${i})`,checked?'':'bright')}</div></details>`
    }
    const sections=list.map((x,i)=>{
@@ -1408,5 +1561,5 @@ globalThis.saga=(()=>{
    }
  }
  function returnPath(){go(0);open(2)}
- return {study,studyCheck,studyPractice,mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
+ return {collections,chooseType,labGrade,labStep,labEdit,study,studyCheck,studyPractice,mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
 })()

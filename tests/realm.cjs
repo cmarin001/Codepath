@@ -276,3 +276,45 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  assert.deepEqual(loadPlan().skills,[])
  console.log('All seven plans, 48 activities, bilingual links, saved progress and independent ranked state passed.')
 }
+
+{
+ const store=new Map(),nodes={}
+ const box={setAttribute(){},showModal(){this.open=true},querySelector(key){return nodes[key]??={value:'',innerHTML:''}}}
+ const start=()=>vm.runInNewContext(src+'\n;({L:collectionLab,api:saga})',{document:{createElement:()=>box,body:{append(){}}},location:{hash:'#generics'},clearTimeout(){},localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)}})
+ const {L,api}=start()
+ assert.equal(L.tasks.length,50)
+ assert.equal(L.tasks.filter(q=>q.choices).length,25)
+ api.start()
+ assert.match(box.innerHTML,/Generics &amp; Collections/)
+ assert.equal((box.innerHTML.match(/<article>/g)||[]).length,10)
+ for(const l of L.lessons)for(const [en,spa] of [l.title,l.explain])assert.equal(es(en),spa)
+ for(const [id,q] of L.tasks.entries()){
+   api.collections(id)
+   assert.equal(es(q.prompt[0]),q.prompt[1])
+   if(q.choices){
+     assert.equal(es(q.reason[0]),q.reason[1])
+     assert.equal(q.choices.filter(v=>L.check(id,v).pass).length,1)
+     api.chooseType(0,{parentElement:{children:[]}})
+   }else{
+     const code='xs'+q.solution
+     assert.equal(L.check(id,code).cases.length,8)
+     assert(L.check(id,code).pass)
+     assert(!L.check(id,'xs').pass)
+     nodes['#gcSrc'].value=code
+     api.labEdit()
+     assert(nodes['#gcTrace'].innerHTML.includes('gcActive'))
+   }
+   api.labGrade()
+   assert(nodes['#gcResult'].innerHTML.includes('Correct'))
+ }
+ assert.match(nodes['#gcResult'].innerHTML,/Module approved/)
+ const again=start()
+ again.api.collections()
+ assert.match(box.innerHTML,/50\/50/)
+ assert.equal(L.run('xs.distinct().sortedDescending().take(2)',[4,4,7,3]).steps.at(-1)[1],'[7, 4]')
+ assert.equal(L.run('xs.groupingBy { it }.eachCount()',[3,3,1]).steps.at(-1)[1],'{3=2, 1=1}')
+ assert.equal(L.run('xs.filter { it > 0 }.sum()',[-1,3,2]).value,5)
+ assert.equal(L.run('xs.firstOrNull()',[]).value,null)
+ for(const bad of ['xs.sum().size','xs.constructor()','xs;alert(1)','xs.map { x -> x }','xs'+'.distinct()'.repeat(9)])assert.equal(L.run(bad,[1]),null)
+ console.log('All 50 Kotlin collection and generic exercises, 200 pipeline cases, replay, translation and unsupported syntax passed.')
+}
