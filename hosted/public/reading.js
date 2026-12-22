@@ -1,5 +1,9 @@
 // Folder hints follow the learner's inventory. Each locator is independent of lesson progress.
 const shelf = {
+Joy:['The Joy of Kotlin','hosted','Pierre-Yves Saumont','the joy of kotlin'],
+AndroidK:['Building Android Projects with Kotlin','hosted','Pankaj Kumar','building android projects with kotlin'],
+HandsDS:['Hands-On Data Structures and Algorithms with Kotlin','hosted','Chandra Sekhar Nayak','hands on data structures and algorithms with kotlin'],
+PatternsK:['Hands-On Design Patterns with Kotlin','hosted','Alexey Soshin','hands on design patterns with kotlin'],
 GoF:['Design Patterns: Elements of Reusable Object-Oriented Software','architecture','Gamma, Helm, Johnson & Vlissides','design patterns elements of reusable'],
 JS:['You Don’t Know JS: Scope & Closures','js/youDontKnowJSYetSeries','Simpson','you dont know js scope closures'],
 CSS:['CSS Master','css','Brown','css master'],
@@ -123,9 +127,36 @@ let n=lessons.filter(l=>finished.has(l.i)).length
 $('#readcount').textContent=n+' of '+lessons.length+' core readings · '+(finished.size-n)+' extensions'
 $('#readmeter').value=n
 }
+// Fetch only on demand. Keep the original reading indices stable for saved progress.
+const hostedFiles = {
+  "Joy": "The Joy of Kotlin (Pierre-Yves Saumont) (Z-Library).pdf",
+  "K": "Kotlin in Action (Dmitry Jemerov, Svetlana Isakova) (Z-Library).pdf",
+  "AndroidK": "Building Android Projects with Kotlin Use Android SDK, Jetpack, Material Design, and JUnit to Build Android and JVM Apps That… (Pankaj Kumar) (Z-Library).pdf",
+  "D": "Data Structures Algorithms in Kotlin Implementing Practical Data Structures in Kotlin (raywenderlich Tutorial Team, Irina Galata etc.) (Z-Library).pdf",
+  "HandsDS": "Hands-On Data Structures and Algorithms with Kotlin (Chandra Sekhar Nayak) (Z-Library).pdf",
+  "PatternsK": "Hands-on Design Patterns with Kotlin Build scalable applications using traditional, reactive, and concurrent design patterns… (Alexey Soshin) (z-library.sk, 1lib.sk, z-lib.sk).pdf"
+}
+function hostedURL(k){
+ return Object.hasOwn(hostedFiles,k)
+   ? 'https://raw.githubusercontent.com/cmarin001/Codepath/main/hosted/'+encodeURIComponent(hostedFiles[k]) : ''
+}
+// Alternative books use their own search terms, never the assigned edition's section numbers.
+const companionBooks = {
+ 0:{Joy:'variables'}, 1:{Joy:'functions'}, 2:{Joy:'when'}, 3:{Joy:'null'},
+ 4:{Joy:'lists',HandsDS:'arrays'}, 5:{HandsDS:'hash',D:'hash tables'},
+ 6:{HandsDS:'stack'}, 7:{HandsDS:'binary search'}, 8:{HandsDS:'arrays'},
+ 9:{Joy:'immutability'}, 10:{PatternsK:'delegation'}, 11:{Joy:'map'},
+ 12:{Joy:'higher-order functions'}, 13:{Joy:'fold'},
+ 14:{AndroidK:'coroutines'}, 15:{PatternsK:'async'}, 16:{AndroidK:'cancellation'},
+ 20:{PatternsK:'strategy'}, 21:{PatternsK:'observer'}, 25:{AndroidK:'JUnit'}
+}
 function pdfLink(k,i=''){
  const label=typeof preferences!=='undefined'&&preferences.values.language==='es'?'Leer en el libro':'Read in book'
- return `<button type="button" class="purple localfile" data-book="${k}" data-reading="${i}">${label}</button>`
+ const button=(book,text)=>`<button type="button" class="purple localfile" data-book="${book}" data-reading="${i}">${esc(text)}</button>`
+ const primary=button(k,label+(hostedURL(k)?' · '+shelf[k][0]:''))
+ if(i===''||!companionBooks[i])return primary
+ const more=preferences.values.language==='es'?'Lectura complementaria':'Related reading'
+ return primary+'<div class="small">'+more+'</div>'+Object.keys(companionBooks[i]).map(book=>button(book,shelf[book][0])).join(' ')
 }
 function reading(i,detail=false){
 let [path,k,location,term,goal,ch]=readings[i], [name,folder,author,,url]=shelf[k]
@@ -142,7 +173,7 @@ function readingList(){
  globalThis.libraryView?.refresh()
 let old=''
 $('#readingList').innerHTML=readings.map(([p,k],i)=>{
-if((routeFilter&&routeFilter!==p)&&(routeFilter!=='core'||!lessons[i])||bookFilter&&k!==bookFilter)return ''
+if((routeFilter&&routeFilter!==p)&&(routeFilter!=='core'||!lessons[i])||bookFilter&&k!==bookFilter&&!companionBooks[i]?.[bookFilter])return ''
 let head=p===old?'':'<h2 class=heading>'+esc(p)+'</h2>';old=p;return head+reading(i)
 }).join('')||'<p>No readings match both filters. Clear a filter to see more.</p>'
 }

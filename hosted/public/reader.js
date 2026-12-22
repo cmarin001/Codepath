@@ -1,8 +1,9 @@
-// Books stay in this browser. Account namespaces are separate from server progress.
+// Local imports and annotations stay in this browser. Account namespaces are separate from server progress.
 globalThis.libraryView=(()=>{
  const t=(en,es)=>preferences.values.language==='es'?es:en
  const account=globalThis.readerAccount
  const books=new Map(), marks=new Map()
+ let pendingDownload
  let db,lib,panel,doc,key,ref,printed,zoom=1,serial=0,searchId=0,renderId=0,observe,pen=false
  const el=id=>panel?.querySelector('#br'+id)
  const status=msg=>{if(el('Status'))el('Status').textContent=msg}
@@ -68,6 +69,7 @@ globalThis.libraryView=(()=>{
    }
  }
  function close(){
+   pendingDownload?.abort();pendingDownload=null
    ++serial;++searchId;++renderId;observe?.disconnect()
    doc?.destroy();doc=null
    panel?.remove();panel=null;document.body.classList.remove('brActive')
@@ -80,6 +82,13 @@ globalThis.libraryView=(()=>{
    parent.append(panel);document.body.classList.add('brActive')
    if(parent!==document.body)parent.addEventListener('close',()=>{if(panel?.parentNode===parent)close()},{once:true})
  }
+ async function downloadBook(url,signal){
+   const response=await fetch(url,{signal,credentials:'omit',referrerPolicy:'no-referrer'})
+   if(!response.ok)throw Error('PDF HTTP '+response.status)
+   const blob=await response.blob()
+   if(await blob.slice(0,5).text()!=='%PDF-')throw Error('Invalid PDF')
+   return blob
+ }
  async function load(file){
    lib??=await import('./pdf-engine.js')
    lib.GlobalWorkerOptions.workerSrc=new URL('pdf-worker.js',document.baseURI).href
@@ -91,30 +100,51 @@ globalThis.libraryView=(()=>{
    walk(outline)
    const number=section.match(/^§([0-9.]+)/)?.[1]
    const hit=number&&rows.find(row=>row.title.trim().split(/\s+/)[0].replace(/\.$/,'')===number)
-   return hit?.dest||rows.find(row=>row.title.trim().toLowerCase()===term.toLowerCase())?.dest
+   const chapter=section.match(/^Ch\. (\d+)\b/)?.[1]
+   const chapterHit=chapter&&rows.find(row=>new RegExp('^(?:chapter\\s+)?'+chapter+'(?:[.:]?\\s|$)','i').test(row.title.trim()))
+   return hit?.dest||chapterHit?.dest||rows.find(row=>row.title.trim().toLowerCase()===term.toLowerCase())?.dest
  }
  async function open(k,i='',pageLabel='',at,file){
    await ready
    close();mount()
    key=k;ref=i;printed=pageLabel
    const id=serial,lesson=ref!==''?readings[ref]:null
-   const term=lesson?.[3]||''
+   const related=lesson&&lesson[1]!==k
+   const term=related?companionBooks[i]?.[k]||'':lesson?.[3]||''
    const title=k==='demo'?t('Kotlin practice sheet','Práctica de Kotlin'):shelf[k][0]
    panel.innerHTML=`<header class="brRow"><strong>${esc(title)}</strong>${button('close','✕ '+t('Close','Cerrar'))}</header>
    <div id="brStatus" role="status"></div><div id="brTools"></div><div id="brScroll"><div id="brPaper"></div></div><div id="brFoot"></div>`
    el('Tools').innerHTML=`<p>${privacy()}</p><label>${t('Select your copy of this book','Elige tu ejemplar de este libro')}<input type="file" accept="application/pdf,.pdf"></label>`
    el('Tools').querySelector('input').onchange=e=>{const f=e.target.files[0];if(f)open(k,i,pageLabel,1,f)}
-   const source=file||books.get(k)
-   if(!source)return
-   status(t('Opening PDF…','Abriendo PDF…'))
+   let source=file||books.get(k)
+   const url=hostedURL(k)
+   if(!source&&!url)return
+   if(!source){
+     status(t('Loading from GitHub…','Cargando desde GitHub…'))
+     const fallback=document.createElement('a')
+     fallback.href=url
+     fallback.target='_blank'
+     fallback.rel='noopener noreferrer'
+     fallback.textContent=t('Open PDF on GitHub','Abrir PDF en GitHub')
+     el('Tools').append(fallback)
+   }
+   if(source)status(t('Opening PDF…','Abriendo PDF…'))
    try{
+     if(!source){
+       pendingDownload=new AbortController()
+       source=await downloadBook(url,pendingDownload.signal)
+       if(id!==serial)return
+       pendingDownload=null
+     }
      const pdf=await load(source)
      if(id!==serial){pdf.destroy();return}
      doc=pdf
-     if(file){books.set(k,file);marks.set(k,blank());if(k!=='demo')save(k,true)}
+     books.set(k,source)
+     if(file||!marks.has(k))marks.set(k,blank())
+     if(file&&k!=='demo')save(k,true)
      const m=marks.get(k)
      const link=lesson?'r'+ref:printed?'p'+printed:''
-     const locationLabel=lesson?(preferences.values.language==='es'?spanish.translate(lesson[2]):lesson[2]):printed?t('Printed page ','Página impresa ')+printed:''
+     const locationLabel=related?term:lesson?(preferences.values.language==='es'?spanish.translate(lesson[2]):lesson[2]):printed?t('Printed page ','Página impresa ')+printed:''
      el('Tools').innerHTML=`<div class="brRow">
      ${button('prev','‹')}<input id="brPage" aria-label="${t('Page','Página')}" type="number" min="1" max="${doc.numPages}"> / ${doc.numPages}${button('next','›')}
      ${button('out','−')}${button('in','+')}${button('pin','☆')}${button('pen',t('Highlight','Resaltar'))}${button('undo','↶')}</div>
@@ -133,7 +163,7 @@ globalThis.libraryView=(()=>{
      if(lesson&&!at&&!m.links[link]){
        const outline=await pdf.getOutline().catch(()=>null)
        if(id!==serial)return
-       const dest=findSection(outline,lesson[2],term)
+       const dest=findSection(outline,related?'':lesson[2],term)
        if(dest)try{
          const target=typeof dest==='string'?await pdf.getDestination(dest):dest
          const idx=Number.isInteger(target[0])?target[0]:await pdf.getPageIndex(target[0])
@@ -152,7 +182,9 @@ globalThis.libraryView=(()=>{
      let width=el('Scroll').clientWidth
      observe=new ResizeObserver(()=>{if(id===serial&&width!==el('Scroll').clientWidth){width=el('Scroll').clientWidth;paint()}})
      observe.observe(el('Scroll'));refresh()
-   }catch{if(id===serial)status(t('Cannot open this PDF. Choose an unlocked PDF and try again.','No se pudo abrir. Elige un PDF sin contraseña e inténtalo de nuevo.'))}
+   }catch{if(id===serial)status(url&&!file
+     ?t('PDF unavailable. Try GitHub or select a local copy.','PDF no disponible. Prueba GitHub o selecciona una copia local.')
+     :t('Cannot open this PDF. Choose an unlocked PDF and try again.','No se pudo abrir. Elige un PDF sin contraseña e inténtalo de nuevo.'))}
  }
  function pins(){
    const m=marks.get(key)
