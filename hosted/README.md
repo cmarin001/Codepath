@@ -1,6 +1,6 @@
 # Codepath on ChatGPT Sites
 
-This directory contains the application source from the published Sites revision `fefe6c128dbb2e4878da24b49e17da99a0aee961`. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
+This dashboard edition includes the tutor from Sites revision `8af885f319a211adc57c91274c903eea0f7d6082` alongside the repository’s Masterclass UI. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
 
 ## Build locally
 

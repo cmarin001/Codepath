@@ -1,8 +1,11 @@
 FROM node:24-alpine AS build
 WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY styles/ ./styles/
 COPY src/client/ ./src/client/
 COPY scripts/build.mjs ./scripts/build.mjs
-RUN node scripts/build.mjs
+RUN mkdir -p hosted/public && node scripts/build.mjs
 
 FROM node:24-alpine
 WORKDIR /app

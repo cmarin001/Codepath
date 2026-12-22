@@ -278,6 +278,7 @@ function open(m,i){
    const cases=liveIDE.check($('#ideCode').value,visible.concat(fixtures(e,true))),fail=cases.find(c=>!c.pass)
    const before=count(m)
    mark(e,concept&&!fail)
+   globalThis.mentor?.evidence(m,e.topic.name,concept,!!fail)
    const after=count(m),rec=recommend(m,i)
    $('#cpStatus').textContent=status(m)
    $('#cpAttempts').textContent=(record(e).passed?'✓ Passed · ':'')+record(e).tries+' '+(record(e).tries===1?'attempt':'attempts')

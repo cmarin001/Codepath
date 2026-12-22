@@ -8,3 +8,8 @@
 !src/client/**
 !scripts/
 !scripts/build.mjs
+
+!package.json
+!package-lock.json
+!styles/
+!styles/**
