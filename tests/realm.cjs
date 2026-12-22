@@ -78,6 +78,41 @@ for(const hero of [4,5])for(let count=0;count<=12;count++){
  const state={...R.start(),coins:123,chapters:R.start().chapters.map((_,h)=>h===hero?count:0),looks:{[hero]:{Hat:5}}}
  const local=new Map([['codepath-ranked-v1',JSON.stringify({...ladder.start(),hero})],['codepath-saga-v1',JSON.stringify(state)]])
  const {story,translate}=vm.runInNewContext(src+'\n;({story:saga,translate:spanish.translate})',{document:{createElement:()=>box,body:{append(){}}},clearTimeout(){},localStorage:{getItem:k=>local.get(k),setItem:(k,v)=>local.set(k,v)}})
+ if(hero===4){
+   story.story()
+   assert.match(box.innerHTML,/307/)
+   for(let c=0;c<=count;c++){
+     const chapter=R.book[c]
+     if(c)story.replay(c)
+     assert(box.innerHTML.includes(chapter.scenes[0][1]))
+     for(const [i,scene] of chapter.scenes.entries()){
+       story.mangoScene(c,i)
+       assert(box.innerHTML.includes('data-light="'+c+'"'))
+       const full=c===12&&i>=chapter.scenes.findIndex(f=>f[0]==='answer')
+       assert.equal(box.innerHTML.includes('listen(2)'),full)
+       assert.equal(box.innerHTML.includes('I’m coming home.'),full)
+       assert.equal(box.innerHTML.split('</section>')[0].includes('I’m coming home.'),scene[0]==='answer')
+       assert.equal(translate(scene[1]),scene[2])
+       for(const [en,es] of scene.slice(3)){
+         assert(box.innerHTML.includes(en))
+         assert.equal(translate(en),es)
+       }
+     }
+   }
+   const last=box.innerHTML
+   story.replay(count+1);story.mangoScene(count+1,3)
+   assert.equal(box.innerHTML,last)
+   assert.equal(local.get('codepath-saga-v1'),JSON.stringify(state))
+   for(const mode of [0,1,2]){
+     const {notes,beats}=story.score(mode)
+     assert.equal(beats,[12,63,180][mode])
+     assert.deepEqual(Array.from(notes.filter(n=>n.step>=0).slice(0,5),n=>n.key),[65,69,72,69,67])
+     const replies=notes.filter(n=>n.step===5)
+     assert.equal(replies.length,mode?4:0)
+     assert(replies.every(n=>n.key===65&&translate(n.line)==='Vuelvo a casa.'))
+   }
+   continue
+ }
  const frames=[]
  for(let i=0;i<(count===12?(hero===4?16:12):11);i++){
    story.story(i,true)
@@ -108,20 +143,6 @@ for(const hero of [4,5])for(let count=0;count<=12;count++){
  }
  assert.match(frames.at(-1),/Enter the kingdom/)
  assert.equal(local.get('codepath-saga-v1'),JSON.stringify(state))
- if(hero===4){
-   assert.match(frames[7],/lamb/)
-   assert.match(frames[9],/1 Samuel/)
-   if(count<12)assert(!frames.join('').includes('Here I am, Mama'))
-   if(count===3)assert.match(frames.at(-1),/five smooth stones/)
-   if(count===6)assert.match(frames.at(-1),/cloak/)
-   if(count===8)assert.match(frames.at(-1),/aria-label="Limón"/)
-   if(count===12){
-     assert.match(frames[11],/Here I am, Mama/)
-     assert.match(frames[14],/aria-label="Limón"/)
-     assert.match(frames[15],/went out to find it/)
-   }
-   continue
- }
  assert.match(frames[6],/Psalm 27:10/)
  assert.match(frames[7],/James 1:5/)
  assert.match(frames.at(-1),/Enter the kingdom/)

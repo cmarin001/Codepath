@@ -13,50 +13,36 @@ const realmRules=(()=>{
    "At dawn a basket appeared on the refuge steps. Inside, a frightened kitten would not let anyone near. Limón lay down beside the basket and tapped the wicker three times. After a long silence, one small paw came through."
  ]
  const limonEnding=[
-   "King Mango drew a second chair up to the council table. From that day, he and Grandmaster Limón governed MOTIFF, the principal kingdom of the Twelve Lands. They signed the Peace of the Twelve Lands. The old war tolls would pay for seed, apprenticeships and a refuge in every town. That winter, for the first time, every family had grain to spare.",
+   "King Mango drew a second chair up to the community kitchen table. From that day, he and Grandmaster Limón governed MOTIFF, the principal kingdom of the Twelve Lands. They signed the Peace of the Twelve Lands. The old war tolls would pay for seed, apprenticeships and a refuge in every town. That winter, for the first time, every family had grain to spare.",
     "Years later a storm woke every child at the Little Lamp. Grandmaster Limón tapped a tiny paw three times. Four taps came back. He sat there crying and laughing. “Lord, I thought our little language died on that bus.” All down the hall, the children were teaching it to each other."
  ]
- const mangoOpening=[
-    "At 3:17 in the morning, the queen of MOTIFF made a voice recording for her newborn son. Five notes asked, “Where’s my little Mango?” She sang the sixth in a squeaky voice for him. You can hear his father laughing in the background.",
-    "Veyr the Unwriter erased the heir from the royal archive. Every photo on the king’s phone became a picture of an empty blanket. “Why are we at the hospital?” he asked. Mango’s mother felt his name disappearing even as she said it.",
-    "Before the guards reached the ward, she tucked the recording into half a locket and sent his basket down the millstream. Veyr took Mango’s memories and the last note. His mother ran along the bank until she forgot why she was running.",
-   "A miller found the little orange and white kitten asleep against the waterwheel. He raised him as the youngest of eight. When Mango asked where he came from, the miller took him down to the water. “Here,” he said, “is where I became your father.”",
-    "Years later, the youngest of eight spent his afternoons watching sheep, learning those five notes on a homemade harp. At night he pressed play and held the locket against his ear. Sometimes, just before the cut, he could hear someone breathing in to sing.",
-    "A lamb slipped into a ravine during a blackout. Mango climbed down and zipped her inside his jacket. His phone died halfway through a message to Papa. “Lord,” he whispered into the dark, “when I went missing, did anybody stay out this late?”",
-   "That same morning, a prophet came to the mill carrying a horn of oil. The Lord had sent her to anoint a king. The miller called his seven eldest sons. By the time they had all passed before her, the oil was still in the horn.",
-    "“Is someone missing?” she asked. The miller was already halfway up the hill, calling his youngest. He found Mango asleep with one paw on the lamb’s chest. When Mango woke, the first thing he saw was Papa in his slippers, miles from home.",
-   "God had seen what happened in the ravine. The prophet poured the oil over Mango’s head. He looked down at the mud on his feet. “What do I do tomorrow?” he asked.",
-   "“The sheep will be hungry,” she said. So the future king got up before dawn and fed them. Years passed before anyone called him Your Majesty. In those years, he learned the name of every sheep he was given to keep."
+ const book=[
+  {"title": ["Prologue", "Prólogo"], "scenes": [["ward", "Room 307 · 3:17 a.m.", "Habitación 307 · 3:17 a. m.", ["(The vending machine hums in the hall. Eleven minutes since the baby last cried. Lucía puts a finger under his nose. A little patch of warmth.)", "(La máquina del pasillo zumba. Hace once minutos que el bebé dejó de llorar. Lucía le pone un dedo bajo la nariz. Un puntico de calor.)"], ["LUCÍA — Mango. Like the fruit. Your grandmother used to bring me one after school. She’d already peeled it on the way.", "LUCÍA — Mango. Como la fruta. Tu abuela me llevaba uno a la salida del colegio. Lo iba pelando por el camino."], ["(Her phone has 14% left. She presses record. Andrés comes in with two coffees. His sleeve catches on the handle again.)", "(Al celular le queda un 14 %. Pulsa grabar. Andrés entra con dos cafés. Se le vuelve a enganchar la manga en la manija.)"]], ["song", "Peace in the Storm", "Paz en la tormenta", ["(Lucía sings low and close to his ear. The same lullaby her mother sang through the long nights when the roof leaked.)", "(Lucía canta en voz baja, grave, junto a su oído. La misma canción de cuna que le cantaba su mamá en las noches largas de goteras.)"], ["Where’s my little Mango?", "¿Dónde está mi Manguito?"], ["Where’s my little Mango?", "¿Dónde está mi Manguito?"], ["(Andrés laughs softly. Lucía takes a breath. What comes next is a promise she means to keep. A click cuts it short.)", "(Andrés se ríe bajito. Lucía toma aire. Lo que sigue es una promesa que piensa cumplir. Un clic la deja a medias.)"]], ["file", "Office of Records · 0417", "Oficina de Registro · 0417", ["VEYR — Director of Records. I’m here for file 0417.", "VEYR — Director de la Oficina de Registro. Vengo por el expediente 0417."], ["ANDRÉS — That’s my son.", "ANDRÉS — Ese es mi hijo."], ["VEYR — No father on record. No fixed address. No verifiable income.", "VEYR — Sin padre registrado, sin domicilio estable, sin ingresos verificables."], ["LUCÍA — I love him.", "LUCÍA — Yo lo amo."], ["VEYR — There’s no box for love on the form.", "VEYR — El amor no aparece en el formulario."], ["(Two guards walk in. Coffee runs down Andrés’s wrist. At last the baby cries.)", "(Dos guardias entran caminando. A Andrés le escurre café por la muñeca. Por fin llora el bebé.)"]], ["cut", "The last copy", "La última copia", ["VEYR — Record a neonatal death. Leave the blanket in the crib. Delete the heir’s name.", "VEYR — Registre una defunción neonatal. Deje la cobija en la cuna. Borre el nombre del heredero."], ["(He cuts the recording before the sixth note. He files the laugh separately as risa_0417.wav. Thousands of other laughs sit beside it.)", "(Corta la grabación antes de la sexta nota. Guarda la risa aparte, como risa_0417.wav. Hay miles de risas junto a ella.)"], ["(The brass locket synced a copy. Veyr snaps it in two and takes the half with the laugh. The nurse pockets the five notes.)", "(El relicario de latón sincronizó una copia. Veyr lo parte y se lleva la mitad que guarda la risa. La enfermera se mete las cinco notas en el bolsillo.)"]], ["river", "The canal · 4:02 a.m.", "El canal · 4:02 a. m.", ["(In the service lift the nurse switches carts. At the fire exit she hands Lucía a blanket, half a locket and a very much living son.)", "(En el ascensor de servicio la enfermera cambia los carritos. En la salida de emergencias le entrega a Lucía una cobija, medio relicario y un hijo muy vivo.)"], ["LUCÍA — The bakery has a grate across the water. I’ll catch you there. I can run that fast.", "LUCÍA — En la panadería hay una reja que atraviesa el agua. Allá te alcanzo. Yo sí corro así de rápido."], ["(She lowers a fruit basket into the current. Runs barefoot beside it. Veyr deletes her memories one by one. She forgets the bakery. Then the basket. She keeps running.)", "(Baja una canasta de frutas a la corriente. Corre descalza a su lado. Veyr le borra los recuerdos uno por uno. Olvida la panadería. Después la canasta. Sigue corriendo.)"]], ["bread", "El Molino bakery · 5:40 a.m.", "Panadería El Molino · 5:40 a. m.", ["(Don Ramón lifts a soaked white and cream kitten off the grate. He puts his apron in the dryer twice so he can wrap the baby in it warm.)", "(Don Ramón recoge de la reja a un gatito empapado, blanco y naranja crema. Mete dos veces el delantal en la secadora para envolverlo calientico.)"], ["RAMÓN — Mango. It says so here on the hem. Well, Mango, I’ve got a problem. I open at six and I don’t know how to put you down.", "RAMÓN — Mango. Aquí dice, en el dobladillo. Bueno, Mango, tengo un problema. Abro a las seis y no sé cómo soltarte."], ["(He makes his first batch of rolls with one hand.)", "(Amasa la primera tanda de pan con una sola mano.)"]], ["guitar", "The alley shepherd", "El pastor del callejón", ["(Years later. Mango counts the strays at closing time. One short. He finds her under a bus and carries her home inside his jacket.)", "(Años después. Al cerrar, Mango cuenta a los callejeros. Falta una. La encuentra debajo de un bus y la lleva a casa dentro de la chaqueta.)"], ["RAMÓN — The Lord saw you go back for her. Remember that if they ever ask you to lead anyone.", "RAMÓN — El Señor te vio volver por ella. Acuérdate de eso si algún día te piden que gobiernes."], ["(Mango tries the five notes on a secondhand guitar. One string is loose. He has tried every fret. The question still hangs there.)", "(Mango ensaya las cinco notas en una guitarra de segunda. Tiene una cuerda floja. Ya probó todos los trastes. La pregunta sigue en el aire.)"], ["A VOICE — Will you guide Mango home? Count the thorns at the gate. Someone left him a thread.", "UNA VOZ — ¿Guiarás a Mango a casa? Cuenta las espinas de la puerta. Alguien le dejó un hilo."]]]},
+  {"title": ["Whisper Alley", "Callejón de los Susurros"], "scenes": [["thorn", "File 0417 · Active", "Expediente 0417 · Activo", ["(Veyr’s handwriting in the margin. “Subject responds to music. Believes the baker chose him. Good. Let him learn to follow instructions.”)", "(De puño y letra de Veyr, en el margen. «El sujeto responde a la música. Cree que el panadero lo eligió. Bien. Que aprenda a seguir instrucciones».)"], ["JACK — Lose count and you start over. Fourth time, kid. Why bother?", "JACK — Si pierdes la cuenta, empiezas de nuevo. Van cuatro, muchacho. ¿Para qué insistes?"], ["MANGO — Someone left me something. I want to know who.", "MANGO — Alguien me dejó algo. Quiero saber quién."], ["(Jack unhooks a scrap of blanket from the gate. A name in silver thread. Someone had taken the time to stitch all five letters before sending him downriver.)", "(Jack desengancha de la puerta un retazo de cobija. Un nombre en hilo de plata. Alguien se tomó el tiempo de bordar las cinco letras antes de echarlo al río.)"]]]},
+  {"title": ["Bell Workshop", "Taller de Campanas"], "scenes": [["bells", "A voice on the speaker", "Una voz en el altavoz", ["(Five bells. A flour sack hits the floor.)", "(Cinco campanadas. Un bulto de harina cae al piso.)"], ["MANGO — Who taught you that song?", "MANGO — ¿Quién le enseñó esa canción?"], ["SEXTON — A woman comes every spring. Pays me to play it toward the hills. Asks about a little Mango. Sometimes she’s barefoot.", "SACRISTÁN — Una mujer viene cada primavera. Me paga para tocarla hacia las colinas. Pregunta por un Manguito. A veces viene descalza."], ["(The speaker clicks. “Will you guide Mango home?”)", "(Un clic en el altavoz. «¿Guiarás a Mango a casa?».)"], ["SEXTON — That voice belongs to the man with the folder. I installed the intercom in room 307. I heard him that night.", "SACRISTÁN — Esa voz es del hombre de la carpeta. Yo instalé el intercomunicador de la 307. Lo oí esa noche."], ["MANGO — Veyr?", "MANGO — ¿Veyr?"], ["SEXTON — Veyr.", "SACRISTÁN — Veyr."]]]},
+  {"title": ["Copper Pier", "Muelle de Cobre"], "scenes": [["stone", "Sports desk · Shepherd downs giant", "Deportes · Un pastor tumba al gigante", ["(Admiral Verdigris sends a demolition rig to stop the food trucks. Our challenger declines the oversized armor. Five smooth stones from the river. One quiet prayer to the Lord who watched over the strays.)", "(El Almirante Verdín manda una demoledora a detener los camiones de comida. Nuestro retador rechaza la armadura que le queda grande. Cinco piedras lisas del río. Una oración al Señor que cuidaba a los callejeros.)"], ["(First throw. Straight through the gap in the control panel. The engine dies. The crowd goes wild.)", "(Primer lanzamiento. Justo por la ranura del tablero de control. Se apaga el motor. La tribuna enloquece.)"], ["MANGO — Why was it that easy?", "MANGO — ¿Por qué fue tan fácil?"], ["(Inside the panel, a label. “Office of Records · Training equipment · 0417.”)", "(Dentro del tablero, una etiqueta. «Oficina de Registro · Equipo de entrenamiento · 0417».)"]]]},
+  {"title": ["Mirror Park", "Parque de los Espejos"], "scenes": [["letter", "Unsent · Dad", "Sin enviar · Papá", ["Dad, today they sang my name in the square. I spent my whole life wanting someone to see me. Then I went and hid.", "Papá, hoy cantaron mi nombre en la plaza. Me pasé la vida queriendo que alguien me viera. Y fui y me escondí."], ["The mayor sent the police. Sister Argent showed them my reflection going the wrong way. Down in the subway tunnels people with no records gave me bread. I played the five notes. A woman cried. Her son had a fruit name too.", "El alcalde mandó a la policía. La Hermana Argenta les mostró mi reflejo corriendo al revés. En los túneles del metro, gente sin registro me dio pan. Toqué las cinco notas. Una mujer lloró. Su hijo también tenía nombre de fruta."], ["Dad, did you know there were more of us? I keep my thumb over Send. If I lift it you’ll have to answer.", "Papá, ¿tú sabías que había más como yo? Tengo el pulgar encima de Enviar. Si lo levanto te va a tocar contestar."], ["Mango.", "Mango."]]]},
+  {"title": ["Golden Building", "Edificio Dorado"], "scenes": [["bread", "Five shots · No dialogue", "Cinco planos · Sin diálogo", ["1 · The Tithe King changes the locks. A woman stands outside holding a doorknob.", "1 · El Rey del Diezmo cambia las cerraduras. Una mujer se queda afuera con un pomo en la mano."], ["2 · In the tunnel Mango breaks his last roll in half. She takes the smaller piece. He switches them.", "2 · En el túnel Mango parte su último pan. Ella escoge el pedazo pequeño. Él se los cambia."], ["3 · A grill. Two trestles. A door laid flat across them.", "3 · Una parrilla. Dos caballetes. Una puerta acostada encima."], ["4 · Five notes. The woman screws the knob onto their first table.", "4 · Cinco notas. La mujer atornilla el pomo a su primera mesa."], ["5 · A notice on the wall. “This place does not exist. — V.”", "5 · Un aviso en la pared. «Este espacio no existe. — V.»"]]]},
+  {"title": ["Clock Station", "Estación del Reloj"], "scenes": [["clock", "The mayor, alone", "El alcalde, a solas", ["MAYOR — I’m afraid. There. I said it. The day they find out I don’t know how to run this city, who’ll save my seat? That cat with his guitar?", "ALCALDE — Tengo miedo. Ya. Lo dije. El día que descubran que no sé gobernar esta ciudad, ¿quién me va a guardar el puesto? ¿Ese gato con su guitarra?"], ["(The Pale Mechanist stops the station clock. In the dark Mango can reach the mayor’s throat. He cuts a corner off his coat instead.)", "(El Mecánico Pálido detiene el reloj de la estación. A oscuras, Mango alcanza el cuello del alcalde. Corta una esquina del abrigo.)"], ["(At dawn the mayor gets the cloth back with a note. “I’ll wait for God’s time.” He folds it carefully into the pocket Veyr told him to keep empty for a badge.)", "(Al amanecer el alcalde recibe la tela con una nota. «Esperaré el tiempo de Dios». La guarda con cuidado en el bolsillo que Veyr le ordenó dejar vacío para una insignia.)"]]]},
+  {"title": ["Orchid Greenhouse", "Invernadero de las Orquídeas"], "scenes": [["mirror", "Two sides of the glass", "A los dos lados del vidrio", ["MANGO — In the Empress’s mirror a woman runs beside the canal. Her knees are bleeding. I want to stop the video and carry her.", "MANGO — En el espejo de la Emperatriz una mujer corre junto al canal. Le sangran las rodillas. Quiero parar el video y cargarla."], ["LUCÍA — Every spring I take coins to the bells. Lately the old man gives them back. He says a baker paid for the year.", "LUCÍA — Cada primavera llevo monedas a las campanas. Últimamente el viejito me las devuelve. Dice que un panadero pagó el año."], ["MANGO — Dad, you knew where she was?", "MANGO — Papá, ¿tú sabías dónde estaba?"], ["RAMÓN — Yes. I paid for the bells. I told myself Veyr would follow you to her. Son, I was scared you wouldn’t come back to me.", "RAMÓN — Sí. Yo pagué las campanas. Me decía que Veyr te seguiría hasta ella. Hijo, me daba miedo que no volvieras conmigo."], ["LUCÍA — I have a name in my mouth. Mango. It must belong to somebody.", "LUCÍA — Tengo un nombre en la boca. Mango. Tiene que ser de alguien."], ["MANGO — Dad, somebody really did keep looking for me that long.", "MANGO — Papá, sí hubo alguien que me buscó hasta tan tarde."], ["(The glass cracks. On the other side a guard calls for the director’s son.)", "(El vidrio se agrieta. Al otro lado un guardia llama al hijo del director.)"]]]},
+  {"title": ["Tower of Seven Flashes", "Torre de los Siete Destellos"], "scenes": [["halves", "Two voices", "Dos voces", ["LIMÓN — I saw my mother run too. My dad has a folder. It says you’re dead.", "LIMÓN — Yo también vi a mi mamá correr. Mi papá tiene una carpeta. Dice que estás muerto."], ["MANGO — Who’s your dad?", "MANGO — ¿Quién es tu papá?"], ["LIMÓN — Veyr. He adopted me after they took me back to the refuge. He sent me to spy on you.", "LIMÓN — Veyr. Me adoptó después de que me devolvieron al refugio. Me mandó a espiarte."], ["MANGO — And what did you write?", "MANGO — ¿Y qué escribiste?"], ["LIMÓN — That you gave her the bigger piece. I tore up the report. I’d like to be your friend. If you’ll let me.", "LIMÓN — Que le diste el pedazo grande. Rompí el informe. Quisiera ser tu amigo. Si me dejas."], ["MANGO — Give me your paw. What’s that in it?", "MANGO — Dame la pata. ¿Qué tienes ahí?"], ["LIMÓN — The other half. I stole it from his drawer. It says risa_0417.wav. The Prism Warden locked it until the archive opens.", "LIMÓN — La otra mitad. Se la robé del cajón. Dice risa_0417.wav. El Guardián del Prisma la bloqueó hasta que se abra el archivo."], ["MANGO — Keep it safe for me. Please stay.", "MANGO — Guárdamela. Quédate, por favor."]]]},
+  {"title": ["Hollow Factory", "Fábrica Hueca"], "scenes": [["truck", "You", "Tú", ["You take the neighborhood vans. The Glass General is retreating. You want everyone to see the cat with the loose string win.", "Tú tomas las camionetas del barrio. El General de Cristal se retira. Quieres que todos vean ganar al gato de la cuerda floja."], ["Sol asks how her dad will get to dialysis. You know exactly how long it takes to walk to the hospital. You shut the door.", "Sol te pregunta cómo va a llegar su papá a diálisis. Sabes exactamente cuánto se tarda a pie hasta el hospital. Cierras la puerta."], ["In the morning he’s dead. You knew he wouldn’t get there in time. You keep quiet. On the radio someone asks about the empty seat beside you.", "Por la mañana ha muerto. Sabías que no iba a llegar a tiempo. Te callas. Por la radio alguien pregunta por el asiento vacío a tu lado."], ["“Not my problem.” You hear Veyr. Your paw is still on the talk button.", "«No es mi problema». Oyes a Veyr. Todavía tienes la pata en el botón del micrófono."]]]},
+  {"title": ["Black Harbor", "Puerto Negro"], "scenes": [["guitar", "Public hearing · Sol in the front row", "Audiencia pública · Sol en primera fila", ["MANGO — I took the vans. Sol warned me. Her father died without reaching the hospital. I knew. I kept quiet.", "MANGO — Tomé las camionetas. Sol me avisó. Su papá murió sin llegar al hospital. Yo lo sabía. Me callé."], ["(The Ink Serpent slides him a clean statement. Mango turns it over and signs his confession on the back.)", "(La Serpiente de Tinta le pasa una declaración en limpio. Mango le da la vuelta y firma su confesión al dorso.)"], ["MANGO — The keys are here. I sold my guitar to pay for the lost harvest. May I walk with you on Tuesdays?", "MANGO — Aquí están las llaves. Vendí mi guitarra para pagar la cosecha perdida. ¿Puedo acompañarte los martes?"], ["SOL — Half a block behind me.", "SOL — Media cuadra atrás."], ["(Every Tuesday, all the way to the hospital, he keeps that distance. Even when it rains.)", "(Cada martes, hasta el hospital, respeta esa distancia. También cuando llueve.)"]]]},
+  {"title": ["Eclipse Bridge", "Puente del Eclipse"], "scenes": [["bridge", "In the dark", "A oscuras", ["LIMÓN — Give me your paw.", "LIMÓN — Dame la pata."], ["MANGO — If you let go, I fall.", "MANGO — Si me sueltas, caigo."], ["LIMÓN — The Ash Regent offered me a throne to leave you here. I’m lying on the stones. Reach a little farther.", "LIMÓN — El Regente de Ceniza me ofreció un trono por dejarte aquí. Estoy tendido en las piedras. Estírate un poquito más."], ["MANGO — If I fall, tell my dad I love him. The baker. And the other one. Tell them both.", "MANGO — Si caigo, dile a mi papá que lo quiero. Al panadero. Y al otro. Díselo a los dos."], ["LIMÓN — My dad taught me love had to fit on a form. There. I’ve got you.", "LIMÓN — Mi papá me enseñó que el amor tenía que caber en un formulario. Ya. Te tengo."], ["MANGO — I can still hear only five.", "MANGO — Todavía oigo solo cinco."], ["LIMÓN — Then we’ll listen to those five all the way across.", "LIMÓN — Entonces cruzamos escuchando esas cinco."]]]},
+  {"title": ["The Archive Without a History", "El Archivo sin Historia"], "scenes": [["table", "Community kitchen · Night", "Comedor comunitario · Noche", ["(Veyr walks in with the same gray folder. On the table, a scrap of blanket. Ramón’s cap. Sol’s photo of her father. A bell. A smooth stone. An orchid.)", "(Veyr entra con la misma carpeta gris. Sobre la mesa, un retazo de cobija. La gorra de Ramón. La foto del papá de Sol. Una campana. Una piedra lisa. Una orquídea.)"], ["VEYR — This place does not exist. No record, no family. Erase them.", "VEYR — Este lugar no existe. Sin registro no hay familia. Bórrenlos."], ["(Nobody moves.)", "(Nadie se mueve.)"], ["MANGO — Who told you to erase my name? To leave the blanket in the crib?", "MANGO — ¿Quién le dijo que borrara mi nombre? ¿Que dejara la cobija en la cuna?"], ["VEYR — I did.", "VEYR — Yo."]], ["file", "File 0001", "Expediente 0001", ["VEYR — I was the first. Nobody came for me. When I grew up they gave me a folder. “Your turn.” If it was a procedure, what they did to me had to be all right.", "VEYR — Yo fui el primero. Nadie me reclamó. Cuando crecí me dieron una carpeta. «Ahora tú». Si era un procedimiento, lo que me hicieron tenía que estar bien."], ["VEYR — I taught you to count, to obey, to choose who got a ride. You were supposed to take my place.", "VEYR — Te enseñé a contar, a obedecer, a escoger quién se subía. Tú ibas a ocupar mi puesto."], ["MANGO — They erased me too. I won’t erase anyone. Sol, will you put my statement in the archive? All of it.", "MANGO — A mí también me borraron. Yo no voy a borrar a nadie. Sol, ¿guardas mi declaración en el archivo? Completa."], ["(Sol opens the archive. The folder falls. Veyr walks out alone. His file stays on the table.)", "(Sol abre el archivo. Cae la carpeta. Veyr sale solo. Su expediente se queda en la mesa.)"]], ["join", "Riverbank · Dawn", "Orilla del río · Amanecer", ["(Limón opens his paw. Across from El Molino a woman in worn shoes is counting the bars of the grate. Mango joins the halves. Presses play once.)", "(Limón abre la pata. Frente a El Molino una mujer con los zapatos gastados cuenta los barrotes de la reja. Mango junta las mitades. Pulsa reproducir una sola vez.)"], ["Where’s my little Mango?", "¿Dónde está mi Manguito?"], ["Where’s my little Mango?", "¿Dónde está mi Manguito?"], ["(Five notes. Andrés laughing. Silence where the recording ends. Mango draws breath.)", "(Cinco notas. La risa de Andrés. Silencio donde termina la grabación. Mango toma aire.)"]], ["answer", "The sixth note", "La sexta nota", ["MANGO (his voice breaking) — I’m coming home.", "MANGO (con la voz quebrada) — Vuelvo a casa."], ["(For one terrible moment Lucía doesn’t recognize him. Her hand rises to his nose, feeling for that little patch of warmth. Her body remembers.)", "(Durante un instante terrible Lucía no lo reconoce. Le acerca la mano a la nariz, buscando aquel puntico de calor. El cuerpo se acuerda.)"], ["LUCÍA (in the same low lullaby voice) — I’m coming home.", "LUCÍA (con la misma voz grave de cuna) — Vuelvo a casa."], ["(She holds him. The bells fall silent.)", "(Lo abraza. Las campanas callan.)"]], ["film", "Fourteen times", "Catorce veces", ["(Ramón slips away, cap in hand.)", "(Ramón se va apartando, gorra en mano.)"], ["MANGO — Dad. Where are you going?", "MANGO — Papá. ¿Adónde vas?"], ["RAMÓN — I have videos.", "RAMÓN — Tengo videos."], ["(On the curb Lucía watches one fourteen times. A tiny paw reaches out for the camera. On the fifteenth she reaches back.)", "(Sentada en el andén, Lucía ve uno catorce veces. Una patita se estira para agarrar la cámara. A la decimoquinta, ella también estira la mano.)"], ["LUCÍA — Is this you? And this one?", "LUCÍA — ¿Este eres tú? ¿Y este?"], ["MANGO — Yes, Mom. That’s me too.", "MANGO — Sí, mamá. Ese también."]], ["table", "Epilogue · A king’s heart", "Epílogo · El corazón de un rey", ["At his coronation in the community kitchen, King Mango pulls up a second chair for Grandmaster Limón. Together they govern MOTIFF, the principal kingdom of the Twelve Lands.", "En su coronación en el comedor comunitario, el rey Mango acerca una segunda silla para el gran maestro Limón. Juntos gobiernan MOTIFF, el reino principal de las Doce Tierras."], ["(They sign the Peace of the Twelve Lands. Their first order sends food trucks to the neighborhoods cut off by winter. Sol keeps the hospital keys.)", "(Firman la Paz de las Doce Tierras. Su primera orden envía camiones de comida a los barrios aislados por el invierno. Sol conserva las llaves del transporte al hospital.)"]], ["home", "One short", "Falta uno", ["(In the yard a new guitar rests on a chair. One string is loose. Mango plays the question. Lucía still can’t remember his name. She hums the sixth note.)", "(En el patio hay una guitarra nueva sobre una silla. Una cuerda floja. Mango toca la pregunta. Lucía todavía no recuerda su nombre. Tararea la sexta nota.)"], ["(At closing time he counts the trucks. One short. Before he can ask, his mother is standing at the door with his coat and hers.)", "(A la hora de cerrar cuenta los camiones. Falta uno. Antes de que pueda pedirlo, su mamá ya está en la puerta con el abrigo de él y el de ella.)"], ["LUCÍA — I can run that fast.", "LUCÍA — Yo sí corro así de rápido."], ["(This time they go looking together.)", "(Esta vez salen a buscarlo juntos.)"]]]}
  ]
- const mangoEnding=[
-   "When Veyr’s last line vanished, the palace rose beside the millstream. An older woman stood on the bank, turning half a locket in her paw. She looked straight at Mango. For one terrible moment she did not know him.",
-    "He clicked the halves together and pressed play. Five notes. His father laughing. Then, in the silence he had slept beside his whole life, Mango finally sang the sixth. “Here I am, Mama.” She answered in the same ridiculous little voice. “There you are.”",
-   "She held him until the bells fell quiet. Over her shoulder he saw the miller standing at the edge of the crowd, cap in hand, already turning for home. “Papa,” Mango called. “Where are you going?”",
-    "“I have videos,” the miller said shyly. They sat on the curb until sunrise watching Mango take his first steps, fall over, get up. The queen watched one clip fourteen times. In it, a tiny paw reached up to hold the camera.",
-   "On the day of his coronation, King Mango pulled a second chair up to the table for Grandmaster Limón. Together they would govern MOTIFF, the principal kingdom of the Twelve Lands. They signed the Peace of the Twelve Lands. Their first order sent the royal grain wagons to the villages winter had cut off.",
-   "That evening the queen heard a harp in the courtyard. Her son was counting the wagons as they came home. One was missing. She brought him his coat, and together they went out to find it."
- ]
+ const scriptText=scene=>scene.slice(3).map(line=>line[0]).join(' ')
+ const mangoOpening=book[0].scenes.map(scriptText)
+ const mangoEnding=book[12].scenes.map(scriptText)
  const tales=[
  ['Ember','The Last Hearth','Cinderfen','On the coldest night of the war, Ember carried the last living flame in a cracked teacup. It spoke in the voice of her missing sister.','The Ash Regent sealed every chimney in the valley and made a law against dawn. Ember must find the names of the twelve stolen fires.','The teacup trembles. A familiar pawprint appears in the soot.','Her sister steps out of the kiln carrying a tray of bread. Ember lights the first public hearth, where even a stranger can come in from the cold.'],
  ['Moss','The Mountain That Walked','Verdant Gate','Moss woke inside his father’s armor. The city that he had promised to defend was walking away on twelve enormous stone legs.','A glass general stole the command bells. If the city crosses the salt flats, its gardens and everyone inside will turn to dust.','One bell rings under the road. A garden sprouts through the stones.','Moss returns the bells to the gardeners. The city kneels at the river, and his father opens the gate from inside.'],
  ['Vesper','The Atlas of Unborn Stars','The Sky Archive','Every owl in the Archive was born beneath a named star. Vesper hatched beneath a hole in the sky.','An ink serpent has been eating tomorrow’s pages. To write her own constellation, Vesper must read the letters hiding in the margins.','A new pinprick of light opens in the midnight atlas.','The lost pages scatter across the sky. Vesper leaves one page blank so that the next child can choose a star.'],
  ['Nova','Courier of the Broken Moon','Tideglass','Nova delivered a sealed letter to the moon. When she broke the wax, the moon split in two and the sea stood still.','A false postmaster switched her letter with a curse. Twelve witnesses are trapped between the frozen waves.','A drop of salt water slides down the face of a wave.','The two halves meet in the reflection of a single drop. Nova delivers the real letter, and the tide carries the witnesses home.'],
- ['Mango','The Shepherd and the Sixth Note','MOTIFF',...mangoOpening.slice(0,3),mangoEnding.join(' ')],
+ ['Mango','The Shepherd and the Sixth Note','MOTIFF',...mangoOpening.slice(0,3),book[12].scenes.at(-2)[3][0]],
  ['Limón','The House of the Little Lamp','Saffron Quay',...limonOpening.slice(0,3),limonEnding.join(' ')]
  ]
- const memories=[
-   "Briar Jack’s thorns came loose from a scrap of wool. Inside its hem, a silver thread spelled Mango. He had always thought the miller chose his name. Someone had loved him enough to sew it there before the river.",
-   "The Iron Sexton rang five bells. Mango dropped his grain sack. “Who taught you that song?” The old cat pointed across the water. “A woman who comes here every spring. She pays me to play it toward the hills.”",
-   "Admiral Verdigris sent a bronze giant to bar the grain ships. The soldiers laughed when Mango took off their heavy armor. He chose five smooth stones from the stream and prayed to the Lord who had kept him safe among the sheep. One stone struck the latch in the giant’s breastplate. The iron gears fell still.",
-   "The crowd sang Mango’s name all the way home. That night the Regent, afraid of losing his crown, sent riders to kill him. Mango fled into the caves with his harp. He had never felt so lonely as on the night everyone knew his name.",
-   "The Tithe King drove the indebted families into the hills. They found Mango in the cave. He had enough bread for one supper. By morning someone had built an oven, someone had found grain, and the cave had become a village.",
-   "While hunting Mango, the Regent entered the cave alone. Mango’s companions urged him to end the chase. He quietly cut a corner from the royal cloak instead. Even that troubled him. At dawn he returned the cloth. “I will wait for God’s time.”",
-    "The orchard mirror played the riverbank footage. His mother ran until her shoes fell off. Then she kept running. Mango called the miller. “Papa, somebody did stay out that late.” He had to wait a minute before he could say the rest.",
-   "At the Sevenfold Spire, Mango met Limón. The prince showed him half a locket. The Grandmaster-to-be unfolded a scrap of blanket. “I saw my mother running, too,” Limón said. They stayed up until dawn, each helping the other remember.",
-   "The Glass General promised a quick victory. Eager to prove himself, Mango took the village carts for his army. A little girl came to ask how her father would get to the healer. For the first time, Mango heard the Regent’s voice coming out of his own mouth.",
-   "Mango stood before the village. “I was wrong. You told me what would happen, and I would not listen.” He returned the carts, sold his silver saddle to pay for the lost harvest and walked beside the girl’s father all the way to the healer.",
-   "The bridge gave way under Mango. Through the ash he heard footsteps coming back. Limón lay flat on the broken stones and reached for him. As their paws met, Mango heard the five notes rising from the far bank. The missing half of his locket was singing."
- ]
+ const memories=book.slice(1,12).map(c=>c.scenes[0].at(-1)[0])
  const bosses=[
  ['Briar Jack','Whisperwood','Untangle the gate’s counting vines','A thorn uncurls into a trail.'],
  ['The Iron Sexton','Bell Foundry','Repair the register of stolen bells','A buried bell tolls once.'],
@@ -118,9 +104,8 @@ const realmRules=(()=>{
    s.coins+=gain
    return {gain,chapter}
  }
- return {start,mangoOpening,mangoEnding,limonOpening,limonEnding,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
+ return {book,start,mangoOpening,mangoEnding,limonOpening,limonEnding,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
 })()
-
 // Specializations are independent of marks. Each lab models one engineering decision.
 const guilds=(()=>{
  const paths=[
@@ -169,7 +154,6 @@ const guilds=(()=>{
  }
  return {paths,labs,fixtures,order,next,complete}
 })()
-
 globalThis.saga=(()=>{
  const R=realmRules,G=guilds,{gear,tales,bosses}=R
  const storeKey=(globalThis.accountPrefix||'')+'codepath-saga-v1'
@@ -278,8 +262,126 @@ globalThis.saga=(()=>{
    selector.value=selector.value==='es'?'en':'es'
    selector.dispatchEvent(new Event('change',{bubbles:true}))
  }
+ const book=R.book
+ const place=(h,i)=>h>=4?book[i+1].title[0]:bosses[i][1]
+ const question=book[0].scenes[1][4][0],answer='I’m coming home.'
+ const labels=[
+   [answer,'Vuelvo a casa.'],['Listen · 5 notes','Escuchar · 5 notas'],['Stop music','Detener música'],
+   ['Original · 0:52.5','Original · 0:52,5'],['Extended · 2:30','Extendida · 2:30'],
+   ['Instrumental · F major · 3/4 · 72 BPM','Instrumental · Fa mayor · 3/4 · 72 ppm'],
+   ['Audio unavailable','Audio no disponible'],['Shepherd of the alley','Pastor del callejón'],['Keeper of the Little Lamp','Custodio de la Pequeña Lámpara'],
+   ['Recovered threads','Hilos recuperados'],['The archive is open.','El archivo está abierto.'],
+   ['Inspired by David · 1 Samuel 16–17, 24 · Psalm 23','Inspirado en David · 1 Samuel 16–17, 24 · Salmo 23'],
+   ['Lyrics','Letra'],['The call','La llamada'],['The threads','Los hilos'],['The fall','La caída'],
+   ['The song breaks off after five notes. Help Mango find the first silver thread.','La canción se corta después de cinco notas. Ayuda a Mango a encontrar el primer hilo de plata.']
+ ]
+ // Beat offsets are measured in quarter notes. The five-note excerpt never resolves.
+ function score(mode){
+   const notes=[],add=(at,key,len,line='',step=-1)=>notes.push({at,key,len,line,step})
+   let t=0
+   const ask=()=>{[65,69,72,69,67].forEach((k,i)=>add(t+i,k,i===4?2:1,question,i));t+=6}
+   if(!mode){ask();ask();return {notes,beats:t}}
+   function bars(n){
+     for(let b=0;b<n;b++){
+       const chord=[[41,48,57],[38,45,53],[34,41,50],[36,43,52]][b%4]
+       chord.forEach((k,j)=>add(t+j,k,2))
+       t+=3
+     }
+   }
+   bars(2)
+   for(let verse=0;verse<3;verse++){
+     if(mode===2)bars(13)
+     ask();ask()
+     for(let j=0;j<(verse===2?2:1);j++){add(t,65,3,answer,5);t+=3}
+   }
+   bars(2);add(t,53,3)
+   return {notes,beats:t+3}
+ }
+ let audio,timer,resolved=false
+ function quiet(){
+   if(timer)clearInterval(timer)
+   if(audio)audio.close().catch(()=>{})
+   audio=null
+ }
+ function listen(mode){
+   if(![0,1,2].includes(mode)||player()!==4||mode&&(!resolved||s.chapters[4]!==12))return
+   const out=box.querySelector('.lyric')
+   const pause=box.querySelector('[data-autoplay]')
+   if(pause){
+     const b=pause.querySelector('button')
+     b.textContent='Play'
+     b.setAttribute('onclick',b.getAttribute('onclick').replace('false','true'))
+     pause.removeAttribute('data-autoplay')
+   }
+   if(!out)return
+   const marks=box.querySelectorAll('.staff i')
+   const paint=(line='',step=-1)=>{out.textContent=line||'Peace in the Storm';marks.forEach((el,i)=>el.classList.toggle('ring',i===step))}
+   if(clock){clearTimeout(clock);clock=null}
+   if(audio){quiet();paint()}
+   try{
+     const ctx=audio=new (globalThis.AudioContext||globalThis.webkitAudioContext)()
+     const {notes,beats}=score(mode),start=ctx.currentTime+.07,beat=60/72
+     for(const {at,key,len,step} of notes){
+       const o=ctx.createOscillator(),g=ctx.createGain(),a=start+at*beat,b=a+len*beat
+       o.frequency.value=440*2**((key-69)/12)
+       g.gain.setValueAtTime(0,a);g.gain.linearRampToValueAtTime(step<0?.065:.14,a+.09)
+       g.gain.exponentialRampToValueAtTime(.0001,b)
+       o.connect(g);g.connect(ctx.destination);o.start(a);o.stop(b)
+     }
+     let index=0
+     timer=setInterval(()=>{
+       const pos=(ctx.currentTime-start)/beat
+       while(notes[index]?.at<=pos){const n=notes[index++];paint(n.line,n.step)}
+       if(pos>=beats){quiet();paint()}
+     },40)
+   }catch{quiet();out.textContent='Audio unavailable'}
+ }
+ function illustration(id,c){
+   const repeat=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+   const folder='<path fill="#c29768" d="M236 55h83l18 16h124v110H236z"/><path d="M222 84h255l-16 97H236z" fill="#f9dfb2"/><text x="350" y="146" text-anchor="middle" fill="#594348" font-size="40">'+(c===12?'0001':'0417')+'</text>'
+   const heart='<path d="M350 162Q225 69 306 54Q330 50 350 76Z" fill="#ffd481"/>'
+   const bells=repeat(5,i=>`<g transform="translate(${180+i*85} ${[60,43,26,43,60][i]})"><g class="chime" style="animation-delay:${i*833}ms"><path d="M0 0v-70" stroke="#dbaf78"/><circle cy="70" r="11" fill="#e49554"/><path d="M-31 69Q-19 55-20 28Q0-12 20 28Q19 55 31 69Z" fill="#ffde96"/></g></g>`)
+   const guitar='<g transform="rotate(-30 350 100)"><path d="M260 48C175 48 175 162 260 162C302 162 297 141 339 145C388 150 388 60 339 65C297 69 302 48 260 48" fill="#dc8a46"/><circle cx="320" cy="105" r="29" fill="#341f32"/><path stroke="#966446" stroke-width="22" d="M362 105h150"/><path stroke="#ffe7ac" fill="none" d="M246 100H511M246 106Q320 123 511 106M246 112H511"/></g>'
+   const images={
+    ward:'<text x="350" y="95" text-anchor="middle" font-size="60" fill="#b3e5ed">307</text><path class="trace" d="M90 150H295l15-14 12 14 14-54 16 85 15-31h243" fill="none" stroke="#7cf7e0" stroke-width="4"/>',
+    song:bells,bells,file:'<g class="fall">'+folder+'</g>',cut:folder+'<path class="trace" stroke="#351e32" stroke-width="35" d="M275 130h150"/>',
+    river:`<path d="M0 145Q90 112 220 145T480 145T730 145V220H0Z" fill="#4485a1"/><g class="drift"><path d="M295 103Q350 0 405 103" stroke="#eeb068" fill="none" stroke-width="7"/><ellipse cx="350" cy="104" rx="63" ry="23" fill="#fff2d9"/><g transform="translate(326 63) scale(.4)">${ranked.avatar(4).replace('<svg ','<svg width="120" height="120" ')}</g><path d="M279 103h142l-24 52h-94Z" fill="#bf8046"/></g>`,
+    bread:'<path fill="#5f3243" d="M222 178V108a128 85 0 0 1 256 0v70Z"/><ellipse class="warm" cx="350" cy="117" rx="100" ry="60" fill="#ff9444"/><ellipse cx="350" cy="140" rx="70" ry="26" fill="#ffd08a"/><path d="M310 145l14-26m15 26 14-30m15 30 14-26" stroke="#c57437" stroke-width="7"/>',
+    guitar,home:guitar,thorn:'<path class="trace" fill="none" stroke="#fff4cc" stroke-width="4" d="M45 136Q200 16 350 108T655 85"/>'+repeat(12,i=>`<path fill="#6b485a" d="M${70+i*48} 193l25-${49+i%4*23} 12 115Z"/>`),
+    stone:repeat(5,i=>`<ellipse class="${i===4?'throwStone':''}" cx="${195+i*57}" cy="140" rx="25" ry="16" fill="#cbd3df"/>`),
+    letter:'<rect x="222" y="32" width="256" height="149" rx="5" fill="#ffe0aa"/>'+repeat(4,i=>`<path class="trace" stroke="#835263" stroke-width="3" d="M250 ${68+i*26}h${190-i*20}"/>`),
+    clock:'<circle cx="350" cy="104" r="76" stroke="#ffdd95" stroke-width="6" fill="#2d2846"/><path stroke="#fff2ce" stroke-width="6" d="M350 104l-36-20"/><path class="hand" stroke="#ffad70" stroke-width="4" d="M350 104V42"/>',
+    mirror:'<ellipse cx="350" cy="105" rx="125" ry="89" stroke="#f9cb8d" stroke-width="5" fill="#a6ecff77"/><path class="trace" stroke="#fff" stroke-width="4" fill="none" d="M369 18l-39 54 33 37-31 28 23 58"/>',
+    truck:'<g class="drive"><path fill="#415672" d="M242 56h133v50h29l35 24v28H242Z"/><path stroke="#ff735f" stroke-width="15" d="M242 143h14"/><circle cx="285" cy="160" r="21"/><circle cx="398" cy="160" r="21"/></g>',
+    bridge:'<path d="M0 90H299L270 128H0M700 116H396l45 45h259" fill="#54485e"/><path class="reach" stroke-linecap="round" stroke="#ff9749" stroke-width="29" d="M214 66l136 29"/><path class="reachRight" stroke-linecap="round" stroke="#fff0d5" stroke-width="29" d="M488 94L364 99"/>',
+    film:'<rect x="217" y="31" width="266" height="150" rx="18" fill="#271f38" stroke="#ca9c76" stroke-width="4"/><g class="warm" fill="#ffe1bd"><ellipse cx="350" cy="128" rx="34" ry="23"/>'+repeat(4,i=>`<ellipse cx="${311+26*i}" cy="${i===0||i===3?96:80}" rx="11" ry="15"/>`)+'</g>',
+    table:'<path stroke="#9c6449" stroke-width="13" d="M216 104V52h80v52m-57 23v66m222 0v-66"/><path class="seat" stroke="#9c6449" stroke-width="13" d="M404 104V52h80v52"/><rect x="190" y="103" width="320" height="31" rx="6" fill="#f0b265"/>'
+   }
+   const joined=`<g class="leftHalf">${heart}</g><g transform="translate(700 0) scale(-1 1)"><g class="leftHalf">${heart}</g></g>`
+   return `<div class="chapterStage ${id}" aria-hidden="true" data-light="${c}" style="--horizon:${c===12&&!['file','table'].includes(id)?'#ffc485':c===9||c===11?'#241f37':c<5?'#355071':'#8f6475'}"><svg viewBox="0 0 700 210" width="100%" height="100%">${repeat(28,i=>`<circle cx="${i*73%700}" cy="${i*i*21%160}" r="1.3" fill="#ffe0a3"/>`)}${images[id]||joined}</svg>${['guitar','answer','home','halves','table','thorn','mirror','bridge'].includes(id)?ranked.avatar(4):''}${['halves','table','bridge'].includes(id)?ranked.avatar(5):''}</div>`
+ }
+ function mangoScene(c,i=0,auto=false){
+   if(player()!==4||!Number.isInteger(c)||c<0||c>s.chapters[4]||!Number.isInteger(i))return
+   const {title,scenes}=book[c],frame=scenes[i]
+   if(!frame)return
+   const [id,en,,...lines]=frame,full=c===12&&i>=scenes.findIndex(f=>f[0]==='answer')
+   const next=i+1<scenes.length?[c,i+1]:c<s.chapters[4]?[c+1,0]:null
+   const prev=i?[c,i-1]:c?[c-1,book[c-1].scenes.length-1]:null
+   const act=c===0?'Prologue':c<5?'The call':c<9?'The threads':c<12?'The fall':'The sixth note'
+   draw(illustration(id,c)+`<div class="folio script"><small><span>${act}</span> · ${c?`<span>${ladder.leagues[c-1][0]}</span> · <span>${bosses[c-1][0]}</span>`:'0417'} · ${i+1}/${scenes.length}</small>
+   <h1>${c?title[0]:tales[4][1]}</h1><h3>${en}</h3>
+   <section>${lines.map(([line])=>`<p class="${line.startsWith('(')?'direction':'dialogue'}">${line}</p>`).join('')}</section>
+   ${c===0&&!i?'<small>Inspired by David · 1 Samuel 16–17, 24 · Psalm 23</small>':''}
+   <div class="tools">${prev?btn('Back','mangoScene('+prev+')'):''}${next?btn('Next scene →','mangoScene('+next+','+auto+')','bright'):''}${next?(auto?'<span data-autoplay>':'')+btn(auto?'Pause':'Play','mangoScene('+c+','+i+','+!auto+')')+(auto?'</span>':''):''}${btn('Enter the kingdom','finish()') }${!c?btn('Skip','finish(true)'):''}</div>
+   <div class="score"><div class="staff">${[0,4,7,4,2,...(full?[0]:[])].map(k=>'<i style="bottom:'+k*2+'px"></i>').join('')}</div><strong class="lyric">Peace in the Storm</strong>
+   <div class="tools">${full?btn('Original · 0:52.5','listen(1)')+btn('Extended · 2:30','listen(2)'):btn('Listen · 5 notes','listen(0)')}${btn('Stop music','stopSong()')}</div><small>Instrumental · F major · 3/4 · 72 BPM</small>${full?'<details><summary>Lyrics</summary>'+[1,1,2].map(n=>'<p><span>'+question+'</span><br><span>'+question+'</span><br>'+('<span>'+answer+'</span><br>').repeat(n)+'</p>').join('')+'</details>':''}</div></div>`)
+   resolved=full
+   if(auto&&next&&!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches)clock=setTimeout(()=>mangoScene(...next,true),Math.max(8000,lines.map(l=>l[1]).join(' ').split(' ').length*430))
+ }
+ function stopSong(){quiet();const out=box.querySelector('.lyric');if(out)out.textContent='Peace in the Storm';box.querySelectorAll('.staff i').forEach(el=>el.classList.remove('ring'))}
+
  function draw(content){
-   clearTimeout(clock)
+   quiet();resolved=false;clearTimeout(clock)
    if(!box){
      box=document.createElement('dialog');box.className='realm';box.setAttribute('aria-label','Kingdoms of the Lost Sun')
      document.body.append(box);box.oncancel=e=>{e.preventDefault();close()}
@@ -289,7 +391,7 @@ globalThis.saga=(()=>{
    box.scrollTop=0
  }
  function close(){
-   clearTimeout(clock);box?.close()
+   quiet();resolved=false;clearTimeout(clock);box?.close()
    if(!s.dismissed){s.dismissed=true;save()}
    if(page===10)ranked.show()
    else if(page===0&&!document.querySelector('#rgContext')&&!d.open)render()
@@ -318,29 +420,30 @@ globalThis.saga=(()=>{
  function replay(chapter){
    const h=player()
    if(h==null||!Number.isInteger(chapter)||chapter<1||chapter>s.chapters[h])return
+   if(h===4)return mangoScene(chapter)
    if(chapter===12)return story(h>=4?10:3)
    const partner=h>=4&&[8,11].includes(chapter)
-   const motif=h===4?['heart','song','','song','','','voice','heart','','','song'][chapter-1]:h===5?['','tap','','voice','','tap','','voice','','','tap'][chapter-1]:''
-   draw(scene(h,-1,partner,h===5,chapter,motif)+`<div class="folio"><small>${tales[h][0]} · ${chapter} / 12</small><h1>${bosses[chapter-1][1]}</h1><p class="narration">${memory(h,chapter-1)}</p><div class="tools">${chapter>1?btn('Back','replay('+(chapter-1)+')'):''}${chapter<s.chapters[h]?btn('Next scene →','replay('+(chapter+1)+')','bright'):''}${btn('Kingdom','open()')}</div></div>`)
+   const motif=h===5?['','tap','','voice','','tap','','voice','','','tap'][chapter-1]:''
+   draw(scene(h,-1,partner,h===5,chapter,motif)+`<div class="folio"><small>${tales[h][0]} · ${chapter} / 12</small><h1>${place(h,chapter-1)}</h1><p class="narration">${memory(h,chapter-1)}</p><div class="tools">${chapter>1?btn('Back','replay('+(chapter-1)+')'):''}${chapter<s.chapters[h]?btn('Next scene →','replay('+(chapter+1)+')','bright'):''}${btn('Kingdom','open()')}</div></div>`)
  }
  function story(i=0,paused=false){
    const h=player()
    if(h===null)return prologue()
+   if(h===4)return mangoScene(0,i,false)
    const [name,title,land,first,second,third,last]=tales[h],n=s.chapters[h]
-   const opening=h===4?R.mangoOpening:h===5?R.limonOpening:[first,second,third]
-   const ending=h===4?R.mangoEnding:h===5?R.limonEnding:[last]
-   const call=h===4?'Will you guide Mango home? Briar Jack has hidden a scrap of his blanket in the thorn gate. Count the thorns to recover the first thread of his story.':h===5?'Will you walk with him? Briar Jack has sealed the road to the refuge. Help Limón repair the gatehouse register before nightfall.':`${name} needs a guide. Each program you repair opens a road through the twelve lands. Your first enemy, Briar Jack, waits in Whisperwood.`
+   const opening=h===5?R.limonOpening:[first,second,third]
+   const ending=h===5?R.limonEnding:[last]
+   const call=h===5?'Will you walk with him? Briar Jack has sealed the road to the refuge. Help Limón repair the gatehouse register before nightfall.':`${name} needs a guide. Each program you repair opens a road through the twelve lands. Your first enemy, Briar Jack, waits in Whisperwood.`
    const script=[...opening,...(n===12?ending:[n?memory(h,n-1):call])]
    if(!Number.isInteger(i)||i<0||i>=script.length)return
    const final=i===script.length-1
    const intro=i<opening.length
    const light=intro?0:n
-   const motif=h===4?['song','heart','heart','','song','voice','','','','song','heart','join','','voice','','answer'][i]:h===5?['tap','bus','voice','','voice','voice','','','','tap','','tap'][i]:''
+   const motif=h===5?['tap','bus','voice','','voice','voice','','','','tap','','tap'][i]:''
    const cue=!intro&&n<12?'':motif||''
    const enemy=final&&n<12?n:i===1?11:-1
-   const together=i>=opening.length&&(h===5&&(n===12||n===8)||h===4&&(n===8||n===11||n===12&&i===opening.length+4))
-   draw(`${scene(h,enemy,together,h===5&&i>=3,light,cue,intro&&(h===4?[1,2,5].includes(i):h===5&&[1,2,3,5,6,7].includes(i)))}<div class="folio"><small>${land} · ${name} · ${i+1} / ${script.length}</small><h1>${title}</h1><p class="narration">${script[i]}</p>
-   ${h===4&&i===opening.length-1?'<p><small>Inspired by David’s story · 1 Samuel 16–17, 24 · Psalm 23</small></p>':''}
+   const together=i>=opening.length&&h===5&&[8,11,12].includes(n)
+   draw(`${scene(h,enemy,together,h===5&&i>=3,light,cue,intro&&(h===5&&[1,2,3,5,6,7].includes(i)))}<div class="folio"><small>${land} · ${name} · ${i+1} / ${script.length}</small><h1>${title}</h1><p class="narration">${script[i]}</p>
    <div class="tools">${i?btn('Back','story('+(i-1)+',true)'):''}${final?btn('Enter the kingdom','finish()','bright'):btn('Next scene →','story('+(i+1)+','+paused+')','bright')}${!final?btn(paused?'Play':'Pause','story('+i+','+!paused+')'):''}${btn('Skip','finish(true)')}</div></div>`)
    if(!final&&!paused&&!matchMedia('(prefers-reduced-motion: reduce)').matches)clock=setTimeout(()=>story(i+1),Math.max(10500,script[i].split(/\s+/).length*360))
  }
@@ -360,12 +463,12 @@ globalThis.saga=(()=>{
    "Briar Jack’s thorns fell away. Beyond them stood six families in the rain. The gatekeeper wanted their papers. Limón fetched six blankets first.",
    "The Iron Sexton rang the closing bell while a mother was still on the road. Limón stayed on the steps with her son. When she arrived, he asked her to teach him the safest way through the hills.",
    "The admiral’s ships could carry twice as many people as the docks could receive. Limón nearly sent them all. A deckhand stopped him. He thanked her in front of the fleet and gave her command of the landing.",
-   "In the marsh, Limón saw the family who had left him. All these years he had wondered what he had done wrong. This time he looked at the little orange face in the glass. “You were a child,” he said. “They were meant to come back.”",
+   "In Mirror Park, Limón saw the family who had left him. All these years he had wondered what he had done wrong. This time he looked at the little orange face in the glass. “You were a child,” he said. “They were meant to come back.”",
    "The Tithe King had fined families for borrowing grain during the flood. Limón found his mother’s name in the ledger. He read every other name before closing the book. By morning the council had forgiven every flood debt.",
    "The Pale Mechanist offered him one hour with his mother in exchange for a year from every child in the refuge. Limón put his paw on the dial. He stood there a long time before he let go.",
    "The Empress’s orchards were heavy with fruit while the hillside villages went hungry. Limón gave the growers carts and paid the villagers to mend the roads. By harvest both sides had work.",
-    "At the Sevenfold Spire he met Mango. They traded headphones. Five notes in one ear, a little voice saying “I got here okay” in the other. At sunrise Limón’s phone buzzed. Mango had made a group for two. “Text me when you get home.”",
-   "The Glass General demanded a border fortress. Limón brought the two villages to the river and listened until sundown. Both needed the same broken mill. They rebuilt it together and divided the flour.",
+   "At the Tower of Seven Flashes he met Mango. “Veyr adopted me after I went back to the refuge. He sent me to spy on you.” Limón opened his paw. The missing half of the locket. “I’d like to be your friend. If you’ll let me.”",
+   "At the Hollow Factory Limón waited beside Sol until the vans came back. One by one he wrote down the empty seats. He gave the list to Mango. “You have to tell them yourself.”",
    "The twelve teachers named Limón Grandmaster. Asked for his first decree, he unfolded a letter from Mara. “We turned away a family last night.” He took off his ceremonial cloak, handed it to a cold child and went to find them.",
    "The Ash Regent offered Limón the throne if he would abandon Mango at the bridge. “Someone once told me to wait,” he said. “I know how long that road can be.” He crossed back for his friend."
  ]
@@ -373,16 +476,16 @@ globalThis.saga=(()=>{
  const riddles=[
  'Briar Jack has woven a scrap of Mango’s blanket into x rows of y thorns. Count every thorn to free it.',
  'The sexton hid y bells on each of x shelves. Restore the missing multiplication rule.',
- 'The bronze giant’s armor has eight plates per row, numbered from zero. Check the predicted position of the latch at row x, column y.',
+ 'The demolition rig’s panel has eight plates per row, numbered from zero. Check the predicted position of the latch at row x, column y.',
  'Each mirror shows x villagers and y guards. Combine the populations behind the two mirrors.',
  'Subtract tribute y from harvest x in each village. How far apart are their remaining stores?',
  'Each clock spends x beats asleep and y awake. Count clocks with the exact target cycle length.',
  'Each branch carries x amber and y emerald leaves. Find the last branch with the requested total.',
  'A prism fuses x red and y blue sparks. Find the brightest combined flash.',
- 'Each sentry returns 1 when strength x meets threshold y. Find the highest signal.',
+ 'Each van signals 1 when fuel x meets the hospital trip requirement y. Find the highest signal.',
  'Ink flows through two pipes in series. Each pair yields its smaller capacity. Find the strongest pair.',
  'Guide Limón back across the bridge to Mango. A stone glows with 1 when its markings match, otherwise 0. Find the longest run of the target glow.',
- 'Veyr forged the second entry in each birth record. Read only the first. The longest consecutive run of the target reveals the true royal line.'
+ 'Veyr forged the second entry in each birth record. Read only the first. The longest consecutive run of the target opens the archive.'
  ]
  function clue(h,n){
    if(h===5)return limonTasks[n]
@@ -398,33 +501,21 @@ globalThis.saga=(()=>{
      source.forEach((line,i)=>spanish.register(line,translations[i]))
    }
    spanish.register('Replay chapter','Repetir capítulo')
-   const mangoEnd=[
-    'Cuando desapareció el último trazo de Veyr, el palacio volvió a alzarse junto al arroyo del molino. En la orilla, una mujer ya mayor daba vueltas a la mitad de un relicario entre sus patas. Miró a Mango a los ojos. Durante un instante terrible, no lo reconoció.',
-    "Juntó las dos mitades y puso la grabación. Cinco notas. La risa de su papá. Y en ese silencio que lo había acompañado al dormir toda la vida, Mango por fin cantó la sexta. «Aquí estoy, mamá». Ella le contestó con la misma vocecita ridícula. «Ahí estás».",
-    'Ella lo abrazó hasta que las campanas callaron. Por encima de su hombro, Mango vio al molinero al borde de la multitud. Con la gorra en la mano, ya se daba la vuelta para volver a casa. «Papá —lo llamó Mango—, ¿adónde vas?»',
-    "«Tengo videos», dijo el molinero con timidez. Se sentaron en el andén hasta el amanecer a ver a Mango dar sus primeros pasos, caerse y volver a levantarse. La reina vio un video catorce veces. En él, una patita se estiraba para agarrar la cámara.",
-    'El día de su coronación, el rey Mango acercó una segunda silla a la mesa para el gran maestro Limón. Juntos gobernarían MOTIFF, el reino principal de las Doce Tierras. Firmaron la Paz de las Doce Tierras. Su primera orden fue enviar los carros reales de grano a las aldeas aisladas por el invierno.',
-    'Esa tarde, la reina oyó un arpa en el patio. Su hijo contaba los carros que volvían a casa. Faltaba uno. Ella le llevó su abrigo y juntos salieron a buscarlo.'
-   ]
+   for(const [en,es] of labels)spanish.register(en,es)
+   for(const {title,scenes} of book){
+     spanish.register(...title)
+     for(const [,en,es,...lines] of scenes){
+       spanish.register(en,es)
+       lines.forEach(line=>spanish.register(...line))
+       spanish.register(...[0,1].map(k=>lines.map(line=>line[k]).join(' ')))
+     }
+   }
    const limonEnd=[
-    'El rey Mango acercó una segunda silla a la mesa del consejo. Desde aquel día, él y el gran maestro Limón gobernaron juntos MOTIFF, el reino principal de las Doce Tierras. Firmaron la Paz de las Doce Tierras. Los antiguos peajes de guerra pagarían semillas, formación en oficios y un refugio en cada pueblo. Aquel invierno, por primera vez, a todas las familias les sobró grano.',
+    'El rey Mango acercó una segunda silla a la mesa del comedor comunitario. Desde aquel día, él y el gran maestro Limón gobernaron juntos MOTIFF, el reino principal de las Doce Tierras. Firmaron la Paz de las Doce Tierras. Los antiguos peajes de guerra pagarían semillas, formación en oficios y un refugio en cada pueblo. Aquel invierno, por primera vez, a todas las familias les sobró grano.',
     "Años después, una tormenta despertó a todos los niños de la Pequeña Lámpara. El gran maestro Limón dio tres toques en una patita. Le respondieron con cuatro. Se quedó ahí, llorando y riendo. «Señor, yo creía que nuestro idioma se había muerto en ese bus». Por todo el pasillo, los niños se lo enseñaban unos a otros."
    ]
-   pair(R.mangoEnding,mangoEnd)
    pair(R.limonEnding,limonEnd)
-   pair([tales[4][6],tales[5][6]],[mangoEnd.join(' '),limonEnd.join(' ')])
-   pair(R.mangoOpening,[
-    "A las 3:17 de la madrugada, la reina de MOTIFF grabó un mensaje de voz para su hijo recién nacido. Cinco notas preguntaban «¿Dónde está mi Manguito?». Ella ponía una vocecita para cantar la sexta por él. De fondo se oye la risa de su papá.",
-    "Veyr, el que borra la historia, eliminó al heredero del archivo real. En todas las fotos del celular del rey solo quedaba una cobija vacía. «¿Por qué estamos en el hospital?», preguntó. La mamá de Mango sintió que olvidaba el nombre de su hijo mientras lo pronunciaba.",
-    "Antes de que los guardias llegaran a la habitación, guardó la grabación en medio relicario y dejó que la corriente llevara la canasta hacia el molino. Veyr le robó a Mango sus recuerdos y la última nota. Su mamá corrió por la orilla hasta olvidar por qué corría.",
-    'Un molinero encontró al gatito blanco y naranja dormido junto a la rueda del molino. Lo crio como al menor de sus ocho hijos. Cuando Mango le preguntó de dónde venía, lo llevó al arroyo. «Aquí —le dijo— fue donde me convertí en tu papá».',
-    "Años después, el menor de ocho hermanos pasaba las tardes cuidando ovejas y sacando esas cinco notas en un arpa casera. De noche, se pegaba el relicario al oído y ponía la grabación. A veces, justo antes del corte, oía a alguien tomar aire para cantar.",
-    "Durante un apagón, una corderita cayó a un barranco. Mango bajó y la abrigó dentro de su chaqueta. Se le apagó el celular a mitad de un mensaje para papá. «Señor —susurró en la oscuridad—, cuando yo me perdí, ¿alguien se quedó buscándome hasta tan tarde?»",
-    'Esa misma mañana llegó al molino una profetisa con un cuerno lleno de aceite. El Señor la había enviado a ungir a un rey. El molinero llamó a sus siete hijos mayores. Cuando todos pasaron ante ella, el cuerno seguía lleno.',
-    "«¿Falta alguien?», preguntó. El molinero ya iba a mitad de la cuesta llamando a su hijo menor. Encontró a Mango dormido, con una pata sobre el pecho de la corderita. Al despertar, lo primero que vio Mango fue a papá en pantuflas, a kilómetros de casa.",
-    'Dios había visto lo que ocurrió en el barranco. La profetisa derramó el aceite sobre la cabeza de Mango. Él se miró las patas llenas de barro. «¿Y mañana qué hago?», preguntó.',
-    '«Las ovejas tendrán hambre», le dijo. Así que el futuro rey se levantó antes del amanecer y les dio de comer. Pasarían años antes de que alguien lo llamara Su Majestad. En ese tiempo aprendió el nombre de cada oveja que le confiaron.'
-   ])
+   spanish.register(tales[5][6],limonEnd.join(' '))
    pair(R.limonOpening,[
     "La familia de Limón tenía un código secreto para cuando había mucha gente. Tres toques en la pata querían decir «Aquí estoy». Cuatro, «Ya sé». En el muelle de Azafrán, a Limón le gustaba cerrar los ojos entre la gente solo para sentir que su mamá lo encontraba.",
     "La noche en que cedió el dique, los guardias de Veyr subieron a los niños al último bus. Su mamá corría al lado, tocando el vidrio. Limón tuvo que pararse en el asiento para alcanzarla. Iba por el tercer toque cuando el bus dobló la esquina.",
@@ -437,45 +528,32 @@ globalThis.saga=(()=>{
     'Dios le respondió con un llamado. Limón se convertiría en el gran maestro más sabio que los doce reinos hubieran conocido. Junto al rey Mango gobernaría MOTIFF para que las familias pudieran vivir en paz, ganarse el sustento y criar a sus pequeños a salvo.',
     'Al amanecer apareció una cesta en los escalones del refugio. Dentro había un gatito asustado que no dejaba acercarse a nadie. Limón se acostó junto a la cesta y dio tres golpecitos en el mimbre. Tras un largo silencio, asomó una patita.'
    ])
-   pair(R.memories,[
-    'Las espinas de Jack soltaron un retazo de lana. En el dobladillo, un hilo de plata formaba el nombre de Mango. Siempre creyó que lo había elegido el molinero. Alguien lo había amado tanto que lo bordó antes de dejarlo en el río.',
-    'El Sacristán de Hierro hizo sonar cinco campanas. A Mango se le cayó el saco de grano. «¿Quién te enseñó esa canción?». El anciano señaló la otra orilla. «Una mujer que viene cada primavera. Me paga para que la toque hacia las colinas».',
-    'El almirante envió un gigante de bronce para bloquear los barcos de grano. Los soldados se rieron cuando Mango se quitó la pesada armadura. Escogió cinco piedras lisas del arroyo y oró al Señor que lo había protegido entre las ovejas. Una piedra golpeó el cerrojo del pecho del gigante. Los engranajes se detuvieron.',
-    'La multitud cantó el nombre de Mango hasta llegar a casa. Esa noche el regente, temeroso de perder la corona, envió jinetes a matarlo. Mango huyó a las cuevas con su arpa. Nunca se había sentido tan solo como la noche en que todos conocían su nombre.',
-    'El Rey del Diezmo desterró a las familias endeudadas. Encontraron a Mango en la cueva. Solo tenía pan para una cena. Al amanecer alguien había hecho un horno, otro había encontrado grano y la cueva se había convertido en una aldea.',
-    'Mientras perseguía a Mango, el regente entró solo en la cueva. Sus compañeros le pidieron que acabara con la persecución. Mango cortó en silencio una esquina del manto real. Hasta eso le pesó en la conciencia. Al amanecer devolvió el trozo de tela. «Esperaré el tiempo de Dios».',
-    "El espejo del huerto reprodujo las imágenes de la orilla. Su mamá corrió hasta perder los zapatos. Y siguió corriendo. Mango llamó al molinero. «Papá, sí hubo alguien que me buscó hasta tan tarde». Tuvo que esperar un minuto para poder seguir hablando.",
-    'En la Torre de los Siete Destellos, Mango conoció a Limón. El príncipe le mostró medio relicario. El futuro gran maestro desplegó un retazo de manta. «Yo también vi a mi mamá correr», dijo Limón. Hablaron hasta el amanecer, ayudándose a recordar.',
-    'El General de Cristal prometió una victoria rápida. Ansioso por demostrar su valor, Mango tomó los carros de la aldea para su ejército. Una niña le preguntó cómo llegaría ahora su papá hasta el curandero. Por primera vez, Mango oyó la voz del regente salir de su propia boca.',
-    'Mango se presentó ante la aldea. «Me equivoqué. Me dijeron lo que pasaría y no escuché». Devolvió los carros, vendió su silla de plata para pagar la cosecha perdida y acompañó a pie al padre de la niña hasta el curandero.',
-    'El puente cedió bajo Mango. Entre las cenizas oyó pasos que regresaban. Limón se tendió sobre las piedras rotas y le tendió la pata. Al tocarse, Mango oyó las cinco notas desde la otra orilla. La mitad perdida de su relicario estaba cantando.'
-   ])
    pair(fragments[5],[
     'Cayeron las espinas de Jack. Al otro lado esperaban seis familias bajo la lluvia. El guardia pidió sus documentos. Limón fue primero por seis mantas.',
     'El Sacristán de Hierro tocó la campana de cierre cuando una madre seguía en camino. Limón esperó con su hijo en las escaleras. Cuando llegó, le pidió que le enseñara la ruta más segura por las colinas.',
     'Los barcos del almirante podían llevar el doble de personas de las que cabían en los muelles. Limón casi los envió a todos. Una marinera lo detuvo. Él le dio las gracias ante la flota y le confió el desembarco.',
-    'En el pantano, Limón vio a la familia que lo había dejado. Durante años se había preguntado qué hizo mal. Esta vez miró la carita naranja en el espejo. «Eras un niño —dijo—. Ellos tenían que volver por ti».',
+    'En el Parque de los Espejos, Limón vio a la familia que lo había dejado. Durante años se había preguntado qué hizo mal. Esta vez miró la carita naranja en el espejo. «Eras un niño —dijo—. Ellos tenían que volver por ti».',
     'El Rey del Diezmo había multado a las familias por pedir grano durante la inundación. Limón encontró el nombre de su mamá en el libro. Leyó todos los demás antes de cerrarlo. Al amanecer, el consejo había perdonado cada deuda de la inundación.',
     'El Mecánico Pálido le ofreció una hora con su mamá a cambio de un año de vida de cada niño del refugio. Limón puso la pata en la esfera del reloj. Pasó mucho tiempo antes de retirarla.',
     'Los árboles de la emperatriz se doblaban bajo el peso de la fruta mientras las aldeas pasaban hambre. Limón dio carros a los agricultores y pagó a los aldeanos por reparar los caminos. Al llegar la cosecha, todos tenían trabajo.',
-    "En la Torre de los Siete Destellos conoció a Mango. Intercambiaron audífonos. Cinco notas en un oído, una vocecita diciendo «Ya llegué bien» en el otro. Al amanecer vibró el celular de Limón. Mango había creado un grupo de dos. «Me avisas cuando llegues».",
-    'El General de Cristal exigía una fortaleza en la frontera. Limón reunió a las dos aldeas junto al río y escuchó hasta el atardecer. Ambas necesitaban el mismo molino en ruinas. Lo reconstruyeron juntas y se repartieron la harina.',
+   "En la Torre de los Siete Destellos conoció a Mango. «Veyr me adoptó después de que volví al refugio. Me mandó a espiarte». Limón abrió la pata. La mitad perdida del relicario. «Quisiera ser tu amigo. Si me dejas».",
+   "En la Fábrica Hueca, Limón esperó junto a Sol hasta que volvieron las camionetas. Anotó uno por uno los asientos vacíos. Le pasó la lista a Mango. «Tienes que contárselo tú».",
     'Los doce maestros nombraron gran maestro a Limón. Al pedirle su primer decreto, desplegó una carta de Mara. «Anoche tuvimos que rechazar a una familia». Se quitó la capa ceremonial, abrigó a un niño y salió a buscarla.',
     'El Regente de Ceniza le ofreció el trono si abandonaba a Mango en el puente. «Una vez alguien me dijo que esperara —respondió—. Sé lo largo que puede hacerse ese camino». Volvió a cruzar por su amigo.'
    ])
    pair(riddles,[
     'Jack entretejió un retazo de la manta de Mango en x filas de y espinas. Cuenta todas las espinas para liberarlo.',
     'El sacristán escondió y campanas en cada uno de los x estantes. Restaura la multiplicación que falta.',
-    'La armadura del gigante de bronce tiene ocho placas por fila, numeradas desde cero. Verifica la posición prevista del cerrojo en la fila x y columna y.',
+    'La consola de la demoledora tiene ocho placas por fila, numeradas desde cero. Verifica la posición prevista del cerrojo en la fila x y columna y.',
     'Cada espejo muestra x aldeanos y y guardias. Suma las poblaciones de los dos espejos.',
     'En cada aldea resta el tributo y de la cosecha x. ¿Cuál es la diferencia absoluta entre las reservas restantes?',
     'Cada reloj pasa x pulsos dormido y otros y despierto. Cuenta los relojes cuyo ciclo dura exactamente lo indicado.',
     'Cada rama tiene x hojas de ámbar y otras y de esmeralda. Encuentra la última rama con el total solicitado.',
     'Un prisma combina x chispas rojas con y chispas azules. Encuentra el destello combinado más brillante.',
-    'Cada centinela devuelve 1 si la fuerza x alcanza el umbral y. Encuentra la señal más alta.',
+    'Cada camioneta devuelve 1 si el combustible x alcanza para el viaje al hospital de costo y. Encuentra la señal más alta.',
     'La tinta pasa por dos tuberías en serie. Cada par aporta su menor capacidad. Encuentra el mayor de esos valores.',
     'Guía a Limón de vuelta a Mango por el puente. Una piedra emite 1 si coinciden sus marcas y 0 en caso contrario. Halla la racha más larga del valor solicitado.',
-    'Veyr falsificó el segundo dato de cada acta de nacimiento. Lee solo el primero. La racha más larga del valor buscado revela el verdadero linaje real.'
+    'Veyr falsificó el segundo dato de cada acta de nacimiento. Lee solo el primero. La racha más larga del valor buscado abre el archivo.'
    ])
    pair(limonTasks,[
     'Cuando la entrada registre cero camas, usa la reserva del refugio. Corrige la regla para que una familia tenga dónde dormir.',
@@ -506,14 +584,12 @@ globalThis.saga=(()=>{
    for(let n=1;n<=145;n++)spanish.register('Earn '+n+' more coins','Consigue '+n+' monedas más')
  }
  function memory(h,n){return n===11?tales[h][6]:fragments[h][n]}
-
  function onSelect(h){if(!s.seen.includes(h))story()}
  function start(){
    const h=player()
    if(!s.dismissed&&(!location.hash||location.hash==='#realm')){if(h==null)prologue();else story()}
    else if(location.hash==='#realm')open()
  }
-
  function nav(tab){
    return `<div class="tools head">${['Kingdom','Market','Paths','Story'].map((v,i)=>btn(v,'open('+i+')',i===tab?'bright':'')).join('')}${coin(s.coins)}${btn('Close ×','close()')}</div>`
  }
@@ -525,15 +601,15 @@ globalThis.saga=(()=>{
    if(tab===1)return market()
    if(tab===2)return paths()
    const n=s.chapters[h],b=bosses[n],ready=n<=s.peak
-   const done=n===12,lead=done?tales[h][6]:n?memory(h,n-1):h===5?'At the Little Lamp, Mara put the register in his paws. “When you have counted the beds,” she said, “go out and count the people waiting.”':tales[h][3]
+   const done=n===12,lead=done?tales[h][6]:n?memory(h,n-1):h===4?labels.at(-1)[0]:h===5?'At the Little Lamp, Mara put the register in his paws. “When you have counted the beds,” she said, “go out and count the people waiting.”':tales[h][3]
    const task=done?'':ladder.byKey.get(R.challenge(h,n))
    draw(nav(0)+scene(h,done?-1:n,h>=4&&done,h===5)+`<div class="folio">
-   <small>${tales[h][0]} · ${tales[h][1]} · ${n} / 12 victories</small><h1>${done?(h===5?'The Peace of the Twelve Lands':h===4?'The sixth note':'A kingdom restored'):b[1]}</h1><p>${lead}</p>
+   <small>${tales[h][0]} · ${tales[h][1]} · ${n} / 12 victories</small><h1>${done?(h===5?'The Peace of the Twelve Lands':h===4?'The sixth note':'A kingdom restored'):place(h,n)}</h1><p>${lead}</p>${h===4?`<small>0417 · <span>Recovered threads</span> · ${n}/12</small>${n&&!done?btn('Replay chapter','replay('+n+')'):''}`:''}
    ${done?'':`<div class="call"><small>${ladder.leagues[n][0]} · ${ladder.levels[task.tier]} · ${coin(40+5*n)} bounty</small>
    <h2>${b[0]}</h2>${h===5?limonTasks[n]:h===4?riddles[n]:b[2]+'.'} <p>${esc(task.title)} · ${modules[task.m]}</p>${ready?btn('Challenge '+b[0],'fight()','bright'):btn('Reach '+ladder.leagues[n][0]+' · View leagues','league()','bright')}</div>`}
-   ${done&&h===4?btn('Watch the homecoming','story('+R.mangoOpening.length+')','bright'):''}
+   ${done&&h===4?btn('Watch the homecoming','replay(12)','bright'):''}
    <div class="tools">${btn('Switch hero','switchHero()')}${btn('Ranked play','league()')}${btn(s.track===-1?'Explore paths':G.paths[s.track][1],'open(2)')}</div>
-   <details><summary>Atlas of the twelve lands</summary>${bosses.map(([enemy,land],i)=>`<div class="land"><b>${i<n?'✓':i===n?'◆':'◇'} <span>${land}</span></b> · ${enemy} · ${ladder.leagues[i][0]}${i<n?'<p>'+memory(h,i)+'</p>'+btn('Replay chapter','replay('+(i+1)+')'):''}</div>`).join('')}</details></div>`)
+   <details><summary>Atlas of the twelve lands</summary>${bosses.map(([enemy,land],i)=>`<div class="land"><b>${i<n?'✓':i===n?'◆':'◇'} <span>${place(h,i)}</span></b> · ${enemy} · ${ladder.leagues[i][0]}${i<n?'<p>'+memory(h,i)+'</p>'+btn('Replay chapter','replay('+(i+1)+')'):''}</div>`).join('')}</details></div>`)
  }
  function league(){box.close();ranked.show()}
  function switchHero(){box.close();ranked.show(true)}
@@ -569,7 +645,7 @@ globalThis.saga=(()=>{
  }
  function banner(key){
    const a=s.active
-   return invocation()+(a&&a.key===key&&a.h===player()?`<div class="siege" id="bossBrief">${foe(a.n)}<div><b>${bosses[a.n][0]} · ${bosses[a.n][1]}</b><br><span>${clue(a.h,a.n)}</span> Pass the concept check and every code test to break the seal for ${tales[a.h][0]}. ${btn('Kingdom','open()')}</div></div>`:'')
+   return invocation()+(a&&a.key===key&&a.h===player()?`<div class="siege" id="bossBrief">${foe(a.n)}<div><b>${bosses[a.n][0]} · ${place(a.h,a.n)}</b><br><span>${clue(a.h,a.n)}</span> Pass the concept check and every code test to break the seal for ${tales[a.h][0]}. ${btn('Kingdom','open()')}</div></div>`:'')
  }
  function reward(key){
    const h=player(),e=ladder.byKey.get(key)
@@ -578,7 +654,7 @@ globalThis.saga=(()=>{
    if(n>=0&&typeof document!=='undefined')document.getElementById('bossBrief')?.remove()
    if(!gain)return ''
    save()
-   return `<div class="siege">${h==null?'':ranked.avatar(h)}<div>${coin('+'+gain)} ${n<0?'First clear':`<b>${bosses[n][0]} defeated!</b><p>${n===11&&h===4?'The palace has returned. Someone is waiting by the river.':n===11&&h===5?R.limonEnding[0]:memory(h,n)}</p>`} ${btn(n<0?'Market':n===11&&h===4?'Watch the homecoming':'Continue the story',n<0?'open(1)':'replay('+(n+1)+')')}</div></div>`
+   return `<div class="siege">${h==null?'':ranked.avatar(h)}<div>${coin('+'+gain)} ${n<0?'First clear':`<b>${bosses[n][0]} defeated!</b><p>${h===4?(n===11?'The archive is open.':place(h,n)):n===11&&h===5?R.limonEnding[0]:memory(h,n)}</p>`} ${btn(n<0?'Market':n===11&&h===4?'Watch the homecoming':'Continue the story',n<0?'open(1)':'replay('+(n+1)+')')}</div></div>`
  }
  function shortcuts(){
    const h=player()
@@ -636,5 +712,5 @@ globalThis.saga=(()=>{
    }
  }
  function returnPath(){go(0);open(2)}
- return {open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
+ return {mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
 })()

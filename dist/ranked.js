@@ -144,8 +144,8 @@ const ranked=(()=>{
   ['Moss','Panda guard','#e9fbff','#343555','#0a9f8b','Leaf'],
   ['Vesper','Owl scholar','#ad95ff','#ffe39f','#5641bc','Star'],
   ['Nova','Cat scout','#58cee3','#c0fff4','#ef537f','Moon'],
-  ['Mango','Angora mage','#fffcf3','#ffc181','#9c59d9'],
-  ['Limón','Tabby ranger','#ff993e','#ffdf99','#138b78']
+  ['Mango','Shepherd of the alley','#fffcf3','#ffc181','#9c59d9'],
+  ['Limón','Keeper of the Little Lamp','#ff993e','#ffdf99','#138b78']
  ]
  // Each portrait is drawn locally. No external fonts, images or player data.
  function catPortrait(mango,name,fur,cream,cloak){

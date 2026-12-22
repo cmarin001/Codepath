@@ -107,3 +107,48 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 @media(prefers-reduced-motion:no-preference){.motiffPrayer[open] figure{animation:entry .5s ease-out both}.motiffPrayer[open] figure+figure{animation-delay:.25s}}
 @media(max-width:520px){.motiffPrayer figure{align-items:center;grid-template-columns:34px 1fr}.motiffPrayer figure .rgFace{grid-row:1;width:34px;height:34px}.motiffPrayer blockquote{grid-column:1/-1}}
 
+
+/* The sixth note */
+.chapterStage{height:clamp(122px,24dvh,220px);position:relative;overflow:hidden;background:linear-gradient(#13162f,var(--horizon));isolation:isolate}
+.chapterStage .rgFace{position:absolute;bottom:1%;width:min(19%,14dvh);height:auto;left:8%;filter:drop-shadow(0 7px 10px #20152f66);animation:listenIn 1.4s ease-out both}
+.chapterStage .rgFace+.rgFace{left:auto;right:8%}
+.chapterStage.bridge .rgFace{width:min(13%,11dvh);bottom:51%;left:auto;right:15%;transform:rotate(-25deg)}
+.chapterStage.bridge .rgFace+.rgFace{right:auto;left:15%;bottom:56%;transform:rotate(28deg)}
+.chapterStage.river>svg:first-child{position:relative;z-index:1}
+.chapterStage .chime{animation:bellArc 1.4s ease-out both}
+.chapterStage .trace{stroke-dasharray:700;animation:revealLine 3s ease both}
+.chapterStage.cut .trace{animation-delay:1s}
+.chapterStage .warm{animation:ovenLight 2.7s ease-in-out infinite alternate}
+.chapterStage .throwStone,.chapterStage .drive{animation:departVan 4s ease-in forwards}
+.chapterStage .throwStone{animation-duration:1.7s}
+.chapterStage .hand{transform-origin:350px 104px;animation:stopTime 2.7s ease-out both}
+.chapterStage .leftHalf{transform:translateX(-44px)}
+.chapterStage:is(.join,.answer) .leftHalf{animation:sealLocket 3.4s ease-in-out both}
+.chapterStage.answer,.chapterStage.home{animation:sunUp 4s ease both}
+.chapterStage .reach,.chapterStage .reachRight,.chapterStage .seat{animation:meetHand 3.5s ease both}
+.chapterStage .reachRight,.chapterStage .seat{--from:90px}
+.chapterStage.file[data-light="12"] .fall{animation:dropFile 3s ease-in forwards}
+.chapterStage.guitar[data-light="10"]>svg:first-child{animation:fadeGuitar 6s ease forwards}
+.realm .script{padding-block:18px}
+.realm .script h1{font-size:clamp(24px,4vw,36px);margin-bottom:6px}
+.realm .script h3{font:italic 18px Georgia,serif;color:#f3c986}
+.realm .script p{margin:9px 0;max-width:70ch;text-wrap:pretty}
+.realm .script .direction{font:italic 17px/1.5 Georgia,serif;color:#c5c2db}
+.realm .script .dialogue{border-left:2px solid #eeba73;padding-left:13px;color:#fff4dd}
+.realm .score{border-top:1px solid #ffffff29;padding-top:13px;margin-top:15px}
+.staff{display:inline-flex;align-items:end;gap:7px;height:25px;margin-right:18px}
+.staff i{display:block;position:relative;background:#be98dc;width:9px;height:7px;transform:rotate(-25deg);border-radius:50%}
+.staff i.ring{background:#ffda81;box-shadow:0 0 12px gold;scale:1.5}
+@keyframes downstream{from{transform:translate(-40%,5%)}45%{transform:translate(-16%,-6%)}to{transform:translate(15%,4%)}}
+@keyframes listenIn{from{opacity:0;translate:0 10px}}
+@keyframes bellArc{0%{transform:rotate(0)}25%{transform:rotate(26deg)}65%{transform:rotate(-15deg)}}
+@keyframes revealLine{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+@keyframes ovenLight{to{filter:drop-shadow(0 0 19px #ffae51)}}
+@keyframes departVan{to{transform:translate(530px,-45px)}}
+@keyframes stopTime{from{transform:rotate(-260deg)}}
+@keyframes sealLocket{from{transform:translateX(-92px)}to{transform:translateX(0);filter:drop-shadow(0 0 14px #ffdc8f)}}
+@keyframes meetHand{from{transform:translateX(var(--from,-90px))}}
+@keyframes sunUp{from{filter:brightness(.52)}}
+@keyframes fadeGuitar{to{opacity:.13}}
+@keyframes dropFile{to{transform:translateY(155px) rotate(9deg)}}
+@media(prefers-reduced-motion:reduce){.chapterStage,.chapterStage *{animation:none!important}.chapterStage:is(.join,.answer) .leftHalf{transform:none}}
