@@ -58,10 +58,12 @@ const Diagnoser={
  }}
 const Planner={
  next(p,skip=-1){
+ const path=p.profile?routeFor(p.profile):[]
+ const upcoming=path.find(i=>i!==skip&&!p.skills[i].transfer)
+ if(upcoming!=null)return upcoming
  const score=(s,i)=>s.p+(s.transfer ? .32 : 0)-Math.min(.18,s.errors*.025)+(i===skip?2:0)+(i===2&&p.skills[1].p<.5?.5:0)+(i===4&&p.skills[3].p<.5?.5:0)-Math.min(.25,(Date.now()-(s.at||Date.now()))/604800000*.06)
  return p.skills.map((s,i)=>[i,score(s,i)]).sort((a,b)=>a[1]-b[1])[0][0]
- },
- probe(p,used,ok){return (ok?[1,3,5,2,4,0]:[0,3,1,5,4,2]).find(i=>!used.includes(i))}
+ }
 }
 const Evaluator={check:(row,value)=>String(row[1])===String(value).trim()}
 const Adapter={
@@ -86,22 +88,90 @@ function evidence(m,topic,concept,failed){
 }
 const tr=s=>s.split('|')[preferences.values.language==='es'?1:0]??s.split('|')[0]
 const visible=()=>typeof page!=='undefined'&&page===10
+const cast=['Ember','Moss','Vesper','Nova','Mango','Limón']
+const roles=['Fox mage|Mago zorro','Panda guard|Panda guardián','Owl scholar|Búho erudito','Cat scout|Gato explorador','Shepherd of MOTIFF|Pastor de MOTIFF','Keeper of the lamp|Guardián de la lámpara']
+const interview=[
+ ['Where are you starting from?|¿Desde dónde empiezas?', 'I’ve never written code|Nunca he programado','I can follow an example|Puedo seguir un ejemplo','I build things independently|Construyo proyectos por mi cuenta'],
+ ['What would you like to do first?|¿Qué te gustaría hacer primero?', 'Understand how programs work|Entender cómo funcionan los programas','Build an app or a backend|Crear una aplicación o un servicio','Work with data and collections|Trabajar con datos y colecciones','Prevent bugs and understand memory|Evitar errores y entender la memoria'],
+ ['Do you have a language in mind?|¿Tienes algún lenguaje en mente?', 'Choose for me|Elige por mí','Kotlin','Java','Rust'],
+ ['What usually helps an idea click?|¿Qué suele ayudarte a entender una idea?', 'A story from everyday life|Una historia cotidiana','A diagram I can follow|Un diagrama paso a paso','An example I can change|Un ejemplo que pueda cambiar']
+]
+const rationale=[
+ 'We’ll calculate a small total so you can see how names become values.|Calcularemos un total para ver cómo los nombres representan valores.',
+ 'A missing field can break an app. We’ll handle it safely.|Un campo ausente puede romper una aplicación. Aprenderemos a manejarlo.',
+ 'We’ll protect a collection when different parts of an app share it.|Protegeremos una colección cuando varias partes de una aplicación la compartan.',
+ 'We’ll trace a shared array to see why a change can appear somewhere else.|Seguiremos un arreglo compartido para entender por qué un cambio aparece en otro lugar.',
+ 'We’ll filter a small data set before computing a result.|Filtraremos unos datos antes de calcular un resultado.',
+ 'We’ll track who owns a value so you can spot invalid uses before running code.|Seguiremos al dueño de un valor para detectar usos inválidos antes de ejecutar el código.'
+]
+const approach=['I’ll connect each idea to daily life.|Relacionaré cada idea con la vida cotidiana.','I’ll draw the flow before you trace it.|Dibujaré el flujo antes de que lo recorras.','You’ll change a small example and observe the result.|Cambiarás un ejemplo pequeño y observarás el resultado.']
+function routeFor([level,goal,language]){
+ const track=language||[1,1,2,3][goal]
+ const core=track===3?[5]:track===2?(goal===2&&level>0?[4,3]:[3,4]):
+ level===0?[0,1,2]:goal===2&&level===2?[2,1,0]:goal===0&&level===1?[0,1,2]:[1,2,0]
+ return level===0&&track!==1?[0,...core]:core
+}
+function chooseStart(profile,answers){
+ const path=routeFor(answers)
+ return path.find(i=>!profile.skills[i].transfer)||path[0]
+}
+function chooseHero(s){
+ main.innerHTML='<section id="mt" translate="no"><div class="mtChoose"><small>MOTIFF</small><h1>'+tr('Choose your companion|Elige a tu compañero')+'</h1><div class="mtCast">'+cast.map((n,i)=>'<button data-hero="'+i+'">'+ranked.avatar(i)+'<strong>'+n+'</strong><small>'+tr(roles[i])+'</small></button>').join('')+'</div></div></section>'
+ document.querySelector('#mt').onclick=e=>{
+ const id=e.target.closest('[data-hero]')?.dataset.hero
+ if(id==null||!cast[id])return
+ ranked.select(+id,true,true)
+ p.guideChosen=true;save()
+ s.phase=s.resume||(s.step===4?'open':'profile');delete s.resume;draw()
+ }
+}
 function start(){
  load()
- session={phase:'open',used:[],beginner:p.beginner??!!document.querySelector('#cpIntro:not([hidden])'),i:p.next??Planner.next(p),miss:0,mode:Adapter.mode(p)}
+ const profile=p.profile
+ session={phase:p.guideChosen&&ranked.player().hero!=null?(profile?'open':'profile'):'choose',
+ draft:profile?[...profile]:[...(p.draft||[])],step:profile?0:(p.draft||[]).length,
+ beginner:profile?.[0]===0,i:p.next??(profile?chooseStart(p,profile):0),miss:0,mode:Adapter.mode(p)}
+ if(session.step===4&&session.phase!=='choose'){session.phase='open';session.i=chooseStart(p,session.draft)}
  draw()
+}
+function languageFor(i,answers){
+ if(i!==0||!answers)return topics[i][0]
+ const route=routeFor(answers)
+ return topics[route[1]===3||route[1]===5?route[1]:0][0]
+}
+function snippet(i,text){
+ const language=languageFor(i,p.profile)
+ if(i!==0||language==='Kotlin')return text
+ const java=language==='Java'
+ return text.split('\n').map(line=>{
+ if(line.startsWith('val '))return line.replace('val ',java?'int ':'let ')+';'
+ if(line.startsWith('println('))return line.replace('println(',java?'System.out.println(':'println!("{}", ')+';'
+ return line
+ }).join('\n')
+}
+function tryExample(i){
+ const examples=[
+ ['val bags = 2\nprintln(bags * X)',[2,4],['4','8']],
+ ['val a: Int? = X\nprintln(a ?: 7)',['null','0'],['7','0']],
+ ['fun read(x: MutableList<out Number>) { X }',['x.clear()','x.add(3)'],['✓','✕']],
+ ['int[] a={1}; int[] b=X;\nb[0]=8; System.out.println(a[0]);',['a','a.clone()'],['8','1']],
+ ['IntStream.of(2,5).filter(n->n>X).sum()',[1,3],['7','5']],
+ ['let x=String::from("hi");\nlet y=X; println!("{x}");',['x','&x'],['✕','hi']]
+ ]
+ const [sample,choices,out]=examples[i],j=session.variant||0
+ return '<pre>'+esc(snippet(i,sample.replace('X',choices[j])))+'\n→ '+out[j]+'</pre><button data-do="modify">'+tr('Try |Probar ')+esc(choices[1-j])+'</button>'
 }
 function ask(phase,i,row){
  const s=session
  Object.assign(session,{phase,i,row,miss:0,hints:0,started:Date.now(),pause:false,manual:false,mode:Adapter.mode(p)})
- if(phase==='practice'&&p.pace<12&&!s.beginner&&!p.strain)s.mode=2
- if(phase==='practice')Adapter.suggest(p,session).catch(()=>{})
+ if(phase==='practice'&&p.skills[i].n>1&&p.pace<12&&!s.beginner&&!p.strain)s.mode=2
+ if(phase==='practice'&&p.skills[i].n>1)Adapter.suggest(p,session).catch(()=>{})
  draw()
 }
 function lesson(){
  const i=p.next??Planner.next(p)
  delete p.next;save()
- ask('practice',i,p.skills[i].n?2:0)
+ ask('practice',i,p.skills[i].n||p.profile[0]===2?2:0)
 }
 function answer(value){
  const s=session,{phase,i,row}=s,card=topics[i],ok=Evaluator.check(card[9+row],value)
@@ -118,11 +188,6 @@ function answer(value){
  }
  save()
  if(s.retry!=null){const back=s.retry;delete s.retry;ask(phase,i,back);s.hints=1;return draw()}
- if(phase==='diagnostic'){
-  s.used.push(i)
-  if(s.used.length<3){const n=Planner.probe(p,s.used,!s.miss&&!s.hints);return ask(phase,n,0)}
-  p.assessed=true;save();return lesson()
- }
  if(phase==='practice')return ask('reason',i,5)
  if(phase==='reason'){
   const next=p.skills[i].variant?3:4
@@ -134,26 +199,30 @@ function answer(value){
 }
 function draw(){
  clearTimeout(timer)
- const s=session,{phase,i}=s,c=topics[i],h=ranked.player().hero??4
- const name=['Ember','Moss','Vesper','Nova','Mango','Limón'][h]
+ const s=session,{phase,i}=s,c=topics[i],h=ranked.player().hero
+ if(phase==='choose'||h==null)return chooseHero(s)
+ const name=cast[h]
  const button=(label,action,primary=false)=>'<button type="button" class="'+(primary?'mtGreen':'mtOption')+'" data-do="'+action+'">'+tr(label)+'</button>'
  const code=x=>'<pre dir="ltr">'+esc(x)+'</pre>'
  const stat=p.skills.filter(a=>a.transfer&&a.p>=.7).length
  const first=phase==='open',end=phase==='close',active=!first&&!end&&phase!=='done'
  let content='',tag='',mood=s.pause||s.hints?'support':phase==='transfer'?'challenge':end||phase==='done'?'joy':'curious'
- if(first){
- tag=tr('Study together|Estudiemos juntos')
- const best=p.skills.findIndex(a=>a.transfer)
- const assumptions=s.beginner?['You’re learning to read code.|Estás aprendiendo a leer código.','Variables are still new.|Las variables aún son nuevas.','You’d like a short example first.|Prefieres empezar con un ejemplo corto.']:[
- best<0?'You can read a short program.|Puedes leer un programa breve.':'You’ve applied '+tr(topics[best][1])+'.|Ya aplicaste '+tr(topics[best][1])+'.',
- 'You can trace a variable.|Puedes seguir una variable.',
- 'You want to practice '+tr(c[1])+'.|Quieres practicar '+tr(c[1])+'.']
- content='<h1>'+tr('Here’s where I think you are|Creo que este es tu punto de partida')+'</h1><ul>'+assumptions.map(x=>'<li>'+tr(x)+'</li>').join('')+'</ul><p>'+tr('Does this match where you are, or should I adjust?|¿Coincide con tu nivel o lo ajustamos?')+'</p>'+button(p.assessed?'Start session|Iniciar sesión de estudio':'Start · 3 questions|Empezar · 3 preguntas','start',true)+button(s.beginner?'I know the basics|Ya sé lo básico':'Start from zero|Empezar desde cero','adjust')
+ if(phase==='profile'){
+ const q=interview[s.step]
+ tag=tr('Getting to know you|Para conocerte')+' · '+(s.step+1)+'/4'
+ content='<h1>'+(s.step===0?tr('Hi, I’m |Hola, soy ')+name+'. ':'')+tr(q[0])+'</h1><div class="mtAnswers">'+q.slice(1).map((label,j)=>button(label,'pick'+j)).join('')+'</div>'+button('Back|Volver','back')
+ }else if(first){
+ const [level,goal,lang,format]=s.draft
+ tag=tr('Your starting point|Tu punto de partida')
+ const path=routeFor(s.draft)
+ const bridge=level===0&&i===0
+ const next=path.find(k=>k!==i&&!p.skills[k].transfer)
+ content='<h1>'+languageFor(i,s.draft)+' · '+tr(c[1])+'</h1><ul>'+s.draft.slice(0,3).map((x,j)=>'<li>'+tr(interview[j][x+1])+'</li>').join('')+'</ul><p class="mtNote">'+(bridge?tr('We’ll use a shopping total to learn how a program runs, one line at a time.|Usaremos el total de una compra para aprender cómo se ejecuta un programa, línea por línea.'):tr(rationale[i]))+' '+tr(approach[format])+'</p>'+(next!=null?'<small>'+tr('Next|Después')+' · '+topics[next][0]+' · '+tr(topics[next][1])+'</small>':'')+'<p>'+tr('Does this match where you are, or should I adjust?|¿Coincide con tu nivel o lo ajustamos?')+'</p>'+button('Start my lesson|Empezar mi lección','start',true)+button('Adjust my plan|Ajustar mi plan','adjust')+button('Change companion|Cambiar de compañero','switch')
  }else if(phase==='done'){
  tag=tr('Session complete|Sesión completa')
  content='<h1>'+tr('Your own words|En tus palabras')+'</h1><p>'+esc(p.note)+'</p>'+button('Next session|Siguiente sesión','new',true)
  }else{
- tag=c[0]+' · '+tr(c[1])+' / '+(end?tr('Recall|Recuerdo'):phase==='diagnostic'?tr('Check|Prueba')+' '+(s.used.length+1)+'/3':phase==='reason'?tr('Reasoning|Razonamiento'):phase==='transfer'?tr('Transfer|Transferencia'):tr('Practice|Práctica'))
+ tag=languageFor(i,p.profile)+' · '+tr(c[1])+' / '+(end?tr('Recall|Recuerdo'):phase==='reason'?tr('Reasoning|Razonamiento'):phase==='transfer'?tr('Transfer|Transferencia'):tr('Practice|Práctica'))
  if(s.feedback&&!(s.row===5&&s.feedback.ok)){
  const f=s.feedback,t=topics[f.i]
  content+='<p class="mtNote">'+(f.ok?tr('That fits. |Encaja. ')+tr(t[4]):tr('Let’s check a common trap. |Revisemos una confusión frecuente. ')+tr(t[4]))+'</p>'
@@ -162,18 +231,19 @@ function draw(){
  content+='<h1>'+tr('You applied this in a new case.|Lo aplicaste en un caso nuevo.')+'</h1><p>'+tr('You practiced|Practicaste')+' · '+tr(c[2])+' · '+tr(c[3])+'</p><p>'+tr('Up next|A continuación')+' · '+tr(topics[s.next][1])+'</p><label for="mtRecall">'+tr('In your own words, what rule made the last case work?|En tus palabras, ¿qué regla explica el último caso?')+'</label><textarea id="mtRecall" maxlength="600" rows="3"></textarea>'+button('Save reflection|Guardar reflexión','save',true)
  }else{
  const r=c[9+s.row],binary=typeof r[1]==='boolean'
+ if(s.beginner&&i===0&&phase==='practice')content+='<p>'+tr('Read from top to bottom. A name holds a number. The star multiplies and the last line shows the result.|Lee de arriba abajo. Un nombre guarda un número. El asterisco multiplica y la última línea muestra el resultado.')+'</p>'
  content+='<small>'+tr(c[2])+' · '+tr(c[3])+'</small>'
  if(s.pause)content+='<p>'+tr('Take your time. Let’s try one smaller step.|Sin prisa. Probemos un paso más pequeño.')+'</p>'
- if(s.hints||s.pause||phase==='practice'&&(s.beginner||p.pace>60||p.strain>1||p.formats[s.mode]>0)){
+ if(s.hints||s.pause||phase==='practice'){
  s.shown=true
- content+='<div class="mtHelp">'+(s.hints>=2?code(c[7]):s.mode===0?tr(c[5]):code(c[5+s.mode]))+'<br>'+tr(c[8])+'</div>'
+ content+='<div class="mtHelp">'+(s.hints>=2?code(c[7]):s.mode===0?tr(c[5]):s.mode===2?tryExample(i):code(c[6]))+'<br>'+tr(c[8])+'</div>'
  }
  if(s.row===5){
  content+='<h1>'+tr('Which rule explains your prediction?|¿Qué regla explica tu predicción?')+'</h1>'
  const options=[button(reasons[i][0],'yes'),button(reasons[i][1],'no')]
  content+=(p.answers%2?options.reverse():options).join('')
  }else{
- content+='<h1>'+(binary?tr('Will this compile?|¿Compila este código?'):tr('What value do you get?|¿Qué valor obtienes?'))+'</h1>'+code(r[0])
+ content+='<h1>'+(binary?tr('Will this compile?|¿Compila este código?'):tr('What value do you get?|¿Qué valor obtienes?'))+'</h1>'+code(snippet(i,r[0]))
  if(binary)content+=button('Yes|Sí','yes')+button('No|No','no')
  else if(phase==='transfer'||s.mode===2)content+='<form id="mtForm"><input required type="number" aria-label="'+tr('Prediction|Predicción')+'"><button class="mtGreen">'+tr('Check|Comprobar')+'</button></form>'
  else content+=(i+s.row+p.answers)%2?button(r[1],'a')+button(r[2],'b'):button(r[2],'b')+button(r[1],'a')
@@ -185,17 +255,33 @@ function draw(){
  }
  main.innerHTML='<section id="mt" translate="no"><div class="mtStats">'+p.xp+' XP <span>✦ '+p.streak+' '+tr('days|días')+'</span><span>◉ '+stat+'/6 '+tr('mastered|dominados')+'</span></div><div class="mtStage"><div class="mtFace '+mood+'">'+ranked.avatar(h)+'<b>'+({support:'♡',challenge:'↗',joy:'✦',curious:'?'})[mood]+'</b></div><strong>'+name+'</strong><small>'+tag+'</small></div><article aria-live="polite">'+content+'</article><button class="mtBack" data-do="exit">'+tr('Explore curriculum|Explorar el plan de estudios')+' →</button></section>'
  const root=document.querySelector('#mt')
+ if(first||phase==='profile')root.querySelector('.mtBack')?.remove()
  root.onclick=e=>{
  const a=e.target.closest('[data-do]')?.dataset.do
  if(!a)return
  if(a==='exit')return go(0)
- if(a==='adjust'){s.beginner=!s.beginner;return draw()}
+ if(a==='switch'||a==='back'&&!s.step){s.resume=s.phase;s.phase='choose';return draw()}
+ if(a==='adjust'){s.step=0;s.phase='profile';return draw()}
+ if(a==='back'){s.step--;return draw()}
+ if(a.startsWith('pick')){
+ s.draft=s.draft.slice(0,s.step)
+ s.draft.push(+a.slice(4));s.step++
+ if(!p.profile){p.draft=[...s.draft];save()}
+ if(s.step===4){s.phase='open';s.i=chooseStart(p,s.draft);s.edited=true}
+ return draw()
+ }
  if(a==='new'){session=null;return start()}
  if(a==='start'){
- p.beginner=s.beginner;save()
- if(p.assessed){const idle=Date.now()-p.last>3*86400000;lesson();if(idle){s.pause=true;draw()}return}
- return ask('diagnostic',s.beginner?0:1,0)
+ const changed=!p.profile||s.edited
+ s.edited=false
+ p.profile=[...s.draft];delete p.draft
+ p.beginner=s.beginner=s.draft[0]===0
+ if(changed){p.formats=[0,0,0];p.formats[s.draft[3]]=4}
+ p.next=s.i
+ const idle=p.last&&Date.now()-p.last>3*86400000
+ lesson();if(idle){s.pause=true;draw()}return
  }
+ if(a==='modify'){s.variant=s.variant?0:1;return draw()}
  if(a==='save'){
  const field=document.querySelector('#mtRecall')
  if(!field.value.trim()){field.focus();return}

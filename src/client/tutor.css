@@ -35,3 +35,16 @@ body:has(#mt) .cp-top{background:transparent}
 #mt textarea{width:100%;display:block}
 #mt .mtBack{margin-top:15px}
 #mt form input{width:45%}
+
+.mtChoose{padding:clamp(18px,5vw,56px) 0}
+.mtChoose>small{font-weight:800;letter-spacing:.24em}
+.mtCast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:28px auto}
+#mt .mtCast button{margin:0;max-width:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:16px 6px;border-radius:24px;background:linear-gradient(150deg,var(--dew),var(--paper) 75%);transition:transform .2s,border-color .2s}
+#mt .mtCast button:is(:hover,:focus-visible){border-color:#198458;transform:translateY(-4px)}
+#mt .mtCast svg{width:clamp(80px,18vw,132px);height:auto;max-width:95%;filter:drop-shadow(0 6px 7px #28382321)}
+.mtCast strong{font-size:19px;margin-top:6px}
+.mtCast small{font-weight:500}
+#mt .mtAnswers{display:grid;gap:9px;max-width:430px;margin:20px auto}
+#mt .mtAnswers button{margin:0;max-width:100%;text-align:left;padding:14px 18px}
+#mt .mtAnswers button:is(:hover,:focus-visible){border-color:#198458}
+@media(max-width:540px){.mtCast{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.mtChoose{padding:5px 0}#mt .mtCast button{padding:9px 4px}}

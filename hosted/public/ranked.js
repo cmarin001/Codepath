@@ -313,9 +313,9 @@ const ranked=(()=>{
    if(focus)focus.onchange=()=>{const now=read();now.focus=Number(focus.value);save(now);show()}
    scrollTo(0,0)
  }
- function select(id,quiet=false){
+ function select(id,quiet=false,stay=false){
    if(!heroes[id])return
-   const s=read();s.hero=id;ladder.prepare(s,date());save(s);show();if(!quiet)globalThis.saga?.onSelect(id)
+   const s=read();s.hero=id;ladder.prepare(s,date());save(s);if(!stay)show();if(!quiet)globalThis.saga?.onSelect(id)
  }
  function defeat(key){
    globalThis.saga?.react?.('retry')
