@@ -363,8 +363,8 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
    assert(!figure.includes('palFeel'))
  }
  assert.doesNotMatch(get('.palSkin').innerHTML,/cpEmotion|cpDrop/)
- clock=6999;tick();assert(!flight)
- clock=7000;tick();assert.equal(flight.options.duration,30000)
+ clock=299999;tick();assert(!flight)
+ clock=300000;tick();assert.equal(flight.options.duration,30000)
  const first=root.dataset.pose
  assert.equal(root.dataset.roam,'on')
  if(first==="piano")assert.equal(new Set(flight.frames.map(f=>f.transform)).size,2)
@@ -372,7 +372,7 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  clock+=29999;tick();assert.equal(root.dataset.pose,first)
  doc.events.pointermove({});assert.equal(stops,1);assert.equal(root.dataset.pose,'idle')
  tick();assert.equal(root.dataset.roam,'off')
- clock+=7000;tick();assert.notEqual(root.dataset.pose,first)
+ clock+=299999;tick();assert.equal(root.dataset.roam,"off");clock++;tick();assert.notEqual(root.dataset.pose,first)
  doc.events.wheel({});assert.equal(stops,2)
  click('piano');assert.equal(root.dataset.pose,'piano');assert(get('.mpTitle').textContent)
  doc.events.pointermove({});assert.equal(root.dataset.pose,'idle')

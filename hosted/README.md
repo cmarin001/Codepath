@@ -1,6 +1,6 @@
 # Codepath on ChatGPT Sites
 
-This directory tracks Sites revision `945a9cd87196c0155f36a8710011735894a76ea6` with the dashboard, Masterclass and full-body companions. Free companions start roaming after seven seconds of inactivity. Each random activity lasts 30 seconds unless interrupted by input. The pause control stays docked. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
+This directory tracks Sites revision `3f667362b8c4841714bb67b1d56c933d53ec78e6` with the dashboard, Masterclass and full-body companions. Free companions start roaming after five minutes of inactivity. Each random activity lasts 30 seconds unless interrupted by input. The pause control stays docked. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
 
 ## Build locally
 

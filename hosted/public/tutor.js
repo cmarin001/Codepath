@@ -279,6 +279,43 @@ function snippet(i,text){
  return line
  }).join('\n')
 }
+const walkthroughs=[
+['Two trays each hold six cups. Write the units beside the numbers. Trays × cups per tray gives cups. Adding 2 and 6 would mix counts of different things.|Dos bandejas tienen seis tazas cada una. Anota las unidades junto a las cifras. Bandejas × tazas por bandeja da tazas. Sumar 2 y 6 mezclaría cantidades de cosas distintas.',
+'2 × 6 → 6 + 6 → 12\n2 × (6 − 1) → 2 × 5 → 10',
+'Take one cup off each tray and you lose two cups. Take one off the whole order and you lose just one. Parentheses tell you which amount changes before multiplication.|Si quitas una taza de cada bandeja, pierdes dos. Si quitas una del pedido completo, pierdes solo una. Los paréntesis indican qué cantidad cambia antes de multiplicar.'],
+['A form can have a missing nickname or a nickname that is present but empty. A safe call checks the receiver before reading its length. If the receiver is missing, the whole safe call produces null.|En un formulario, el apodo puede faltar o estar presente y vacío. Una llamada segura comprueba el receptor antes de leer su longitud. Si falta el receptor, toda la llamada produce null.',
+'null  → ?.length → null → ?: 9 → 9\n""    → ?.length → 0    → ?: 9 → 0\n"Ada" → ?.length → 3    → ?: 9 → 3',
+'The fallback examines the result of the safe call. To treat blank names as absent too, apply takeIf { it.isNotBlank() } to a present name before measuring it.|La alternativa examina el resultado de la llamada segura. Para tratar también un apodo en blanco como ausente, aplica takeIf { it.isNotBlank() } al apodo presente antes de medirlo.'],
+['Imagine a caller lends you a list of whole numbers. You only see a view that promises some subtype of Number. Each item can be read as a Number, but the owner still expects every item to be an Int.|Imagina que alguien te presta una lista de enteros. Solo ves una proyección que garantiza algún subtipo de Number. Puedes leer cada elemento como Number, pero el propietario sigue esperando que todos sean Int.',
+'val ids = mutableListOf(8)\nval view: MutableList<out Number> = ids\nval first: Number = view.first()',
+'Even writing an Int through this view is unsafe in general. Another caller could lend you a list of Double. For a function that inserts integers, use a consumer such as MutableList<in Int>.|En general, ni siquiera es seguro escribir un Int mediante esta vista. Otra persona podría prestarte una lista de Double. Si la función inserta enteros, usa un consumidor como MutableList<in Int>.'],
+['Draw a box for each array allocation and an arrow for each variable. Assignment copies an arrow. Changing a slot through either arrow changes what both readers see.|Dibuja una caja por cada arreglo creado y una flecha por cada variable. La asignación copia una flecha. Modificar una posición mediante cualquiera de las flechas cambia lo que ven ambos lectores.',
+'int[] a = {7};\nint[] b = a;\nint[] c = a.clone();\nb[0] = 9;\n// a[0] → 9    c[0] → 7',
+'Cloning creates new outer slots. If those slots contain references to rows, both arrays still point at the same rows. To isolate a grid of integers, copy each row too.|Clonar crea posiciones externas nuevas. Si contienen referencias a filas, ambos arreglos aún apuntan a las mismas filas. Para aislar una matriz de enteros, copia también cada fila.'],
+['Follow one value at a time. A terminal operation such as sum requests the data. Each surviving value flows to the next operation, while a rejected value stops at the filter.|Sigue un valor a la vez. Una operación terminal como sum solicita los datos. Cada valor aceptado pasa a la siguiente operación y cada valor rechazado se detiene en el filtro.',
+'[2, 4, 6] → filter(n > 3) → [4, 6]\n[4, 6] → map(n − 2) → [2, 4] → sum = 6',
+'Move the subtraction before the filter and the candidates become 0, 2 and 4. Only 4 survives. The lists above are a way to trace the calculation on paper. Java can process these steps without building intermediate lists.|Al restar antes del filtro, los candidatos pasan a ser 0, 2 y 4. Solo queda el 4. Las listas anteriores sirven para seguir el cálculo en papel. Java puede procesar estos pasos sin crear listas intermedias.'],
+['A String owns a buffer. Passing the value to a function that takes a String transfers responsibility for freeing that buffer. A function that only reads the text can take a shared reference instead.|Un String es dueño de un búfer. Pasar el valor a una función que recibe un String transfiere la responsabilidad de liberar ese búfer. Una función que solo lee el texto puede recibir una referencia compartida.',
+'fn size(s: &str) -> usize { s.len() }\nlet city = String::from("Lima");\nlet n = size(&city);\nprintln!("{city} {n}");',
+'The borrow allows size to read the bytes while city keeps ownership. After the call, city is still usable. Choose clone when the recipient needs a separate owned copy and the extra allocation is justified.|El préstamo permite que size lea los bytes mientras city conserva la propiedad. Después de la llamada aún puedes usar city. Elige clone cuando el destinatario necesite una copia propia y se justifique la memoria adicional.']
+]
+function explain(i){
+ const [context,trace,contrast]=walkthroughs[i]
+ return '<section class="mtWalk"><h3>'+tr('Follow the example|Sigue el ejemplo')+'</h3><p>'+esc(tr(context))+'</p><pre>'+esc(trace)+'</pre><p>'+esc(tr(contrast))+'</p></section>'
+}
+function waitForPause(s){
+ clearTimeout(timer)
+ timer=setTimeout(()=>{
+   if(visible()&&!document.hidden&&session===s&&!document.querySelector('#mtForm input')?.value){
+     s.pause=true;s.mode=1;draw()
+   }
+ },5*60*1000)
+}
+for(const event of ['pointermove','pointerdown','keydown','wheel','scroll','touchstart','touchmove','input','click','focusin','visibilitychange']){
+ document.addEventListener?.(event,()=>{
+   if(timer&&visible()&&session&&!session.pause)waitForPause(session)
+ },{capture:true,passive:true})
+}
 function tryExample(i){
  const examples=[
  ['val bags = 2\nprintln(bags * X)',[2,4],['4','8']],
@@ -329,7 +366,7 @@ function answer(value){
  s.phase='close';s.next=Planner.next(p,i);draw()
 }
 function draw(){
- clearTimeout(timer)
+ clearTimeout(timer);timer=null
  const s=session,{phase,i}=s,c=topics[i],h=ranked.player().hero
  if(phase==='choose'||h==null)return chooseHero(s)
  const name=cast[h],say=event=>voice(h,event,i)
@@ -364,6 +401,7 @@ function draw(){
  const r=c[9+s.row],binary=typeof r[1]==='boolean'
  if(s.beginner&&i===0&&phase==='practice')content+='<p>'+tr('Read from top to bottom. A name holds a number. The star multiplies and the last line shows the result.|Lee de arriba abajo. Un nombre guarda un número. El asterisco multiplica y la última línea muestra el resultado.')+'</p>'
  content+='<small>'+tr(c[2])+' · '+tr(c[3])+'</small>'
+ if(phase==='practice'||s.hints||s.pause)content+=s.row===0||s.hints||s.pause?explain(i):'<details><summary>'+tr('Review the example|Repasar el ejemplo')+'</summary>'+explain(i)+'</details>'
  if(s.pause)content+='<p>'+say('pause')+'</p>'
  if(s.hints||s.pause||phase==='practice'){
  s.shown=true
@@ -381,7 +419,7 @@ function draw(){
  }
  content+='<footer>'+button('Hint|Pista','hint')+button('Diagram|Diagrama','diagram')+button('Example|Ejemplo','example')+button('Why this?|¿Por qué?','why')+'</footer>'
  if(s.why)content+='<small>'+tr('Current estimate|Estimación actual')+' '+Math.round(p.skills[i].p*100)+'% · '+p.skills[i].errors+' '+tr('misses. A new case checks the idea.|errores. Un caso nuevo comprueba la idea.')+'</small>'
- if(!s.pause)timer=setTimeout(()=>{if(visible()&&session===s&&!document.querySelector('#mtForm input')?.value){s.pause=true;s.mode=1;draw()}},90000)
+ if(!s.pause)waitForPause(s)
  }
  }
  main.innerHTML='<section id="mt" data-session="'+(active?'lesson':'setup')+'" translate="no"><div class="mtStats">'+p.xp+' XP <span>✦ '+p.streak+' '+tr('days|días')+'</span><span>◉ '+stat+'/6 '+tr('mastered|dominados')+'</span></div><div class="mtStage" data-guide="'+h+'"><div class="mtFace '+mood+'">'+fullHero(h)+'<b>'+({support:'♡',challenge:'↗',joy:'✦',curious:'?'})[mood]+'</b></div><strong>'+name+'</strong><small>'+tag+'</small></div><article aria-live="polite">'+content+'</article><button class="mtBack" data-do="exit">'+tr('Explore curriculum|Explorar el plan de estudios')+' →</button></section>'

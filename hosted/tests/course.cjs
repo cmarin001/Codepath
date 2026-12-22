@@ -12,6 +12,9 @@ for(const [m,list] of course.catalog.entries()){
  assert.equal(new Set(list.map(e=>e.title)).size,100)
  for(const e of list){
    assert.doesNotMatch(course.explainSample(e),/NaN|undefined/)
+   const trace=course.sampleTrace(e)
+   assert.equal(trace.state,Number(course.fixtures(e)[0][1]),e.title)
+   assert.doesNotMatch(trace.html,/NaN|undefined/)
    const q=course.quiz(e)
    assert.equal(new Set(q.options.map(o=>o.text)).size,4,e.title)
    assert.equal(q.options.filter(o=>o.id===e.t).length,1)

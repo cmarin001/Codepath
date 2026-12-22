@@ -157,6 +157,45 @@ function diagram(p){
  return `<figure class="cpFlow"><figcaption>Follow the implementation</figcaption>${relations(p)}<div class="cpNodes">${p.steps.map((s,i)=>`<button class="cpNode" data-hop="${i}" aria-pressed="${!i}"><svg viewBox="0 0 48 48" width="44" height="44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><rect x="3" y="3" width="42" height="42" rx="12" fill="currentColor" fill-opacity=".08"/>${['<circle cx="24" cy="17" r="5"/><path d="M14 34q0-16 20 0"/>','<path d="M12 14h24v8H12zM12 27h24v8H12zM16 18h3m-3 13h3"/>','<circle cx="24" cy="24" r="13"/><path d="m17 24 5 5 10-11"/>'][i]}</svg><span>${i+1} · ${esc(s)}</span></button>`).join('')}</div>
  <div class="cpFrame" aria-live="polite">${esc(p.where)}</div><button class="outline" id="cpStep">Next step</button></figure>`
 }
+const approaches=`Compare the result of the rule with what the starter prints. If the intermediate value is right, inspect the extra arithmetic before changing the rule. A zero input can hide a stray addition.|Compara el resultado de la regla con lo que imprime el código inicial. Si el valor intermedio es correcto, revisa la aritmética adicional antes de modificar la regla. Un cero puede ocultar una suma innecesaria.
+Label each input with its role in the rule. Work through one ordinary case, then try equal inputs and a zero first value. These cases often expose a reversed comparison or an unintended default.|Identifica la función de cada entrada. Resuelve un caso normal, luego prueba valores iguales y un primer valor de cero. Así puedes detectar una comparación invertida o un valor predeterminado accidental.
+Compute the pair before looking at the prediction. The third number is a claim to verify. The output reports whether the claim holds, even when the computed value itself is zero.|Calcula el resultado del par antes de mirar la predicción. El tercer número es una afirmación que debes verificar. La salida indica si se cumple, incluso cuando el resultado del par vale cero.
+Keep the two pairs separate until each has produced its own result. Combining raw inputs first can change which branch runs. Check by swapping the complete pairs. The sum should stay the same.|Mantén separados los pares hasta obtener ambos resultados. Combinar las entradas antes puede cambiar la rama elegida. Intercambia los pares completos. La suma debería mantenerse.
+Measure the distance between the two results on a number line. Swapping them changes the direction of subtraction but leaves the distance unchanged. Equal results must give zero.|Mide la distancia entre ambos resultados en una recta numérica. Intercambiarlos invierte la resta pero conserva la distancia. Dos resultados iguales deben dar cero.
+Track how many results have matched so far. A miss leaves the count unchanged. Two consecutive matches contribute twice, even if their inputs are identical.|Lleva la cuenta de los resultados que coinciden hasta ahora. Un fallo no cambia el contador. Dos coincidencias consecutivas cuentan dos veces, aunque sus entradas sean idénticas.
+Keep the position of the most recent match. Start at −1 so a match in position zero is distinguishable from no match. A later miss must preserve the last matching position.|Guarda la posición de la coincidencia más reciente. Empieza en −1 para distinguir una coincidencia en cero de la ausencia de coincidencias. Un fallo posterior conserva la última posición válida.
+After each row the running total should equal the sum of all results seen so far. Count repeats and include negative codes. An empty batch leaves the starting total unchanged.|Tras cada fila, el acumulado debe ser la suma de todos los resultados vistos. Incluye repeticiones y códigos negativos. Un lote vacío conserva el total inicial.
+Use the first actual result as the initial maximum. Starting at zero would make an all-negative batch appear to contain zero. Only the empty batch needs a separate default.|Usa el primer resultado real como máximo inicial. Empezar en cero haría parecer que un lote de negativos contiene un cero. Solo el lote vacío necesita un valor predeterminado.
+Track two lengths. A miss ends the current streak, but the longest streak survives. Update the record on each match so a streak ending at the final row counts too.|Guarda dos longitudes. Un fallo termina la racha actual, pero se conserva la más larga. Actualiza el récord con cada acierto para contar también una racha que termine en la última fila.`.split('\n').map(row=>row.split('|'))
+if(typeof spanish!=='undefined'){
+ for(const [en,es] of [...approaches,['Trace the sample','Sigue el ejemplo'],['Pair result','Resultado del par'],['State after this pair','Estado tras este par'],['Prediction','Predicción'],['Current / best','Actual / mejor'],['Target value','Valor objetivo']])spanish.register(en,es)
+}
+function sampleTrace(e){
+ const [input]=fixtures(e)[0],nums=input.split('\n').map(Number),stage=e.stage
+ const n=stage>=5?nums.shift():stage>=3?2:1
+ const target=targets.includes(stage)?nums.shift():null
+ const values=[],rows=[]
+ let state=stage===6?-1:0,run=0
+ for(let i=0;i<n;i++){
+   const x=nums.shift(),y=nums.shift(),v=rules[e.topic.rule][1](x,y)
+   values.push(v)
+   switch(stage){
+    case 2:state=Number(v===nums[0]);break
+    case 3:case 7:state+=v;break
+    case 4:state=Math.abs(values[0]-v);break
+    case 5:if(v===target)state++;break
+    case 6:if(v===target)state=i;break
+    case 8:state=i?Math.max(state,v):v;break
+    case 9:run=v===target?run+1:0;state=Math.max(run,state);break
+    default:state=v
+   }
+   const step=stage===9?run+' / '+state:stage===4&&!i?'…':state
+   rows.push('<tr><td>'+i+'</td><td>'+x+'</td><td>'+y+'</td><td>'+v+'</td>'+(stage>=2?'<td>'+step+'</td>':'')+'</tr>')
+ }
+ return {state,html:'<div class="study"><h3>Trace the sample</h3><p>'+approaches[stage][0]+'</p>'+
+ (target!==null?'<b>Target value</b> · '+target:stage===2?'<b>Prediction</b> · '+nums[0]:'')+
+ '<div style="overflow-x:auto"><table style="width:100%"><thead><tr><th>#</th><th>x</th><th>y</th><th>Pair result</th>'+(stage>=2?'<th>'+(stage===9?'Current / best':'State after this pair')+'</th>':'')+'</tr></thead><tbody>'+rows.join('')+'</tbody></table></div></div>'}
+}
 function explainSample(e){
  const input=fixtures(e)[0][0].split('\n').map(Number)
  const op=rules[e.topic.rule][1],s=e.stage
@@ -253,6 +292,7 @@ function open(m,i){
  <p>${spec} Use one integer per line. Inputs satisfy 0 ≤ x ≤ 7 and ${['one','paid'].includes(p.rule)?0:1} ≤ y ≤ 7. Print one integer.</p>
  <div class="worked"><b>Example</b><p>For x = 4 and y = 2, the rule returns ${rules[p.rule][1](4,2)}. For x = 0 and y = 3 it returns ${rules[p.rule][1](0,3)}.</p>
  <p>Sample input in order · <code>${sample[0].split('\n').join(' → ')}</code><br>${esc(explainSample(e))}<br>Expected output · <code>${sample[1]}</code></p></div>
+ ${sampleTrace(e).html}
  <details><summary>Show hint</summary><p>${stages[s][2]}</p></details>
  <p class="small">This editor runs a simplified Kotlin model of the behavior. Use the relevant language toolchain for the full implementation above.</p></article>
  <div id="cpIDE"></div>
@@ -294,5 +334,5 @@ function open(m,i){
    box.scrollIntoView({block:'nearest'})
  }
 }
-return {hasPass:id=>!!progress[id]?.passed,explainSample,list,open,overview,summary,status,count,catalog,fixtures,code,quiz,mark,describe,readingFor}
+return {sampleTrace,hasPass:id=>!!progress[id]?.passed,explainSample,list,open,overview,summary,status,count,catalog,fixtures,code,quiz,mark,describe,readingFor}
 })()

@@ -6,8 +6,10 @@ for(let selected=0;selected<6;selected++){
 for(const [answers,expected] of [[[0,0,0,0],0],[[0,0,2,0],0],[[0,0,3,0],0],[[1,2,0,1],4],[[2,3,0,2],5],[[2,2,1,1],2],[[1,1,2,0],3],[[1,1,1,2],1]]){
  let hero=null
  const storage=new Map(),root={querySelector:()=>null},main={}
- const context={preferences:{values:{language}},document:{querySelector:s=>s==='#mt'?root:null},main,
- ranked:{player:()=>({hero}),select:(id,quiet,stay)=>{assert(quiet&&stay);hero=id},avatar:()=>'<svg></svg>'},esc:String,setTimeout:()=>0,clearTimeout(){},
+ let pending
+ const handlers={}
+ const context={page:10,preferences:{values:{language}},document:{addEventListener:(event,fn)=>{handlers[event]=fn},querySelector:s=>s==='#mt'?root:null},main,
+ ranked:{player:()=>({hero}),select:(id,quiet,stay)=>{assert(quiet&&stay);hero=id},avatar:()=>'<svg></svg>'},esc:String,setTimeout:(fn,delay)=>pending={fn,delay},clearTimeout(id){if(id===pending)pending=null},
  progressStore:{getItem:k=>storage.get(k),setItem:(k,v)=>storage.set(k,v)}}
  function boot(){
  const c={...context}
@@ -43,6 +45,12 @@ for(const [answers,expected] of [[[0,0,0,0],0],[[0,0,2,0],0],[[0,0,3,0],0],[[1,2
  assert.equal(m.state().phase,'practice')
  assert.equal(m.state().i,expected)
  assert.equal(m.state().mode,answers[3])
+ assert.equal(pending.delay,300000)
+ const initialTimer=pending
+ handlers.scroll()
+ assert.notEqual(pending,initialTimer)
+ assert.equal(pending.delay,300000)
+ assert(main.innerHTML.includes(language==='es'?'Sigue el ejemplo':'Follow the example'))
  if(answers[0]===0&&answers[2]===2)assert(main.innerHTML.includes('System.out.println'))
  if(answers[0]===0&&answers[2]===3)assert(main.innerHTML.includes('println!'))
  assert.equal(JSON.parse(storage.get('codepath-tutor-v1')).answers,0)
