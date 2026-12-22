@@ -11,7 +11,29 @@ This repository includes two independently deployable versions of Codepath.
 | Self-hosted Node.js or Docker | [src/client](src/client/) | [server.cjs](server.cjs), [Google sign-in](auth.cjs), [SQLite progress](progress.mjs) |
 | ChatGPT Sites | [hosted/public](hosted/public/) | [Worker](hosted/worker/), [schema](hosted/db/), [D1 migrations](hosted/drizzle/) |
 
-For your own server, use the root project. For a managed deployment, see [the hosted project](hosted/README.md). The two targets have different identity providers and databases. Changes to one frontend do not automatically update the other.
+For your own server, use the root project. For a managed deployment, see [the hosted project](hosted/README.md). The two targets have different identity providers and databases. Both use the same learning interface and progress format.
+
+## Deploy on your server
+
+```sh
+git clone https://github.com/cmarin001/Codepath.git
+cd Codepath
+cp .env.example .env
+```
+
+Set `APP_ORIGIN` to your HTTPS origin, authorize that origin in the [Google client](#configure-google-registration) and set `ALLOWED_EMAILS` privately before starting. List the experienced learner first and the beginner second. An empty list allows any verified Google user to register. The server needs only the public Google client ID. Keep secrets outside the repository.
+
+```sh
+docker compose up -d --build
+docker compose ps
+curl -fsS http://127.0.0.1:8080/healthz
+```
+
+Expect `ok`. Forward your domain to the loopback port with HTTPS. Keep the named SQLite volume between releases. See [Node.js](#nodejs) for a deployment without Docker.
+
+Google sign-in is required by default. For the public practice experience on the [published site](https://codepath-kjr-728.russet-bass-2706.chatgpt.site/), set `CODEPATH_GUESTS=true` before launching. This opens the study interface to everyone. Guest work stays in the browser. An empty account can import local work with the learner's permission. Only signed-in accounts can use server saves. Existing ChatGPT Sites records stay in the hosted database.
+
+Smoke-test both `/` and `/learn.html`. Try `/#generics`, `/#roadmaps`, `/#ide` and `/#realm`. Sign in, save a draft, reload and check the draft. Sign out and verify the other account has its own workspace.
 
 ## Development
 
@@ -24,7 +46,9 @@ npm test
 npm start
 ```
 
-Edit the plain JavaScript, HTML and CSS in `src/client/`. The build checks the script order and asset list and generates the deployable `dist/` copy. Run `npm run check` to detect differences before committing. Docker builds directly from source. The [tests](tests/) cover the curriculum, IDE, labs, ranked play, account isolation and synchronization.
+Make shared UI changes in `hosted/public/`, keeping both HTML entry points identical. Run `npm run sync:site` to regenerate `src/client/`, `progress.mjs` and `dist/`. This overwrites local edits to those files. The [adapter](scripts/site-parity.mjs) adds Google session handling, account storage prefixes and guest import support. Keep standalone session code in [learner-session.js](scripts/learner-session.js).
+
+Run `npm run check` to detect drift from the checked-in hosted source and stale build outputs. Docker builds directly from the standalone source. The [tests](tests/) cover the curriculum, IDE, labs, ranked play, account isolation and synchronization.
 
 - [Curriculum](src/client/data.js), [graded exercises](src/client/course.js) and [coding drills](src/client/drills.js)
 - [IDE](src/client/ide.js), [Kotlin interpreter](src/client/kotlin.js) and [visualizer](src/client/viewer.js)
@@ -74,7 +98,7 @@ cd Codepath
 2. Add your exact public origin to **Authorized JavaScript origins**, for example `https://learn.example.com`. For local development add `http://localhost` and `http://localhost:8080`. Use the same port in the browser. The popup uses a JavaScript callback, so there is no redirect URI or client secret to configure.
 3. Copy `.env.example` to `.env`. The template includes the public Codepath client ID. For an independent deployment, replace `GOOGLE_CLIENT_ID` with your own Web client ID. Set `APP_ORIGIN` to the exact browser origin with no trailing slash. Production requires HTTPS. For a private instance set `ALLOWED_EMAILS` to a comma-separated list before launch. **Leaving it empty lets any verified Google account register.** Restart after configuration changes.
 
-Google Identity Services returns a signed ID token. The server checks Google's public signing keys, issuer, audience, expiry, verified email and a single-use challenge. First login registers the learner by Google subject. Returning logins reuse that account. The app checks access on each request for protected assets. Sign out revokes the current eight-hour session. Only the sign-in page, authentication endpoints and health check need anonymous access.
+Google Identity Services returns a signed ID token. The server checks Google's public signing keys, issuer, audience, expiry, verified email and a single-use challenge. First login registers the learner by Google subject. Returning logins reuse that account. The app checks access on each request for protected assets. Sign out revokes the current eight-hour session. Guest mode also permits anonymous access to the static app.
 
 SQLite stores accounts, sessions and per-user progress. Back up the volume privately. Set ALLOWED_EMAILS to the two verified addresses in your private environment, experienced learner first and beginner second. The second account opens First steps by default. Both can switch. Keep real addresses out of source control.
 
@@ -113,7 +137,9 @@ Keep the accounts volume when redeploying so that progress persists.
 Run all suites with Node.js 24 in a POSIX shell.
 
 ```sh
-for test in tests/*.cjs; do node "$test" || exit 1; done
+npm run verify
+npm --prefix hosted ci
+npm run build:hosted
 ```
 
 ## Live Kotlin IDE

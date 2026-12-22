@@ -1,47 +1,47 @@
-// Book metadata and filename matching hints. Each locator is independent of lesson progress.
+// Folder hints follow the learner's inventory. Each locator is independent of lesson progress.
 const shelf = {
-JS:['You Don’t Know JS: Scope & Closures','Simpson','you dont know js scope closures'],
-CSS:['CSS Master','Brown','css master'],
-Angular:['Angular in Action','Wilken','angular in action','angular-in-action'],
-Flutter:['Flutter in Action','Windmill','flutter in action','flutter-in-action'],
-Node:['Node Cookbook','Griggs · 4th ed.','node cookbook fourth'],
-Net:['UNIX Network Programming','Stevens et al. · Vol. 1, 3rd ed.','unix network programming volume 1'],
-Server:['NGINX Cookbook','Use your cookbook edition','nginx cookbook'],
-Game:['Game Coding Complete','McShaffry & Graham · 4th ed.','game coding complete'],
-Fn:['An Introduction to Functional Programming Through Lambda Calculus','Michaelson','an introduction to functional programming'],
+JS:['You Don’t Know JS: Scope & Closures','js/youDontKnowJSYetSeries','Simpson','you dont know js scope closures'],
+CSS:['CSS Master','css','Brown','css master'],
+Angular:['Angular in Action','angular','Wilken','angular in action','angular-in-action'],
+Flutter:['Flutter in Action','flutter','Windmill','flutter in action','flutter-in-action'],
+Node:['Node Cookbook','js/nodeJs','Griggs · 4th ed.','node cookbook fourth'],
+Net:['UNIX Network Programming','linux/Networking','Stevens et al. · Vol. 1, 3rd ed.','unix network programming volume 1'],
+Server:['NGINX Cookbook','server','Use your cookbook edition','nginx cookbook'],
+Game:['Game Coding Complete','games','McShaffry & Graham · 4th ed.','game coding complete'],
+Fn:['An Introduction to Functional Programming Through Lambda Calculus','lambda','Michaelson','an introduction to functional programming'],
 
-K:['Kotlin in Action','Jemerov & Isakova · 1st ed.','kotlin in action','kotlin-in-action'],
-C:['Kotlin Coroutines by Tutorials','Babić, Kordić & Srivastava · v3 numbering','kotlin coroutines by tutorials'],
-D:['Data Structures & Algorithms in Kotlin','Galata et al. · 2nd ed. numbering','data structures algorithms in kotlin'],
-G:['Grokking Algorithms','Bhargava','grokking algorithms','grokking-algorithms'],
-A:['Algorithms','Sedgewick & Wayne · 4th ed.','4th edition by robert sedgewick'],
-J:['Java Concurrency in Practice','Goetz et al.','java concurrency in practice'],
-H:['Head First Design Patterns','Freeman & Robson','head first design patterns building'],
-L:['Learning SQL','Beaulieu','learning sql'],
-P:['Pro Spring 6','Cosmina et al. · 6th ed.','pro spring 6'],
-S:['Pro Spring Boot 3 with Kotlin','Späth & Gutierrez','pro spring boot 3 with kotlin'],
-E:['Effective Java','Bloch · 3rd ed.','effective java'],
-M:['Modern Java in Action','Urma, Fusco & Mycroft','modern java in action','modern-java-in-action'],
-R:['The Rust Programming Language','Klabnik & Nichols · Rust 2018','the rust programming language'],
-B:['Rust in Action','McNamara','rust in action','rust-in-action'],
-U:['Programming Rust','Blandy et al. · 3rd ed.','programming rust fast'],
-T:['JUnit in Action','Tudose · 3rd ed.','junit in action'],
-I:['Java Persistence with Hibernate','Bauer, King & Gregory · 2nd ed.','java persistence with hibernate 2nd'],
-F:['Kafka: The Definitive Guide','Shapira et al. · 2nd ed.','kafka the definitive guide real time data and stream processing at scale gwen'],
-X:['Designing Data-Intensive Applications','Kleppmann · 1st ed.','designing data intensive applications'],
-Y:['Clean Architecture','Martin','clean architecture'],
-O:['The Go Programming Language','Donovan & Kernighan','the go programming language alan'],
-N:['The Linux Command Line','Shotts','the linux command line a complete'],
-V:['Practical Vim','Neil','practical vim'],
-W:['Docker Deep Dive','Poulton','docker deep dive'],
-Q:['Discrete Mathematics and Its Applications','Rosen','discrete mathematics and its applications kenneth'],
-Z:['Cracking the Coding Interview','McDowell','coding interview'],
-Arduino:['Arduino Cookbook','Margolis · 2nd ed.','arduino cookbook'],
-Pi:['Raspberry Pi Cookbook','Monk','raspberry pi cookbook'],
-TS:['Effective TypeScript','Vanderkam · 62 items','effective typescript'],
-API:['API Design Patterns','Geewax','api design patterns by jj'],
-Git:['Mastering Git','Ahmad & Belanger','mastering git'],
-Web:['Spring in Action','Walls · 5th ed.','spring in action 5th edition','spring-in-action-fifth-edition']
+K:['Kotlin in Action','kotlin','Jemerov & Isakova · 1st ed.','kotlin in action','kotlin-in-action'],
+C:['Kotlin Coroutines by Tutorials','kotlin','Babić, Kordić & Srivastava · v3 numbering','kotlin coroutines by tutorials'],
+D:['Data Structures & Algorithms in Kotlin','kotlin','Galata et al. · 2nd ed. numbering','data structures algorithms in kotlin'],
+G:['Grokking Algorithms','algorithms','Bhargava','grokking algorithms','grokking-algorithms'],
+A:['Algorithms','algorithms','Sedgewick & Wayne · 4th ed.','4th edition by robert sedgewick'],
+J:['Java Concurrency in Practice','java/generics','Goetz et al.','java concurrency in practice'],
+H:['Head First Design Patterns','architecture','Freeman & Robson','head first design patterns building'],
+L:['Learning SQL','sql','Beaulieu','learning sql'],
+P:['Pro Spring 6','java/Spring','Cosmina et al. · 6th ed.','pro spring 6'],
+S:['Pro Spring Boot 3 with Kotlin','kotlin','Späth & Gutierrez','pro spring boot 3 with kotlin'],
+E:['Effective Java','java/generics','Bloch · 3rd ed.','effective java'],
+M:['Modern Java in Action','java/generics','Urma, Fusco & Mycroft','modern java in action','modern-java-in-action'],
+R:['The Rust Programming Language','rust','Klabnik & Nichols · Rust 2018','the rust programming language'],
+B:['Rust in Action','rust','McNamara','rust in action','rust-in-action'],
+U:['Programming Rust','rust','Blandy et al. · 3rd ed. per filename','programming rust fast'],
+T:['JUnit in Action','java/Testing','Tudose · 3rd ed.','junit in action'],
+I:['Java Persistence with Hibernate','hibernate','Bauer, King & Gregory · 2nd ed.','java persistence with hibernate 2nd'],
+F:['Kafka: The Definitive Guide','kafka','Shapira et al. · 2nd ed.','kafka the definitive guide real time data and stream processing at scale gwen'],
+X:['Designing Data-Intensive Applications','architecture','Kleppmann · 1st ed.','designing data intensive applications'],
+Y:['Clean Architecture','architecture','Martin','clean architecture'],
+O:['The Go Programming Language','go','Donovan & Kernighan','the go programming language alan'],
+N:['The Linux Command Line','linux','Shotts','the linux command line a complete'],
+V:['Practical Vim','vim','Neil','practical vim'],
+W:['Docker Deep Dive','docker','Poulton','docker deep dive'],
+Q:['Discrete Mathematics and Its Applications','mathematics','Rosen','discrete mathematics and its applications kenneth'],
+Z:['Cracking the Coding Interview','interviews','McDowell','coding interview'],
+Arduino:['Arduino Cookbook','arduino','Margolis · 2nd ed.','arduino cookbook'],
+Pi:['Raspberry Pi Cookbook','raspberryPi','Monk','raspberry pi cookbook'],
+TS:['Effective TypeScript','js/typescript','Vanderkam · 62 items','effective typescript'],
+API:['API Design Patterns','restAndServices','Geewax','api design patterns by jj'],
+Git:['Mastering Git','git','Ahmad & Belanger','mastering git'],
+Web:['Spring in Action','java/Spring','Walls · 5th ed.','spring in action 5th edition','spring-in-action-fifth-edition']
 }
 const routeText=`K|§2.1 · Functions and variables|Variables|Declare attempts with val. Predict the product type before changing fee to 20L.|2
 K|§2.1 · Expression bodies, then §2.5 · Exceptions|expression body|Convert the expression into a block. Explain why a negative count never reaches multiplication.|2
@@ -126,7 +126,7 @@ function attachBooks(files){
 for(let file of files){
 if(!/\.pdf$/i.test(file.name))continue
 let clean=file.name.toLowerCase().replace(/[^a-z0-9]+/g,' ')
-for(let [k,b] of Object.entries(shelf))if(clean.includes(b[2]) && !clean.includes('solutions guide to accompany'))pdfs.set(k,file)
+for(let [k,b] of Object.entries(shelf))if(clean.includes(b[3]) && !clean.includes('solutions guide to accompany'))pdfs.set(k,file)
 }
 $('#matchcount').textContent=pdfs.size+' books matched. Open a matched PDF from its reading card.';document.querySelectorAll('[data-local]').forEach(el=>el.innerHTML=pdfLink(el.dataset.local))
 }
@@ -138,11 +138,11 @@ function openLocal(k){
 let url=URL.createObjectURL(pdfs.get(k));window.open(url,'_blank','noopener');setTimeout(()=>URL.revokeObjectURL(url),300000)
 }
 function reading(i,detail=false){
-let [path,k,location,term,goal,ch]=readings[i], [name,author,,url]=shelf[k]
+let [path,k,location,term,goal,ch]=readings[i], [name,folder,author,,url]=shelf[k]
 let title=lessons[i]?.title||term[0].toUpperCase()+term.slice(1)
 let link=url&&ch?'https://livebook.manning.com/book/'+url+'/chapter-'+ch:k==='A'?'https://algs4.cs.princeton.edu/14analysis/':k==='S'?'https://link.springer.com/book/10.1007/979-8-8688-1131-9':k==='J'?'https://jcip.net/contents.html':k==='R'?'https://doc.rust-lang.org/book/'+({29:'ch04-02-references-and-borrowing',30:'ch06-02-match',31:'ch09-02-recoverable-errors-with-result',33:'ch16-02-message-passing'}[i])+'.html':''
 return `<article class="reading ${detail?'block':'card pad'}">${detail?'':'<div class=eyebrow>'+esc(path)+'</div><h3>'+(lessons[i]?(i+1)+'. ':'')+esc(title)+'</h3>'}
-<b>${esc(name)}</b><div class=small>${esc(author)}</div>
+<b>${esc(name)}</b><div class=small>${esc(author)} · Folder <code>${esc(folder)}</code></div>
 <div class=locator>${esc(location)}</div><div class=small>Find in book <code>${esc(term)}</code></div>
 <div data-local="${k}">${pdfLink(k)}</div>
 ${link?'<a href="'+link+'" target="_blank" rel="noopener">'+(k==='R'?'Current online edition':k==='J'||k==='S'?'Publisher contents':'Online chapter')+'</a>':''}
@@ -158,7 +158,7 @@ let head=p===old?'':'<h2 class=heading>'+esc(p)+'</h2>';old=p;return head+readin
 function readingHome(){
 return `<section class="card pad readingHead"><h2>Read alongside your exercises</h2>
 <p>Try the problem for 5 minutes. Read the indicated section for 15–20 minutes. Close the book, explain the idea and test your solution. Finish the 34 core readings in order, then choose an extension.</p>
-<p class=small>Use the search term to find your copy. Section numbers follow the stated editions. If yours differs, search by topic. Online previews may require access. Printed page numbers can differ from PDF positions.</p>
+<p class=small>Use the folder and search term to find your copy. Section numbers follow the stated editions. If yours differs, search by topic. Online previews may require access. Printed page numbers can differ from PDF positions.</p>
 <div class="flex wraptext"><label class="outline picker">Choose local PDFs<input type=file accept=".pdf" multiple onchange="attachBooks(this.files)"></label><small>Optional · Matched by filename for this session only. Files stay on this device.</small></div>
 <div class=small role=status id=matchcount></div><div class="flex wraptext selectors"><label>Topic<select onchange="routeFilter=this.value;readingList()"><option value="">All topics</option><option value=core ${routeFilter==="core"?"selected":""}>Core route</option>${[...new Set(readings.map(r=>r[0]))].map(p=>'<option value="'+esc(p)+'" '+(p===routeFilter?'selected':'')+'>'+esc(p)+'</option>').join('')}</select></label>
 <label>Book<select onchange="bookFilter=this.value;readingList()"><option value="">All books</option>${Object.entries(shelf).sort((a,b)=>a[1][0].localeCompare(b[1][0])).map(([k,b])=>'<option value="'+k+'" '+(k===bookFilter?'selected':'')+'>'+esc(b[0])+'</option>').join('')}</select></label>

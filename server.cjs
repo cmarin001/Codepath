@@ -3,8 +3,9 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const types = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
+const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
 function createServer(options) {
+  const guests = (options?.env ?? process.env).CODEPATH_GUESTS === 'true'
   const auth = require('./auth.cjs')(options)
   const login = fs.readFileSync(path.join(__dirname,'login.html'),'utf8')
   const directory = path.join(__dirname, 'dist')
@@ -16,6 +17,7 @@ function createServer(options) {
     assets.set('/' + file.name, { type, body })
   }
   if (!assets.has('/index.html')) throw Error('Missing dist/index.html')
+  assets.set('/login', assets.get('/index.html'))
   assets.set('/', assets.get('/index.html'))
   assets.set('/healthz', { type: 'text/plain', body: Buffer.from('ok\n') })
   const server = http.createServer((req, res) => {
@@ -34,20 +36,21 @@ function createServer(options) {
       const person=auth.user(req)
       return person?res.writeHead(200,{'Content-Type':'text/plain'}).end(person.account):res.writeHead(401).end()
     }
-    const entry = assets.get(req.url.split('?')[0])
+    const route = req.url.split('?')[0]
+    const entry = assets.get(route)
     if (!entry) return res.writeHead(404).end()
     const person = auth.user(req)
     let body = entry.body
     if(entry.type==='text/html'){
       const nonce = require('node:crypto').randomBytes(24).toString('base64')
-      if(!person){
+      if(!person && (!guests || route==='/login')){
         const challenge=auth.begin(res)
         res.setHeader('Content-Security-Policy',`default-src 'none'; script-src 'nonce-${nonce}' https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; connect-src https://accounts.google.com/gsi/; img-src https://*.googleusercontent.com data:; base-uri 'none'; frame-ancestors 'none'`)
         body=Buffer.from(login.replace('CLIENT_VALUE',challenge.client).replace('NONCE_VALUE',nonce).replace('LOGIN_VALUE',challenge.nonce))
-      }else{
+      }else if(person){
         body=Buffer.from(body.toString().replace('<head>',`<head><meta name="learner" content="${person.account}">`))
       }
-    }else if(!person&&entry.type!=='text/plain')return res.writeHead(401).end()
+    }else if(!guests&&!person&&entry.type!=='text/plain')return res.writeHead(401).end()
     res.writeHead(200, {
       'Content-Type': entry.type + '; charset=utf-8',
       'Content-Length': body.length,

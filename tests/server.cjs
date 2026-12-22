@@ -85,7 +85,10 @@ async function check() {
     assert.equal(page.status, 200)
     const html = await page.text()
     const files = [...html.matchAll(/(?:src|href)=["']?([^"' >]+)/g)].map(m => m[1])
-    assert.deepEqual([...files,'index.html'].sort(), fs.readdirSync(path.join(__dirname, '../dist')).sort())
+    assert.equal(await (await get('/learn.html?v=1')).text(),html)
+    assert.match(html,/name="learner"/)
+    assert.equal((await get('/favicon.svg')).headers.get('content-type'),'image/svg+xml; charset=utf-8')
+    assert.deepEqual([...files,'index.html','learn.html','favicon.svg'].sort(), fs.readdirSync(path.join(__dirname, '../dist')).sort())
     let code = ''
     for (const file of files) {
       const res = await get('/' + file + '?v=1')

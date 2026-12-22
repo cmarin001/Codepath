@@ -17,7 +17,7 @@
    const response=await fetch(api,{cache:'no-store'})
    if(hosted&&[401,403].includes(response.status)){
      say(response.status===401?tr('Guest · Progress stays in this browser','Invitado · Progreso local'):tr('Guest · This account is outside the study group','Invitado · Cuenta fuera del grupo'))
-     link(response.status===401?tr('Sign in with ChatGPT','Entrar con ChatGPT'):tr('Switch account','Cambiar cuenta'),(response.status===401?'/signin-with-chatgpt':'/signout-with-chatgpt')+'?return_to=%2F')
+     link(tr('Sign in with Google','Entrar con Google'),'/login')
      await boot();return
    }
    if(!response.ok)throw Error()
@@ -94,9 +94,11 @@
    if(!copy&&!meaningful(values)&&!JSON.parse(values['codepath-path-v1']||'{}').decided){
      const previous={}
      try{
-       for(const k of Object.keys(localStorage)){
-         if(!k.startsWith(prefix))continue
-         const name=k.slice(prefix.length)
+       const keys=Object.keys(localStorage)
+       const sourcePrefix=keys.some(k=>k.startsWith(prefix+'codepath-'))?prefix:''
+       for(const k of keys){
+         if(!k.startsWith(sourcePrefix))continue
+         const name=k.slice(sourcePrefix.length)
          if(/^codepath-(history-v1|modules-v1|design-v1|read-v1|saga-v1|drills-v1|ranked-v1|live-kotlin-v1|terminal-1|draft-[\w-]+)$/.test(name))previous[name]=localStorage.getItem(k)
        }
      }catch{}
