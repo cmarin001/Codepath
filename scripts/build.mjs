@@ -1,4 +1,5 @@
-import {readdirSync,readFileSync,writeFileSync,mkdirSync,unlinkSync} from 'node:fs'
+import {readdirSync,readFileSync,writeFileSync,mkdirSync,unlinkSync,copyFileSync} from 'node:fs'
+import {spawnSync} from 'node:child_process'
 import {Script} from 'node:vm'
 import {fileURLToPath} from 'node:url'
 import {join} from 'node:path'
@@ -6,6 +7,13 @@ import {join} from 'node:path'
 const root=fileURLToPath(new URL('../',import.meta.url))
 const source=join(root,'src','client'),target=join(root,'dist')
 const check=process.argv.includes('--check')
+
+const cli=join(root,'node_modules','@tailwindcss','cli','dist','index.mjs')
+const compiled=join(source,'dashboard.css')
+const tw=spawnSync(process.execPath,[cli,'-i',join(root,'styles','dashboard.css'),'-o',compiled,'--minify'],{cwd:root,stdio:'inherit'})
+if(tw.status) throw Error('Tailwind build failed. Run npm ci so tailwindcss and @tailwindcss/cli are installed.')
+copyFileSync(compiled,join(root,'hosted','public','dashboard.css'))
+
 const files=readdirSync(source).sort()
 const read=name=>readFileSync(join(source,name),'utf8')
 const refs=Array.from(read('index.html').matchAll(/(?:src|href)=["']?([^"' >]+)/g),m=>m[1])

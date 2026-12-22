@@ -2,7 +2,9 @@
   "name": "codepath",
   "private": true,
   "version": "1.0.0",
-  "engines": { "node": ">=24" },
+  "engines": {
+    "node": ">=24"
+  },
   "scripts": {
     "build": "node scripts/build.mjs",
     "sync:site": "node scripts/site-parity.mjs --write && npm run build",
@@ -12,5 +14,9 @@
     "start": "npm run build && node --env-file-if-exists=.env server.cjs",
     "dev": "npm run build && node --env-file-if-exists=.env --watch server.cjs",
     "build:hosted": "npm --prefix hosted run build"
+  },
+  "dependencies": {
+    "@tailwindcss/cli": "^4.1.18",
+    "tailwindcss": "^4.1.18"
   }
 }
