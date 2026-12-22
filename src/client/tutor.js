@@ -243,12 +243,14 @@ function chooseStart(profile,answers){
  const path=routeFor(answers)
  return path.find(i=>!profile.skills[i].transfer)||path[0]
 }
+const fullHero=id=>globalThis.companionBody?.(id,ranked.avatar(id))??ranked.avatar(id)
 function chooseHero(s){
- main.innerHTML='<section id="mt" translate="no"><div class="mtChoose"><small>MOTIFF</small><h1>'+tr('Choose your companion|Elige a tu compañero')+'</h1><div class="mtCast">'+cast.map((n,i)=>'<button data-hero="'+i+'">'+ranked.avatar(i)+'<strong>'+n+'</strong><small>'+tr(roles[i])+'</small><span class="mtTrait">'+voice(i,'trait')+'</span></button>').join('')+'</div></div></section>'
+ main.innerHTML='<section id="mt" translate="no"><div class="mtChoose"><small>MOTIFF</small><h1>'+tr('Choose your companion|Elige a tu compañero')+'</h1><div class="mtCast">'+cast.map((n,i)=>'<button data-hero="'+i+'">'+fullHero(i)+'<strong>'+n+'</strong><small>'+tr(roles[i])+'</small><span class="mtTrait">'+voice(i,'trait')+'</span></button>').join('')+'</div></div></section>'
  document.querySelector('#mt').onclick=e=>{
  const id=e.target.closest('[data-hero]')?.dataset.hero
  if(id==null||!cast[id])return
  ranked.select(+id,true,true)
+ globalThis.saga?.refreshCompanion?.()
  p.guideChosen=true;save()
  s.phase=s.resume||(s.step===4?'open':'profile');delete s.resume;draw()
  }
@@ -304,6 +306,7 @@ function lesson(){
 function answer(value){
  const s=session,{phase,i,row}=s,card=topics[i],ok=Evaluator.check(card[9+row],value)
  const secs=Math.min(600,(Date.now()-s.started)/1000)
+ globalThis.saga?.react?.(ok?'win':'retry')
  Profiler.record(p,secs,s.shown?s.mode:null,ok)
  Diagnoser.observe(p,i,ok,s.retry!=null?'contrast':phase,s.hints||s.miss ? .35 : 1)
  if(ok)p.xp+=phase==='transfer'?15:5
@@ -381,7 +384,7 @@ function draw(){
  if(!s.pause)timer=setTimeout(()=>{if(visible()&&session===s&&!document.querySelector('#mtForm input')?.value){s.pause=true;s.mode=1;draw()}},90000)
  }
  }
- main.innerHTML='<section id="mt" translate="no"><div class="mtStats">'+p.xp+' XP <span>✦ '+p.streak+' '+tr('days|días')+'</span><span>◉ '+stat+'/6 '+tr('mastered|dominados')+'</span></div><div class="mtStage" data-guide="'+h+'"><div class="mtFace '+mood+'">'+ranked.avatar(h)+'<b>'+({support:'♡',challenge:'↗',joy:'✦',curious:'?'})[mood]+'</b></div><strong>'+name+'</strong><small>'+tag+'</small></div><article aria-live="polite">'+content+'</article><button class="mtBack" data-do="exit">'+tr('Explore curriculum|Explorar el plan de estudios')+' →</button></section>'
+ main.innerHTML='<section id="mt" data-session="'+(active?'lesson':'setup')+'" translate="no"><div class="mtStats">'+p.xp+' XP <span>✦ '+p.streak+' '+tr('days|días')+'</span><span>◉ '+stat+'/6 '+tr('mastered|dominados')+'</span></div><div class="mtStage" data-guide="'+h+'"><div class="mtFace '+mood+'">'+fullHero(h)+'<b>'+({support:'♡',challenge:'↗',joy:'✦',curious:'?'})[mood]+'</b></div><strong>'+name+'</strong><small>'+tag+'</small></div><article aria-live="polite">'+content+'</article><button class="mtBack" data-do="exit">'+tr('Explore curriculum|Explorar el plan de estudios')+' →</button></section>'
  const root=document.querySelector('#mt')
  if(first||phase==='profile')root.querySelector('.mtBack')?.remove()
  root.onclick=e=>{

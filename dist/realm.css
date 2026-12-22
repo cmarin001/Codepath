@@ -350,28 +350,28 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 @keyframes palShake{50%{transform:rotate(2deg) translateX(1px)}}
 @keyframes palScratch{0%,100%{transform:rotate(0)}30%{transform:rotate(-18deg) translate(-10%,6%)}60%{transform:rotate(-8deg) translate(-14%,0)}}
 @keyframes palClaw{40%{transform:translate(-40%,-30%) rotate(-32deg)}100%{transform:translate(8%,12%) rotate(10deg)}}
-@keyframes palYarn{0%{transform:translate(0,6px) rotate(0)}50%{transform:translate(58px,-14px) rotate(200deg)}100%{transform:translate(6px,10px) rotate(400deg)}}
+@keyframes palYarn{0%{transform:translate(0,6px) rotate(0)}50%{transform:translate(58px,-14px) rotate(200deg)}100%{transform:translate(0,6px) rotate(0)}}
 @keyframes palBat{0%,100%{transform:rotate(0)}30%{transform:rotate(-14deg) translateY(6%)}58%{transform:rotate(16deg) translateY(-18%)}80%{transform:rotate(-6deg)}}
 @keyframes palJump{0%,100%{transform:translateY(0) scale(1.08,.9)}18%{transform:scale(1.16,.78)}48%{transform:translateY(-48%) rotate(-8deg) scale(.94,1.08)}72%{transform:translateY(0) scale(1.1,.86)}}
 @keyframes palShadow{40%{transform:scaleX(.4);opacity:.25}}
 @keyframes palMouse{0%{transform:translate(8px,0)}45%{transform:translate(-28px,2px)}70%{transform:translate(-52px,6px) scale(.85)}100%{transform:translate(-18px,0) scale(.15);opacity:0}}
-@keyframes palPounce{0%,28%{transform:translateY(10%) scaleX(1.16) scaleY(.78) rotate(6deg)}58%{transform:translate(16%,-30%) rotate(-14deg)}100%{transform:translate(8%,2%) rotate(-4deg)}}
+@keyframes palPounce{0%,28%,100%{transform:translateY(10%) scaleX(1.16) scaleY(.78) rotate(6deg)}58%{transform:translate(16%,-30%) rotate(-14deg)}83%{transform:translate(8%,2%) rotate(-4deg)}}
 @keyframes palSniff{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(8%) rotate(10deg) scaleX(1.04)}}
 @keyframes palDig{50%{transform:translateY(6%) rotate(-8deg) scaleY(.9)}}
 @keyframes palDirt{0%{transform:translate(0,0);opacity:1}100%{transform:translate(-10px,-16px);opacity:0}}
-@keyframes palSparkFly{0%{transform:translate(0,8px)}50%{transform:translate(-36px,-28px)}100%{transform:translate(10px,-8px)}}
-@keyframes palChase{0%{transform:translate(0,0)}50%{transform:translate(-16%,-18%) rotate(-8deg)}100%{transform:translate(6%,-4%) rotate(6deg)}}
-@keyframes palSpin{0%{transform:rotate(-16deg) scaleX(1)}50%{transform:rotate(18deg) scaleX(-1)}100%{transform:rotate(-16deg) scaleX(1)}}
+@keyframes palSparkFly{0%{transform:translate(0,8px)}50%{transform:translate(-36px,-28px)}100%{transform:translate(0,8px)}}
+@keyframes palChase{0%{transform:translate(0,0)}50%{transform:translate(-16%,-18%) rotate(-8deg)}100%{transform:translate(0,0)}}
+@keyframes palSpin{0%,100%{transform:rotate(-10deg)}35%{transform:translateX(-10%) rotate(-34deg)}70%{transform:translateX(8%) rotate(26deg)}}
 @keyframes palMunch{0%,100%{transform:rotate(0) translateY(0)}50%{transform:rotate(-6deg) translate(-6%,4%)}}
 @keyframes palRoll{0%{transform:rotate(0)}100%{transform:rotate(360deg)}}
-@keyframes palTumble{0%{transform:rotate(0)}45%,70%{transform:rotate(-150deg) translateY(-8%)}100%{transform:rotate(-12deg)}}
+@keyframes palTumble{0%{transform:rotate(0)}45%,70%{transform:rotate(-150deg) translateY(-8%)}100%{transform:rotate(0)}}
 @keyframes palYawn{0%,100%{transform:scale(1)}40%{transform:translateY(-8%) scale(.92,1.12)}70%{transform:scale(1.06,.94)}}
 @keyframes palHead{0%,100%{transform:rotate(0)}35%{transform:rotate(62deg)}70%{transform:rotate(-28deg)}}
 @keyframes palFeather{50%{transform:translate(10px,-12px) rotate(70deg)}}
 @keyframes palPreen{50%{transform:rotate(-12deg) scale(1.04,.96)}}
-@keyframes palSwoop{0%{transform:translate(10%,-36%)}45%{transform:translate(-8%,16%) rotate(-8deg) scale(1.05,.9)}100%{transform:translate(0,-6%)}}
-@keyframes palPerch{0%{transform:translateY(8%)}40%{transform:translateY(-22%)}100%{transform:translateY(-8%)}}
-@keyframes palStalk{0%{transform:translateX(8%) translateY(6%) scaleX(1.08) scaleY(.9)}50%{transform:translateX(-14%) translateY(8%) scaleX(1.12) scaleY(.86)}100%{transform:translateX(6%) translateY(6%) scaleX(1.08) scaleY(.9)}}
+@keyframes palSwoop{0%{transform:translate(10%,-36%)}45%{transform:translate(-8%,16%) rotate(-8deg) scale(1.05,.9)}100%{transform:translate(10%,-36%)}}
+@keyframes palPerch{0%{transform:translateY(8%)}40%{transform:translateY(-22%)}100%{transform:translateY(8%)}}
+@keyframes palStalk{0%{transform:translateX(8%) translateY(6%) scaleX(1.08) scaleY(.9)}50%{transform:translateX(-14%) translateY(8%) scaleX(1.12) scaleY(.86)}100%{transform:translateX(8%) translateY(6%) scaleX(1.08) scaleY(.9)}}
 @keyframes palSignal{0%,100%{transform:translate(20%,-40%) rotate(-20deg)}50%{transform:translate(40%,-170%) rotate(30deg) scale(1.3)}}
 @keyframes palLeap{0%,100%{transform:translateY(0) scale(1.05,.92)}20%{transform:scale(1.12,.8)}50%{transform:translateY(-36%) scale(.95,1.06)}80%{transform:translateY(-28%)}}
 @keyframes palGlowPulse{50%{transform:scale(1.25);opacity:.45}}
@@ -383,3 +383,53 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 @keyframes palFlicker{50%{opacity:.35}}
 @keyframes palDoze{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(8deg) translateY(4%)}}
 
+
+/* Full figures share the wardrobe artwork. Only the actor travels, leaving controls docked. */
+.studyPal .palActor>i{display:none}
+.studyPal .palShadow{width:58%;height:9%;bottom:1%}
+.studyPal .palFeel{inset:0 14% 28%}
+.studyPal .palSkin svg.rgFace{overflow:visible;filter:drop-shadow(0 2px 1px #21183426)}
+.studyPal[data-roam=on] button.palFace{pointer-events:none;will-change:transform}
+.studyPal[data-roam=on][data-pose] :is(.palActor,.palSkin,.palShadow,.palToy b){animation-iteration-count:infinite}
+.studyPal[data-roam=on][data-pose] .palActor{animation-timing-function:ease-in-out}
+.studyPal[data-roam=on]:is([data-pose=jump],[data-pose=leap],[data-pose=tumble],[data-pose=roll],[data-pose=swoop]) .palActor{animation-duration:2.8s}
+.studyPal[data-roam=on] .palShadow{animation-duration:2.8s}
+.studyPal .post{left:4%;bottom:2%;height:57%;width:14%;border-radius:8px;box-shadow:0 4px 5px #21133340}
+.studyPal .post:after{content:"";position:absolute;bottom:-4px;left:-70%;width:240%;height:9px;background:#96552f;border:2px solid #332143;border-radius:8px}
+.studyPal .yarn{left:4%;width:23%;height:23%;box-shadow:inset -4px -5px 0 #9b2f3844,inset 3px 4px 0 #fff5}
+.studyPal .mouse{right:2%;bottom:5%}
+.studyPal .mouse:before{content:"";position:absolute;width:7px;height:7px;border:1px solid #372741;border-radius:50%;background:#fca4a4;left:2px;top:-5px}
+.studyPal .lamp,.studyPal .bamboo{left:8%}
+.studyPal .perch,.studyPal .ledge{bottom:0;left:12%;right:12%}
+.studyPal .cpArm,.studyPal .cpFoot,.cpHead,.cpTail{transform-box:view-box}
+.cpTail{transform-origin:81px 132px}
+.cpHead{transform-origin:60px 89px}
+.cpArm{transform-origin:35px 94px}
+.cpFoot{transform-origin:60px 130px}
+@keyframes tailSway{0%,100%{transform:rotate(-7deg)}55%{transform:rotate(13deg)}}
+@keyframes smallNod{0%,65%,100%{transform:rotate(0)}78%{transform:rotate(-6deg) translateY(2px)}}
+@keyframes pawReach{0%,100%{transform:rotate(12deg)}45%{transform:rotate(64deg) translateY(10px)}}
+@keyframes wingBeat{50%{transform:rotate(82deg) scaleY(1.24)}}
+@keyframes littleStep{0%,100%{transform:translate(0,0)}50%{transform:translate(1px,-7px) rotate(4deg)}}
+.studyPal[data-mode=free] .cpTail{animation:tailSway 2.9s ease-in-out infinite}
+.studyPal[data-mode=free] .cpHead{animation:smallNod 5s ease-in-out infinite}
+.studyPal[data-roam=on] .cpFoot{animation:littleStep .62s ease-in-out infinite}
+.studyPal[data-roam=on] .cpFoot.cp1{animation-delay:-.31s}
+.studyPal[data-roam=on] .cpArm{animation:tailSway 1.6s ease-in-out infinite;transform-origin:34px 94px}
+.studyPal[data-roam=on]:is([data-pose=scratch],[data-pose=dig],[data-pose=polish]) .cpArm{animation:pawReach .64s ease-in-out infinite}
+.studyPal[data-roam=on] .cpArm.cp1{animation-delay:-.32s}
+.studyPal[data-roam=on]:is([data-pose=ball],[data-pose=bamboo],[data-pose=preen],[data-pose=glow]) .cpArm.cp0{animation:pawReach 1.5s ease-in-out infinite}
+.studyPal[data-pose=swoop] .cpArm{animation:wingBeat .78s ease-in-out infinite}
+.studyPal[data-pose=play] .cpArm.cp1{animation:pawReach .58s ease-in-out 4}
+.studyPal:is([data-mood="3"],[data-mood="4"]) .cpHead{animation:none;transform:translateY(6px) rotate(-8deg)}
+.studyPal:is([data-mood="3"],[data-mood="4"]) .cpTail{animation:none;transform:rotate(28deg)}
+.studyPal[data-mode=paused] *{animation-play-state:paused!important}
+@media(prefers-reduced-motion:no-preference){
+ #mt .cpTail{animation:tailSway 3.8s ease-in-out infinite}
+ #mt .mtCast button:is(:hover,:focus-visible) .cpArm.cp1{animation:pawReach .65s ease-in-out 2}
+}
+
+.studyPal[data-roam=on][data-pose=signal] .cpArm.cp1{animation:pawReach 1s ease-in-out infinite}
+.studyPal[data-roam=on]:is([data-pose=roll],[data-pose=tumble]) .palActor{transform-origin:50% 55%}
+.studyPal[data-roam=on]:is([data-pose=hunt],[data-pose=dig],[data-pose=scratch]) .palActor{animation-duration:1.5s}
+.studyPal[data-roam=on][data-pose=jump] .palShadow{animation-duration:2.8s}

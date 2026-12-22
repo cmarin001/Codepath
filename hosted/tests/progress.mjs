@@ -10,7 +10,7 @@ assert.equal((await read()).status,401)
 assert.equal((await read('unknown')).status,403)
 const a=await (await read('one')).json(),b=await (await read('two')).json()
 assert(!a.beginner&&b.beginner)
-const body={revision:0,values:{'codepath-saga-v1':'{"coins":30}', 'codepath-ranked-v1':'{"hero":5}'}}
+const body={revision:0,values:{'codepath-master-v1':'{}','codepath-saga-v1':'{"coins":30}', 'codepath-ranked-v1':'{"hero":5}'}}
 assert.equal((await read('one',body,a.account)).status,200)
 assert.equal((await read('one',body,a.account)).status,409)
 assert.equal((await read('two',body,a.account)).status,403)

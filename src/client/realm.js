@@ -853,6 +853,35 @@ const collectionLab=(()=>{
 
 // A single companion moves between the page and the active modal. Only
 // preferences persist. Typing, pointer positions and messages stay ephemeral.
+// Preserve the wardrobe and face art. Place the articulated body behind the collar.
+function companionBody(h,portrait){
+ const coat=['#ff9149','#e9fbff','#ad95ff','#58cee3','#fffcf3','#ff993e'][h]
+ const trim=['#8046ec','#0a9f8b','#5641bc','#ef537f','#9c59d9','#138b78'][h]
+ const accent=['#fff0d2','#334258','#ffe9b4','#ccf5ff','#ffc181','#ffe1aa'][h]
+ const paw=h===1?accent:h===2?'#ffb352':h===4?'#fffdf9':coat
+ const tails=[
+ 'M85 136Q129 136 115 68Q104 87 92 90Q79 96 85 136Z',
+ 'M82 118a13 13 0 1 1 0 24Z',
+ 'M39 113L42 151L60 143L78 151L81 113Z',
+ 'M80 133Q121 128 104 101C91 79 129 70 116 96Q109 96 115 108Q128 146 80 146Z',
+ 'M77 142Q104 150 112 131L118 135L116 116Q128 77 101 80Q93 81 93 97L87 92L91 112Q97 124 77 128Z',
+ 'M79 127Q108 133 101 104C94 74 124 81 115 102Q112 105 115 118Q121 150 80 143Z']
+ const bib=h===2?'M42 106L50 114L60 106L70 114L78 106M47 120L54 126L60 120L66 126L73 120':
+ h===5?'M91 113L81 116M91 121L83 124M107 106L115 105M108 116L117 115':''
+ const body=`<g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
+ <g class="cpTail" fill="${coat}"><path d="${tails[h]}"/>
+ ${[0,4].includes(h)?'<path fill="'+accent+'" stroke="none" d="'+(h===0?'M114 75Q113 87 110 103L102 98L98 106L91 94Z':'M95 99Q92 78 107 82Q119 85 116 109L110 104L105 110Z')+'"/>':''}</g>
+ <path fill="${trim}" d="M34 82Q29 113 14 135L39 133L38 142Q60 135 91 142L104 132Q91 107 86 81Z"/>
+ ${[0,1].map(j=>`<g class="cpFoot cp${j}"><path fill="${paw}" d="M${j?65:35} 129h20v14q7 3 6 10q-1 7-16 6q-12 0-10-10Z" transform="translate(${j?0:-4} 0)"/><path d="M${j?75:41} 155v3m6-3v3" fill="none" stroke-width="2"/></g>`).join('')}
+ <path fill="${coat}" d="M36 81Q16 121 35 139Q60 153 85 139Q104 121 84 81Z"/>
+ <ellipse cx="60" cy="120" rx="19" ry="20" fill="${h===1?'#fff':'#fff5de'}" stroke="none"/>
+ <path fill="#33264f" opacity=".15" stroke="none" d="M31 120Q49 149 89 121Q90 145 60 145Q33 144 31 120Z"/>
+ <path d="${bib||'M56 134Q60 137 64 134'}" stroke="${h===5?'#bf5626':accent}" stroke-width="3" fill="none"/>
+ ${[0,1].map(j=>`<g transform="${j?'translate(120 0) scale(-1 1)':'translate(0 0)'}"><g class="cpArm cp${j}" fill="${paw}"><path d="${h===2?'M34 87Q3 106 14 135L20 129L24 135Q39 125 39 94Z':'M32 86Q17 95 19 119C20 135 41 132 39 116L42 97Z'}"/><path d="M24 119l2 6m4-6 2 6" stroke-width="1.7" fill="none"/></g></g>`).join('')}</g>`
+ return portrait.replace('0 0 120 120','0 0 120 166').replace(/<ellipse cx="60" cy="110"[^>]*\/>/,body+'<g class="cpHead">').replace('</svg>','</g></svg>')
+}
+globalThis.companionBody=companionBody
+
 function createStudyPal({read,write,hero,avatar}){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const root=document.createElement('aside')
@@ -897,10 +926,35 @@ function createStudyPal({read,write,hero,avatar}){
   scratch:['Mango scratches the post.','Mango araña el poste.'],ball:['Mango bats the yarn.','Mango juega con el ovillo.'],jump:['Mango jumps at a speck.','Mango salta hacia una mota.'],hunt:['Mango hunts the toy mouse.','Mango caza el ratón de juguete.'],
   polish:['Limón polishes the lamp.','Limón pule la lámpara.'],moth:['Limón chases a moth.','Limón persigue una polilla.'],glow:['Limón lifts the little lamp.','Limón alza la pequeña lámpara.'],doze:['Limón dozes beside the flame.','Limón dormita junto a la llama.']
  }
- const hold={tip:6500,scratch:4200,ball:4800,jump:2400,hunt:4600,sniff:3400,dig:4000,cinder:4200,tail:3600,bamboo:4500,roll:3200,tumble:3400,yawn:4000,tilt:3000,preen:3600,swoop:3000,perch:3800,stalk:4400,signal:2800,leap:2600,watch:4000,polish:4000,moth:4600,glow:3200,doze:4800,cry:5200,mope:4200}
  const playful=new Set(antics.flat())
  const moodNote=['',['A little worried. A correct step helps.','Un poco preocupado. Un acierto ayuda.'],['Feeling down. A correct step helps.','Está decaído. Un acierto ayuda.'],['Quite sad now.','Ahora está bastante triste.'],['Trying not to cry.','Intenta no llorar.']]
- let mode=read(),identity,skin='',anchor=1,offset=.88,drag=null,moved=false,rest,lastInput=Date.now(),pose='idle',message=null,frame,motionAllowed=false,mood=0,playAt=0,cried=false
+ let mode=read(),identity,skin='',anchor=1,offset=.88,drag=null,moved=false,rest,lastInput=Date.now(),pose='idle',message=null,frame,motionAllowed=false,mood=0,cried=false
+ // A single activity lasts the full excursion. Travel and play alternate without rerolling it.
+ const quietMs=7000,activityMs=30000
+ let flight,previous='',captionTimer
+ function stopFlight(){
+   clearTimeout(captionTimer)
+   if(flight){flight.cancel();flight=null}
+   root.dataset.roam='off'
+ }
+ function wake(){
+   lastInput=Date.now()
+   if(playful.has(pose)||pose==='cry'||pose==='mope')clear()
+ }
+ function explore(){
+   const vv=window.visualViewport,w=vv?.width||innerWidth,h=vv?.height||innerHeight
+   const size=root.offsetWidth||100
+   const box=root.getBoundingClientRect()
+   const left=(vv?.offsetLeft||0)-box.left,top=(vv?.offsetTop||0)-box.top
+   const margin=Math.min(42,Math.max(0,(Math.min(w,h)-size)/2))
+   const point=(x,y)=>'translate3d('+(left+margin+Math.max(0,w-size-2*margin)*x)+'px,'+(top+margin+Math.max(0,h-size-2*margin)*y)+'px,0)'
+   const high=.08+Math.random()*.23,low=.68+Math.random()*.26
+   const a=point(anchor ? .73:.27,high),b=point(.36+Math.random()*.28,.41+Math.random()*.18),c=point(anchor ? .12:.88,low)
+   const home='translate3d(0,0,0)'
+   root.dataset.roam='on'
+   flight=face.animate([[0,home],[.14,a],[.29,a],[.41,b],[.59,b],[.72,c],[.86,c],[1,home]].map(([offset,transform])=>({offset,transform,easing:'cubic-bezier(.42,0,.34,1)'})),{duration:activityMs,iterations:1})
+   captionTimer=setTimeout(()=>{bubble.hidden=true},2400)
+ }
  const isFree=()=>mode==='free'&&(!reduced.matches||motionAllowed)
  const moving=()=>isFree()&&panel.hidden&&!drag&&!document.hidden
  const name=()=>names[identity]
@@ -938,7 +992,7 @@ function createStudyPal({read,write,hero,avatar}){
  }
  function position(instant=false){
    const vv=window.visualViewport,w=vv?.width||innerWidth,h=vv?.height||innerHeight
-   const size=mode==='hidden'?38:w<600?61:85
+   const size=mode==='hidden'?38:Math.min(w<600?92:128,Math.floor(h*.27))
    const x=anchor?Math.max(4,w-size-12):10,y=Math.max(4,Math.min(h-size-12,offset*(h-size)))
    root.style.setProperty('--pal-size',size+'px')
    root.dataset.edge=anchor?'right':'left'
@@ -948,6 +1002,7 @@ function createStudyPal({read,write,hero,avatar}){
    panel.style.maxHeight=Math.max(100,Math.max(y,h-y-size)-15)+'px'
  }
  function clear(){
+   stopFlight()
    clearTimeout(rest);bubble.hidden=true;bubble.removeAttribute?.('aria-hidden');message=null;pose='idle';root.dataset.pose=pose
  }
  function paintMood(){root.dataset.mood=String(mood)}
@@ -974,7 +1029,8 @@ function createStudyPal({read,write,hero,avatar}){
    if(playLine[kind])lines[kind]=()=>t(...playLine[kind])
    message=lines[kind]&&(()=>kind==='tip'?tip():lines[kind]())
    if(message){bubble.textContent=message();bubble.hidden=false;if(playful.has(kind))bubble.setAttribute('aria-hidden','true')}
-   rest=setTimeout(clear,hold[kind]||(kind==='tip'?6500:message?3200:1500))
+   if(playful.has(kind)){explore();rest=setTimeout(clear,activityMs);return}
+   rest=setTimeout(clear,(kind==='tip'?6500:message?3200:1500))
  }
  function menu(open){
    clear()
@@ -998,14 +1054,16 @@ function createStudyPal({read,write,hero,avatar}){
    const h=hero()??4,next=avatar(h)
    const initial=identity===undefined
    if(root.parentElement!==host){
+     wake()
      panel.hidden=true;face.setAttribute('aria-expanded','false');host.append(root);position(true)
    }
    if(identity!==h||skin!==next){
+     if(identity!==h){mood=0;cried=false;previous='';wake()}
      identity=h;skin=next
      root.dataset.who=who[h]
      paintMood()
      root.style.setProperty('--pal-color',colors[h]);root.style.setProperty('--paw',['#ffe1b8','#fcf8ef','#dacbff','#ffe39f','#fff9ef','#ffb953'][h])
-     el('.palSkin').innerHTML=skin
+     el('.palSkin').innerHTML=companionBody(h,skin)
      el('.palToy').innerHTML=toys[h]
      el('.palEffects').innerHTML=[0,1,2,3,4].map((_,i)=>`<b style="--i:${i}">${symbols[h]}</b>`).join('')
      el('.palSkin svg').setAttribute('aria-hidden','true')
@@ -1020,11 +1078,13 @@ function createStudyPal({read,write,hero,avatar}){
    frame=requestAnimationFrame(()=>{frame=0;sync()})
  }
  function idle(){
-   if(!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<7000)return
+   if(document.querySelector?.('#mt:not([data-session=lesson])')||!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<quietMs)return
    if(mood>=4){if(!cried)act('cry');return}
    if(mood===3){if(!cried)act('mope');return}
    const list=antics[identity]||antics[4]
-   act(list[playAt++%list.length])
+   const pool=list.filter(k=>k!==previous)
+   previous=pool[Math.floor(Math.random()*pool.length)]
+   act(previous)
  }
  root.addEventListener('click',e=>{
    const b=e.target.closest('[data-pal]')
@@ -1067,6 +1127,10 @@ function createStudyPal({read,write,hero,avatar}){
  root.addEventListener('keydown',e=>{
    if(e.key==='Escape'&&!panel.hidden){e.preventDefault();e.stopPropagation();menu(false);face.focus()}
  })
+ for(const event of ['pointermove','pointerdown','keydown','wheel','scroll','touchstart','touchmove','input','click','focusin']){
+   document.addEventListener(event,wake,{capture:true,passive:true})
+ }
+ window.addEventListener('blur',wake)
  document.addEventListener('pointerdown',e=>{
    if(root.contains(e.target))return
    lastInput=Date.now()
@@ -1105,14 +1169,14 @@ function createStudyPal({read,write,hero,avatar}){
  })
  observer.observe(document.body,{subtree:true,attributes:true,attributeFilter:['open'],childList:true})
  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
- const resize=()=>position(true)
+ const resize=()=>{wake();position(true)}
  window.addEventListener('resize',resize)
  window.visualViewport?.addEventListener('resize',resize)
  window.visualViewport?.addEventListener('scroll',resize)
  reduced.addEventListener('change',()=>{motionAllowed=false;setMode(mode,false)})
- document.addEventListener('visibilitychange',()=>{if(document.hidden)clear();else schedule()})
+ document.addEventListener('visibilitychange',()=>{wake();if(document.hidden)clear();else schedule()})
  sync()
- setInterval(idle,2500)
+ setInterval(idle,500)
  return {act,schedule}
 }
 
@@ -1838,5 +1902,5 @@ globalThis.saga=(()=>{
    }
  }
  function returnPath(){go(0);open(2)}
- return {react,collections,chooseType,labGrade,labStep,labEdit,study,studyCheck,studyPractice,mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
+ return {refreshCompanion:()=>pal?.schedule(),react,collections,chooseType,labGrade,labStep,labEdit,study,studyCheck,studyPractice,mangoScene,score,listen,stopSong,open,replay,close,language,player,portrait,shortcuts,story,pick,finish,skip,onSelect,start,fight,league,switchHero,invocation,banner,reward,category,tryOn,remove,trade,join,trial,returnPath}
 })()

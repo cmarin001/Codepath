@@ -332,15 +332,31 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  get('.palSkin svg').querySelectorAll=()=>[]
  let active=4,mode='free',queued,open=false
  const doc={...element(),documentElement:{lang:'en'},body,querySelectorAll:()=>open?[modal]:[],createElement:()=>root}
+ let tick,clock=0,flight,stops=0
+ root.matches=()=>false
+ root.getBoundingClientRect=()=>({left:256,top:550})
+ get('.palFace').animate=(frames,options)=>{flight={frames,options};return {cancel(){stops++}}}
  const factory=vm.runInNewContext(src+'\n;createStudyPal',{
    localStorage:{getItem:()=>null},document:doc,window:{...element(),setInterval(){}},innerWidth:360,innerHeight:720,
    matchMedia:()=>media,MutationObserver:class{observe(){}},requestAnimationFrame:fn=>{queued=fn;return 1},
-   setInterval(){},clearTimeout(){},setTimeout(){}
+   Date:class extends Date{static now(){return clock}},setInterval(fn){tick=fn},clearTimeout(){},setTimeout(){}
  })
  const pal=factory({read:()=>mode,write:v=>{mode=v},hero:()=>active,avatar:i=>ranked.avatar(i)})
  const click=pal=>root.events.click({target:{closest:()=>({dataset:{pal}})}})
  const sync=()=>{pal.schedule();queued()}
  assert.equal(root.parentElement,body)
+ root.querySelector=k=>k===':focus-visible'?null:get(k)
+ for(const cls of ['cpHead','cpArm','cpFoot','cpTail'])assert(get('.palSkin').innerHTML.includes(cls))
+ clock=6999;tick();assert(!flight)
+ clock=7000;tick();assert.equal(flight.options.duration,30000)
+ const first=root.dataset.pose
+ assert.equal(root.dataset.roam,'on')
+ assert(new Set(flight.frames.map(f=>f.transform)).size>=4)
+ clock+=29999;tick();assert.equal(root.dataset.pose,first)
+ doc.events.pointermove({});assert.equal(stops,1);assert.equal(root.dataset.pose,'idle')
+ tick();assert.equal(root.dataset.roam,'off')
+ clock+=7000;tick();assert.notEqual(root.dataset.pose,first)
+ doc.events.wheel({});assert.equal(stops,2)
  for(active=0;active<6;active++){
    sync()
    assert(get('.palSkin').innerHTML.includes(R.tales[active][0]))
@@ -366,6 +382,21 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  modal.querySelector=k=>k==='#gcType'
  click('tip');assert.match(get('.palBubble').textContent,/tipo/)
  open=false;sync();assert.equal(root.parentElement,body)
+ pal.act('win')
+ assert.equal(root.dataset.mood,'0')
+ assert.equal(root.dataset.who,'mango')
+ assert.match(get('.palToy').innerHTML,/yarn/)
+ for(let n=1;n<=4;n++){pal.act('retry');assert.equal(root.dataset.mood,String(n));assert.equal(root.dataset.pose,'retry')}
+ assert.match(get('.palBubble').textContent,/húmedos/)
+ pal.act('win')
+ assert.equal(root.dataset.mood,'0')
+ assert.match(get('.palBubble').textContent,/feliz/)
+ active=0;sync();assert.equal(root.dataset.who,'ember');assert.match(get('.palToy').innerHTML,/spark/)
+ active=1;sync();assert.equal(root.dataset.who,'moss')
+ active=2;sync();assert.equal(root.dataset.who,'vesper')
+ active=3;sync();assert.equal(root.dataset.who,'nova');assert.match(get('.palToy').innerHTML,/moon/)
+ active=5;sync();assert.equal(root.dataset.who,'limon');assert.match(get('.palToy').innerHTML,/lamp/)
+ active=4;sync()
  media.matches=true;media.events.change()
  assert.equal(root.dataset.mode,'paused')
  pal.act('win');assert.equal(root.dataset.pose,'idle')

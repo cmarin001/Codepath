@@ -1,6 +1,6 @@
 # Codepath on ChatGPT Sites
 
-This dashboard edition includes the tutor from Sites revision `fcc4cca7d3fd16a8de0c3e0fcb73540afc94b1e0` alongside the repository’s Masterclass UI. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
+This directory tracks Sites revision `b0ce8c21ae92a223c9d7ff83674011bed7f19ea7` with the dashboard, Masterclass and full-body companions. Free companions start roaming after seven seconds of inactivity. Each random activity lasts 30 seconds unless interrupted by input. The pause control stays docked. Its frontend and Worker are independent of the Google and SQLite deployment at the repository root.
 
 ## Build locally
 

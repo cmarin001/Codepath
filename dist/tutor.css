@@ -1,5 +1,5 @@
 body:has(#mt){background:radial-gradient(ellipse at 50% 20%,#d7f0de77,transparent 53%),#faf7f0}
-body:has(#mt) :is(.studyPal,#cpIntro,nav,.cp-season){display:none!important}
+body:has(#mt) :is(#cpIntro,nav,.cp-season),body:has(#mt:not([data-session=lesson])) .studyPal{display:none!important}
 body:has(#mt) .cp-rail{height:auto;width:auto}
 body:has(#mt) .cp-frame{display:block}
 body:has(#mt) .cp-top{background:transparent}
@@ -65,3 +65,5 @@ body:has(#mt) .cp-top{background:transparent}
 @keyframes novaSail{30%{transform:translateX(6px) rotate(5deg)}70%{transform:translateX(-6px) rotate(-5deg)}}
 @keyframes mangoBeat{15%,50%,85%{transform:translateY(3px) rotate(3deg)}32%,67%{transform:translateY(-2px)}}
 @keyframes limonLight{50%{filter:drop-shadow(0 0 9px #ffbd4b99)}}
+
+body:has(.studyPal:not([data-mode=hidden])) #mt[data-session=lesson] .mtFace{display:none}

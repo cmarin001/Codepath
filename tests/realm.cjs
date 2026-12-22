@@ -332,15 +332,31 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  get('.palSkin svg').querySelectorAll=()=>[]
  let active=4,mode='free',queued,open=false
  const doc={...element(),documentElement:{lang:'en'},body,querySelectorAll:()=>open?[modal]:[],createElement:()=>root}
+ let tick,clock=0,flight,stops=0
+ root.matches=()=>false
+ root.getBoundingClientRect=()=>({left:256,top:550})
+ get('.palFace').animate=(frames,options)=>{flight={frames,options};return {cancel(){stops++}}}
  const factory=vm.runInNewContext(src+'\n;createStudyPal',{
    localStorage:{getItem:()=>null},document:doc,window:{...element(),setInterval(){}},innerWidth:360,innerHeight:720,
    matchMedia:()=>media,MutationObserver:class{observe(){}},requestAnimationFrame:fn=>{queued=fn;return 1},
-   setInterval(){},clearTimeout(){},setTimeout(){}
+   Date:class extends Date{static now(){return clock}},setInterval(fn){tick=fn},clearTimeout(){},setTimeout(){}
  })
  const pal=factory({read:()=>mode,write:v=>{mode=v},hero:()=>active,avatar:i=>ranked.avatar(i)})
  const click=pal=>root.events.click({target:{closest:()=>({dataset:{pal}})}})
  const sync=()=>{pal.schedule();queued()}
  assert.equal(root.parentElement,body)
+ root.querySelector=k=>k===':focus-visible'?null:get(k)
+ for(const cls of ['cpHead','cpArm','cpFoot','cpTail'])assert(get('.palSkin').innerHTML.includes(cls))
+ clock=6999;tick();assert(!flight)
+ clock=7000;tick();assert.equal(flight.options.duration,30000)
+ const first=root.dataset.pose
+ assert.equal(root.dataset.roam,'on')
+ assert(new Set(flight.frames.map(f=>f.transform)).size>=4)
+ clock+=29999;tick();assert.equal(root.dataset.pose,first)
+ doc.events.pointermove({});assert.equal(stops,1);assert.equal(root.dataset.pose,'idle')
+ tick();assert.equal(root.dataset.roam,'off')
+ clock+=7000;tick();assert.notEqual(root.dataset.pose,first)
+ doc.events.wheel({});assert.equal(stops,2)
  for(active=0;active<6;active++){
    sync()
    assert(get('.palSkin').innerHTML.includes(R.tales[active][0]))
