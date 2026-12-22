@@ -6,10 +6,18 @@
  const link=(text,href)=>{const a=document.createElement('a');a.textContent=text;a.href=href;a.target='_top';bar.append(a)}
  const action=(text,click)=>{const b=document.createElement('button');b.textContent=text;b.className='outline';b.onclick=click;bar.append(b);return b}
  const boot=async()=>{
-   await Promise.all([...node('cpScripts').content.querySelectorAll('script')].map(original=>new Promise((resolve,reject)=>{
-       const el=document.createElement('script')
-       el.async=false;el.onload=resolve;el.onerror=reject;el.src=original.getAttribute('src');document.body.append(el)
-     })))
+   const scripts=[...node('cpScripts').content.querySelectorAll('script')].map(el=>el.getAttribute('src'))
+   const loadScript=src=>new Promise((resolve,reject)=>{
+     const el=document.createElement('script')
+     el.async=false;el.onload=resolve;el.onerror=reject;el.src=src;document.body.append(el)
+   })
+   // The dashboard reads Masterclass synchronously on its first render.
+   await Promise.all(scripts.filter(src=>src!=='app.js').map(src=>
+     src==='masterclass.js'?loadScript(src).catch(()=>loadScript(src+'?retry=1')):loadScript(src)))
+   if(scripts.includes('app.js')){
+     if(typeof masterclass==='undefined')await loadScript('masterclass.js?retry=2')
+     await loadScript('app.js')
+   }
    if(typeof routeToSection==='function'&&document.querySelector('main').childElementCount===0)routeToSection()
  }
  const api='/auth/progress'
