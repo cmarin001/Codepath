@@ -88,7 +88,15 @@ async function check() {
     assert.equal(await (await get('/learn.html?v=1')).text(),html)
     assert.match(html,/name="learner"/)
     assert.equal((await get('/favicon.svg')).headers.get('content-type'),'image/svg+xml; charset=utf-8')
-    assert.deepEqual([...files,'index.html','learn.html','favicon.svg'].sort(), fs.readdirSync(path.join(__dirname, '../dist')).sort())
+    const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','pal3d.js',...['ember','moss','vesper','nova','mango','limon'].flatMap(w=>['pet-'+w+'.glb','pet-'+w+'.webp','pet-'+w+'-sad.webp'])]
+    for(const name of lazy){
+      const res=await get('/'+name)
+      assert.equal(res.status,200)
+      assert(Buffer.from(await res.arrayBuffer()).equals(fs.readFileSync(path.join(__dirname,'../dist',name))),name)
+      if(name.endsWith('.webp'))assert.equal(res.headers.get('content-type'),'image/webp')
+      if(name.endsWith('.glb'))assert.equal(res.headers.get('content-type'),'model/gltf-binary')
+    }
+    assert.deepEqual([...files,...lazy,'index.html','learn.html','favicon.svg'].sort(), fs.readdirSync(path.join(__dirname, '../dist')).sort())
     let code = ''
     for (const file of files) {
       const res = await get('/' + file + '?v=1')

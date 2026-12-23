@@ -3,7 +3,7 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript' }
+const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.glb': 'model/gltf-binary', '.webp': 'image/webp' }
 function createServer(options) {
   const guests = (options?.env ?? process.env).CODEPATH_GUESTS === 'true'
   const auth = require('./auth.cjs')(options)
@@ -52,7 +52,7 @@ function createServer(options) {
       }
     }else if(!guests&&!person&&entry.type!=='text/plain')return res.writeHead(401).end()
     res.writeHead(200, {
-      'Content-Type': entry.type + '; charset=utf-8',
+      'Content-Type': entry.type + (/^model\/|webp$/.test(entry.type) ? '' : '; charset=utf-8'),
       'Content-Length': body.length,
       'X-Content-Type-Options': 'nosniff'
     })

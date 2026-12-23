@@ -543,14 +543,20 @@ const realmRules=(()=>{
  ]
  const gear=[
  ['Skin','Glacier spirit',65,'#99eaff'],['Skin','Rose dusk',95,'#ffafcb'],['Skin','Aurora royal',145,'#cbb6ff'],
- ['Hat','Crown of daybreak',75,'#ffcf4c'],['Hat','Astral hood',45,'#9d86ff'],['Hat','Forest beret',35,'#63deae'],
- ['Gem','Ruby heart',30,'#f63666'],['Gem','Sea crystal',45,'#26f8fc'],['Gem','Amethyst',40,'#be80ff'],
- ['Cape','Sunset silk',50,'#ff5148'],['Cape','Peacock velvet',60,'#14bfa4'],['Cape','Midnight brocade',80,'#3545ba'],
- ['Glasses','Moon spectacles',35,'#ffde82'],['Glasses','Storm shades',55,'#23315d'],
- ['Relic','Starfall staff',90,'#c38cff',[0,2,4]],['Relic','Solstice wand',110,'#ffac35',[0,2,4]],
- ['Relic','Bastion shield',80,'#4edccb',[1]],['Relic','Ironwood hammer',100,'#ffa448',[1]],
- ['Relic','Comet blaster',95,'#44eeff',[3,5]],['Relic','Solar ray pistol',120,'#ffab39',[3,5]]
+ ['Hat','Daybreak flower crown',75,'#ffcf4c'],['Hat','Star beanie',45,'#9d86ff'],['Hat','Forest beret',35,'#63deae'],
+ ['Gem','Ruby heart collar',30,'#f63666'],['Gem','Sea bell collar',45,'#26f8fc'],['Gem','Amethyst tag collar',40,'#be80ff'],
+ ['Cape','Sunset bandana',50,'#ff5148'],['Cape','Peacock bandana',60,'#14bfa4'],['Cape','Midnight bandana',80,'#3545ba'],
+ ['Glasses','Moon harness',35,'#ffde82'],['Glasses','Storm harness',55,'#23315d'],
+ ['Relic','Feather teaser',90,'#c38cff',[0,2,4]],['Relic','Bell ball',110,'#ffac35',[0,2,4]],
+ ['Relic','Bamboo chew',80,'#4edccb',[1]],['Relic','Ironwood bone',100,'#ffa448',[1]],
+ ['Relic','Comet yarn ball',95,'#44eeff',[3,5]],['Relic','Solar toy mouse',120,'#ffab39',[3,5]],
+ // Saves store positions in this list. Only append.
+ ['Skin','Siamese coat',110,'#efe0c8',[3,4,5]],['Skin','Tuxedo coat',90,'#3a3744',[3,4,5]],
+ ['Skin','Silver tabby coat',100,'#a9b0b6',[3,4,5]],['Skin','Tortoiseshell coat',130,'#a8622f',[3,4,5]],
+ ['Skin','Arctic fox coat',110,'#eef3f8',[0]],['Skin','Silver fox coat',130,'#4b4e59',[0]],
+ ['Skin','Qinling brown coat',120,'#7a4f33',[1]],['Skin','Snowy owl plumage',110,'#f7f7f5',[2]],['Skin','Barn owl plumage',130,'#d9a45c',[2]]
  ]
+ const slots={Skin:'Coat',Hat:'Hat',Gem:'Collar',Cape:'Bandana',Glasses:'Harness',Relic:'Toy'}
  const start=()=>({coins:60,owned:[],looks:{},seen:[],wins:[],chapters:[0,0,0,0,0,0],peak:0,track:-1,skills:[],active:null})
  function fit(hero,id){return !!gear[id]&&!!tales[hero]&&(!gear[id][4]||gear[id][4].includes(hero))}
  function buy(s,h,id){
@@ -588,7 +594,7 @@ const realmRules=(()=>{
    s.coins+=gain
    return {gain,chapter}
  }
- return {journeys,book,start,mangoOpening,mangoEnding,limonOpening,limonEnding,tales,bosses,memories,gear,fit,buy,begin,choose,win,challenge}
+ return {journeys,book,start,mangoOpening,mangoEnding,limonOpening,limonEnding,tales,bosses,memories,gear,slots,fit,buy,begin,choose,win,challenge}
 })()
 // Specializations are independent of marks. Each lab models one engineering decision.
 const guilds=(()=>{
@@ -853,109 +859,261 @@ const collectionLab=(()=>{
 
 // A single companion moves between the page and the active modal. Only
 // preferences persist. Typing, pointer positions and messages stay ephemeral.
-// Preserve the wardrobe and face art. Place the articulated body behind the collar.
-// Local portrait coordinates keep lids, brows and tears on the moving head.
-function companionExpression(h,level){
- if(!level)return ''
- const iris=['#ed8543','#84e5d8','#d88335','#48c8db','#49bfe9','#9ad65b'][h]
- const ink='#271b3c', brow=h===1?'#342948':ink
-   const closed=level===4
-   const eye=closed?`<path d="M32 51L49 56L33 60" fill="none" stroke="${h===1?'#e8fcff':ink}" stroke-width="3.8"/>`:
-    `<g stroke="none">
-      <ellipse cx="41" cy="54" rx="9.7" ry="10.6" fill="${h===1?'#fff':ink}"/>
-      <ellipse cx="41" cy="55" rx="8" ry="9" fill="${iris}"/>
-      <ellipse cx="42" cy="${53+level}" rx="6.4" ry="7.4" fill="${ink}"/>
-      <circle cx="39" cy="50" r="3" fill="white"/><circle cx="46" cy="55" r="1.5" fill="white"/>
-      ${level>=2?'<path d="M32 58Q41 63 50 58Q41 72 32 58" fill="#8de5ff"/><path d="M36 61l4 1" stroke="#fff" stroke-width="1.4"/>':''}
-     </g>`
-   const tear=level<3?'':`<g class="cpDrop"><path fill="#6bd5ff" stroke="#276596" stroke-width="1" d="M39 ${closed?57:61}q-8 12 0 12t0-12Z"/><circle cx="37.8" cy="${closed?65:69}" r="1.5" fill="white" stroke="none"/></g>`
-   const side=`<path d="${level===1?'M32 40Q40 41 47 37':'M31 42Q39 43 48 36'}" stroke="${brow}" stroke-width="3" fill="none"/>${eye}${tear}`
-   const mouth=h===2?'':closed?'<path class="cpQuiver" d="M51 76Q60 63 69 76Q60 80 51 76Z" fill="#813654" stroke-width="2"/><path d="M57 76Q60 74 63 76" stroke="#ffa4b2" stroke-width="2"/>':
-    `<path d="M52 75Q60 ${[0,70,66,65][level]} 68 75" fill="none" stroke-width="2.8"/>`
-   return `<g class="cpEmotion cpLevel${level}" stroke="${ink}"><g>${side}</g><g class="cpRight" transform="translate(120 0) scale(-1 1)">${side}</g>${mouth}</g>`
-}
-// The picker and tutor call this without a mistake count. Never emit inactive faces.
+// A taller frame with the same animal. Low spirits use the sad picture.
 function companionBody(h,portrait,mood=0){
- portrait=portrait.replace('<!--expression-->',companionExpression(h,mood))
- if(mood)portrait=portrait.replaceAll('class="cpRest"','class="cpRest" display="none"')
- const coat=['#ff9149','#e9fbff','#ad95ff','#58cee3','#fffcf3','#ff993e'][h]
- const trim=['#8046ec','#0a9f8b','#5641bc','#ef537f','#9c59d9','#138b78'][h]
- const accent=['#fff0d2','#334258','#ffe9b4','#ccf5ff','#ffc181','#ffe1aa'][h]
- const paw=h===1?accent:h===2?'#ffb352':h===4?'#fffdf9':coat
- const tails=[
- 'M85 136Q129 136 115 68Q104 87 92 90Q79 96 85 136Z',
- 'M82 118a13 13 0 1 1 0 24Z',
- 'M39 113L42 151L60 143L78 151L81 113Z',
- 'M80 133Q121 128 104 101C91 79 129 70 116 96Q109 96 115 108Q128 146 80 146Z',
- 'M77 142Q104 150 112 131L118 135L116 116Q128 77 101 80Q93 81 93 97L87 92L91 112Q97 124 77 128Z',
- 'M79 127Q108 133 101 104C94 74 124 81 115 102Q112 105 115 118Q121 150 80 143Z']
- const bib=h===2?'M42 106L50 114L60 106L70 114L78 106M47 120L54 126L60 120L66 126L73 120':
- h===5?'M91 113L81 116M91 121L83 124M107 106L115 105M108 116L117 115':''
- const body=`<g stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
- <g class="cpTail" fill="${coat}"><path d="${tails[h]}"/>
- ${[0,4].includes(h)?'<path fill="'+accent+'" stroke="none" d="'+(h===0?'M114 75Q113 87 110 103L102 98L98 106L91 94Z':'M95 99Q92 78 107 82Q119 85 116 109L110 104L105 110Z')+'"/>':''}</g>
- <path fill="${trim}" d="M34 82Q29 113 14 135L39 133L38 142Q60 135 91 142L104 132Q91 107 86 81Z"/>
- ${[0,1].map(j=>`<g class="cpFoot cp${j}"><path fill="${paw}" d="M${j?65:35} 129h20v14q7 3 6 10q-1 7-16 6q-12 0-10-10Z" transform="translate(${j?0:-4} 0)"/><path d="M${j?75:41} 155v3m6-3v3" fill="none" stroke-width="2"/></g>`).join('')}
- <path fill="${coat}" d="M36 81Q16 121 35 139Q60 153 85 139Q104 121 84 81Z"/>
- <ellipse cx="60" cy="120" rx="19" ry="20" fill="${h===1?'#fff':'#fff5de'}" stroke="none"/>
- <path fill="#33264f" opacity=".15" stroke="none" d="M31 120Q49 149 89 121Q90 145 60 145Q33 144 31 120Z"/>
- <path d="${bib||'M56 134Q60 137 64 134'}" stroke="${h===5?'#bf5626':accent}" stroke-width="3" fill="none"/>
- ${[0,1].map(j=>`<g transform="${j?'translate(120 0) scale(-1 1)':'translate(0 0)'}"><g class="cpArm cp${j}" fill="${paw}"><path d="${h===2?'M34 87Q3 106 14 135L20 129L24 135Q39 125 39 94Z':'M32 86Q17 95 19 119C20 135 41 132 39 116L42 97Z'}"/><path d="M24 119l2 6m4-6 2 6" stroke-width="1.7" fill="none"/></g></g>`).join('')}</g>`
- return portrait.replace('0 0 120 120','0 0 120 166').replace(/<ellipse cx="60" cy="110"[^>]*\/>/,body+'<g class="cpHead">').replace('</svg>','</g></svg>')
+ if(mood>=3)portrait=portrait.replace(/href="[^"]*"/,'href="pet-'+petNames[h]+'-sad.webp"')
+ return portrait.replace('0 0 120 120','0 -46 120 166')
 }
 globalThis.companionBody=companionBody
 
 // Mango's pocket upright. Chord-based piano arrangements, no streamed recordings.
-// Intro harmony: Jaz Jacob, Danny Berríos, Danilo Montero and Marcos Witt (LaCuerda).
 const mangoPiano=(()=>{
- const titles=['Perfume a tus pies','Himno de victoria','Al estar aquí','Será la tierra llena']
+ const titles=['Perfume a tus pies','Himno de victoria','Al estar aquí','Será llena la tierra']
  const choose=(last,random=Math.random)=>{const pool=[0,1,2,3].filter(i=>i!==last);return pool[Math.floor(random()*pool.length)]}
- function score(id){
-  const events=[],beat=60/[74,82,70,96][id]
-  function note(b,n,d,v,hand=1){
-    events.push({time:.92+b*beat,n,d:d*beat,v,hand})
+ const channels={
+   piano:['Piano','Piano',92],guitar:['Guitar','Guitarra',62],bass:['Bass','Bajo',72],
+   drums:['Drums','Batería',56],brass:['Trumpet','Trompeta',58]
+ }
+ // Each voicing starts with the bass note, including inversions.
+ const chords={
+   Am:[45,60,64,69],A:[45,57,61,64],A2:[45,59,64,69],'A/C#':[37,57,61,64],'A/E':[40,57,61,64],'A/B':[35,57,61,64],
+   B:[35,59,63,66],'B/D#':[39,59,63,66],Bm7:[35,57,62,66],
+   'C#m':[37,56,61,64],'C#m7':[37,59,64,68],'C#7':[37,56,59,65],
+   D:[38,57,62,66],D2:[38,57,62,64,69],'D/E':[40,57,62,66],'D/F#':[42,57,62,69],
+   Dm:[38,57,62,65],'Dm/F':[41,57,62,69],
+   E:[40,59,64,68],Esus4:[40,57,59,64],'E/G#':[44,59,64,68],'E/D':[38,59,64,68],
+   'F#m7':[42,57,61,64]
+ }
+ function arrange(id){
+  // The Barrientos chart counts half notes against a 148.2 BPM quarter-note pulse.
+  const events=[],sections=[],beat=id===3?120/148.2:60/[74,82,70][id]
+  const voices=id===3?{guitar:'electric',bass:'fingerBass',brass:'horns'}:{}
+  const at=b=>.92+b*beat
+  function section(b,en,es){sections.push({time:at(b),en,es})}
+  function add(track,b,n,d,v,hand){
+    events.push({track,voice:voices[track]||track,time:at(b),n,d:d*beat,v,hand})
   }
+  function note(b,n,d,v,hand=1){add('piano',b,n,d,v,hand)}
   function bass(b,n){note(b,n,1.9,.58,0);note(b+.035,n+12,1.38,.27,0)}
   function chord(b,ns,d,v){ns.forEach((n,j)=>note(b+j*.027,n,d,v*(j===ns.length-1?1:.63)))}
+  function strum(b,ns,d,v){
+    ns.forEach((n,j)=>add('guitar',b+j*.018,n,d,v))
+  }
+  function drums(b,beats,energy){
+    for(let i=0;i<beats;i++){
+      const t=b+i
+      add('drums',t,'hat',.16,.24*energy)
+      add('drums',t+.5,'hat',.18,.4*energy)
+      add('drums',t,i%2?'snare':'kick',.45,(i%2 ? .64 : .88)*energy)
+      if(i%4===2)add('drums',t+.5,'kick',.32,.48*energy)
+    }
+  }
+  // Each section shares one beat grid. The right hand carries the tune over the band.
+  function line(start,changes,chorus=false){
+    let b=start
+    for(const [name,len,lead,answer] of changes){
+      const [low,...ns]=chords[name]
+      note(b,low,Math.min(1.75,len-.1),.43,0)
+      chord(b+.035,ns,Math.min(len-.2,1.85),chorus ? .5 : .38)
+      note(b+.04,lead,answer ? len*.48 : Math.min(len-.13,2.55),chorus ? .78 : .69)
+      if(answer)note(b+len/2,answer,len*.45,.61)
+      add('bass',b,low>=40?low-12:low,len*.83,.7)
+      strum(b+.04,ns,Math.min(1.35,len*.65),.39)
+      if(len>=2){
+        note(b+len-.5,ns[1],.43,.29,0)
+        strum(b+len-.5,ns.slice(1),.28,.26)
+      }
+      if(len>=4){
+        chord(b+2,ns.slice(0,2),1.38,.38)
+        add('bass',b+2.5,low>=40?low-5:low+7,.95,.47)
+        if(chorus){
+          add('brass',b+2.5,ns[1]+12,.42,.48)
+          add('brass',b+3,ns[2]+12,.81,.56)
+        }
+      }
+      b+=len
+    }
+    drums(start,b-start,chorus ? 1 : .65)
+    return b
+  }
+  function finish(b,name){
+    const [low,...ns]=chords[name]
+    bass(b,low);chord(b+.04,[...ns,ns[1]+12],2.55,.64)
+    strum(b,ns,2.32,.44);add('bass',b,low-12,2.35,.64);add('drums',b,'kick',.52,.74)
+  }
+  if(id!==0)section(0,'Intro','Intro')
   if(id===0){
-    // E, B, C#m, A. A soft broken-chord figure with a lifted second pass.
-    const harmony=[[40,59,64,68],[35,59,63,66],[37,56,61,64],[33,57,61,64]]
-    const top=[[76,75,71],[75,71,66],[73,71,68],[69,68,66],[80,78,76],[78,75,71],[76,73,71],[73,71,69]]
-    top.forEach(([a,c,e],i)=>{
-      const [low,x,y,z]=harmony[i%4],b=i*4
-      bass(b,low);note(b+.5,x,1.6,.34,0);note(b+1,y,1.5,.36)
-      note(b+1.5,z,1.4,.43);note(b+.04,a,1.85,.75)
-      note(b+2,c,.95,.6);note(b+2.53,y,.9,.28,0);note(b+3,e,1,.51)
+    // https://acordes.lacuerda.net/en_espiritu_y_en_verdad/perfume_a_tus_pies.shtml
+    // Two beats per figure. Hold A on the first pass through the pre-chorus.
+    const E=[40,59,64,68],B=[35,59,63,66],A=[33,57,61,64],Csm=[37,56,61,64]
+    const harmony=[E,B,A,B, E,B,A,B, Csm,B,A,A, Csm,B,A]
+    const treble=[
+      [76,71],[75,71],[73,76],[75,78], [80,76],[78,75],[76,73],[71],
+      [76,80],[78,75],[76,73],[69,71], [80,76],[78,75],[76]
+    ]
+    harmony.forEach(([low,x,y,z],i)=>{
+      const b=i*2,[lead,answer]=treble[i]
+      bass(b,low);note(b+.5,x,1.35,.31,0);note(b+1,y,.92,.35);note(b+1.5,z,.48,.4)
+      note(b+.04,lead,answer ? .94 : 1.76,i<8 ? .64 : .73)
+      if(answer)note(b+1.04,answer,.86,.55)
     })
-    bass(32,40);chord(32,[59,64,68,76],1.9,.64)
+    // A/C# – B/D# – E. Release each passing bass before the next step.
+    note(30,37,.93,.55,0);chord(30.04,[57,61,64,73],.86,.56)
+    note(31,39,.93,.59,0);chord(31.04,[59,63,66,75],.86,.61)
+    section(0,'Verse','Estrofa')
+    section(16,'Pre-chorus','Pre-coro')
+    for(let i=4;i<harmony.length;i++){
+      const [low,...ns]=harmony[i]
+      add('bass',i*2,low,1.74,.56)
+      strum(i*2+.5,ns,1.18,.33)
+    }
+    drums(16,16,.55)
+    section(32,'Chorus','Coro')
+    const chorus=[['E',4,76,80],['B',4,78,75],['C#m',3,76,73],['B',1,71],['A',2,73,76],['A/C#',1,73],['B/D#',1,75]]
+    const next=line(32,chorus,true)
+    const end=line(next,[['E',4,80,76],['B',4,78,75],['C#m',3,76,80],...chorus.slice(3)],true)
+    finish(end,'A')
   }else if(id===1){
+    // https://acordes.lacuerda.net/danny_berrios/himno_de_victoria-3.shtml
     const A=[45,59,64,69],Dm=[45,57,62,65,76],Fs=[42,57,61,64],E=[40,56,59,66],D=[38,57,62,64,69]
     ;[A,Dm,A,A,Dm,A,Fs,E,D].forEach(([low,...ns],i)=>{
       const b=i*4;bass(b,low);chord(b+.08,ns,1.75,.66)
+      if(i>=3){
+        add('bass',b,low-12,2.75,.61)
+        strum(b+.5,ns,1.27,.32);strum(b+2.5,ns,.82,.29)
+      }
       note(b+1.48,ns[0],1,.36,0);chord(b+2,ns.slice(1),1.3,.49)
       if(i===6)note(b+3,73,.94,.8)
       else if(i===7){note(b+3,78,.45,.72);note(b+3.5,76,.48,.63)}
       else if(i<8)note(b+3,ns[1],.85,.39)
     })
+    drums(24,12,.48)
+    section(36,'Verse','Estrofa')
+    const verse=[['A2',4,76,73],['C#m7',4,75,76],['D2',2,78,76],['A/C#',1,73],['Bm7',3,74,71],
+      ['F#m7',2,73,76],['A/E',1,73],['D2',2,74,78],['A/C#',1,76],['Bm7',2,74,71],['A/B',2,73,76],['D/E',2,74],['E',2,71]]
+    const second=line(36,verse)
+    const refrain=line(second,[...verse.slice(0,-2),['D/E',1,74],['E',1,75],['A2',2,76,73]])
+    section(refrain,'Chorus','Coro')
+    const chorus=[['A2',3,76,80],['E/G#',1,78],['F#m7',4,76,73],['Bm7',3,74,78],
+      ['A/C#',1,76],['D2',2,74,78],['D/E',1,76],['E',1,71]]
+    const end=line(refrain,[...chorus,...chorus,['A2',2,73,76],['D/E',1,74],['E',1,71]],true)
+    finish(end,'A2')
   }else if(id===2){
+    // https://acordes.lacuerda.net/danilo_montero/al_estar_aqui-6.shtml
     // A descending bass under sustained voicings.
-    const h=[[42,57,62,69],[40,57,61,64],[38,57,62,66],[37,57,61,64],[35,54,57,62],[31,55,59,62],[40,57,59,64],[40,56,59,64],[45,61,64,69],[43,61,64,69],[42,57,62,69],[41,57,62,69],[40,57,61,64],[40,57,59,62,64],[45,57,61,64,69]]
+    const h=[[42,57,62,69],[40,57,61,64],[38,57,62,66],[37,57,61,64],[35,54,57,62],[31,55,59,62],[40,57,59,64],[40,56,59,64],[45,61,64,69],[43,61,64,69],[42,57,62,69],[41,57,62,69],[40,57,61,64],[40,57,59,62,64]]
     h.forEach(([low,...ns],i)=>{
       const b=i*2;bass(b,low);chord(b+.055,ns,1.81,.65)
-      if(i<14){note(b+.72,ns[0]+12,1.05,.41);note(b+1.45,ns[1],.51,.3)}
+      note(b+.72,ns[0]+12,1.05,.41);note(b+1.45,ns[1],.51,.3)
     })
+    section(28,'Verse','Estrofa')
+    const verse=[['A',3,73,76],['E/G#',1,71],['F#m7',4,73,76],['D',2,74,78],['Bm7',2,74,71],
+      ['E/G#',2,71,76],['D/F#',2,74,78],['A',2,76,73],['C#7',2,77,80],['E/D',1,76],
+      ['D',2,74,78],['A/C#',1,76],['Bm7',4,74,71],['Esus4',2,73,69],['E',2,71]]
+    const second=line(28,verse)
+    const refrain=line(second,[['A2',3,76,73],...verse.slice(1)])
+    section(refrain,'Chorus','Coro')
+    const end=line(refrain,[['A',4,76,73],['F#m7',4,73,76],['D',3,78,74],['A/C#',1,73],
+      ['Bm7',2,74,78],['Esus4',1,76],['E',1,71],['A',4,76,81],['C#m7',4,80,76],
+      ['D',2,78,74],['Dm/F',2,77,74],['Esus4',2,76,73],['E',2,71,76],['D',2,74,78],['Dm',2,77,74]],true)
+    finish(end,'A')
   }else{
-    const h=[[45,60,64,69],[43,59,62,67],[41,57,60,65],[40,55,59,64]]
-    const riff=[69,72,67,69,72,null,67,67,69,72,null,67,69,null,null,null]
-    for(let i=0;i<11;i++){
-      const [low,...ns]=h[i%4],b=i*4
-      note(b,low,1.22,.68,0);note(b+2.5,low+7,.72,.46,0)
-      for(const off of [.53,1.53,2.53,3.53])chord(b+off,ns,.24,.38)
-      riff.slice((i%2)*8,(i%2+1)*8).forEach((n,j)=>{if(n)note(b+j*.5,n+(i>=4&&i<8?12:0),.42,.62)})
+    // Marco Barrientos, Más de Ti (https://youtu.be/iuZoHiz5Dq4).
+    // Keep the piano pickup and guitar shapes from the LaCuerda chart.
+    // https://acordes.lacuerda.net/marcos_witt/sera_llena_la_tierra.shtml
+    const riff=[[0,57],[2,60],[4,55],[6,57],[9,60],[11,55],[13,55],[15,57],[19,60],[22,55],[24,57]]
+    const hit=(b,drum,v,d=.3)=>add('drums',b,drum,d,v)
+    // One bar is two half notes. The shaker runs in eighths behind the backbeat.
+    function kit(b,lift,fill){
+      const accents=[.48,.25,.63,.34,.47,.29,.69,.32]
+      accents.forEach((v,j)=>hit(b+j/4+(j%2 ? .012 : 0),'shaker',v*lift,.13))
+      hit(b,'kick',.91*lift)
+      hit(b+.51,'rim',.76*lift)
+      hit(b+.75,'conga',.49*lift)
+      hit(b+1,'kick',.7*lift)
+      hit(b+1.26,'conga',.34*lift)
+      hit(b+1.51,'snare',.69*lift)
+      if(fill){
+        hit(b+1.625,'tom',.63);hit(b+1.75,'floorTom',.76);hit(b+1.875,'snare',.59)
+      }else hit(b+1.76,'hat',.37*lift)
     }
-    bass(44,45);chord(44,[60,64,69,72],1.6,.66)
+    function playRiff(b,band){
+      for(const [step,n] of riff){
+        const t=b+step/4,d=step===24 ? 1.14 : step===15 ? .57 : .3
+        note(t,n,d,n===55 ? .57 : .74)
+        if(band){
+          add('bass',t,n-12,d*.84,.79)
+          add('guitar',t+.015,n,d*.7,.54)
+        }
+      }
+      if(!band)return
+      // Chromatic approaches into A, played under the unchanged piano figure.
+      for(const at of [1.25,3.5,5.75])add('bass',b+at,44,.16,.44)
+      for(let bar=0;bar<4;bar++)kit(b+bar*2,.81,bar===3)
+      hit(b,'cymbal',.51,1.25)
+    }
+    playRiff(0,false);playRiff(8,true);playRiff(16,true)
+    const Am=[45,60,64,69],G=[43,59,62,67],E=[40,59,64,68],F=[41,57,60,65]
+    const verse=[Am,G,[41,60,65,69],[40,64,67,71]]
+    function bar(b,[low,...ns],next,lift,fill){
+      const root=low-12,fifth=root+7
+      // Fingered bass alternates octaves, then walks into the following root.
+      add('bass',b,root,.43,.85)
+      add('bass',b+.5,low,.4,.71)
+      add('bass',b+1,fifth,.39,.76)
+      add('bass',b+1.5,fifth,.17,.57)
+      add('bass',b+1.75,next-12+(next>low?-1:1),.19,.5)
+      // Muted upstrokes, high string first. Piano and guitar leave each other space.
+      strum(b+.51,ns.slice().reverse(),.135,.64*lift)
+      strum(b+1.51,ns.slice().reverse(),.115,.56*lift)
+      note(b,low,.64,.35,0)
+      chord(b+.24,ns.slice(0,2),.28,.43*lift)
+      chord(b+1.24,ns.slice(0,2),.24,.38*lift)
+      kit(b,lift,fill)
+    }
+    section(24,'Verse','Estrofa')
+    const phrases=[[76,72,71,74,72,69,67,71],[72,76,74,71,69,72,71,67],
+      [76,79,74,71,72,69,71,76],[76,72,74,71,72,69,68,71]]
+    phrases.forEach((phrase,i)=>{
+      const b=24+i*8
+      for(let j=0;j<4;j++){
+        const t=b+j*2,last=i===3&&j===3
+        bar(t,last?E:verse[j],last?41:verse[(j+1)%4][0],.87,last)
+        note(t+.02,phrase[2*j],.64,.66)
+        note(t+(j%2?1:.75),phrase[2*j+1],j%2 ? .62 : .46,.56)
+        if(j%2===0)note(t+1.5,phrase[2*j],.27,.43)
+      }
+    })
+    ;[60,62,64,60].forEach((n,j)=>add('guitar',38+j*.5,n,.39,.76))
+    section(56,'Chorus','Coro')
+    // The second pair of lines opens out into harmonized brass answers.
+    for(const b of [56,64,72,80]){
+      hit(b,'cymbal',b%16===8 ? .68 : .43,1.4)
+      bar(b,F,43,1,false);bar(b+2,G,40,1,false)
+      bar(b+4,E,45,1,false);bar(b+6,Am,b===80?45:41,1,b===80)
+      chord(b+1.75,F.slice(1),.18,.5)
+      const lead=[[0,77,1.13],[1.5,76,.35],[2,74,.58],[2.75,79,.97],
+        [4,76,.55],[4.75,80,.56],[5.5,76,.34],[6,81,.81],[7,b%16===8?76:72,.7]]
+      for(const [t,n,d] of lead)note(b+t,n,d,.74)
+      for(const [t,n] of [[1,72],[1.5,77],[3.5,74],[5.5,71],[6,72]]){
+        add('brass',b+t,n,.32,.49)
+        if(b>=72)add('brass',b+t+.012,n===72?69:n===77?72:n===74?71:68,.3,.33)
+      }
+    }
+    section(88,'Trumpet break','Trompetas')
+    for(const b of [88,96]){
+      playRiff(b,true)
+      const calls=[69,72,74,75,76,75,76,75,76,75,76,75,76,75]
+      calls.forEach((n,i)=>add('brass',b+(i<4?i*.5:2+(i-4)*.25),n,i<4 ? .45 : .2,i%2 ? .58 : .74))
+      add('brass',b+5,b===88?72:79,.81,.76)
+      add('brass',b+6,b===88?69:78,1.3,.72)
+    }
+    hit(104,'cymbal',.8,1.85)
+    finish(104,'Am')
   }
-  return events.sort((a,b)=>a.time-b.time)
+  events.sort((a,b)=>a.time-b.time)
+  const duration=events.reduce((end,e)=>Math.max(end,e.time+e.d),0)+1.1
+  return {events,sections,duration,beat}
  }
  // A struck string has a short bright attack and a slower, slightly detuned unison.
  function keyBuffer(ctx,n){
@@ -975,11 +1133,120 @@ const mangoPiano=(()=>{
    }
    return buf
  }
+ // The live arrangement uses different articulations on the same mixer channels.
+ function stageSample(ctx,voice,n){
+   const rate=Math.min(ctx.sampleRate,24000)
+   const horn=voice==='horns',bass=voice==='fingerBass',guitar=voice==='electric'
+   const cymbal=n==='cymbal',shell={rim:415,conga:228,tom:143,floorTom:99}[n]
+   const length=Math.ceil(rate*(horn||bass||guitar ? 2.6 : cymbal ? 1.8 : .5))
+   const buf=ctx.createBuffer(1,length,rate),data=buf.getChannelData(0)
+   let seed=1931,previous=0,phase=0
+   if(horn||bass||guitar){
+     const f=440*2**((n-69)/12)
+     // A short pitch scoop on the horns and a brighter initial string attack.
+     const partials=horn?[.31,.25,.24,.19,.15,.1,.08,.06,.04]:bass?[.57,.35,.16,.11,.03,.052]:[.36,.21,.13,.04,.11,.1,.04,.06,.03]
+     partials.forEach((weight,k)=>{
+       const step=2*Math.PI*f*(k+1)/rate
+       if(step>=Math.PI)return
+       const decay=Math.exp(-(horn ? .24 : (bass?1.5:3.6)*(1+.51*k))/rate)
+       let a=0,b=Math.sin(step),factor=2*Math.cos(step)
+       for(let j=0;j<length;j++){
+         if(horn&&j%24===0){
+           const t=j/rate
+           factor=2*Math.cos(step*(1-.023*Math.exp(-t*63)+.002*Math.sin(t*34)))
+         }
+         data[j]+=a*weight
+         const next=b*factor-a;a=b;b=next;weight*=decay
+       }
+     })
+     const attack=rate*(horn ? .032 : bass ? .006 : .002)
+     for(let j=0;j<attack;j++)data[j]*=j/attack
+     if(!horn)for(let j=0;j<rate*.022;j++){
+       seed=seed*16807%2147483647
+       data[j]+=(seed/1073741824-1)*(guitar ? .13 : .055)*Math.exp(-j/(rate*.006))
+     }
+   }else{
+     for(let j=0;j<length;j++){
+       const t=j/rate
+       seed=seed*16807%2147483647
+       const noise=seed/1073741824-1
+       if(shell){
+         phase+=2*Math.PI*shell*(1+.23*Math.exp(-t*46))/rate
+         const tone=.61*Math.sin(phase)+.22*Math.sin(phase*1.57)
+         data[j]=tone*Math.exp(-t*(n==='rim'?37:14))+.26*noise*Math.exp(-t*78)
+       }else{
+         const hiss=noise-previous
+         data[j]=cymbal ? .26*hiss*Math.exp(-t*3.8) : .42*hiss*Math.min(1,t*210)*Math.exp(-t*30)
+       }
+       previous=noise
+     }
+   }
+   return buf
+ }
+ // Short, reusable mono samples for the backing tracks. Note releases are scheduled by the player.
+ function sample(ctx,track,n){
+   if(track==='piano')return keyBuffer(ctx,n)
+   if(!Object.hasOwn(channels,track)||(track==='drums'&&!['kick','hat','snare'].includes(n)))return stageSample(ctx,track,n)
+   const rate=Math.min(ctx.sampleRate,24000)
+   const drum=track==='drums',length=Math.ceil(rate*(drum ? .55 : 3.2))
+   const buf=ctx.createBuffer(1,length,rate),data=buf.getChannelData(0)
+   if(drum){
+     let phase=0,seed=1977,previous=0
+     for(let j=0;j<length;j++){
+       const t=j/rate
+       seed=seed*16807%2147483647
+       const noise=seed/1073741824-1
+       phase+=2*Math.PI*(49+110*Math.exp(-t*32))/rate
+       if(n==='kick')data[j]=.89*Math.sin(phase)*Math.exp(-t*10)
+       else if(n==='snare')data[j]=(.55*noise+.34*Math.sin(1156*t))*Math.exp(-t*17)
+       else data[j]=.42*(noise-previous)*Math.exp(-t*41)
+       previous=noise
+     }
+   }else{
+     const f=440*2**((n-69)/12),horn=track==='brass',pluck=track==='guitar'
+     const harmonics=horn?[.34,.27,.23,.19,.13,.095,.07,.05]:pluck?[.43,.18,.21,.05,.12,.056]:[.64,.24,.09,.052]
+     harmonics.forEach((weight,i)=>{
+       const angle=2*Math.PI*f*(i+1)/rate,decay=Math.exp(-(horn ? .32 : (pluck?2.6:1.06)*(1+i*.36))/rate)
+       let a=0,b=Math.sin(angle),factor=2*Math.cos(angle)
+       for(let j=0;j<length;j++){
+         data[j]+=weight*a
+         const next=b*factor-a;a=b;b=next;weight*=decay
+       }
+     })
+     const attack=rate*(horn ? .045 : .004)
+     for(let j=0;j<attack;j++)data[j]*=j/attack
+   }
+   return buf
+ }
+ const release=track=>track==='piano' ? .095 : track==='guitar' ? .033 : .05
+ const mixer=`<div class="mpMusic" hidden>
+   <select class="mpSelect"><option value="-1"></option>${titles.map((title,i)=>'<option value="'+i+'">'+title+'</option>').join('')}</select>
+   <button type="button" data-pal="piano"></button>
+   <details class="mpMixer"><summary></summary>
+     ${Object.keys(channels).map(track=>`<label><span class="mpName-${track}"></span><input type="range" min="0" max="100" data-track="${track}"><output class="mpLevel-${track}"></output></label>`).join('')}
+   </details>
+   <button type="button" data-pal="sound"></button>
+ </div>`
  const keyboard=Array.from({length:22},(_,i)=>'<i data-key="'+i+'"></i>').join('')
  const instrument='<span class="mpInstrument" aria-hidden="true"><span class="mpTitle"></span><span class="mpBoard">'+keyboard+'</span><span class="mpPaw bass"></span><span class="mpPaw treble"></span></span>'
  function player(root){
-   let ctx,master,notes=new Map(),last=-1,raf=0,voices=[],enabled=true
-   try{enabled=localStorage.getItem('motiff-piano-muted')!=='1'}catch{}
+   let ctx,master,last=-1,raf=0,timer,enabled=true,buses={}
+   const notes=new Map(),voices=new Set()
+   const levels=Object.fromEntries(Object.entries(channels).map(([track,[,,level]])=>[track,level]))
+   try{
+     enabled=localStorage.getItem('motiff-piano-muted')!=='1'
+     const saved=JSON.parse(localStorage.getItem('motiff-band-mix'))
+     for(const track of Object.keys(levels)){
+       const v=saved?.[track]
+       if(Number.isInteger(v)&&v>=0&&v<=100)levels[track]=v
+     }
+   }catch{}
+   function level(track,value){
+     if(!Object.hasOwn(levels,track)||!Number.isFinite(value))return
+     levels[track]=Math.max(0,Math.min(100,value))
+     if(buses[track])buses[track].gain.setTargetAtTime(levels[track]/100,ctx.currentTime,.015)
+     try{localStorage.setItem('motiff-band-mix',JSON.stringify(levels))}catch{}
+   }
    function unlock(){
      if(!enabled)return
      try{
@@ -991,60 +1258,104 @@ const mangoPiano=(()=>{
    }
    function stop(){
      if(raf)cancelAnimationFrame(raf)
-     raf=0
+     if(timer)clearInterval(timer)
+     timer=raf=0
      if(!master)return
      const now=ctx.currentTime
      master.gain.cancelScheduledValues(now);master.gain.setTargetAtTime(0,now,.012)
      for(const src of voices)src.stop(now+.07)
-     voices=[];master=null
+     voices.clear();master=null;buses={}
    }
-   function play(){
+   function play(id){
      stop();unlock()
-     last=choose(last)
-     const list=score(last),title=titles[last],audio=enabled&&ctx&&ctx.state!=='closed'
-     root.querySelector('.mpTitle').textContent=(audio?'♫ ':'♩ ')+title
+     last=Number.isInteger(id)&&id>=0&&id<titles.length?id:choose(last)
+     const {events,sections,duration}=arrange(last),title=titles[last],audio=enabled&&ctx&&ctx.state!=='closed'
+     const heading=root.querySelector('.mpTitle')
+     heading.textContent=(audio?'♫ ':'♩ ')+title
      const keys=root.querySelectorAll('.mpBoard i'),paws=root.querySelectorAll('.mpPaw')
+     const clock=()=>audio?ctx.currentTime:performance.now()/1000
+     const start=clock()
      if(audio){
-       for(const {n} of list)if(!notes.has(n))notes.set(n,keyBuffer(ctx,n))
        master=ctx.createGain();master.gain.value=.26
+       const pan=last===3?{guitar:-.33,brass:.3}:{}
+       for(const track of Object.keys(channels)){
+         const bus=buses[track]=ctx.createGain()
+         bus.gain.value=levels[track]/100
+         if(pan[track]&&ctx.createStereoPanner){
+           const side=ctx.createStereoPanner()
+           side.pan.value=pan[track]
+           bus.connect(side);side.connect(master)
+         }else bus.connect(master)
+       }
        const limiter=ctx.createDynamicsCompressor();limiter.threshold.value=-12;limiter.ratio.value=4
        master.connect(limiter);limiter.connect(ctx.destination)
        const delay=ctx.createDelay(),room=ctx.createGain(),tone=ctx.createBiquadFilter()
        delay.delayTime.value=.073;room.gain.value=.14;tone.frequency.value=2900
        master.connect(delay);delay.connect(tone);tone.connect(room);room.connect(limiter)
-     }
-     const clock=()=>audio?ctx.currentTime:performance.now()/1000
-     const start=clock()
-     if(audio){
-       for(const e of list){
-         const t=start+e.time,src=ctx.createBufferSource(),gain=ctx.createGain()
-         src.buffer=notes.get(e.n);gain.gain.setValueAtTime(e.v,t)
-         gain.gain.setTargetAtTime(0,t+e.d,.095)
-         src.connect(gain);gain.connect(master);src.start(t);src.stop(t+e.d+.54);voices.push(src)
+       // Schedule a short window on the audio clock, even on long songs.
+       let next=0
+       function schedule(){
+         const until=clock()-start+1.2
+         while(next<events.length&&events[next].time<=until){
+           const e=events[next++],key=e.voice+':'+e.n,t=start+e.time
+           if(t+e.d<=clock())continue
+           if(!notes.has(key))notes.set(key,sample(ctx,e.voice,e.n))
+           const src=ctx.createBufferSource(),gain=ctx.createGain()
+           src.buffer=notes.get(key);gain.gain.setValueAtTime(e.v,t)
+           gain.gain.setTargetAtTime(0,t+e.d,release(e.track))
+           src.connect(gain);gain.connect(buses[e.track])
+           voices.add(src);src.onended=()=>voices.delete(src)
+           src.start(t);src.stop(t+e.d+.54)
+         }
        }
-       master.gain.setValueAtTime(.26,start+28);master.gain.linearRampToValueAtTime(0,start+29.8)
+       schedule();timer=setInterval(schedule,150)
+       master.gain.setValueAtTime(.26,start+duration-1);master.gain.linearRampToValueAtTime(0,start+duration-.1)
      }
-     let cursor=0
+     let cursor=0,section=0
      function frame(){
        const now=clock()-start
-       while(cursor<list.length&&list[cursor].time<=now){
-         const e=list[cursor++],idx=Math.max(0,Math.min(21,Math.round((e.n-31)*.42)))
+       while(section<sections.length&&sections[section].time<=now){
+         const part=sections[section++]
+         heading.textContent=(audio?'♫ ':'♩ ')+title+' · '+(document.documentElement.lang==='es'?part.es:part.en)
+       }
+       while(cursor<events.length&&events[cursor].time<=now){
+         const e=events[cursor++]
+         if(e.track!=='piano'||now-e.time>.3)continue
+         const idx=Math.max(0,Math.min(21,Math.round((e.n-31)*.42)))
          const paw=paws[e.hand],key=keys[idx]
          paw.style.left=(5+idx*4.25)+'%'
          paw.animate([{translate:'0 -3px'},{translate:'0 3px',offset:.35},{translate:'0 -3px'}],{duration:245})
          key.animate([{backgroundColor:'#ffbb52',transform:'translateY(2px)'},{backgroundColor:'#fff6de',transform:'none'}],{duration:320})
        }
-       if(cursor<list.length)raf=requestAnimationFrame(frame)
+       if(cursor<events.length)raf=requestAnimationFrame(frame)
      }
      raf=requestAnimationFrame(frame)
-     return title
+     return {title,duration}
    }
-   return {play,stop,unlock,enabled:()=>enabled,toggle(){enabled=!enabled;try{localStorage.setItem('motiff-piano-muted',enabled?'0':'1')}catch{};if(enabled)unlock();else stop()}}
+   return {play,stop,unlock,level,levels,enabled:()=>enabled,toggle(){enabled=!enabled;try{localStorage.setItem('motiff-piano-muted',enabled?'0':'1')}catch{};if(enabled)unlock();else stop()}}
  }
- return {titles,choose,score,keyBuffer,instrument,player}
+ return {titles,choose,arrange,keyBuffer,sample,release,channels,mixer,instrument,player}
 })()
 
-function createStudyPal({read,write,hero,avatar}){
+// The 3D animals, by hero.
+const petNames=['ember','moss','vesper','nova','mango','limon']
+// A packaged picture shows at once, then the current outfit replaces it.
+const petStills=new Map()
+let petQueue=Promise.resolve()
+function petPortrait(h,outfit={},sad=false){
+ const who=petNames[h],worn=Object.values(outfit).filter(v=>v.id<14||v.id>19)
+ const key=[who,sad?'sad':'sit',...worn.map(v=>v.id).sort((a,b)=>a-b)].join('-'),plain='pet-'+who+(sad?'-sad':'')+'.webp'
+ if(worn.length&&!petStills.has(key)&&typeof WebGLRenderingContext!=='undefined'){
+   petStills.set(key,'')
+   petQueue=petQueue.then(async()=>{
+     const url=await (await import('./pal3d.js')).portrait(who,outfit,sad)
+     petStills.set(key,url)
+     for(const n of document.querySelectorAll('image[data-still="'+key+'"]'))n.setAttribute('href',url)
+   }).catch(()=>petStills.delete(key))
+ }
+ return `<svg class="rgFace" data-pet="${who}" viewBox="0 0 120 120" role="img" aria-label="${realmRules.tales[h][0]}"><image data-still="${key}" href="${petStills.get(key)||plain}" width="120" height="120"/></svg>`
+}
+function createStudyPal({read,write,hero,avatar,look=()=>({})}){
  const reduced=matchMedia('(prefers-reduced-motion: reduce)')
  const root=document.createElement('aside')
  root.className='studyPal'
@@ -1053,7 +1364,7 @@ function createStudyPal({read,write,hero,avatar}){
  <div class="palPanel" hidden>
    <strong></strong><p></p>
    <button type="button" data-pal="tip"></button><button type="button" data-pal="play"></button>
-   <button type="button" data-pal="piano"></button><button type="button" data-pal="sound"></button>
+   ${mangoPiano.mixer}
    <button type="button" data-pal="mode"></button><button type="button" data-pal="hide"></button>
  </div>
  <button type="button" class="palFace" data-pal="open" aria-expanded="false">
@@ -1068,7 +1379,6 @@ function createStudyPal({read,write,hero,avatar}){
  const cheers=[['The hearth is glowing!','¡El hogar vuelve a brillar!'],['Another step for our city!','¡Otro paso para nuestra ciudad!'],['A new star for the atlas!','¡Una estrella más para el atlas!'],['Delivered, safe and sound!','¡Entrega completada!'],['One more note for our song!','¡Una nota más para nuestra canción!'],['Our little lamp shines brighter!','¡Nuestra lámpara brilla más!']]
  const symbols=['✦','❧','★','☾','♫','☀']
  const colors=['#ffb36a','#7cedc7','#d2b3ff','#89ddff','#ffd17b','#bbed84']
- const who=['ember','moss','vesper','nova','mango','limon']
  const recover=[['Ember’s flame jumps back up!','¡La llama de Ember vuelve a saltar!'],['Moss bounces. The guard is back.','Moss rebota. El guardia ha vuelto.'],['Vesper’s eyes brighten.','Los ojos de Vesper se iluminan.'],['Nova flicks a signal. Onward.','Nova hace una señal. Adelante.'],['Mango is happy again!','¡Mango está feliz otra vez!'],['Limón’s lamp burns bright.','La lámpara de Limón brilla fuerte.']]
  const worry=[
   [['Ember’s flame flickers. Try a smaller step.','La llama de Ember parpadea. Prueba un paso más pequeño.'],['Ember’s tail goes still.','La cola de Ember se queda quieta.'],['Ember curls up. The hearth is low.','Ember se acurruca. El hogar está bajo.'],['Ember is trying not to cry.','Ember intenta no llorar.']],
@@ -1079,7 +1389,8 @@ function createStudyPal({read,write,hero,avatar}){
   [['Limón’s lamp dims a little.','La lámpara de Limón se apaga un poco.'],['Limón holds the lamp with both paws.','Limón sujeta la lámpara con las dos patas.'],['The little lamp flickers.','La pequeña lámpara parpadea.'],['Limón sniffles. The flame is almost out.','Limón solloza. La llama casi se apaga.']]
  ]
  const piano=mangoPiano.player(root)
- const antics=[['sniff','dig','cinder','tail'],['bamboo','roll','tumble','yawn'],['tilt','preen','swoop','perch'],['stalk','signal','leap','watch'],['scratch','ball','jump','hunt','piano'],['polish','moth','glow','doze']]
+ // Everyone also turns a full circle, gives a high five and sits tall.
+ const antics=[['sniff','dig','cinder','tail'],['bamboo','roll','tumble','yawn'],['tilt','preen','swoop','perch'],['stalk','signal','leap','watch'],['scratch','ball','jump','hunt','piano'],['polish','moth','glow','doze']].map(list=>[...list,'spin','five','beg'])
  const toys=['<b class="spark"></b><b class="dirt"></b>','<b class="bamboo"></b>','<b class="feather"></b><b class="perch"></b>','<b class="ledge"></b><b class="moon"></b>','<b class="post"></b><b class="yarn"></b><b class="mouse"></b>','<b class="lamp"></b><b class="moth"></b>']
  const playLine={
   sniff:['Ember sniffs the trail.','Ember olfatea el rastro.'],dig:['Ember digs for a spark.','Ember escarba buscando una chispa.'],cinder:['Ember chases a cinder.','Ember persigue una brasa.'],tail:['Ember spins after that tail.','Ember gira tras su cola.'],
@@ -1087,6 +1398,7 @@ function createStudyPal({read,write,hero,avatar}){
   tilt:['Vesper turns his head.','Vesper gira la cabeza.'],preen:['Vesper preens a feather.','Vesper se arregla una pluma.'],swoop:['Vesper swoops at a crumb.','Vesper se lanza a una migaja.'],perch:['Vesper settles on the branch.','Vesper se posa en la rama.'],
   stalk:['Nova stalks the margin.','Nova acecha el margen.'],signal:['Nova raises a scout signal.','Nova levanta una señal de explorador.'],leap:['Nova leaps to the ledge.','Nova salta a la cornisa.'],watch:['Nova watches the path.','Nova vigila el camino.'],
   scratch:['Mango scratches the post.','Mango araña el poste.'],ball:['Mango bats the yarn.','Mango juega con el ovillo.'],jump:['Mango jumps at a speck.','Mango salta hacia una mota.'],hunt:['Mango hunts the toy mouse.','Mango caza el ratón de juguete.'],
+  spin:['# turns all the way round.','# da una vuelta completa.'],five:['# gives you a high five!','¡# te choca esos cinco!'],beg:['# sits up on two paws.','# se sienta en dos patas.'],
   polish:['Limón polishes the lamp.','Limón pule la lámpara.'],moth:['Limón chases a moth.','Limón persigue una polilla.'],glow:['Limón lifts the little lamp.','Limón alza la pequeña lámpara.'],doze:['Limón dozes beside the flame.','Limón dormita junto a la llama.']
  }
  const playful=new Set(antics.flat())
@@ -1094,17 +1406,48 @@ function createStudyPal({read,write,hero,avatar}){
  let mode=read(),identity,skin='',anchor=1,offset=.88,drag=null,moved=false,rest,lastInput=Date.now(),pose='idle',message=null,frame,motionAllowed=false,mood=0,cried=false
  // A single activity lasts the full excursion. Travel and play alternate without rerolling it.
  const quietMs=5*60*1000,activityMs=30000
- let flight,previous='',captionTimer
+ let flight,previous='',captionTimer,stage=null,opening='',manualSong=false
  function stopFlight(){
    clearTimeout(captionTimer)
+   if(stage){stage.home();return}
    if(flight){flight.cancel();flight=null}
    root.dataset.roam='off'
  }
  function wake(){
    lastInput=Date.now()
-   if(playful.has(pose)||pose==='cry'||pose==='mope')clear()
+   if(!manualSong&&(playful.has(pose)||pose==='cry'||pose==='mope'))clear()
+ }
+ function screen(){
+   const vv=window.visualViewport
+   return {x:vv?.offsetLeft||0,y:vv?.offsetTop||0,w:vv?.width||innerWidth,h:vv?.height||innerHeight}
+ }
+ // Swap the picture for the living animal. Any failure leaves the picture in place.
+ async function enter(){
+   const who=petNames[identity]
+   if(who===opening)return
+   opening=who
+   stage?.close();stage=null
+   root.classList.toggle('pal3d',false)
+   if(typeof WebGLRenderingContext==='undefined'){position(true);return}
+   try{
+     const lib=await import('./pal3d.js')
+     if(opening!==who)return
+     const next=await lib.open({root,face,who,view:screen,place(x,y,size){
+       const v=screen()
+       root.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`
+       root.dataset.edge=x+size/2>v.x+v.w/2?'right':'left'
+       root.dataset.side=y-v.y>v.y+v.h-y-size?'above':'below'
+       panel.style.maxHeight=Math.max(100,Math.max(y-v.y,v.y+v.h-y-size)-15)+'px'
+     }})
+     if(opening!==who){next.close();return}
+     stage=next
+     root.classList.toggle('pal3d',true)
+     stage.look(look(identity));position(true)
+     stage.mode(mode==='hidden'?'hidden':isFree()?'free':'paused');stage.pose(pose,mood)
+   }catch(error){console.warn('3D companion unavailable, using the picture.',error)}
  }
  function explore(){
+   if(stage){stage.roam(activityMs);captionTimer=setTimeout(()=>{bubble.hidden=true},2400);return}
    const vv=window.visualViewport,w=vv?.width||innerWidth,h=vv?.height||innerHeight
    const size=root.offsetWidth||100
    const box=root.getBoundingClientRect()
@@ -1151,10 +1494,20 @@ function createStudyPal({read,write,hero,avatar}){
    el('[data-pal=play]').textContent=t('High five!','¡Choca esos cinco!')
    el('[data-pal=mode]').textContent=action
    const song=el('[data-pal=piano]'),sound=el('[data-pal=sound]')
-   song.hidden=sound.hidden=identity!==4
+   el('.mpMusic').hidden=identity!==4
+   const select=el('.mpSelect')
+   label(select,t('Choose a song','Elige una canción'))
+   el('.mpSelect option').textContent=t('Random song','Canción al azar')
+   select.disabled=pose==='piano'
+   el('.mpMixer summary').textContent=t('Mixer','Mezclador')
+   for(const [track,[en,es]] of Object.entries(mangoPiano.channels)){
+     el('.mpName-'+track).textContent=t(en,es)
+     el('[data-track='+track+']').value=piano.levels[track]
+     el('.mpLevel-'+track).textContent=piano.levels[track]+'%'
+   }
    song.disabled=paused||!piano.enabled()
-   song.textContent=t('♫ Play a random intro','♫ Tocar una intro al azar')
-   sound.textContent=piano.enabled()?t('Mute piano','Silenciar piano'):t('Enable piano sound','Activar sonido del piano')
+   song.textContent=pose==='piano'?t('■ Stop music','■ Detener música'):t('♫ Play song','♫ Tocar canción')
+   sound.textContent=piano.enabled()?t('Mute music','Silenciar música'):t('Enable music','Activar música')
    el('[data-pal=hide]').textContent=t('Hide companion','Ocultar acompañante')
    if(!bubble.hidden&&message)bubble.textContent=message()
  }
@@ -1163,6 +1516,7 @@ function createStudyPal({read,write,hero,avatar}){
    const size=mode==='hidden'?38:Math.min(w<600?92:128,Math.floor(h*.27))
    const x=anchor?Math.max(4,w-size-12):10,y=Math.max(4,Math.min(h-size-12,offset*(h-size)))
    root.style.setProperty('--pal-size',size+'px')
+   if(stage){root.classList.toggle('palInstant',true);stage.layout(size);return}
    root.dataset.edge=anchor?'right':'left'
    root.dataset.side=y>h/2?'above':'below'
    root.classList.toggle('palInstant',instant||!isFree())
@@ -1170,9 +1524,12 @@ function createStudyPal({read,write,hero,avatar}){
    panel.style.maxHeight=Math.max(100,Math.max(y,h-y-size)-15)+'px'
  }
  function clear(){
-   if(pose==='piano')piano.stop()
+   const playing=pose==='piano'
+   if(playing){piano.stop();manualSong=false}
    stopFlight()
    clearTimeout(rest);bubble.hidden=true;bubble.removeAttribute?.('aria-hidden');message=null;pose='idle';root.dataset.pose=pose
+   stage?.pose(pose,mood)
+   if(playing)labels()
  }
  function paintMood(){
    root.dataset.mood=String(mood)
@@ -1180,7 +1537,8 @@ function createStudyPal({read,write,hero,avatar}){
      el('.palSkin svg').setAttribute('aria-hidden','true')
      el('.palSkin svg').querySelectorAll('g[transform="translate(41 53)"],g[transform="translate(79 53)"],ellipse[cy="53"][rx="6.5"],circle[cy="49"][r="2.7"]').forEach(n=>n.classList.add('palEye'))
  }
- function act(kind){
+ function act(kind,songId){
+   if(manualSong)return
    if(!moving()&&!(kind==='tip'&&mode!=='hidden'))return
    if(['type','think','run'].includes(kind)&&['win','retry','tip','play','cry','mope'].includes(pose))return
    if(pose===kind&&kind==='type'){clearTimeout(rest);rest=setTimeout(clear,1500);return}
@@ -1190,7 +1548,7 @@ function createStudyPal({read,write,hero,avatar}){
    if(kind==='cry'||kind==='mope')cried=true
    if(root.dataset.mood!==String(mood))paintMood()
    clear()
-   pose=kind;root.dataset.pose=pose
+   pose=kind;root.dataset.pose=pose;stage?.pose(pose,mood)
    const hero=identity??4
    const lines={
      win:()=>wasSad?t(...recover[hero]):speak('win',t(...cheers[hero])),
@@ -1200,39 +1558,46 @@ function createStudyPal({read,write,hero,avatar}){
      cry:()=>t(...worry[hero][3]),
      mope:()=>t(...worry[hero][2])
    }
+   let durationMs=activityMs
    if(kind==='piano'){
-     const title=piano.play()
+     manualSong=songId!==undefined
+     const {title,duration}=piano.play(songId)
+     durationMs=Math.ceil(duration*1000)
+     labels()
      lines.piano=()=>t('Mango at the piano','Mango al piano')+' · '+title
    }
-   if(playLine[kind])lines[kind]=()=>t(...playLine[kind])
+   if(playLine[kind])lines[kind]=()=>(kind==='beg'&&identity===2?t('Vesper stands tall and opens both wings.','Vesper se yergue y abre las alas.'):t(...playLine[kind])).replace('#',names[identity])
    message=lines[kind]&&(()=>kind==='tip'?tip():lines[kind]())
    if(message){bubble.textContent=message();bubble.hidden=false;if(playful.has(kind))bubble.setAttribute('aria-hidden','true')}
    if(playful.has(kind)){
-     if(kind==='piano'){
+     if(kind==='piano'&&(stage||manualSong))captionTimer=setTimeout(()=>{bubble.hidden=true},2600)
+     else if(kind==='piano'){
        const rect=root.getBoundingClientRect(),vv=window.visualViewport
        const x=(vv?.offsetLeft||0)+((vv?.width||innerWidth)-rect.width)*.5-rect.left
        const y=(vv?.offsetTop||0)+((vv?.height||innerHeight)-rect.height)*.67-rect.top
        const stage='translate3d('+x+'px,'+y+'px,0) scale(1.42)'
        root.dataset.roam='on'
-       flight=face.animate([{transform:'none'},{transform:stage,offset:.03},{transform:stage,offset:.966},{transform:'none'}],{duration:activityMs,easing:'linear'})
+       flight=face.animate([{transform:'none'},{transform:stage,offset:900/durationMs},{transform:stage,offset:1-1000/durationMs},{transform:'none'}],{duration:durationMs,easing:'linear'})
        captionTimer=setTimeout(()=>{bubble.hidden=true},2600)
      }else explore()
-     rest=setTimeout(clear,activityMs);return}
+     rest=setTimeout(clear,durationMs);return}
    rest=setTimeout(clear,(kind==='tip'?6500:message?3200:1500))
  }
  function menu(open){
-   clear()
+   if(!manualSong)clear()
    panel.hidden=!open
    face.setAttribute('aria-expanded',String(open))
-   if(open){labels();el('[data-pal=tip]').focus({preventScroll:true})}
+   if(open){labels();el(manualSong?'[data-pal=piano]':'[data-pal=tip]').focus({preventScroll:true})}
  }
  function setMode(value,remember=true){
+   if(manualSong)clear()
    mode=value
    if(remember){motionAllowed=mode==='free';write(mode,beforeHide)}
    menu(false)
    root.dataset.mode=mode==='hidden'?'hidden':isFree()?'free':'paused'
    face.hidden=toggle.hidden=mode==='hidden';show.hidden=!face.hidden
    el('[data-pal=play]').disabled=!isFree()
+   stage?.mode(root.dataset.mode)
    position(true);labels()
    if(remember)(face.hidden?show:face).focus({preventScroll:true})
  }
@@ -1246,9 +1611,9 @@ function createStudyPal({read,write,hero,avatar}){
      panel.hidden=true;face.setAttribute('aria-expanded','false');host.append(root);position(true)
    }
    if(identity!==h||skin!==next){
-     if(identity!==h){mood=0;cried=false;previous='';wake()}
+     if(identity!==h){if(manualSong)clear();mood=0;cried=false;previous='';wake()}
      identity=h;skin=next
-     root.dataset.who=who[h]
+     root.dataset.who=petNames[h]
      paintMood()
      root.style.setProperty('--pal-color',colors[h]);root.style.setProperty('--paw',['#ffe1b8','#fcf8ef','#dacbff','#ffe39f','#fff9ef','#ffb953'][h])
      el('.palToy').innerHTML=toys[h]
@@ -1257,6 +1622,7 @@ function createStudyPal({read,write,hero,avatar}){
    }
    if(initial)setMode(mode,false)
    else labels()
+   enter();stage?.look(look(h))
  }
  function schedule(){
    if(frame)return
@@ -1271,18 +1637,29 @@ function createStudyPal({read,write,hero,avatar}){
    previous=pool[Math.floor(Math.random()*pool.length)]
    act(previous)
  }
+ root.addEventListener('input',e=>{
+   const track=e.target.dataset.track
+   if(!Object.hasOwn(mangoPiano.channels,track))return
+   piano.level(track,Number(e.target.value))
+   el('.mpLevel-'+track).textContent=piano.levels[track]+'%'
+ })
  root.addEventListener('click',e=>{
    const b=e.target.closest('[data-pal]')
    if(!b)return
    if(moved&&e.detail&&b===face){moved=false;return}
    switch(b.dataset.pal){
-     case 'sound':piano.toggle();labels();break
-     case 'piano':if(identity===4&&piano.enabled()){menu(false);previous='piano';act('piano')}break
+     case 'sound':if(manualSong)clear();piano.toggle();labels();break
+     case 'piano':
+       if(manualSong){clear();break}
+       if(identity===4&&piano.enabled()){
+         menu(false);previous='piano';act('piano',Number(el('.mpSelect').value ?? -1))
+       }
+       break
      case 'open': menu(panel.hidden);break
      case 'mode':setMode(isFree()?'paused':'free');break
      case 'hide':beforeHide=isFree()?'free':'paused';setMode('hidden');break
      case 'show':setMode(reduced.matches?'paused':beforeHide);break
-     case 'play':case 'tip':menu(false);face.focus({preventScroll:true});act(b.dataset.pal);break
+     case 'play':case 'tip':if(manualSong)clear();menu(false);face.focus({preventScroll:true});act(b.dataset.pal);break
    }
  })
  let beforeHide=read(true)==='free'?'free':'paused'
@@ -1296,17 +1673,19 @@ function createStudyPal({read,write,hero,avatar}){
    if(!moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<6)return
    if(!moved)menu(false)
    moved=true
+   if(stage){stage.drag(e.clientX,e.clientY);return}
    const vv=window.visualViewport
    anchor=Number(e.clientX>(vv?.width||innerWidth)/2)
    const size=root.offsetWidth
    offset=Math.min(1,Math.max(0,(e.clientY-size/2)/Math.max(1,(vv?.height||innerHeight)-size)))
    position(true)
  })
- face.addEventListener('lostpointercapture',()=>{drag=null})
+ face.addEventListener('lostpointercapture',()=>{if(drag&&moved)stage?.drop();drag=null})
  face.addEventListener('pointercancel',()=>{drag=null;moved=false})
  face.addEventListener('keydown',e=>{
    if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown'].includes(e.key))return
    e.preventDefault()
+   if(stage){stage.nudge({ArrowLeft:-1,ArrowRight:1}[e.key]||0,{ArrowUp:-1,ArrowDown:1}[e.key]||0);return}
    if(e.key==='ArrowLeft'||e.key==='ArrowRight')anchor=Number(e.key==='ArrowRight')
    else offset=Math.max(0,Math.min(1,offset+(e.key==='ArrowUp'?-.15:.15)))
    position(true)
@@ -1324,13 +1703,13 @@ function createStudyPal({read,write,hero,avatar}){
  document.addEventListener('pointerdown',e=>{
    if(root.contains(e.target))return
    lastInput=Date.now()
-   if(playful.has(pose))clear()
+   if(!manualSong&&playful.has(pose))clear()
    if(!panel.hidden)menu(false)
  },true)
  document.addEventListener('keydown',e=>{
    if(root.contains(e.target))return
    lastInput=Date.now()
-   if(playful.has(pose))clear()
+   if(!manualSong&&playful.has(pose))clear()
  },true)
  document.addEventListener('input',e=>{
    if(root.contains(e.target))return
@@ -1351,6 +1730,7 @@ function createStudyPal({read,write,hero,avatar}){
    if(!moving()||root.contains(e.target)||!e.target.getBoundingClientRect)return
    const a=e.target.getBoundingClientRect(),b=root.getBoundingClientRect()
    if(a.right>b.left&&a.left<b.right&&a.bottom>b.top&&a.top<b.bottom){
+     if(stage){stage.avoid(a);return}
      offset=b.top>innerHeight/2 ? 0.1 : 0.88;position(true)
    }
  })
@@ -1371,7 +1751,7 @@ function createStudyPal({read,write,hero,avatar}){
 }
 
 globalThis.saga=(()=>{
- const R=realmRules,G=guilds,{gear,tales,bosses}=R
+ const R=realmRules,G=guilds,{gear,slots,tales,bosses}=R
  const storeKey=(globalThis.accountPrefix||'')+'codepath-saga-v1'
  const storage=()=>globalThis.progressStore||localStorage
  let s=R.start(),box,clock,preview,slot='Skin',offline=false
@@ -1385,29 +1765,7 @@ globalThis.saga=(()=>{
  }
  const coin=n=>`<b class="gold">◈ ${n}</b>`
  const btn=(label,action,cls='')=>`<button class="${cls}" onclick="saga.${action}">${label}</button>`
- function portrait(h,base,trial){
-   const look={...s.looks[h]}
-   if(R.fit(h,trial))look[gear[trial][0]]=trial
-   const color=k=>gear[look[k]]?.[3]
-   const ink='#201937'
-   if(color('Skin')){
-     const shades=['#ff9149','#e9fbff','#ad95ff','#58cee3','#fffcf3','#ff993e']
-     base=base.replaceAll(shades[h],color('Skin'))
-   }
-   if(color('Cape'))base=base.replaceAll(['#8046ec','#0a9f8b','#5641bc','#ef537f','#9c59d9','#138b78'][h],color('Cape'))
-   let art=''
-   if(color('Hat')){
-     const shapes=['M31 25 26 5 47 16 60 0 73 16 94 5 89 25Z','M21 26 53 1 80 0 74 8 98 26Z','M22 25Q14 6 53 5L60 0 65 5Q101 4 91 25Z']
-     art+=`<path d="${shapes[look.Hat-3]}" fill="${color('Hat')}"/><path d="M29 23H91V30H29Z" fill="#fff1b3"/><path d="M60 16 67 25 60 32 53 25Z" fill="#ee5084"/>`
-   }
-   if(color('Gem'))art+=`<path fill="${color('Gem')}" d="M48 96 60 84 72 96 60 111Z"/><path d="M55 95 60 90" stroke="white"/>`
-   if(color('Glasses'))art+=`<path d="M53 52Q60 47 67 52M18 48L28 51M92 51L102 48" fill="none"/><g class="cpLenses" fill="${color('Glasses')}" fill-opacity="${look.Glasses===12?.17:.93}"><circle cx="40" cy="54" r="13"/><circle cx="80" cy="54" r="13"/></g><path class="cpGlint" stroke="white" d="M31 52 37 46M71 52 77 46"/>`
-   if(color('Relic')){
-     const shapes=['M103 24 107 35 119 36 110 44 113 56 103 50 93 56 96 44 87 36 99 35Z','M102 20 115 41 102 56 89 41Z','M83 62 101 55 118 62Q118 92 101 102Q83 92 83 62Z','M82 43 115 36 119 58 86 64Z','M74 71 106 61 116 63 117 74 99 80 105 99 92 103 84 83 74 83Z','M76 66H109V61H118V80H99L95 102H81L85 80H76Z']
-     art+=`<g fill="${color('Relic')}">${look.Relic<18?'<path d="M102 43 91 110" stroke-width="8"/><path d="M102 43 91 110" stroke="#f5ba64" stroke-width="4"/>':''}<path d="${shapes[look.Relic-14]}"/><circle cx="100" cy="${[41,40,73,50,72,72][look.Relic-14]}" r="4" fill="white"/></g>`
-   }
-   return base.replace('</svg>',`<g stroke="${ink}" stroke-width="2.5" stroke-linejoin="round">${art}</g></svg>`)
- }
+ const portrait=(h,trial)=>petPortrait(h,outfit(h,trial))
  function foe(n){
    const c=ladder.leagues[n][1]
    const sigils=[
@@ -1469,11 +1827,7 @@ globalThis.saga=(()=>{
  }
  function scene(h,n=-1,together=false,lamp=false,stage=h==null?0:s.chapters[h],motif='',grieving=false){
    if(h!=null&&h<4)motif=['cup','bell','star','letter'][h]
-   let hero=h==null?'':ranked.avatar(h)
-   if(h>=4){
-     hero=hero.replace(/<g transform="translate\((41|79) 53\)">/g,'<g class="catEyes" transform="translate($1 53)">')
-     if(grieving)hero=hero.replace('M60 68Q55 76 50 70M60 68Q65 76 70 70','M54 74Q60 68 66 74').replace('</svg>','<path class="tear" fill="#93dfff" stroke="#45739e" stroke-width=".6" d="M83 62q-7 10 0 10q7 0 0-10Z"/></svg>')
-   }
+   const hero=h==null?'':petPortrait(h,outfit(h),grieving)
    return `<div class="vista" data-light="${stage}" data-motif="${motif}" style="--sky:${ladder.leagues[Math.max(0,n)][1]}">
    ${sky(stage,motif)}
    ${hero}${lamp?'<svg class="lantern" aria-hidden="true" viewBox="0 0 64 96" style="position:absolute;bottom:1%;left:45%;width:10%;max-height:43%;filter:drop-shadow(0 0 14px #ffb242)"><path d="M23 21V14a9 9 0 1 1 18 0v7" stroke="#ffbc57" stroke-width="5" fill="none"/><path d="M6 36 23 18H41L58 36 52 83H12Z" fill="#542c3e" stroke="#ffce66" stroke-width="3"/><path fill="#ffae46" d="M15 39H49L45 76H19Z"/><path class="flame" fill="#fffbd4" d="M32 74Q16 68 34 44Q31 54 39 58Q47 70 32 74"/></svg>':''}${together?ranked.avatar(h===4?5:4).replace('class="rgFace"','class="rgFace" style="left:auto;right:8%"'):n<0?'':foe(n)}</div>`
@@ -1797,9 +2151,9 @@ globalThis.saga=(()=>{
    })
    for(const [hero] of tales)spanish.register('Pass the concept check and every code test to break the seal for '+hero+'.','Supera la pregunta conceptual y todas las pruebas de código para romper el sello de '+hero+'.')
    for(let i=0;i<=12;i++)spanish.register(i+' / 12 victories',i+' / 12 victorias')
-   pair(gear.map(item=>item[1]),['Espíritu glaciar','Ocaso rosado','Aurora real','Corona del alba','Capucha astral','Boina del bosque','Corazón de rubí','Cristal marino','Amatista','Seda del ocaso','Terciopelo de pavo real','Brocado de medianoche','Gafas lunares','Gafas de tormenta','Báculo estelar','Varita del solsticio','Escudo del bastión','Martillo de palo de hierro','Lanzarrayos de cometa','Pistola de rayos solares'])
-   pair(['Skin','Hat','Gem','Cape','Glasses','Relic'],['Aspecto','Sombrero','Gema','Capa','Gafas','Reliquia'])
-   for(const [slot] of gear)spanish.register('Remove '+slot,'Quitar '+spanish.translate(slot).toLowerCase())
+   pair(gear.map(item=>item[1]),['Espíritu glaciar','Ocaso rosado','Aurora real','Corona de flores del alba','Gorro de estrella','Boina del bosque','Collar corazón de rubí','Collar cascabel marino','Collar placa amatista','Pañoleta del ocaso','Pañoleta pavo real','Pañoleta de medianoche','Arnés lunar','Arnés de tormenta','Varita de plumas','Pelota cascabel','Bambú para morder','Hueso de palo de hierro','Ovillo cometa','Ratón de juguete solar','Pelaje siamés','Pelaje esmoquin','Pelaje atigrado plateado','Pelaje carey','Pelaje de zorro ártico','Pelaje de zorro plateado','Pelaje pardo de Qinling','Plumaje de búho nival','Plumaje de lechuza'])
+   pair(Object.values(slots),['Pelaje','Sombrero','Collar','Pañoleta','Arnés','Juguete'])
+   for(const slot of Object.values(slots))spanish.register('Remove '+slot,'Quitar '+spanish.translate(slot).toLowerCase())
    for(let n=1;n<=145;n++)spanish.register('Earn '+n+' more coins','Consigue '+n+' monedas más')
  }
  function memory(h,n){return n===11?tales[h][6]:fragments[h][n]}
@@ -1809,6 +2163,7 @@ globalThis.saga=(()=>{
  function start(){
    if(!pal&&typeof window!=='undefined'&&typeof MutationObserver!=='undefined'){
      pal=createStudyPal({
+       look:h=>outfit(h),
        read:previous=>previous?s.beforeHide:s.palMode||'free',
        write:(mode,prior)=>{s.palMode=mode;s.beforeHide=prior;save()},
        hero:()=>ranked.player().hero,
@@ -1976,14 +2331,25 @@ globalThis.saga=(()=>{
  }
  function market(){
    const h=player(),look=s.looks[h]||{},item=gear[preview],owned=s.owned.includes(preview),on=look[slot]===preview
-   draw(nav(1)+`<div class="folio"><small>THE NIGHT BAZAAR · ${tales[h][0]}</small><h1>Outfit your hero</h1>
+   const fitted=()=>{
+     const room=box.querySelector?.('.fitting')
+     if(room&&typeof WebGLRenderingContext!=='undefined')import('./pal3d.js').then(m=>m.fitting(room,petNames[h],outfit(h,preview),matchMedia('(prefers-reduced-motion: reduce)').matches)).catch(()=>{})
+   }
+   draw(nav(1)+`<div class="folio"><small>THE NIGHT BAZAAR · ${tales[h][0]}</small><h1>Outfit your companion</h1>
    <div class="shop"><div class="fitting">${ranked.avatar(h,preview)}<h2>${item?item[1]:'Current outfit'}</h2>
    ${item?owned?btn(on?'Unequip':'Equip','trade()','bright'):s.coins>=item[2]?btn('Buy & equip · ◈ '+item[2],'trade()','bright'):'Earn '+(item[2]-s.coins)+' more coins':''}
-   ${look[slot]!=null&&(!item||!on)?btn('Remove '+slot,'remove()'):''}</div>
-   <div><div class="tools">${[...new Set(gear.map(i=>i[0]))].map(k=>btn(k,"category('"+k+"')",slot===k?'bright':'')).join('')}</div>
+   ${look[slot]!=null&&(!item||!on)?btn('Remove '+slots[slot],'remove()'):''}</div>
+   <div><div class="tools">${[...new Set(gear.map(i=>i[0]))].map(k=>btn(slots[k],"category('"+k+"')",slot===k?'bright':'')).join('')}</div>
    ${gear.map(([k,title,price,c],i)=>slot===k&&R.fit(h,i)?btn(`<i style="background:${c}"></i><b>${title}</b> ${look[k]===i?'Equipped':s.owned.includes(i)?'Owned':coin(price)}`,'tryOn('+i+')','item '+(i===preview?'chosen':'')):'').join('')}</div></div>
-   <p>Preview any item before buying. Compatible heroes share purchases and keep separate outfits. Relics depend on the hero’s role. All gear is cosmetic.</p>
+   <p>Preview any item before buying. Compatible heroes share purchases and keep separate outfits. Toys and natural coats depend on the animal. All gear is cosmetic.</p>
    <small>Earn ◈ 10 / 15 / 25 on the first clear of each Easy / Medium / Hard challenge, plus boss bounties. No real money.</small></div>`)
+   fitted()
+ }
+ // What each hero wears, with the item being tried on.
+ function outfit(h,trial){
+   const look={...s.looks[h]}
+   if(R.fit(h,trial))look[gear[trial][0]]=trial
+   return Object.fromEntries(Object.entries(look).filter(([,id])=>gear[id]).map(([k,id])=>[k,{id,color:gear[id][3]}]))
  }
  function category(k){slot=k;preview=undefined;market()}
  function tryOn(i){if(R.fit(player(),i)){preview=i;market()}}

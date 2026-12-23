@@ -31,7 +31,7 @@ Use the URL printed by the local server. Local anonymous practice uses browser s
 
 Publishing requires access to the Sites project and a separate deployment. GitHub pushes do not automatically publish this copy. No learner records, runtime secrets or database backups are included.
 
-Mango’s piano uses Web Audio after a user gesture. Click Mango to play a random intro or mute future performances. Run `node tests/piano.cjs` to render and check all four arrangements.
+Click Mango to choose a song or play a random selection. Each instrumental arrangement runs through the chorus. Open Mango’s controls again during playback to stop the music or adjust the piano, guitar, bass, drums and trumpet in the mixer. The browser remembers the levels and mute setting. Only piano notes animate the keyboard. Run `node tests/piano.cjs` to render and check all four arrangements.
 
 
 ## Embedded reader

@@ -91,9 +91,6 @@
 @keyframes reunite{from{transform:translateX(26px)}to{transform:translateX(0)}}
 @keyframes candle{to{transform:skewX(8deg) scaleY(.8)}}
 
-.realm .catEyes{transform-box:fill-box;transform-origin:center;animation:catBlink 5.3s linear infinite}
-.realm .tear{animation:tearfall 4s ease-in infinite}
-@keyframes catBlink{0%,68%,73%,100%{scale:1 1}70%{scale:1 .09}}
 @keyframes tearfall{0%,100%{opacity:0}40%{opacity:1;transform:translateY(0)}85%{opacity:0;transform:translateY(18px)}}
 
 details.motiffPrayer{margin:14px 0;padding:12px 16px;border:1px solid #705775;border-radius:16px;background:radial-gradient(ellipse at top left,#392957,#171630 75%);color:#fff6e5}
@@ -221,6 +218,16 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 .studyPal .palPanel p{font:400 13px/1.4 system-ui,sans-serif;margin:3px 0 10px;color:#ddd8f6}
 .studyPal .palPanel button{display:flex;width:100%;border-radius:9px;padding:9px 6px;margin-top:5px;background:#ffffff0c}
 .studyPal .palPanel button:disabled{opacity:.5;cursor:default}
+.studyPal .palPanel{z-index:5}
+.studyPal .mpMusic{margin:9px 0;padding:9px 0;border-block:1px solid #ffd17b40}
+.studyPal .mpSelect{width:100%;box-sizing:border-box;border-radius:8px;border:1px solid #ffd17b78;color:#fff4da;background:#201932;padding:8px 5px;font:500 13px system-ui;color-scheme:dark}
+.studyPal .mpMusic button[data-pal=piano]{color:#281d36;background:#ffd17b;font-weight:700}
+.studyPal .mpMixer{padding:3px 0;margin:3px 0}
+.studyPal .mpMixer summary{cursor:pointer;padding:5px 2px;color:#ffd992;font:600 13px system-ui}
+.studyPal .mpMixer label{display:grid;grid-template-columns:60px minmax(0,1fr) 35px;align-items:center;gap:5px;font:500 12px system-ui;color:#fff}
+.studyPal .mpMixer input[type=range]{min-width:0;width:100%;height:29px;margin:0;padding:0;accent-color:#ffd17b;cursor:pointer}
+.studyPal .mpMixer output{text-align:right;color:#ffd992;font-variant-numeric:tabular-nums}
+.studyPal .mpMusic :is(summary,select,input):focus-visible{outline:2px solid #66d6ff;outline-offset:2px}
 .studyPal .palEffects{position:absolute;inset:0;pointer-events:none}
 .studyPal .palEffects b{position:absolute;top:28%;left:47%;font:bold 19px/1 Georgia,serif;color:var(--pal-color);opacity:0;text-shadow:0 1px 4px #3b214e}
 .studyPal[data-mode=free] .palActor{animation:palBreathe 3.4s ease-in-out infinite}
@@ -382,35 +389,8 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 .studyPal .mouse:before{content:"";position:absolute;width:7px;height:7px;border:1px solid #372741;border-radius:50%;background:#fca4a4;left:2px;top:-5px}
 .studyPal .lamp,.studyPal .bamboo{left:8%}
 .studyPal .perch,.studyPal .ledge{bottom:0;left:12%;right:12%}
-.studyPal .cpArm,.studyPal .cpFoot,.cpHead,.cpTail{transform-box:view-box}
-.cpTail{transform-origin:81px 132px}
-.cpHead{transform-origin:60px 89px}
-.cpArm{transform-origin:35px 94px}
-.cpFoot{transform-origin:60px 130px}
-@keyframes tailSway{0%,100%{transform:rotate(-7deg)}55%{transform:rotate(13deg)}}
-@keyframes smallNod{0%,65%,100%{transform:rotate(0)}78%{transform:rotate(-6deg) translateY(2px)}}
-@keyframes pawReach{0%,100%{transform:rotate(12deg)}45%{transform:rotate(64deg) translateY(10px)}}
-@keyframes wingBeat{50%{transform:rotate(82deg) scaleY(1.24)}}
-@keyframes littleStep{0%,100%{transform:translate(0,0)}50%{transform:translate(1px,-7px) rotate(4deg)}}
-.studyPal[data-mode=free] .cpTail{animation:tailSway 2.9s ease-in-out infinite}
-.studyPal[data-mode=free] .cpHead{animation:smallNod 5s ease-in-out infinite}
-.studyPal[data-roam=on] .cpFoot{animation:littleStep .62s ease-in-out infinite}
-.studyPal[data-roam=on] .cpFoot.cp1{animation-delay:-.31s}
-.studyPal[data-roam=on] .cpArm{animation:tailSway 1.6s ease-in-out infinite;transform-origin:34px 94px}
-.studyPal[data-roam=on]:is([data-pose=scratch],[data-pose=dig],[data-pose=polish]) .cpArm{animation:pawReach .64s ease-in-out infinite}
-.studyPal[data-roam=on] .cpArm.cp1{animation-delay:-.32s}
-.studyPal[data-roam=on]:is([data-pose=ball],[data-pose=bamboo],[data-pose=preen],[data-pose=glow]) .cpArm.cp0{animation:pawReach 1.5s ease-in-out infinite}
-.studyPal[data-pose=swoop] .cpArm{animation:wingBeat .78s ease-in-out infinite}
-.studyPal[data-pose=play] .cpArm.cp1{animation:pawReach .58s ease-in-out 4}
-.studyPal:is([data-mood="3"],[data-mood="4"]) .cpHead{animation:none;transform:translateY(6px) rotate(-8deg)}
-.studyPal:is([data-mood="3"],[data-mood="4"]) .cpTail{animation:none;transform:rotate(28deg)}
 .studyPal[data-mode=paused] *{animation-play-state:paused!important}
-@media(prefers-reduced-motion:no-preference){
- #mt .cpTail{animation:tailSway 3.8s ease-in-out infinite}
- #mt .mtCast button:is(:hover,:focus-visible) .cpArm.cp1{animation:pawReach .65s ease-in-out 2}
-}
 
-.studyPal[data-roam=on][data-pose=signal] .cpArm.cp1{animation:pawReach 1s ease-in-out infinite}
 .studyPal[data-roam=on]:is([data-pose=roll],[data-pose=tumble]) .palActor{transform-origin:50% 55%}
 .studyPal[data-roam=on]:is([data-pose=hunt],[data-pose=dig],[data-pose=scratch]) .palActor{animation-duration:1.5s}
 .studyPal[data-roam=on][data-pose=jump] .palShadow{animation-duration:2.8s}
@@ -428,27 +408,24 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 .studyPal .mpPaw{position:absolute;width:13%;height:48%;top:12%;border-radius:48%;border:1.5px solid #261d42;background:radial-gradient(ellipse at 54% 90%,#ffc27b 0 6%,transparent 7%),linear-gradient(#fff,#fff6ec);box-shadow:0 2px 2px #2a1d3255;transform:translateX(-50%);transition:left .14s ease-out}
 .studyPal .mpPaw.bass{left:22%}
 .studyPal .mpPaw.treble{left:74%}
-.studyPal[data-pose=piano] .cpArm{visibility:hidden}
-.studyPal[data-pose=piano] .cpHead{animation:mpNod 1.55s ease-in-out infinite}
 .studyPal[data-pose=piano] .palActor{animation:mpSway 3.4s ease-in-out infinite}
 @keyframes mpOpen{0%{transform:translateY(20%) scale(.1) rotate(-12deg);opacity:0}55%{opacity:1}100%{transform:none}}
 @keyframes mpSway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
-@keyframes mpNod{0%,100%{transform:translateY(0)}50%{transform:translateY(4px) rotate(3deg)}}
 
-.studyPal:not([data-mood="0"]) .cpGlint{display:none}
-.studyPal:not([data-mood="0"]) .cpLenses{fill-opacity:.08}
-.studyPal .cpDrop{transform-box:fill-box;transform-origin:center top}
-@media(prefers-reduced-motion:no-preference){
- .studyPal[data-mode=free] .cpDrop{animation:cpFall 1.65s ease-in infinite both}
- .studyPal[data-mode=free][data-mood="4"] .cpDrop{animation-duration:.96s}
- .studyPal[data-mode=free] .cpRight .cpDrop{animation-delay:-.57s}
- .studyPal[data-mode=free] .cpQuiver{transform-box:fill-box;transform-origin:center;animation:cpTremble .39s ease-in-out infinite alternate}
-}
-@keyframes cpFall{
- 0%{transform:scale(.25);opacity:0}
- 26%{transform:scale(.86);opacity:1}
- 48%{transform:translateY(1px);opacity:1}
- 84%{opacity:.9}
- 100%{transform:translateY(23px) scale(.72,1.1);opacity:0}
-}
-@keyframes cpTremble{to{transform:scale(.89,.8)}}
+/* Living animals. The canvas is larger than the button so tails and leaps are never cropped. */
+.palCanvas{display:block;pointer-events:none}
+.studyPal .palCanvas{position:absolute;max-width:none}
+.studyPal.pal3d :is(.palActor,.palShadow,.palToy){display:none}
+.studyPal.pal3d,.studyPal.pal3d .palFace{transition:none}
+.studyPal.pal3d[data-roam=on] .palToggle{opacity:0;pointer-events:none}
+.realm .fitting.has3d>.rgFace{display:none}
+.realm .fitting .palCanvas{max-width:100%;object-fit:contain}
+.studyPal.pal3d .mpTitle{top:auto;bottom:calc(100% + 88px)}
+.studyPal[data-edge=right][data-roam=off] .mpTitle{left:auto;right:12%;transform:none}
+.studyPal[data-edge=left][data-roam=off] .mpTitle{left:12%;transform:none}
+/* A real animal keeps its paws on the ground. */
+.realm .vista .rgFace[data-pet]{animation:entry 1.2s ease-out both}
+.realm .fitting .rgFace[data-pet]{animation:none}
+.studyPal[data-pose=five] .palEffects b{animation:palSpark 1.25s ease-out calc(.08s * var(--i)) 2}
+/* Sitting tall, the ears need the caption's usual place. */
+.studyPal.pal3d[data-pose=beg]:not([data-side=below]) .palBubble{bottom:calc(100% + 42px)}

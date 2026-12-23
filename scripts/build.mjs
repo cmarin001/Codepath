@@ -16,20 +16,23 @@ copyFileSync(compiled,join(root,'hosted','public','dashboard.css'))
 
 const files=readdirSync(source).sort()
 const read=name=>readFileSync(join(source,name),'utf8')
+// Loaded on demand, so index.html does not mention them.
+const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','pal3d.js',...files.filter(f=>/^pet-[-\w]+\.(glb|webp)$/.test(f))]
+const raw=name=>readFileSync(join(source,name))
 const refs=Array.from(read('index.html').matchAll(/(?:src|href)=["']?([^"' >]+)/g),m=>m[1])
-if(JSON.stringify([...refs,'pdf-engine.js','pdf-worker.js','index.html','learn.html','favicon.svg'].sort())!==JSON.stringify(files))
+if(JSON.stringify([...refs,...lazy,'index.html','learn.html','favicon.svg'].sort())!==JSON.stringify(files))
   throw Error('Check src/client/index.html for missing, duplicate or unreferenced assets')
 new Script(refs.filter(f=>f.endsWith('.js')).map(read).join('\n;\n'))
 if(!check)mkdirSync(target,{recursive:true})
 for(const name of files){
   const output=join(target,name)
   if(check){
-    if(readFileSync(output,'utf8')!==read(name))throw Error('Run npm run build to refresh '+name)
-  }else writeFileSync(output,read(name))
+    if(!readFileSync(output).equals(raw(name)))throw Error('Run npm run build to refresh '+name)
+  }else writeFileSync(output,raw(name))
 }
 for(const name of readdirSync(target)){
   if(files.includes(name))continue
-  if(check||!/^[-\w]+\.(css|js|html|svg)$/.test(name))throw Error('Unexpected output: '+name)
+  if(check||!/^[-\w]+\.(css|js|html|svg|glb|webp)$/.test(name))throw Error('Unexpected output: '+name)
   unlinkSync(join(target,name))
 }
 console.log((check?'Verified ':'Built ')+files.length+' client files')

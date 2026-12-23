@@ -16,6 +16,7 @@ function replaceOnce(source, needle, value) {
   return source.replace(needle, () => value)
 }
 function adapt(name) {
+  if (/\.(glb|webp)$/.test(name)) return readFileSync('hosted/public/' + name)
   let body = read('hosted/public/' + name)
   for (const key of keys[name] || []) {
     body = replaceOnce(body, "'"+key+"'", "(globalThis.accountPrefix||'')+'"+key+"'")
@@ -41,7 +42,7 @@ const outputs = files.map(name => ['src/client/'+name, adapt(name)])
 outputs.push(['progress.mjs', read('hosted/worker/progress.mjs')])
 for (const [path, content] of outputs) {
   if (update) writeFileSync(path, content)
-  else if (read(path) !== content) throw Error('Site mismatch in '+path+'. Review changes and run npm run sync:site')
+  else if (!readFileSync(path).equals(Buffer.from(content))) throw Error('Site mismatch in '+path+'. Review changes and run npm run sync:site')
 }
 if (JSON.stringify(files) !== JSON.stringify(readdirSync('src/client').sort()))
   throw Error('Review unexpected standalone assets')

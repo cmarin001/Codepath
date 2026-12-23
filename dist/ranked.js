@@ -147,64 +147,7 @@ const ranked=(()=>{
   ['Mango','Shepherd of the alley','#fffcf3','#ffc181','#9c59d9'],
   ['Limón','Keeper of the Little Lamp','#ff993e','#ffdf99','#138b78']
  ]
- // Each portrait is drawn locally. No external fonts, images or player data.
- function catPortrait(mango,name,fur,cream,cloak){
-   const dark='#311f3c',eye=mango?'#49bfe9':'#9ad65b'
-   const head=mango?'M19 42 21 6Q36 10 45 24L53 22 47 16 65 20 62 14 78 24Q88 12 101 6L101 42 110 55 103 56 113 71 101 69 104 80 88 77 91 89 73 85 60 95 47 85 29 89 32 77 16 80 19 69 7 71 17 56 10 55Z':
-   'M19 41Q13 22 17 10Q34 12 43 24Q60 19 77 24Q89 12 103 10Q107 22 101 41C117 80 85 88 60 88S3 80 19 41Z'
-   return `<svg class="rgFace" viewBox="0 0 120 120" role="img" aria-label="${name}" stroke="${dark}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="60" cy="110" rx="43" ry="6" fill="#11092f" opacity=".28" stroke="none"/>
-    <path fill="${cloak}" d="M22 107Q25 74 60 72T98 107Q60 119 22 107Z"/>
-    <path fill="${fur}" d="${head}"/>
-    <g stroke="none">
-    ${mango?`<path fill="${cream}" d="M21 41 22 8Q34 13 44 26L55 24Q44 53 20 48ZM66 22 78 26Q89 13 100 8L99 42 106 53Q74 51 66 22Z"/>
-    <path fill="#fff" d="M24 37 33 33 28 40 38 38 23 48ZM96 37 87 33 92 40 82 38 97 48Z"/>`:
-    `<path fill="#c75522" d="M40 27 50 24 50 40ZM54 24H66L60 42ZM70 24 80 27 70 40ZM17 51 32 55 17 58ZM103 51 88 55 103 58ZM19 64 33 65 23 71ZM101 64 87 65 97 71Z"/>
-    <path fill="${cream}" d="M30 78Q32 67 48 66Q60 54 72 66Q88 67 90 78Q60 95 30 78Z"/>`}
-    <path fill="#ff9999" d="M25 18 37 29 25 34ZM95 18 83 29 95 34Z"/>
-    <g class="cpRest">${[41,79].map(x=>`<g transform="translate(${x} 53)"><ellipse rx="10" ry="12" fill="${dark}"/><ellipse cy="2" rx="8" ry="9" fill="${eye}"/><ellipse cy="-1" rx="5" ry="9" fill="${dark}"/><circle cx="-3" cy="-5" r="3.4" fill="white"/><circle cx="4" cy="4" r="1.5" fill="white"/></g>`).join('')}</g>
-    </g>
-    <path stroke-width="1.8" fill="#f88c92" d="M55 63Q60 61 65 63L60 68Z"/>
-    <path class="cpRest" stroke-width="1.8" fill="none" d="M60 68Q55 76 50 70M60 68Q65 76 70 70"/><path stroke-width="1.8" fill="none" d="M32 64 5 59M32 69 7 75M88 64 115 59M88 69 113 75"/>
-    <!--expression--><path fill="${cloak}" d="M29 80Q60 94 91 80L95 91Q60 106 25 91Z"/>
-    <g stroke-width="2.2">
-    ${mango?'<path fill="#ffae36" d="M66 94C54 87 43 108 55 110Q73 111 66 94Z"/><path fill="#ff7140" stroke="none" d="M52 104Q62 107 67 99Q66 111 55 109Z"/>':'<path fill="#ffea44" d="M49 104Q48 91 63 92L69 90 69 96Q70 110 55 109L49 111Z"/>'}
-    <path fill="#8dd94d" d="M65 94Q64 82 79 86Q75 95 65 94Z"/>
-    <path stroke="white" d="M55 100 58 97"/>
-    </g></svg>`
- }
- function avatar(i,preview){
-   const base=baseAvatar(i)
-   return globalThis.saga?.portrait(i,base,preview)??base
- }
- function baseAvatar(i){
-   const [name,,fur,face,cloak]=heroes[i]
-   if(i===4||i===5)return catPortrait(i===4,name,fur,face,cloak)
-   const ears=i===1?`<circle cx="29" cy="29" r="17" fill="${face}"/><circle cx="91" cy="29" r="17" fill="${face}"/>`:
-   `<path fill="${fur}" d="M22 46 14 7Q32 10 47 28H73Q91 8 106 7L98 46Z"/><path fill="${face}" stroke="none" d="M26 34 22 18 38 29M94 34 98 18 82 29"/>`
-   const mask=[
-    '<path d="M19 53Q42 50 60 70Q80 49 101 53L89 76 60 85 31 76Z"/>',
-    '<ellipse cx="41" cy="53" rx="14" ry="17" transform="rotate(30 41 53)"/><ellipse cx="79" cy="53" rx="14" ry="17" transform="rotate(-30 79 53)"/>',
-    '<circle cx="42" cy="53" r="19"/><circle cx="78" cy="53" r="19"/>',
-    '<path d="M42 65Q60 54 78 65L69 78H51Z"/><path d="M46 23H54L58 40ZM66 23H74L62 40Z"/>'
-   ][i]
-   const crest=['M60 85 68 95 60 107 52 95Z','M60 86 71 90 69 101 60 108 51 101 49 90Z','M60 84 64 93 74 96 64 99 60 110 56 99 46 96 56 93Z','M65 85A12 12 0 1 0 73 102Q55 103 65 85Z'][i]
-   return `<svg role="img" aria-label="${name}" class="rgFace" viewBox="0 0 120 120" stroke="#201b43" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round">
-    <ellipse cx="60" cy="110" rx="43" ry="6" fill="#11092f" opacity=".28" stroke="none"/>
-    <path d="M23 108Q26 75 60 73Q94 75 97 108Q60 118 23 108Z" fill="${cloak}"/>
-    <path d="M26 107 44 86M94 107 76 86" fill="none"/>
-    ${ears}<path d="M18 52Q18 19 60 19T102 52Q103 82 60 84Q17 82 18 52Z" fill="${fur}"/>
-    <g fill="${face}" stroke="none">${mask}</g>
-    <g class="cpRest">${[42,78].map(x=>`<ellipse cx="${x}" cy="53" rx="6.5" ry="9" fill="#211a43" stroke="none"/><circle cx="${x-2}" cy="49" r="2.7" fill="white" stroke="none"/>`).join('')}</g>
-    <path d="M55 63H65L60 ${i===2?74:68}Z" fill="${i===2?'#ff8e38':'#201b43'}"/>
-    ${i===2?'':'<path class="cpRest" d="M54 70Q60 75 66 70" fill="none" stroke-width="2"/>'}
-    ${i===3?'<path d="M30 63 10 59M30 69 12 73M90 63 110 59M90 69 108 73" stroke-width="2"/>':''}
-    <!--expression--><path d="M30 80Q60 92 90 80L95 88Q60 101 25 88Z" fill="${cloak}"/>
-    <path d="${crest}" fill="#ffe481" stroke-width="2.6"/>
-    ${i===0?'<path fill="#744ae3" d="M31 26 53 3 73 2 67 10 88 26Z"/><path fill="#ffdc78" d="M26 25H94L88 33H32Z"/>':''}
-    ${i===1?'<path fill="#44dcb8" d="M19 31Q59 0 101 31L98 41Q60 23 22 41Z"/><path fill="#ffdc78" d="M60 14 70 26 60 36 50 26Z"/>':''}
-    </svg>`
- }
+ const avatar=(i,preview)=>globalThis.saga?.portrait(i,preview)??''
  function badge(index){
    const r=ranks[index]
    return `<svg class="rgBadge" aria-hidden="true" viewBox="0 0 100 100" style="color:${r.color}"><path fill="currentColor" d="M4 27 26 36 50 9 74 36 96 27 88 47 78 50 90 51 68 70 50 94 32 70 10 51 22 50 12 47Z"/><path fill="#241f45" stroke="#fff" stroke-opacity=".72" stroke-width="2" d="M50 16 81 34 75 66 50 87 25 66 19 34Z"/><path fill="currentColor" d="M50 22 74 36 69 62 50 78 31 62 26 36Z"/><path fill="#ffffff" opacity=".45" d="M26 36 50 22 74 36 50 44Z"/><path fill="#130f35" opacity=".24" d="M50 44 74 36 69 62 50 78Z"/><text x="50" y="60" text-anchor="middle" font-size="26" fill="#18132b" font-weight="900">${r.div||['M','G','C','★'][r.l-8]}</text></svg>`

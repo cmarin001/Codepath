@@ -17,6 +17,7 @@ for(let h=0;h<6;h++){
    assert.equal(s.chapters[h],n+1)
  }
  assert(!R.begin(s,h))
+ s.coins+=1000 // Enough for the whole market.
  for(let i=0;i<R.gear.length;i++){
    const before=s.coins
    assert.equal(R.buy(s,h,i),R.fit(h,i))
@@ -118,8 +119,8 @@ for(const hero of [4,5])for(let count=0;count<=12;count++){
    story.story(i,true)
    frames.push(box.innerHTML)
    assert(box.innerHTML.includes('data-light="'+(i<10?0:count)+'"'))
-   if(i===2)assert.match(box.innerHTML,/class="tear"/)
-   if(i===0)assert.doesNotMatch(box.innerHTML,/class="tear"/)
+   if(i===2)assert.match(box.innerHTML,/pet-limon-sad\.webp/)
+   if(i===0)assert.doesNotMatch(box.innerHTML,/pet-limon-sad\.webp/)
    if(hero===5&&i===1)assert.equal(box.innerHTML.match(/class="tap"/g).length,6)
    if(hero===4&&i===0)assert.equal(box.innerHTML.match(/class="note"/g).length,5)
    const narration=box.innerHTML.split('class="narration">')[1].split('</p>')[0]
@@ -347,25 +348,19 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  const sync=()=>{pal.schedule();queued()}
  assert.equal(root.parentElement,body)
  root.querySelector=k=>k===':focus-visible'?null:get(k)
- for(const cls of ['cpHead','cpArm','cpFoot','cpTail'])assert(get('.palSkin').innerHTML.includes(cls))
+ assert.match(get('.palSkin').innerHTML,/data-pet="mango".*pet-mango\.webp/)
  const draw=vm.runInNewContext(src+'\n;companionBody',{localStorage:{getItem:()=>null}})
- for(let i=0;i<6;i++){
-   const figure=draw(i,ranked.avatar(i))
-   const head=figure.split('class="cpHead"')[1]
-   assert.equal(head.match(/class="cpRest"/g).length,i===2?1:2)
-   assert.doesNotMatch(figure,/cpEmotion|cpDrop|cpQuiver/)
-   for(let m=1;m<=4;m++){
-     const face=draw(i,ranked.avatar(i),m)
-     assert.equal(face.match(/cpEmotion cpLevel./g).join(''),'cpEmotion cpLevel'+m)
-     assert.equal((face.match(/class="cpDrop"/g)||[]).length,m>=3?2:0)
-     assert.equal(face.match(/class="cpRest" display="none"/g).length,i===2?1:2)
-   }
-   assert(!figure.includes('palFeel'))
+ // Every hero is one 3D animal. Outfits, sadness and every page use the same portrait.
+ for(const [i,who] of ['ember','moss','vesper','nova','mango','limon'].entries()){
+   assert.match(ranked.avatar(i),new RegExp('data-pet="'+who+'".*href="pet-'+who+'\\.webp"'));assert.doesNotMatch(ranked.avatar(i),/<path/)
+   assert.match(draw(i,ranked.avatar(i),4),new RegExp('pet-'+who+'-sad\\.webp'));assert.doesNotMatch(draw(i,ranked.avatar(i),2),/-sad/)
  }
- assert.doesNotMatch(get('.palSkin').innerHTML,/cpEmotion|cpDrop/)
+ assert.match(ranked.avatar(4,6),/data-still="mango-sit-6"/)
  clock=299999;tick();assert(!flight)
- clock=300000;tick();assert.equal(flight.options.duration,30000)
+ clock=300000;tick()
  const first=root.dataset.pose
+ if(first==='piano')assert(flight.options.duration>30000)
+ else assert.equal(flight.options.duration,30000)
  assert.equal(root.dataset.roam,'on')
  if(first==="piano")assert.equal(new Set(flight.frames.map(f=>f.transform)).size,2)
  else assert(new Set(flight.frames.map(f=>f.transform)).size>=4)
@@ -374,8 +369,15 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  tick();assert.equal(root.dataset.roam,'off')
  clock+=299999;tick();assert.equal(root.dataset.roam,"off");clock++;tick();assert.notEqual(root.dataset.pose,first)
  doc.events.wheel({});assert.equal(stops,2)
- click('piano');assert.equal(root.dataset.pose,'piano');assert(get('.mpTitle').textContent)
- doc.events.pointermove({});assert.equal(root.dataset.pose,'idle')
+ get('.mpSelect').value='3'
+ click('piano');assert.equal(root.dataset.pose,'piano');assert.match(get('.mpTitle').textContent,/Será llena la tierra/)
+ doc.events.pointermove({});assert.equal(root.dataset.pose,'piano')
+ click('open')
+ root.events.input({target:{dataset:{track:'bass'},value:'0'}})
+ assert.equal(get('.mpLevel-bass').textContent,'0%')
+ assert.equal(root.dataset.pose,'piano')
+ click('piano');assert.equal(root.dataset.pose,'idle')
+ click('piano');click('sound');assert.equal(root.dataset.pose,'idle');click('sound')
  click('sound');click('piano');assert.equal(root.dataset.pose,'idle');click('sound')
  for(active=0;active<6;active++){
    sync()
@@ -406,7 +408,7 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  assert.equal(root.dataset.mood,'0')
  assert.equal(root.dataset.who,'mango')
  assert.match(get('.palToy').innerHTML,/yarn/)
- for(let n=1;n<=4;n++){pal.act('retry');assert.equal(root.dataset.mood,String(n));assert.equal(root.dataset.pose,'retry');assert.equal(get('.palSkin').innerHTML.includes('cpDrop'),n>=3)}
+ for(let n=1;n<=4;n++){pal.act('retry');assert.equal(root.dataset.mood,String(n));assert.equal(root.dataset.pose,'retry');assert.equal(get('.palSkin').innerHTML.includes('-sad.webp'),n>=3)}
  assert.match(get('.palBubble').textContent,/húmedos/)
  pal.act('win')
  assert.equal(root.dataset.mood,'0')
