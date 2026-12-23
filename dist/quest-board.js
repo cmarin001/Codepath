@@ -9,6 +9,8 @@ const art={
  D:'<rect x="7" y="3" width="26" height="34" rx="3" fill="#6d4329"/><path d="M12 6v28M20 6v28M28 6v28" stroke="#8b5a39" stroke-width="3"/><circle cx="28" cy="21" r="3" fill="#ffd75e"/>',
  G:'<path d="M5 6h30M5 34h30M8 4v32M15 4v32M22 4v32M29 4v32" stroke="#a9b6c0" stroke-width="3"/>',
  T:'<path d="M5 6h30M5 34h30M8 4v32M32 4v32" stroke="#c9a05a" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="#f3ead2" stroke="#7a5a33" stroke-width="2"/><path d="M20 20v-6M20 20l4 3" stroke="#40301c" stroke-width="2"/>',
+ B:'<path d="M6 38q3-6 3-26 11-7 22 0 0 20 3 26z" fill="#6d4a33"/><ellipse cx="20" cy="11" rx="11" ry="4" fill="#c79a68"/><path d="M14 36V28a6 6 0 0 1 12 0v8z" fill="#ffc56e" stroke="#a87849" stroke-width="2"/>',
+ y:'<circle cx="20" cy="21" r="11" fill="#c9434f"/><path d="M10 18q10-8 20 2M10 25q11 6 20-3M16 11q-4 10 3 21M25 11q5 9-1 20" fill="none" stroke="#f0909a" stroke-width="2"/><path d="M27 30q6 3 10 0" fill="none" stroke="#c9434f" stroke-width="2"/>',
  '=':'<rect x="0" y="6" width="40" height="28" fill="#3d86b3"/><rect x="0" y="9" width="40" height="22" fill="#a9794c"/><path d="M6 9v22M14 9v22M22 9v22M30 9v22M38 9v22" stroke="#7a5230" stroke-width="2"/>',
  '%':'<g fill="#9aa2a8" stroke="#6b7379"><rect x="3" y="4" width="15" height="13" rx="4"/><rect x="21" y="3" width="16" height="15" rx="4"/><rect x="4" y="21" width="17" height="15" rx="4"/><rect x="24" y="22" width="13" height="13" rx="4"/></g>',
  '#':['<circle cx="13" cy="24" r="11" class="b1"/><circle cx="27" cy="25" r="11" class="b1"/><circle cx="20" cy="15" r="11" class="b2"/><circle cx="16" cy="12" r="2" class="b3"/><circle cx="27" cy="22" r="2" class="b3"/>','<path d="M20 2l13 18H7z" class="b2"/><path d="M20 12l16 20H4z" class="b1"/><rect x="17" y="31" width="6" height="7" fill="#6b4a30"/>','<path d="M4 33l7-20 12-7 11 11 3 16z" class="b1"/><path d="M11 13l12-7 11 11-14 3z" class="b2"/>',
@@ -32,7 +34,8 @@ const wall=a=>{const rows=[];for(let i=0;i<a.length;i+=3)rows.push(a.slice(i,i+3
 // The guard is an owl. His lamp turns green when he has heard the right number.
 const guard=done=>'<ellipse cx="20" cy="36" rx="12" ry="3" fill="#0004"/><path d="M9 12L8 3l8 4h8l8-4-1 9v14a11 10 0 0 1-22 0z" fill="#8a6a4a"/><ellipse cx="20" cy="27" rx="7" ry="8" fill="#e6d2ac"/><circle cx="15" cy="14" r="5" fill="#fff"/><circle cx="25" cy="14" r="5" fill="#fff"/><circle cx="15" cy="14" r="2.4" fill="#22190f"/><circle cx="25" cy="14" r="2.4" fill="#22190f"/><path d="M18 18h4l-2 4z" fill="#e8a13a"/><circle cx="33" cy="31" r="4" fill="'+(done?'#6fd39b':'#e4604e')+'"/>'
 const lever=(c,done)=>'<rect x="9" y="27" width="22" height="8" rx="3" fill="#6f7780"/><path d="M20 28L'+(done?'30 11':'10 11')+'" stroke="#c9d1d8" stroke-width="4"/><circle cx="'+(done?30:10)+'" cy="10" r="5" fill="'+(done?'#6fd39b':'#e4604e')+'"/><text x="20" y="35" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">'+c.toUpperCase()+'</text>'
-const names={f:'food|comida',k:'key|llave',p:'parcel|paquete',H:'house|casa',W:'fountain|fuente','~':'puddle|charco',D:'closed door|puerta cerrada',G:'gate|reja',T:'timed gate|reja con reloj','=':'bridge|puente','%':'stone road|camino de piedra',a:'lever A|palanca A',b:'lever B|palanca B',c:'lever C|palanca C',Q:'guard|guardia'}
+const mouse='<path d="M29 28q8 1 8-7" fill="none" stroke="#e79a98" stroke-width="2"/><ellipse cx="21" cy="26" rx="10" ry="7" fill="#9a8271"/><circle cx="11" cy="17" r="4" fill="#e79a98"/><circle cx="18" cy="15" r="4" fill="#e79a98"/><ellipse cx="13" cy="23" rx="7" ry="6" fill="#ab9382"/><circle cx="11" cy="22" r="1.6" fill="#1a1210"/>',prints='<g fill="#8fd8ee"><circle cx="14" cy="27" r="3"/><circle cx="25" cy="19" r="3"/><circle cx="15" cy="12" r="3"/></g>'
+const names={B:'burrow|madriguera',y:'ball of yarn|bola de lana',f:'food|comida',k:'key|llave',p:'parcel|paquete',H:'house|casa',W:'fountain|fuente','~':'puddle|charco',D:'closed door|puerta cerrada',G:'gate|reja',T:'timed gate|reja con reloj','=':'bridge|puente','%':'stone road|camino de piedra',a:'lever A|palanca A',b:'lever B|palanca B',c:'lever C|palanca C',Q:'guard|guardia'}
 const looks=[['up','arriba'],['right','la derecha'],['down','abajo'],['left','la izquierda']]
 const poses={moveForward:'walk',jump:'jump',eat:'bat',drink:'crouch',pickUp:'crouch',drop:'crouch',openDoor:'beg',pull:'bat',say:'beg',rest:'sleep',win:'win',sad:'sad',turnLeft:'idle',turnRight:'idle',idle:'idle'}
 
@@ -70,12 +73,12 @@ export function board(box,{who,es,theme=0,small=false}){
  const hero=animal(who)
  const api={
   draw(w,{pose='idle',who:acts='',ms=0,mark=null,spots=[]}={}){
-   const s=w.state,key=JSON.stringify([s.rows,s.pulled,w.open('G'),w.open('T'),mark,spots,s.said])
+   const s=w.state,key=JSON.stringify([s.rows,s.pulled,w.open('G'),w.open('T'),mark,spots,s.said,s.mouse,s.trail])
    if(key!==shown){
     shown=key;grid.style.setProperty('--cols',s.rows[0].length);if(!small)box.style.maxWidth=s.rows[0].length*84+'px'
     grid.innerHTML=s.rows.flatMap((r,y)=>r.map((c,x)=>{
      const road=c!=='#',open=c==='G'||c==='T'?w.open(c):false,done='abc'.includes(c)&&s.pulled.includes(c),spot=spots.findIndex(p=>p[0]===x&&p[1]===y)
-     return '<div class="'+(road?'road':'wall')+(open?' open':'')+(mark&&mark[0]===x&&mark[1]===y?' mark':'')+'">'+(c==='.'?'':'<svg viewBox="0 0 40 40" aria-hidden="true">'+('abc'.includes(c)?lever(c,done):c==='#'?art['#'][theme%art['#'].length]:c==='n'?sign(s.signs[x+','+y]):c==='m'?wall(s.signs[x+','+y]):c==='Q'?guard(s.told.includes(';'+x+','+y+';')):art[c])+'</svg>')+(spot>=0?'<b>'+'ABC'[spot]+'</b>':'')+'</div>'
+     return '<div class="'+(road?'road':'wall')+(open?' open':'')+(mark&&mark[0]===x&&mark[1]===y?' mark':'')+'">'+(c==='.'?'':'<svg viewBox="0 0 40 40" aria-hidden="true">'+('abc'.includes(c)?lever(c,done):c==='#'?art['#'][theme%art['#'].length]:c==='n'?sign(s.signs[x+','+y]):c==='m'?wall(s.signs[x+','+y]):c==='Q'?guard(s.told.includes(';'+x+','+y+';')):art[c])+'</svg>')+(s.mouse&&(s.mouse.x===x&&s.mouse.y===y&&(!s.mouse.home||s.met)||s.trail.includes(';'+x+','+y+';')&&road)?'<svg class="qsOver" viewBox="0 0 40 40" aria-hidden="true">'+(s.mouse.x===x&&s.mouse.y===y?mouse:prints)+'</svg>':'')+(spot>=0?'<b>'+'ABC'[spot]+'</b>':'')+'</div>'
     })).join('')
     const things=[...s.rows.flat().filter(c=>names[c]).map(c=>names[c].split('|')[es?1:0]),...Object.entries(s.signs).map(([k,v])=>(Array.isArray(v)?es?'tablero con ':'board with ':es?'letrero con ':'sign with ')+v+(es?' en columna ':' at column ')+k.replace(',',es?' fila ':' row '))]
     grid.setAttribute('aria-label',(es?'Mapa. ':'Map. ')+[...new Set(things)].join(', '))

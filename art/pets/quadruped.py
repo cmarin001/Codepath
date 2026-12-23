@@ -4,7 +4,7 @@ The body is sculpted from overlapping volumes, fused, then painted with coat mas
 COLOR_0 = R patches, G light underside, B points (ears, mask, feet, tail), A stripes.
 UV0     = U fur length, V shading. The browser turns these into any coat.
 """
-import bpy, bmesh, math, random
+import bpy, bmesh, math, os, random, sys
 from mathutils import Vector, Matrix, Quaternion, noise
 
 FPS = 24
@@ -130,8 +130,17 @@ def ear(name, base, width, height, side, lean, yaw, mat, inner=False, rounded=.7
     m = Matrix.Translation(base) @ Matrix.Rotation(yaw * side, 4, 'Z') @ Matrix.Rotation(lean * side, 4, 'Y')
     return mesh_object(name, [m @ Vector(p) for p in v], f, mat)
 
-def whiskers(points, mat):
+def whiskers(points, mat, fine=False):
     v, f = [], []
+    if fine:       # one smooth droop, thinner towards the tip
+        for start, end in points:
+            a, b = Vector(start), Vector(end); o = len(v); N = 9
+            for i in range(N):
+                t = i / (N - 1); p = a.lerp(b, t) + Vector((0, -.018 * math.sin(math.pi * t * .8), .050 * math.sin(math.pi * t * .85))); w = .0030 * (1 - t) ** .7 + .0005
+                for k in range(3): v.append(p + Vector((0, math.cos(k * 2.094) * w, math.sin(k * 2.094) * w)))
+            for i in range(N - 1):
+                for k in range(3): f.append((o + i*3 + k, o + i*3 + (k + 1) % 3, o + i*3 + 3 + (k + 1) % 3, o + i*3 + 3 + k))
+        return mesh_object('whiskers', v, f, mat)
     for start, end in points:
         a, b = Vector(start), Vector(end)
         mid = a.lerp(b, .5) + Vector((0, 0, .025))
@@ -164,6 +173,22 @@ def paint(o, masks, fur):
     me.color_attributes.active_color = col
     me.color_attributes.render_color_index = 0
 
+STAGES = []
+def stage(name, who=None):
+    """With STAGE_DIR set, renders the model as it is at this point, so every step of the construction can be judged."""
+    STAGES.append(name); folder = os.environ.get('STAGE_DIR')
+    if not folder: return
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'studio')); import lib
+    sc = lib.renderer(420, 420, 24); had = set(bpy.data.objects); top = max((v.co.z for v in bpy.data.objects['body'].data.vertices)); k = top/1.35
+    lib.world((.42, .46, .56), .55); lib.light('AREA', 'k1', (-3*k, -4*k, 4.5*k), 420*k*k, (1, .93, .84), 2.4*k, (0, 0, .5*k)); lib.light('AREA', 'k2', (4*k, -2.5*k, 2*k), 110*k*k, (.75, .84, 1), 3*k, (0, 0, .5*k)); c = lib.camera(70); lib.aim(c, (2.9*k, -3.7*k, 1.8*k), (0, .06*k, .6*k))
+    hidden = [o for o in bpy.data.objects if o.name.startswith(('gear_', 'prop_')) and o.name != 'gear_-1' and not o.hide_render]
+    for o in hidden: o.hide_render = True
+    painted = [(o, o.data.materials[0]) for o in bpy.data.objects if who and o.type == 'MESH' and 'Coat' in o.data.attributes]
+    for o, _ in painted: lib.under_material(who, o)
+    lib.shot(os.path.join(folder, '%02d-%s.png' % (len(STAGES), name)))
+    for o, m in painted: o.data.materials[0] = m; o.data.attributes.remove(o.data.attributes['under'])
+    for o in hidden: o.hide_render = False
+    for o in set(bpy.data.objects) - had: bpy.data.objects.remove(o)
 class Rig:
     def __init__(self, bones):
         """bones: {name: (head, tail, parent, deform)}"""
@@ -212,7 +237,7 @@ class Rig:
         o.animation_data_create()
         act = bpy.data.actions.new(name); act.use_fake_user = True
         o.animation_data.action = act
-        frames = round(seconds * FPS)
+        frames = step * round(seconds * FPS / step)      # the last key must land on the last frame or the loop jumps
         last = {}
         for f in range(0, frames + 1, step):
             for p in o.pose.bones:
@@ -231,9 +256,9 @@ class Rig:
         o.animation_data.action = None
         return act
 
-def export(path):
+def export(path, step=2):
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True,
         export_animation_mode='NLA_TRACKS', export_force_sampling=True, export_def_bones=True,
-        export_frame_step=2, export_vertex_color='ACTIVE', export_yup=True, export_skins=True,
+        export_frame_step=step, export_vertex_color='ACTIVE', export_yup=True, export_skins=True,
         export_optimize_animation_size=True, export_materials='EXPORT', export_apply=False)

@@ -417,8 +417,6 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 .palCanvas{display:block;pointer-events:none}
 .studyPal .palCanvas{position:absolute;max-width:none}
 .studyPal.pal3d :is(.palActor,.palShadow,.palToy){display:none}
-.studyPal.pal3d.illustratedRest .palCanvas{display:none}
-.studyPal.pal3d.illustratedRest :is(.palActor,.palShadow){display:block}
 .studyPal.pal3d,.studyPal.pal3d .palFace{transition:none}
 .studyPal.pal3d[data-roam=on] .palToggle{opacity:0;pointer-events:none}
 .realm .fitting.has3d>.rgFace{display:none}

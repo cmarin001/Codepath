@@ -1,0 +1,6 @@
+{
+  "name": "codepath-studio",
+  "private": true,
+  "description": "Tools of the 3D studio. The site does not need them.",
+  "dependencies": { "gltf-validator": "2.0.0-dev.3.10" }
+}

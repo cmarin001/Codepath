@@ -28,19 +28,21 @@ class Cat:
     five = (-.20, .90)              # where the high-five paw goes
     lid = (.5, 0, .6, 0)
     blaze, sock, tip = 1, 1, 1      # white markings
-    extra = ()
+    extra, fine = (), False
 class Mango(Cat):
     """Long-haired ginger tabby with the pale blaze and green eyes of the portrait."""
     eyes, pupil = (.17, .67, .24), (.60, .39)
-    eye, eye_r = (.098, -.176, .022), .056
+    eye, eye_r = (.094, -.168, .024), .056
     ear = (.112, .231, .31, .80)
+    fine = True                      # closer to the portrait: modelled nose, soft whiskers and ear hair, clear toes
     nose_mat, tongue = ('coral', (.91, .26, .19)), False
-    tail_r = [.078, .129, .164, .156, .068]
+    tail_r = [.078, .125, .158, .138, .030]
     paw, tip = 1.29, 0
     girth = (1.09, 1.06)
 class Limon(Cat):
     """Copper tabby with emerald eyes, a honey ruff and striped ginger paws."""
     eyes, pupil = (.035, .65, .29), (.59, .43)
+    fine = True
     ear, tongue = (.107, .221, .31, .80), False
     nose_mat = ('coral', (.88, .20, .14))
     tail_r = [.074, .126, .158, .149, .060]
@@ -132,9 +134,11 @@ def face(x):
             s.limb([(*h(x*.15, .01, z0), .075), (*h(x*(x1 + .15)/2, .02, (z0 + z1)/2 - .005), .046), (*h(x*x1, .035, z1), .008)])
     if A is Fox:
         s.limb([(*h(x*.045, -.16, -.060), .078), (*h(x*.024, -.32, -.080), .046)])      # long jaw
+    elif A.fine: s.ball(h(x*.043, -.214, -.072), big(.060, .060, .046), (0, 0, x*.25))      # fuller whisker pad
     else: s.ball(h(x*.040, -.205, -.070), big(.062, .058, .050))   # whisker pad
     if A is Panda: s.ball(h(x*.13, -.05, -.05), big(.125, .125, .115))
-    s.ball(h(x*.09, -.115, .085), big(.075, .07, .045))      # brow
+    if A.fine: s.ball(h(x*.092, -.098, .104), big(.074, .066, .040))      # a high, soft brow leaves the eye round
+    else: s.ball(h(x*.09, -.115, .085), big(.075, .07, .045))      # brow
 s.both(face)
 if A is Fox: s.limb([(*h(0, -.15, -.010), .085), (*h(0, -.25, -.040), .058), (*h(0, -.345, -.058), .036)])
 else:
@@ -142,6 +146,7 @@ else:
     s.ball(h(0, -.175, -.108), big(.050, .055, .034))            # chin
 body = s.fuse('body', voxel=.017, smooth=9, target=11000)
 
+stage('anatomy')
 # ---------- coat masks ----------
 def n3(p, k, o=0): return noise.noise(Vector((p.x*k + o, p.y*k - o, p.z*k + 2*o)))
 def canon(p):
@@ -179,15 +184,17 @@ def kitten(p, n):
             st = max(st, smoothstep(.018, .006, abs(q.z - 1.05 - .38*(ax-.16) + w*.3)) * smoothstep(.12, .16, ax))
     if A is Mango:
         if head:
-            ridge = .048 + .075*smoothstep(1.17, 1.02, q.z)
-            nose_white = smoothstep(.01, -.012, ax + w*.45 - ridge) * smoothstep(1.23, 1.17, q.z+w) * smoothstep(-.75, -.83, q.y)
+            ridge = .004 + .030*smoothstep(1.235, 1.15, q.z) + .098*smoothstep(1.105, 1.03, q.z)      # a flame that opens into the muzzle
+            nose_white = smoothstep(.010, -.010, ax + w*.30 - ridge) * smoothstep(1.25, 1.21, q.z+w) * smoothstep(-.75, -.83, q.y)
             cheeks = smoothstep(1.04, .998, q.z + w*.6) * smoothstep(-.59, -.72, q.y)
             white = max(white, nose_white, cheeks)
             deep = max(deep, .95*smoothstep(.085, .145, ax))
+            # the M of a tabby: two strokes beside the blaze and one over each eye, and a line drawn back from the eye
+            st = max(st, smoothstep(.017, .006, abs(ax - .052 - .10*(q.z - 1.16))) * smoothstep(1.12, 1.15, q.z), smoothstep(.015, .005, abs(ax - .100 - .22*(q.z - 1.16))) * smoothstep(1.14, 1.17, q.z))
             st = max(st, smoothstep(.021, .006, abs(q.z - 1.04 - .34*(ax-.16) + w*.3)) * smoothstep(.116, .16, ax))
         else:
             white = max(white, smoothstep(-.27, -.39, q.y+w) * smoothstep(.4, .50, q.z))
-            st *= .5
+            st = min(1, st * 1.15) if tail < .5 else st * .8
     # points: face mask, legs and tail, only shown by coats such as Siamese
     mask = head * smoothstep(.20, .10, math.sqrt(ax**2 + (q.z - 1.035)**2 + max(0, q.y + .86)**2))
     return deep, white, max(tail, mask, (1 - head) * smoothstep(.34, .16, q.z)), st
@@ -234,14 +241,17 @@ def fur(p, n):
     length = .58 + .42 * tail + .55 * ruff + .22 * cheek - .34 * paw - .36 * face_
     if A in (Mango, Limon): length += .24 * cheek + .24 * ruff + .16 * tail
     if A is Fox: length -= .30 * smoothstep(.34, .22, p.z) + .30 * head * smoothstep(-.17, -.24, (p.y * A.long - H.y) / HS)      # slim legs and muzzle
-    length *= (1 - nose) * smoothstep(.052, .115, eyes)
+    if A.fine: length -= .16 * paw      # short hair, so the toes read
+    length *= (1 - nose) * (smoothstep(.054, .088, eyes) if A.fine else smoothstep(.052, .115, eyes))
     shade = .62 + .38 * smoothstep(-1, .5, n.z)
     if p.z < .5 and abs(p.x) < .09: shade *= .88
+    if A is Limon: length = max(length, .15 * head * (1 - smoothstep(.03, .05, .06 - eyes)))      # no bare muzzle under a coloured face
     return max(0, min(1, length)), shade
 fur_mat = material('fur', (1, 1, 1), .85)
 body.data.materials.append(fur_mat)
 paint(body, masks, fur)
 
+if NAME in ('mango', 'limon'): stage('coat', NAME)
 # ---------- face pieces ----------
 pink, dark = material('pink', (.86, .36, .36)), material('dark', (.018, .012, .02), .25)
 white, iris = material('shine', (1, 1, 1), .1), material('iris', A.eyes, .15)
@@ -255,7 +265,7 @@ for x, side in ((1, 'L'), (-1, 'R')):
               (cap('pupil' + side, c, R * 1.028, A.pupil[0], dark, (A.pupil[1], 1), yaw=yaw), 'eye' + side)]
     rigid.append((shine('shineA' + side, c, R, (.019, -.0545, .025), .0135 * k, white, yaw), 'eye' + side))
     rigid.append((shine('shineB' + side, c, R, (-.016, -.058, -.018), .0068 * k, white, yaw), 'eye' + side))
-    lid = cap('lid' + side, c, R * 1.09, 1.45, fur_mat, yaw=yaw, pitch=-2.25, segs=24)
+    lid = cap('lid' + side, c, R * 1.09, 1.26 if A.fine else 1.45, fur_mat, yaw=yaw, pitch=-2.25, segs=24)
     paint(lid, lambda p, n: A.lid, lambda p, n: (0, .82))
     rigid.append((lid, 'lid' + side))
     base = h(x*A.ear_at[0], *A.ear_at[1:])
@@ -267,7 +277,16 @@ for x, side in ((1, 'L'), (-1, 'R')):
     if A.tufts:      # long pale hairs filling the ear
         v, f = [], []
         turn_ = Matrix.Rotation(.32*x, 3, 'Z') @ Matrix.Rotation(LEAN*x, 3, 'Y')
-        for i in range(9):
+        if A.fine:
+            pick = random.Random(7)
+            for i in range(46):       # thin curved hairs from the inner edge
+                u = pick.uniform(-1, 1); o = len(v); lean_ = pick.uniform(-.035, .012); tall = pick.uniform(.07, .150)*(1 - .35*abs(u))
+                foot_ = Vector((u*.080, -.030 + .012*u*u, pick.uniform(-.005, .02))); w_ = pick.uniform(.0028, .0046)
+                for k in range(5):
+                    t = k/4; c_ = foot_ + Vector((lean_*t*2 - u*.035*t*t, -.030*math.sin(t*2.4), tall*t - .018*t*t))
+                    for d_ in (-1, 1): v.append(Vector(base) + turn_ @ ((c_ + Vector((d_*w_*(1 - .9*t), 0, 0))) * HS))
+                f += [(o+2*k, o+2*k+1, o+2*k+3, o+2*k+2) for k in range(4)]
+        for i in range(0 if A.fine else 9):
             u = (i - 4) / 4; o = len(v)
             foot_, end = Vector((u*.075, -.030, .0)), Vector((u*.050 - .030, -.055 - .012*(i % 2), .125 - .05*abs(u) + .02*(i % 3)))
             for q in (foot_ + Vector((-.016, 0, 0)), foot_ + Vector((.016, 0, 0)), foot_.lerp(end, .55) + Vector((-.010, -.010, 0)), foot_.lerp(end, .55) + Vector((.010, -.010, 0)), end):
@@ -276,10 +295,22 @@ for x, side in ((1, 'L'), (-1, 'R')):
             f += [(o, o+1, o+3, o+2), (o+2, o+3, o+4)]
         rigid.append((mesh_object('tuft' + side, v, f, material('cream', (.96, .86, .72), .9)), 'ear' + side))
 nose = ball_object('nose', h(*A.nose), big(*A.nose_r), material(A.nose_mat[0], A.nose_mat[1]))
+if A.fine:       # wide on top, pointed below, with two nostrils
+    c0 = Vector(h(0, -.262, -.030))
+    bpy.data.objects.remove(nose); nose = ball_object('nose', c0, (.036*HS, .020*HS, .022*HS), material(A.nose_mat[0], A.nose_mat[1]))
+    for q in nose.data.vertices:
+        d = (q.co - c0) / HS; low_ = smoothstep(.006, -.022, d.z); q.co.x = d.x*HS*(1 - .72*low_); q.co.z += -.004*HS*low_ + .004*HS*smoothstep(.012, .034, abs(d.x)); q.co.y += .010*HS*smoothstep(.014, .036, abs(d.x))
+    for x in (1, -1): rigid.append((ball_object('nostril%d' % x, h(x*.0165, -.2765, -.0335), big(.0062, .0040, .0036), dark, .2), 'head'))
+    v = []; f = []
+    for i in range(6):
+        t = i/5
+        for d_ in (-1, 1): v.append(Vector(h(d_*.0022, -.2795 + .010*t, -.052 - .026*t)))
+    f = [(2*i, 2*i+1, 2*i+3, 2*i+2) for i in range(5)]; rigid.append((mesh_object('philtrum', v, f, dark), 'head'))
 if A.tongue: rigid.append((ball_object('tongue', h(0, -.236, -.103), big(.014, .016, .013), pink, .3), 'head'))
 rigid.append((nose, 'head'))
 for x in (1, -1):
     pts = [Vector(h(x*t*.045, A.nose[1] - .010 + t*t*.022, A.nose[2] - .048 - .017*math.sin(t*math.pi))) for t in [i/8 for i in range(9)]]
+    if A.fine: pts = [Vector(h(x*t*.062, -.2705 + .040*t*t, -.078 - .017*math.sin(t*math.pi*.95) + .034*t*t)) for t in [i/8 for i in range(9)]]
     if A is Fox: pts = [Vector(h(x*(.006 + t*.050), -.352 + t*.150, -.098 + .012*t*t)) for t in [i/8 for i in range(9)]]
     v, f = [], []
     for p in pts:
@@ -288,8 +319,10 @@ for x in (1, -1):
         for k in range(5): f.append((i*5+k, i*5+(k+1)%5, i*5+5+(k+1)%5, i*5+5+k))
     rigid.append((mesh_object('mouth%d' % x, v, f, dark), 'head'))
 fwd = A.nose[1] + .252
-if A.whiskers: rigid.append((whiskers([(h(x*(.07 + fwd*.25), -.22 + fwd*.7, -.055 - i*.014), h(x*.33, -.17 + fwd*.5 + i*.02, -.015 - i*.05)) for x in (1, -1) for i in range(3)], dark if A is Fox else white), 'head'))
+if A.fine: rigid.append((whiskers([(h(x*(.066 + .010*i), -.255 + .010*i, -.060 - (i % 3)*.013), h(x*(.33 - .025*(i // 3)), -.20 + .03*(i % 3), .015 - i*.026)) for x in (1, -1) for i in range(5)] + [(h(x*.075, -.196, .092), h(x*(.13 + .03*i), -.22, .20 - .02*i)) for x in (1, -1) for i in range(2)], white, True), 'head'))
+elif A.whiskers: rigid.append((whiskers([(h(x*(.07 + fwd*.25), -.22 + fwd*.7, -.055 - i*.014), h(x*.33, -.17 + fwd*.5 + i*.02, -.015 - i*.05)) for x in (1, -1) for i in range(3)], dark if A is Fox else white), 'head'))
 
+if NAME in ('mango', 'limon'): stage('face', NAME)
 # ---------- skeleton ----------
 bones = {
  'root': ((0, 0, 0), (0, 0, .15), None, False),
@@ -329,6 +362,7 @@ for S in 'LR':
 import gear
 gear.dress(body, rig, K((0, -.455, .815)), (0, -.55, .84), K((0, -.36, .62)).y, K((0, -.36, .62)).z, h(0, -.01, .215), .115*HS, K((0, -.80, 0)), .040, medallion=A is Mango)
 
+if NAME in ('mango', 'limon'): stage('rig-and-gear', NAME)
 # ---------- movement ----------
 sin, cos, pi, TAU = math.sin, math.cos, math.pi, 2 * math.pi
 def plant(kind, S, x=0, y=0, z=0, pitch=0):
@@ -371,7 +405,7 @@ def walk(t):
     look(.05 + .025*sin(TAU*2*t + .6), .03*sin(TAU*t)); tail(-.05, .04, .12, t); lids(.04)
 def run(t):
     for kind, S, ph in (('h', 'L', 0), ('h', 'R', .10), ('f', 'L', .46), ('f', 'R', .58)):
-        y, z, p = gait(t, ph, .60, .15, .34); plant(kind, S, 0, y, z, p*1.2)
+        y, z, p = gait(t, ph, .54, .15, .34); plant(kind, S, 0, y, z, p*1.2)
     c = sin(TAU*t)
     rig.shift('hips', (0, 0, -.045 + .050*sin(TAU*t + 1.2)))
     rig.turn('hips', x=.16*c); rig.turn('spine', x=-.24*c); rig.turn('chest', x=-.08*c); look(.10 + .16*c)
@@ -432,7 +466,7 @@ def sad(t):
     sit_pose(); rig.turn('chest', x=.05 + .02*sin(TAU*t)); rig.turn('neck', x=.68); rig.turn('head', x=.46 + .03*sin(TAU*t)); lids(.46 + .5*blink(t, .5, .06)); ears(.55)
 def win(t):
     hop = abs(sin(TAU*t)); a = 1 - hop
-    for S in 'LR': plant('f', S, 0, -.04*hop, .24*hop, -.3*hop); plant('h', S, 0, .03*hop, .20*hop, .4*hop)
+    for S in 'LR': plant('f', S, 0, -.03*hop, .29*hop, -.3*hop); plant('h', S, 0, .03*hop, .20*hop, .4*hop)
     rig.shift('hips', (0, 0, .22*hop - .10*a)); rig.turn('hips', x=-.10*hop, z=.12*sin(TAU*t)); look(-.15*hop); tail(.10, .02, .35, t, 2); lids(.12)
 def play(t):
     """High five: paw up beside the face, a push to the glass, a happy squint."""
@@ -442,14 +476,14 @@ def play(t):
 def turn(t):
     """One full circle after the tail. The browser turns the body, the paws step round with it."""
     for kind, S, ph in (('f', 'L', 0), ('h', 'R', .1), ('f', 'R', .5), ('h', 'L', .6)):
-        a, z, p = gait(4*t, ph, .30, .07, .60); plant(kind, S, -a if kind == 'f' else a*.62, 0, z)
+        a, z, p = gait(4*t, ph, .18, .06, .60); plant(kind, S, -a if kind == 'f' else a*.62, 0, z)
     rig.shift('hips', (0, 0, -.035 + .012*sin(TAU*8*t))); rig.turn('hips', y=-.05); rig.turn('spine', z=.26); rig.turn('chest', z=.22)
     look(.06, .60, .08); ears(.1)
     for i in range(4): rig.turn('tail%d' % (i+1), x=-.12, z=-.30 + .08*sin(TAU*4*t - i))
 def beg(t):
     """Sitting tall on the two back paws, front paws folded, looking around."""
     k = smoothstep(0, .14, t) * smoothstep(1, .87, t); q = 1 - k; bob = sin(TAU*3*t)
-    sit_pose(); rig.shift('hips', (0, -.075, -.385 + DROP + A.beg_lift*k))
+    sit_pose(); rig.shift('hips', (0, -.075, -.385 + DROP + (A.beg_lift + .09)*k))
     base = (-.42, -.06, .27, .21, A.sit_tail[0][0])
     rig.turn('hips', x=base[0]*q - 1.08*k, y=.03*sin(TAU*t)*k); rig.turn('spine', x=base[1]*q - .14*k); rig.turn('chest', x=-.04 + .02*bob*k)
     rig.turn('neck', x=base[2]*q + .58*k); rig.turn('head', x=base[3]*q + (.62 + .04*bob)*k, z=.34*sin(TAU*t)*k, y=.10*sin(TAU*2*t)*k)
@@ -463,7 +497,7 @@ def scratch(t):
     a = sin(TAU*3*t)
     for S in 'LR': plant('h', S, 0, -.02)
     rig.shift('hips', (0, .02, -.10)); rig.turn('hips', x=-.62); rig.turn('spine', x=-.22); rig.turn('chest', x=-.05); look(.32)
-    plant('f', 'L', 0, -.16, .56 + .09*a, -1.0); plant('f', 'R', 0, -.16, .56 - .09*a, -1.0); tail(.5, .08, .2, t)
+    plant('f', 'L', 0, -.10, .47 + .08*a, -1.0); plant('f', 'R', 0, -.10, .47 - .08*a, -1.0); tail(.5, .08, .2, t)
 def piano(t):
     sit_pose(); a, b = max(0, sin(TAU*4*t)), max(0, -sin(TAU*4*t))
     plant('f', 'L', 0, -.12, .26 + .07*a, -.5); plant('f', 'R', 0, -.12, .26 + .07*b, -.5)
@@ -499,9 +533,57 @@ def roll(t):
     loaf_pose(t); c = .315; a = TAU*smoothstep(.10, .90, t) + .16*sin(TAU*t); over = (1 - cos(a))/2      # 1 when upside down
     rig.turn('root', y=a); rig.shift('root', (-c*sin(a), 0, c - c*cos(a) - .10*over)); rig.turn('chest', x=.25*over); rig.turn('neck', x=.10 + 1.0*over); rig.turn('head', x=-.70*over); lids(.6*over)
 
+# ---------- the adventure: one pose can also melt into another
+def keep(): return {p.name: (p.location.copy(), p.rotation_quaternion.copy()) for p in rig.o.pose.bones}
+def rest():
+    for p in rig.o.pose.bones: p.location = (0, 0, 0); p.rotation_quaternion = (1, 0, 0, 0)
+def melt(first, second, k):
+    rest(); first(); a = keep(); rest(); second(); b = keep()
+    for p in rig.o.pose.bones: p.location = a[p.name][0].lerp(b[p.name][0], k); p.rotation_quaternion = a[p.name][1].slerp(b[p.name][1], k)
+def sneak(t):
+    """Belly low, one careful paw at a time, eyes on the prey."""
+    for kind, S, ph in (('h', 'L', 0), ('f', 'L', .25), ('h', 'R', .5), ('f', 'R', .75)):
+        y, z, p = gait(t, ph, .26, .060, .74); plant(kind, S, 0, y, z, p*.8)
+    rig.shift('hips', (.010*sin(TAU*t), .02, -.125 + .006*cos(TAU*2*t))); rig.turn('hips', z=.05*sin(TAU*t), x=.03); rig.turn('spine', z=-.05*sin(TAU*t), x=.05)
+    rig.turn('chest', y=-.05*cos(TAU*t), x=.04); rig.turn('neck', x=.26); rig.turn('head', x=-.30, z=.03*sin(TAU*t)); tail(-.75, .05, .10, t); ears(-.16); lids(.10)
+def pounce(t):
+    """Wind up, one clean arc, both front paws down together."""
+    wind = smoothstep(0, .16, t) * smoothstep(.34, .26, t); fly = smoothstep(.28, .40, t) * smoothstep(.82, .70, t); u = max(0, min(1, (t - .28)/.48)); arc = 4*u*(1-u)
+    down = smoothstep(.74, .80, t) * smoothstep(1, .86, t); a = max(wind, .8*down)
+    crouch_pose(a, sin(TAU*9*t)*wind*.8)
+    for S in 'LR':
+        plant('f', S, 0, (-.12*fly)*(1 - .3*u), .36*arc*(1 - .15*u) + .30*fly*(1 - u)**2, -.6*fly*(1 - u)); plant('h', S, 0, .20*fly*(1 - u) - .10*fly*u, .34*arc, .7*fly*(1 - u))
+    rig.shift('hips', (0, .035*a, -.15*a + .38*arc)); rig.turn('hips', x=(-.30 + .60*u)*fly); rig.turn('spine', x=.10*a - .06*fly); look(-.20*a + (.30 - .30*u)*fly); tail(-.7*a - .4*fly, .06, .1, t); ears(-.2*fly + .12*a)
+def climb(t):
+    """Upright against a wall. The page moves the body up."""
+    rig.turn('root', x=-1.36); rig.shift('root', (0, .30, .72))
+    for kind, S, ph in (('h', 'L', 0), ('f', 'R', .08), ('h', 'R', .5), ('f', 'L', .58)):
+        y, z, p = gait(t, ph, .30, .055, .62); plant(kind, S, 0, y, z, p*.5)
+    rig.shift('hips', (.02*sin(TAU*t), 0, -.03)); rig.turn('hips', z=.10*sin(TAU*t)); rig.turn('spine', z=-.12*sin(TAU*t)); rig.turn('neck', x=.55); rig.turn('head', x=.30, z=.06*sin(TAU*t)); tail(-.5, .05, .22, t); ears(-.1)
+def head_down(k, dip=0, bow=1):
+    stand_feet(); rig.shift('hips', (0, .05*k, -.055*k)); rig.turn('hips', x=.13*k*bow); rig.turn('spine', x=.12*k); rig.turn('chest', x=.20*k)
+    for S, x in (('L', 1), ('R', -1)): plant('f', S, x*.03*k, -.03*k)
+    rig.turn('neck', x=.50*k); rig.turn('head', x=(-.34 + dip)*k)
+def eat(t):
+    """Small bites, a chew with the head a little up."""
+    bite = max(0, sin(TAU*2*t)); head_down(1, -.12*(1 - bite) + .05*sin(TAU*8*t)*(1 - bite)); tail(-.05, .05, .14, t); ears(.06); lids(.30)
+def drink(t):
+    """Quick laps, eyes half closed."""
+    head_down(1, .035*sin(TAU*8*t)); tail(-.10, .04, .10, t); lids(max(.35, blink(t, .6, .06))); ears(.04)
+def wake(t):
+    """From curled asleep: an ear, an eye, the head, and then sitting up."""
+    k = smoothstep(.42, .92, t); melt(lambda: sleep(.2), lambda: sit_pose(), k); rig.o.pose.bones['hips'].location += rig.rest['hips'].inverted() @ Vector((0, 0, .07*sin(pi*k)))
+    up = smoothstep(.16, .40, t) * (1 - k)
+    if up: rig.turn('neck', x=-.30*up + .12*(1-up), z=.45*(1 - .5*up)); rig.turn('head', x=-.05*up, z=.35*(1 - .7*up), y=.12*(1 - up))
+    lids(max(1 - smoothstep(.10, .26, t), blink(t, .36, .035), blink(t, .55, .03))); ears(.10*(1 - up), .5*blink(t, .08, .04) + .4*blink(t, .16, .03))
+def greet(t):
+    """A slow bow with a squint: how cats say that they come in peace."""
+    k = smoothstep(0, .25, t) * smoothstep(1, .78, t); head_down(.55*k, -.25*k, .6); rig.turn('head', x=-.12*k, y=.22*k*sin(TAU*t)); tail(.18, .06, .30, t, 2); lids(max(.62*k, blink(t, .9))); ears(.05)
+
 CLIPS = [('idle', 6, idle), ('walk', 1, walk), ('run', .5, run), ('crouch', .8, crouch), ('jump', .7, jump), ('fall', .8, fall), ('land', .6, land),
  ('sit', 6, sit), ('groom', 4, groom), ('sleep', 4, sleep), ('type', 2, type_), ('think', 2.5, think), ('sad', 4, sad), ('win', 1.2, win),
  ('play', 2, play), ('bat', 1.6, bat), ('scratch', 1.4, scratch), ('piano', 2, piano), ('stretch', 3, stretch), ('turn', 1.6, turn), ('beg', 4, beg)]
+if A in (Mango, Limon): CLIPS += [('sneak', 1.6, sneak), ('pounce', 1, pounce), ('climb', 1.2, climb), ('eat', 2, eat), ('drink', 2, drink), ('sniff', 3, sniff), ('wake', 3.6, wake), ('greet', 2, greet)]
 CLIPS += [c for c in (('sniff', 3, sniff), ('dig', 2, dig), ('munch', 2, munch), ('roll', 2.4, roll)) if c[0] in A.extra]
 if 'munch' in A.extra: # The stem is placed in the munching pose, then carried back to rest with the head.
     munch(.25); bpy.context.view_layer.update()
@@ -518,6 +600,8 @@ if PREVIEW:
     import preview
     preview.sheet(rig, PREVIEW, NAME, CLIPS)
 else:
+    if NAME in ('mango', 'limon'): sit(0); stage('pose', NAME)
     for name, sec, fn in CLIPS: rig.clip(name, sec, fn, 1 if sec <= .8 else 2)
+    if os.environ.get('BLEND'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['BLEND'], compress=True)      # the editable source
     export(OUT)
     print('EXPORTED', OUT, os.path.getsize(OUT), 'verts', sum(len(o.data.vertices) for o in bpy.data.objects if o.type == 'MESH'))

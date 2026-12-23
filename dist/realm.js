@@ -1406,7 +1406,7 @@ function createStudyPal({read,write,hero,avatar,look=()=>({})}){
  const moodNote=['',['A little worried. A correct step helps.','Un poco preocupado. Un acierto ayuda.'],['Feeling down. A correct step helps.','Está decaído. Un acierto ayuda.'],['Quite sad now.','Ahora está bastante triste.'],['Trying not to cry.','Intenta no llorar.']]
  let mode=read(),identity,skin='',anchor=1,offset=.88,drag=null,moved=false,rest,lastInput=Date.now(),pose='idle',message=null,frame,motionAllowed=false,mood=0,cried=false
  // A single activity lasts the full excursion. Travel and play alternate without rerolling it.
- const quietMs=5*60*1000,activityMs=30000
+ const quietMs=60*1000,activityMs=30000
  let flight,previous='',captionTimer,stage=null,opening='',manualSong=false
  function stopFlight(){
    clearTimeout(captionTimer)

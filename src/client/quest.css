@@ -81,3 +81,14 @@
 @media(prefers-reduced-motion:no-preference){.qsPet.hop canvas,.qsPet.hop img{animation:qsHop .4s ease-out}@keyframes qsHop{50%{translate:0 -45%}}.qsGrid .spray{animation:qsSpray 1.4s ease-in-out infinite alternate}@keyframes qsSpray{to{opacity:.45}}.qsWin{animation:qsWin .5s cubic-bezier(.2,1.4,.4,1)}@keyframes qsWin{from{opacity:0;transform:scale(.94)}}.qsPet img[src]{animation:none}}
 .rmQuest{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:#1d5135;color:#f3f1e6;border:1px solid #5fd08b;border-radius:14px;padding:12px 16px;margin:12px 0}
 #dt button.dtQuest{border-radius:80px 80px 10px 10px;padding:34px 14px 18px;background:linear-gradient(#2f6b45,#1d3528)}
+/* the moonlit garden */
+.gdBox{position:relative;border-radius:16px;overflow:hidden;border:3px solid var(--edge);background:#0d1b3a}.gdBox .qsBoard{border:0;border-radius:0;max-width:460px;background:none}
+.gdBox.live>.qsBoard{position:absolute;inset:0;opacity:0;pointer-events:none;overflow:hidden}.gdStage canvas{display:block;width:100%!important}#qs .gdCam{position:absolute;right:9px;bottom:9px;font-size:14px;min-height:36px;padding:3px 11px;background:#0d1b3ad9}
+.qsGrid .qsOver{position:absolute;inset:0}
+#qs .gdCard{display:grid;grid-template-columns:150px minmax(0,1fr);gap:16px;align-items:center;width:100%;text-align:left;padding:10px;margin:0 0 12px;border-radius:16px;background:linear-gradient(100deg,#13254d,#23395f);border:1px solid #6d86b8;color:#fff}.gdCard img{width:150px;aspect-ratio:16/9;object-fit:cover;border-radius:10px}.gdCard b{display:block;font-size:19px}#qs .gdCard small{color:#dbe6ff!important}
+.gdFilm{position:relative;margin:12px 0;border-radius:16px;overflow:hidden;background:#070d1c;max-width:960px}.gdFilm video{display:block;width:100%;aspect-ratio:16/9;background:#070d1c}#qs .gdFilm p{margin:0;min-height:52px;padding:11px 16px;font-size:18px;text-align:center;color:#fff!important}
+.garden .qsNum{background:#3a5b9c}
+@media(max-width:560px){#qs .gdCard{grid-template-columns:minmax(0,1fr)}.gdCard img{width:100%}}
+#qs .gdPlay{position:absolute;inset:0 0 auto;width:100%;height:auto;aspect-ratio:16/9;margin:0;border:0;border-radius:0;display:grid;place-content:center;justify-items:center;gap:10px;background:linear-gradient(#060b1a22,#060b1a99);color:#fff;font-size:19px;font-weight:700;cursor:pointer}
+#qs .gdPlay[hidden]{display:none}#qs .gdPlay b{display:grid;place-items:center;width:76px;height:76px;padding-left:6px;border-radius:50%;background:#ffb84d;color:#1a1204;font-size:30px;box-shadow:0 8px 30px #0008}
+#qs .gdPlay:is(:hover,:focus-visible) b{background:#ffd08a}#qs .gdPlay:focus-visible{outline:3px solid #ffd08a;outline-offset:-6px}

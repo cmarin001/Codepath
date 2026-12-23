@@ -3,7 +3,7 @@ const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
 
-const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.bin': 'application/octet-stream' }
+const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.mp4': 'video/mp4', '.bin': 'application/octet-stream' }
 function createServer(options) {
   const guests = (options?.env ?? process.env).CODEPATH_GUESTS === 'true'
   const auth = require('./auth.cjs')(options)

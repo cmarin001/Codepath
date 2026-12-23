@@ -109,6 +109,20 @@ Open `/#motiff`. Learners write programs with blocks, Kotlin, Java or Rust, and 
 
 Programs run in the page on a runner for the part of each language that the levels teach. `node tests/quest.cjs` checks every level, shared among four processes. `node hosted/tests/quest-real.mjs` compares the runner with the real Kotlin and Java compilers. After changing levels, run `node scripts/quest-report.mjs` and update the fingerprints in the test.
 
+### The Mouse in the Moonlit Garden
+
+Open `/#motiff-garden`. A 30-second film leads into three missions in 3D, where the mouse reacts to the learner's program. Each mission has four maps, and **+ New garden** grows more. It is open from the start, and saves to the same progress as the worlds.
+
+Every animal, garden piece, film frame and sound is made by scripts. One command rebuilds them, on Windows or Linux, and skips what did not change:
+
+```sh
+npm --prefix art/studio install
+node art/studio/studio.mjs all
+npm run sync:site
+```
+
+See [the studio](docs/studio/README.md) for each step, the reference sheets, the measurements and the known defects. Run `node tests/garden.cjs` after changing the garden.
+
 ## Module progression
 
 Open `/#module-1` to begin or `/#module-7` for the pattern atlas. Each of the 12 modules contains 100 challenges. A correct concept answer and passing code tests earn one distinct pass. Approval requires 50 passes in that module. Completing 100 earns Sharper. Core lessons, practice drills and repeat completions do not contribute extra credit. Navigation stays open for independent study.

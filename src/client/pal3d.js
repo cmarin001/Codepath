@@ -103,10 +103,13 @@ const natural={
  nova:['#b3c0cf','#7d90a6','#f8fafc','#7d90a6','#46566d',.85,1,0,.88],
  ember:['#f08a3e','#c85a1e','#fff7ea','#2c2024','#2c2024',.85,1,1,0],
  moss:['#fbf5ea','#fbf5ea','#fbf5ea','#2b2832','#2b2832',0,0,1,0],
- vesper:['#b89472','#7d5f4c','#fdf1dd','#4b382f','#5a4335',.9,1,1,.85]
+ vesper:['#b89472','#7d5f4c','#fdf1dd','#4b382f','#5a4335',.9,1,1,.85],
+ mouse:['#cdb29c','#a58a76','#fff4e8','#6b564b','#5c483f',.85,1,0,.25]
 }
 // Length of the longest hairs. Feathers stay short.
-const plush={mango:.116,limon:.108,nova:.102,ember:.092,moss:.080,vesper:.042}
+const plush={mango:.116,limon:.108,nova:.102,ember:.092,moss:.080,vesper:.042,mouse:.026}
+// The mouse is modelled three times smaller, so its hairs are finer.
+const grain={mouse:3.2}
 // Darker beneath the lid, with light reflected in the lower iris.
 const irisTones={
  mango:['#154c3a','#c6ed84'],limon:['#074237','#57efae'],nova:['#75310b','#ffce57'],
@@ -141,23 +144,27 @@ let engine
 const load=()=>engine??=import('./three-engine.js')
 const files=new Map()
 
-export async function animal(who){
+// host: a scene that already has its own light, camera and drawing. Without it the animal brings them.
+export async function animal(who,host){
  const E=await load()
  // One download, one independent copy per stage.
  if(!files.has(who))files.set(who,new E.FileLoader().setResponseType('arraybuffer').loadAsync(new URL('pet-'+who+'.glb',document.baseURI).href))
  let gltf
  try{gltf=await new E.GLTFLoader().parseAsync(await files.get(who),'')}catch(error){files.delete(who);throw error}
- const scene=new E.Scene(),turn=new E.Group(),model=gltf.scene
+ const scene=host?.scene||new E.Scene(),turn=new E.Group(),model=gltf.scene
  scene.add(turn);turn.add(model)
+ let canvas,renderer,camera
+ if(!host){
  scene.add(new E.HemisphereLight('#fff6ea','#8d7fa8',2.1))
  const sun=new E.DirectionalLight('#fff1da',2.6);sun.position.set(-2,4,4);scene.add(sun)
  const rim=new E.DirectionalLight('#ffda91',1.85);rim.position.set(-3,3,-3);scene.add(rim)
- const canvas=document.createElement('canvas')
+ canvas=document.createElement('canvas')
  canvas.className='palCanvas';canvas.setAttribute('aria-hidden','true')
- const renderer=new E.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})
+ renderer=new E.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})
  renderer.setClearColor(0,0)
- const camera=new E.OrthographicCamera(-1,1,1,-1,.1,30)
+ camera=new E.OrthographicCamera(-1,1,1,-1,.1,30)
  camera.position.set(0,1.55,8);camera.lookAt(0,.75,0)
+ }
  // Contact shadow on whatever the paws are touching.
  const disc=document.createElement('canvas');disc.width=disc.height=64
  const pen=disc.getContext('2d'),fade=pen.createRadialGradient(32,32,2,32,32,32)
@@ -166,7 +173,7 @@ export async function animal(who){
  const shadow=new E.Mesh(new E.PlaneGeometry(1,1.9),new E.MeshBasicMaterial({map:new E.CanvasTexture(disc),transparent:true,depthWrite:false}))
  shadow.rotation.x=-Math.PI/2;shadow.position.y=.004;turn.add(shadow)
 
- const skins=[],gear=new Map(),props=[],shells=innerWidth<700?12:22
+ const skins=[],gear=new Map(),props=[],shells=host?.shells||(innerWidth<700?12:22),fine=grain[who]||1
  const meshes=[];model.traverse(o=>{if(o.isMesh)meshes.push(o)})
  for(const o of meshes){
    o.frustumCulled=false
@@ -199,6 +206,7 @@ export async function animal(who){
      o.geometry.setAttribute('color',colors)
      o.material=new E.MeshStandardMaterial({vertexColors:true,roughness:.22})
    }
+   if(host)o.castShadow=true
    if(o.material.name!=='fur')continue
    const mask=o.geometry.attributes.color,pigment=new E.BufferAttribute(new Float32Array(mask.count*3),3)
    o.geometry.setAttribute('color',pigment)
@@ -218,7 +226,7 @@ export async function animal(who){
        s.fragmentShader='uniform float level;varying vec3 vRoot;varying float vLong;\nfloat strand(vec3 p){return fract(sin(dot(p,vec3(127.1,311.7,74.7)))*43758.5453);}\n'+
         // Hairs gather into soft locks.
         'float lock(vec3 p){vec3 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);vec2 e=vec2(0.,1.);return mix(mix(mix(strand(i),strand(i+e.yxx),f.x),mix(strand(i+e.xyx),strand(i+e.yyx),f.x),f.y),mix(mix(strand(i+e.xxy),strand(i+e.yxy),f.x),mix(strand(i+e.xyy),strand(i+e.yyy),f.x),f.y),f.z);}\n'+
-        s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 cell=vRoot*150.;vec3 id=floor(cell);float tall=(.45+.55*strand(id))*(.42+.58*smoothstep(.2,.75,lock(vRoot*vec3(24.,24.,13.))));\nif(vLong<.03||level>tall||length(fract(cell)-.5)>.80*(1.-level/tall*.62))discard;\ndiffuseColor.rgb*=.86+.17*level;')
+        s.fragmentShader.replace('#include <color_fragment>','#include <color_fragment>\nvec3 cell=vRoot*'+(150*fine).toFixed(1)+';vec3 id=floor(cell);float tall=(.45+.55*strand(id))*(.42+.58*smoothstep(.2,.75,lock(vRoot*vec3(24.,24.,13.)*'+fine.toFixed(1)+')));\nif(vLong<.03||level>tall||length(fract(cell)-.5)>.80*(1.-level/tall*.62))discard;\ndiffuseColor.rgb*=.86+.17*level;')
      }
      layer.material.customProgramCacheKey=()=>'fur'+who
      layer.renderOrder=i;o.parent.add(layer)
@@ -241,7 +249,7 @@ export async function animal(who){
    }
    return flat.get(id)
  }
- const once=new Set(['crouch','jump','land'])
+ const once=new Set(['crouch','jump','land','pounce','wake','startle'])
  let current,wide=3,high=2.1,ppu=1,toy=null,worn={}
  const pet={
    canvas,shadow,turn,
@@ -306,10 +314,11 @@ export async function animal(who){
        p.rotation.y=state==='bat'&&k!==14?t*2:0
      }
    },
-   draw(dt){for(const [clip,o] of props)o.visible=pet.clip===clip;mixer.update(dt);renderer.render(scene,camera)},
+   draw(dt){for(const [clip,o] of props)o.visible=pet.clip===clip;mixer.update(dt);renderer?.render(scene,camera)},
    dispose(){
      mixer.stopAllAction()
-     scene.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()})
+     turn.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()});turn.removeFromParent()
+     if(!renderer)return
      renderer.dispose();renderer.forceContextLoss();canvas.remove()     // Browsers allow only a few live contexts.
    }
  }
@@ -335,8 +344,7 @@ const tricks=['spin','five','beg']
 export async function open({root,face,who,view,place}){
  const pet=await animal(who)
  face.append(pet.canvas)
- let illustrated=false
- let size=100,mode='paused',pose='idle',mood=0,roamUntil=0,nextMove=0,homeX=null,boxes=[],scanned=0,last=0,frame=0,yaw=-.6,restClip='sit',restUntil=0,perform=null,alive=true,time=0,rested=0,shown=0,spin=0
+ let size=100,mode='paused',pose='idle',mood=0,roamUntil=0,nextMove=0,homeX=null,boxes=[],scanned=0,last=0,frame=0,yaw=-.6,restClip='sit',restUntil=0,perform=null,alive=true,time=0,rested=0,shown=0,spin=0,strollAt=8
  const walker=createWalker(size)
  const box=()=>{const v=view();return {x0:v.x,x1:v.x+v.w,y0:v.y,y1:v.y+v.h}}
  const floor=()=>{const b=box();return {id:'floor',x0:b.x0,x1:b.x1,y:b.y1-3}}
@@ -399,8 +407,16 @@ export async function open({root,face,who,view,place}){
            else{perform=null;nextMove=time+.01;wander(list)}
          }
        }else if(returning){
-         if(walker.on==='floor'&&Math.abs(walker.x-homeAt())<size*.3)returning=false
-         else goHome(list,true)
+         if(walker.on==='floor'&&Math.abs(walker.x-homeAt())<size*.3){returning=false;strollAt=time+9+Math.random()*10}
+         else goHome(list,!strolling)
+       }else if(strolling){
+         // Look around where the walk ended, then go back.
+         if(time>strollAt){strolling=false;returning=true;goHome(list,false)}
+       }else if(pose==='idle'&&mood<3&&time>strollAt&&!busy()){
+         // A short walk along the ground, now and then up to a card nearby.
+         const b=box(),far=size*(1.5+Math.random()*3),x=clamp(walker.x+(walker.x>(b.x0+b.x1)/2?-far:far),b.x0+size*.5,b.x1-size*.5)
+         const up=Math.random()<.4&&list.filter(s=>s.id!=='floor').map(s=>walker.route(list,s.id)).find(Boolean)
+         strolling=true;walker.go(up||walker.route(list,'floor',x),Math.random()<.25);strollAt=time+7+Math.random()*4
        }
      }
      walker.step(dt,list)
@@ -424,13 +440,12 @@ export async function open({root,face,who,view,place}){
    pet.toy(s==='stand'?pet.clip==='bat'?'bat':'rest':null,time,pose==='hunt'?19:18)
    root.dataset.roam=roaming()||returning||walker.busy()&&s!=='held'?'on':'off'
    place(walker.x-size/2,walker.y-size,size)
-   // The illustrated resting pose has its own silhouette. Keep the rig for every action.
-   const resting=illustrated&&s==='stand'&&root.dataset.roam==='off'&&(pet.clip==='sit'||(pet.clip==='sad'&&mood>=3))
-   root.classList.toggle('illustratedRest',resting)
-   if(!resting)pet.draw(mode==='paused'?0:dt)
+   pet.draw(mode==='paused'?0:dt)
    if(mode==='free')frame=requestAnimationFrame(tick)
  }
- let returning=false
+ let returning=false,strolling=false
+ // Stay still while the learner writes, uses the companion or watches a film.
+ const busy=()=>root.matches(':hover,:focus-within')||/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(document.activeElement?.tagName||'')||!!document.activeElement?.isContentEditable
  const wake=()=>{if(alive&&!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
  document.addEventListener('visibilitychange',wake)
  const scrolled=()=>{if(mode==='paused')wake()}
@@ -444,18 +459,17 @@ export async function open({root,face,who,view,place}){
      else if(walker.on==='floor'&&!walker.plan&&walker.state==='stand')walker.put(homeAt(),floor())
      scanned=0;wake()
    },
-   look(v){illustrated=!Object.keys(v).length;pet.dress(v);wake()},
+   look(v){pet.dress(v);wake()},
    pose(kind,level){
-     if(illustrated&&kind==='idle')rested=0
      pose=kind;mood=level;restUntil=0;wake()
    },
    mode(v){
-     mode=v;if(v!=='free'){roamUntil=0;returning=false;walker.plan=null}
+     mode=v;if(v!=='free'){roamUntil=0;returning=strolling=false;walker.plan=null}
      wake()
    },
-   roam(ms){roamUntil=time+ms/1000;nextMove=0;perform=null;shown=0;returning=false;wake()},
+   roam(ms){roamUntil=time+ms/1000;nextMove=0;perform=null;shown=0;returning=strolling=false;wake()},
    home(){if(roaming()){roamUntil=0;perform=null;returning=true;wake()}},
-   drag(x,y){roamUntil=0;returning=false;walker.hold(x,y+size*.5);wake()},
+   drag(x,y){roamUntil=0;returning=strolling=false;walker.hold(x,y+size*.5);wake()},
    drop(){
      const b=box();homeX=clamp((walker.x-b.x0)/(b.x1-b.x0),.02,.98);walker.release()
      if(mode==='paused'){walker.put(walker.x,floor())}
@@ -477,10 +491,10 @@ export async function open({root,face,who,view,place}){
    avoid(rect){
      const b=box(),mid=(b.x0+b.x1)/2
      homeX=clamp((((rect.left+rect.right)/2>mid?rect.left-size:rect.right+size)-b.x0)/(b.x1-b.x0),.05,.95)
-     returning=true;wake()
+     returning=true;strolling=false;wake()
    },
    debug:()=>({x:walker.x,y:walker.y,state:walker.state,on:walker.on==='floor'?'floor':walker.on?.className||walker.on?.tagName||null,clip:pet.clip,list:scan(0).length}),
-   close(){alive=false;root.classList.remove('illustratedRest');cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});pet.dispose()}
+   close(){alive=false;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});pet.dispose()}
  }
 }
 

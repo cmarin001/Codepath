@@ -8,6 +8,9 @@ import {plan} from './quest-plan.js'
 import {board} from './quest-board.js'
 import {blocks} from './quest-blocks.js'
 import {reasons} from './quest-trial.js'
+import * as garden from './garden-levels.js'
+import {board as stage} from './garden3d.js'
+import {film,captions} from './garden-film.js'
 let x,s,L,view=null,player=null,parsed=null
 const key=()=>(globalThis.accountPrefix||'')+'codepath-quest-v1',store=()=>globalThis.progressStore||localStorage
 const T=(en,es)=>preferences.values.language==='es'?es:en,es=()=>preferences.values.language==='es'
@@ -24,14 +27,17 @@ const starRow=r=>'<span class="qsStars" aria-label="'+R.marks(r)+' / 3">'+[1,2,4
 
 export function show(ctx){
  leave();x=ctx;s=load()
+ if(location.hash.startsWith('#motiff-garden'))return moonlit(location.hash.slice(15))
  const h=location.hash.slice(1).replace(/^motiff-?/,''),l=/^w\d+-\d{3}$/.test(h)&&byId(h)
  L=null
  if(l){if(R.open(s,l,know))return level(l);return closed(l)}
  if(/^\d+$/.test(h)&&worlds[h-1])return land(+h)
  map()
 }
-export function leave(){player?.stop();player=null;view?.stop?.();view=null;for(const b of extras.splice(0))b.stop()}
+export function leave(){garden.exit();player?.stop();player=null;view?.stop?.();view=null;for(const b of extras.splice(0))b.stop()}
 const extras=[]
+// The world a level belongs to. The garden stands beside the thirteen.
+const realm=l=>l.garden?garden.home:worlds[l.world-1],back=l=>l.garden?'garden':l.world
 const go=h=>{history.pushState(null,'',location.pathname+location.search+'#motiff'+(h?'-'+h:''));show(x);scrollTo(0,0)}
 function frame(body,cls=''){x.root.innerHTML='<section id="qs" translate="no" class="'+cls+'">'+body+'</section>';$('#qs').addEventListener('click',ev=>{const b=ev.target.closest('[data-go],[data-lesson],[data-hero]');if(!b)return;if(b.dataset.go!==undefined)go(b.dataset.go);if(b.dataset.lesson)roadmap.openUnit(b.dataset.lesson);if(b.dataset.hero){s.hero=+b.dataset.hero;save();const keep=L&&view?.state();show(x);if(keep)view?.restore(keep)}})}
 const heroes=()=>'<div class="qsHeroes" role="group" aria-label="'+T('Companion','Compañero')+'">'+[4,5].map(h=>'<button data-hero="'+h+'" aria-pressed="'+(hero()===h)+'"><img src="pet-'+(h===4?'mango':'limon')+'.webp" alt=""> '+(h===4?T('King Mango','Rey Mango'):T('Grandmaster Limón','Gran maestro Limón'))+'</button>').join('')+'</div>'
@@ -41,10 +47,28 @@ function map(){
  const total=playable*100,done=worlds.reduce((n,_,i)=>n+(i<playable?R.count(s,i+1):0),0),review=Object.keys(s.concepts).filter(c=>s.concepts[c].review),shown=Object.keys(concepts).filter(c=>R.mastered(s,c))
  frame('<nav class="qsTop"><button class="outline" data-hub>← '+T('Archive','Archivo')+'</button></nav><p class="qsKick">MOTIFF</p><h1>'+T('The Coding Adventure','La aventura del código')+'</h1><p class="qsLead">'+T('Write programs and '+heroName()+' follows them, step by step. What you learn on the roadmap becomes something you can do here.','Escribe programas y '+heroName()+' los sigue, paso a paso. Lo que aprendes en el mapa se vuelve algo que puedes hacer aquí.')+'</p>'+heroes()+
  '<p><b>'+done+' / '+total+'</b> '+T('levels solved','niveles resueltos')+(shown.length?' · '+shown.length+' '+T('ideas shown in practice','ideas demostradas en la práctica'):'')+'</p>'+
+ '<button class="gdCard" data-go="garden"><img src="'+film.poster+'" alt=""><span><b>'+e(garden.home.name)+'</b><small>'+T('A short story in 3D. ','Una historia corta en 3D. ')+e(garden.home.learn)+'</small></span></button>'+
  (review.length?'<div class="qsNote"><b>'+T('Worth another look','Vale la pena repasar')+'</b><p>'+review.map(c=>e(concepts[c][0])).join(' · ')+'</p></div>':'')+
  '<ol class="qsWorlds">'+worlds.map((w,i)=>{const r=R.world(s,i+1,know),n=r.built?R.count(s,i+1):0
   return '<li class="'+(r.open?'open':r.built?'shut':'later')+' '+(w.id||'')+'"><'+(r.built?'button data-go="'+(i+1)+'"':'div')+'><span class="qsNum">'+(i+1)+'</span><span><b>'+e(w.name)+'</b><small>'+e(w.learn)+'</small></span><em>'+(r.open?n+' / 100':r.built?'🔒 '+T('Locked','Cerrado'):T('Not built yet','Aún sin construir'))+'</em></'+(r.built?'button':'div')+'></li>'}).join('')+'</ol>')
  $('[data-hub]').onclick=()=>x.hub()
+}
+// ---- the garden: a short film and three missions. Each one opens the next.
+function moonlit(n){
+ garden.enter()
+ const all=garden.levels(),solved=l=>!!s.levels[l.id]?.s,open=l=>l.n===1||solved(all[l.n-2])||solved(l),l=all[n-1]
+ if(l&&open(l))return level(l)
+ const next=all.find(l=>open(l)&&!solved(l)),es_=es()?'es':'en'
+ frame('<nav class="qsTop">'+link('','← '+T('Worlds','Mundos'))+'</nav><p class="qsKick">MOTIFF</p><h1>'+e(garden.home.name)+'</h1><p class="qsLead">'+e(garden.home.learn)+'</p>'+
+ '<figure class="gdFilm"><video id="gdVideo" preload="none" playsinline poster="'+film.poster+'" aria-label="'+T('Opening film, 30 seconds. Its story is told in the captions.','Película de apertura, 30 segundos. Los subtítulos cuentan la historia.')+'"></video><button class="gdPlay" id="gdPlay"><b aria-hidden="true">▶</b> '+T('Watch the film','Ver la película')+'</button><p id="gdSay" aria-live="polite"></p></figure>'+
+ '<p class="qsRow">'+(next?link('garden-'+next.n,(all.some(solved)?T('Continue','Continuar'):T('Enter the garden','Entrar al jardín'))+' →','primary'):'<b>'+T('The mouse has a new friend. Every mission is solved.','El ratón tiene un nuevo amigo. Todas las misiones están resueltas.')+'</b>')+'</p>'+heroes()+
+ '<ol class="qsWorlds">'+all.map(l=>'<li class="'+(open(l)?'open':'shut')+'"><button data-go="garden-'+l.n+'" '+(open(l)?'':'disabled')+'><span class="qsNum">'+l.n+'</span><span><b>'+e(title(l))+'</b><small>'+e(families[l.family][1])+'</small></span><em>'+(open(l)?starRow(s.levels[l.id]):'🔒 '+T('Solve the one before','Resuelve la anterior'))+'</em></button></li>').join('')+'</ol>','garden')
+ // The film is one small file. Loading it whole means it plays from any server.
+ const v=$('#gdVideo'),say=$('#gdSay');let url
+ // The browser disables its own play button while a video has no source, so the first start has a button of ours.
+ $('#gdPlay').onclick=async ev=>{const b=ev.currentTarget;b.disabled=true;say.textContent=T('Loading the film…','Cargando la película…');try{const r=await fetch(film.src);if(!r.ok)throw 0;url=URL.createObjectURL(await r.blob());if(!v.isConnected)return URL.revokeObjectURL(url);v.src=url;v.controls=true;say.textContent='';b.hidden=true;v.focus();await v.play()}catch{b.disabled=false;if(!url)say.textContent=T('The film could not be loaded. The garden is open anyway.','No se pudo cargar la película. El jardín está abierto de todos modos.')}}
+ v.ontimeupdate=()=>{const c=captions.find(c=>v.currentTime>=c.from&&v.currentTime<c.to),t=c?c[es_]:'';if(say.textContent!==t)say.textContent=t}
+ extras.push({stop(){v.pause();if(url)URL.revokeObjectURL(url)}})
 }
 const needs=r=>(r.need.length?'<p>'+T('To enter, pass these lessons. Reading them is not enough: each one ends with its own exercises.','Para entrar, supera estas lecciones. Leerlas no basta: cada una termina con sus ejercicios.')+'</p><p class="qsRow">'+r.need.map(l=>'<button class="primary" data-lesson="'+l+'">'+esc(journey.tr(roadmap.unitName(l)))+' →</button>').join('')+'</p>':'')+(r.before?'<p>'+T('Solve '+r.before+' more levels of the previous world.','Resuelve '+r.before+' niveles más del mundo anterior.')+'</p>':'')
 function closed(l){frame('<nav class="qsTop">'+link(l.world,'← '+e(worlds[l.world-1].name))+'</nav><h1>🔒 '+T('Not open yet','Todavía cerrado')+'</h1>'+(needs(R.world(s,l.world,know))||'<p>'+T('Solve more levels of the earlier groups first.','Resuelve primero más niveles de los grupos anteriores.')+'</p>'))}
@@ -130,7 +154,7 @@ export const kit=(l,lang)=>kits.filter(k=>k[0](l)).map(k=>print(parse(k[1](l),'k
 
 // ---- one level
 function level(l){
- L=l;const w=worlds[l.world-1],mem=s.levels[l.id],drafts=s.code[l.id]??={}
+ L=l;const w=realm(l),mem=s.levels[l.id],drafts=s.code[l.id]??={}
  const fresh=()=>l.start?JSON.parse(JSON.stringify(l.start)):[]
  let tree=fresh(),text='',at=0,rec=null,pos=-1,timer=0,playing=false,hints=0,editor=null,breaks=new Set(),judged=false,spot=null,lines=[],order=0
  const lang=()=>s.lang,mode=()=>l.code?'code':s.mode
@@ -138,21 +162,21 @@ function level(l){
  else text=print(tree,lang()).text
  const missionText=()=>'<h2>'+T('Your mission','Tu misión')+'</h2>'+mission(l).map(m=>'<p>'+esc(m)+'</p>').join('')+'<p class="qsSmall">'+T('You practise: ','Practicas: ')+l.concepts.map(c=>'<button class="qsIdea" data-idea="'+c+'">'+e(concepts[c][0])+'</button>').join(' ')+'</p>'
  const said=w.say[hero()],voice=said[l.n%said.length]
- frame('<nav class="qsTop">'+link(l.world,'← '+e(w.name))+'<span>'+e(bandNames[l.band])+' · '+l.n+' / 100 · ≈ '+l.minutes+' min</span>'+starRow(mem)+'<button class="outline" id="qsSound" aria-pressed="'+!!s.sound+'">'+(s.sound?'🔊':'🔇')+' '+T('Sound','Sonido')+'</button></nav>'+
+ frame('<nav class="qsTop">'+link(back(l),'← '+e(w.name))+'<span>'+(l.garden?l.n+' / 3':e(bandNames[l.band])+' · '+l.n+' / 100')+' · ≈ '+l.minutes+' min</span>'+starRow(mem)+'<button class="outline" id="qsSound" aria-pressed="'+!!s.sound+'">'+(s.sound?'🔊':'🔇')+' '+T('Sound','Sonido')+'</button></nav>'+
  '<h1>'+l.n+'. '+e(title(l))+'</h1><div class="qsGame"><div class="qsLeft"><div class="qsMaps" id="qsMaps"></div><div id="qsSky" class="qsSky"></div><div id="qsBoard"></div><p class="qsNow" id="qsNow" role="status"></p>'+
  '<div class="qsPlay"><button class="primary" id="qsRun">▶ '+T('Run','Ejecutar')+'</button><button class="outline" id="qsStep">'+T('One step','Un paso')+' →</button><button class="outline" id="qsBack" aria-label="'+T('One step back','Un paso atrás')+'">←</button><button class="outline" id="qsAgain">⟲ '+T('Restart','Reiniciar')+'</button><label>'+T('Speed','Velocidad')+' <select id="qsSpeed">'+[[.5,T('slow','lenta')],[1,'normal'],[2.5,T('fast','rápida')],[8,T('very fast','muy rápida')]].map(([v,n])=>'<option value="'+v+'" '+(s.speed==v?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
  '<label class="qsTime">'+T('Timeline','Línea de tiempo')+' <input type="range" id="qsTime" min="0" max="0" value="0" disabled><span id="qsCount"></span></label><div id="qsWatch"></div><div id="qsOut" aria-live="polite"></div></div>'+
  '<div class="qsRight"><div class="qsSay"><img src="pet-'+(hero()===4?'mango':'limon')+'.webp" alt=""><p>'+e(voice)+'</p></div><div class="qsMission">'+missionText()+'</div>'+
  '<div class="qsModes" role="group" aria-label="'+T('Editor','Editor')+'">'+(l.code?'<b>'+T('From this world on you write code.','Desde este mundo escribes código.')+'</b>':[['blocks',T('Blocks','Bloques')],['both',T('Blocks and code','Bloques y código')],['code',T('Code','Código')]].map(([m,n])=>'<button data-mode="'+m+'" aria-pressed="'+(s.mode===m)+'">'+n+'</button>').join(''))+'<label>'+T('Language','Lenguaje')+' <select id="qsLang">'+Object.entries(languages).map(([k,n])=>'<option value="'+k+'" '+(k===lang()?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
- '<div id="qsEdit"></div><div class="qsHints"><h2>'+T('Hints','Pistas')+'</h2><div id="qsHints"></div><button class="outline" id="qsHint"></button></div></div></div>','w'+l.world)
+ '<div id="qsEdit"></div><div class="qsHints"><h2>'+T('Hints','Pistas')+'</h2><div id="qsHints"></div><button class="outline" id="qsHint"></button></div></div></div>',l.garden?'garden':'w'+l.world)
  const world=()=>rec?pos<0?rec.first:rec.events[pos].world:record(l.places[at],[]).first
- const b=board($('#qsBoard'),{who:hero()===4?'mango':'limon',es:es(),theme:l.world-1})
+ const b=(l.garden?stage:board)($('#qsBoard'),{who:hero()===4?'mango':'limon',es:es(),theme:l.world-1})
  const keep=()=>{drafts[lang()]=text.slice(0,8000);save()}
  const edited=()=>{halt();rec=null;pos=-1;order=0;judged=false;keep();paint();$('#qsOut').innerHTML=''}
  const halt=()=>{clearTimeout(timer);playing=false;$('#qsRun').innerHTML='▶ '+T('Run','Ejecutar')}
 
  function maps(){
-  $('#qsMaps').innerHTML=l.places.length>1?'<span>'+T('Map','Mapa')+'</span>'+l.places.map((_,i)=>'<button data-map="'+i+'" aria-pressed="'+(i===at)+'">'+(i+1)+'</button>').join(''):''
+  $('#qsMaps').innerHTML=l.places.length>1?'<span>'+T('Map','Mapa')+'</span>'+l.places.map((_,i)=>'<button data-map="'+i+'" aria-pressed="'+(i===at)+'">'+(i+1)+'</button>').join('')+(l.garden&&l.places.length<12?'<button id="gdNew">+ '+T('New garden','Jardín nuevo')+'</button>':''):''
   const f=l.places[at].flags;$('#qsSky').innerHTML=f?Object.entries(f).map(([k,v])=>'<span class="'+(v?'on':'')+'">'+({isRaining:v?'🌧️':'🌤️',isNight:v?'🌙':'☀️',isLanternLit:v?'🏮':'▫️'})[k]+' '+e(facts[k][v?0:1])+'</span>').join(''):(l.places[at].friend?'<span><i style="color:#ff7a62">▲</i> cat: '+heroName()+'</span><span><i style="color:#7db4ff">▲</i> friend: '+(hero()===4?'Limón':'Mango')+'</span>':'')+boards(l.places[at])
   $('#qsBoard').classList.toggle('night',!!f?.isNight);$('#qsBoard').classList.toggle('rain',!!f?.isRaining)
  }
@@ -227,7 +251,7 @@ function level(l){
   if(!rec&&!start())return false
   if(pos>=rec.events.length-1){judge();return false}
   pos++;const v=rec.events[pos];paint()
-  if(v.k==='act')beep(v.bad?150:{moveForward:330,jump:520,eat:600,drink:660,pickUp:560,openDoor:440,pull:400}[v.name]||300)
+  if(v.k==='act')beep(v.bad?150:{moveForward:330,jump:520,eat:600,drink:660,pickUp:560,openDoor:440,pull:400,sneak:220,greet:740,play:480}[v.name]||300)
   if(pos===rec.events.length-1)judge()
   return pos<rec.events.length-1
  }
@@ -267,12 +291,12 @@ function level(l){
   }
   [523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,160),i*120))
   $('.qsTop .qsStars').outerHTML=starRow(r)
-  const next=levelsOf(l.world)[l.n],nextWorld=!next&&worlds[l.world]&&R.world(s,l.world+1,know).open,proof=l.band===5?proofs[l.world-1][l.n-96]:null
+  const next=l.garden?garden.levels()[l.n]:levelsOf(l.world)[l.n],nextWorld=!l.garden&&!next&&worlds[l.world]&&R.world(s,l.world+1,know).open,proof=l.band===5?proofs[l.world-1][l.n-96]:null
   const row=(ok,a,bad)=>'<li class="'+(ok?'ok':'')+'">'+(ok?'★':'☆')+' '+a+(ok?'':' '+bad)+'</li>'
   $('#qsOut').innerHTML='<div class="qsWin"><b>'+esc(mentor.voice(hero(),'win'))+'</b><ul>'+row(true,T('It works'+(l.places.length>1?' on all '+l.places.length+' maps':''),'Funciona'+(l.places.length>1?' en los '+l.places.length+' mapas':'')),'')+
    row(got.efficient,T('No wasted actions','Sin acciones de sobra'),'· '+result.actions+' → '+l.par.actions)+row(got.clear,T('Nothing said twice','Nada dicho dos veces'),'· '+result.blocks+' → '+l.par.blocks+' '+T('instructions','instrucciones'))+'</ul><p><b>'+T('Why it works. ','Por qué funciona. ')+'</b>'+e(families[l.family][3])+'</p>'+
    (saved?'':'<p>'+T('It could not be saved on this device.','No se pudo guardar en este dispositivo.')+'</p>')+(proof?'<div id="qsProof"></div>':'')+(l.world===13?'<div class="qsTell"><label for="qsTold"><b>'+T('In your own words: why does it work on every map?','Con tus palabras: ¿por qué funciona en todos los mapas?')+'</b></label><textarea id="qsTold" maxlength="600">'+esc(s.said[l.id])+'</textarea><button class="outline" id="qsTellGo">'+T('Save and compare','Guardar y comparar')+'</button><div id="qsModel" role="status"></div></div>':'')+
-   '<details><summary>'+T('Compare with another solution','Comparar con otra solución')+'</summary><pre>'+colour(print(l.ref,lang()).text,lang())+'</pre><p>'+compare(result)+'</p></details><p class="qsRow">'+(next&&R.open(s,next,know)?link(next.id,T('Next level','Siguiente nivel')+' →','primary'):nextWorld?link(l.world+1,T('Next world','Siguiente mundo')+' →','primary'):link(l.world,T('Back to the world','Volver al mundo'),'primary'))+'</p></div>'
+   '<details><summary>'+T('Compare with another solution','Comparar con otra solución')+'</summary><pre>'+colour(print(l.ref,lang()).text,lang())+'</pre><p>'+compare(result)+'</p></details><p class="qsRow">'+(next&&(l.garden||R.open(s,next,know))?link(next.id,T('Next level','Siguiente nivel')+' →','primary'):nextWorld?link(l.world+1,T('Next world','Siguiente mundo')+' →','primary'):link(back(l),l.garden?T('Back to the garden','Volver al jardín'):T('Back to the world','Volver al mundo'),'primary'))+'</p></div>'
   if(proof)reason(proof,r)
   // Nobody grades this text: the learner compares it with the reasons of each stage.
   if($('#qsTellGo'))$('#qsTellGo').onclick=()=>{const t=$('#qsTold').value.trim();if(t.length<20){$('#qsModel').textContent=T('Write at least one full sentence first.','Escribe primero al menos una frase completa.');return}s.said[l.id]=t;save();$('#qsModel').innerHTML='<p>'+T('One way to say it. Which of these reasons are in yours?','Una forma de decirlo. ¿Cuáles de estas razones están en la tuya?')+'</p><ul>'+l.notes.map(([k,v])=>reasons[k+':'+v]).filter(Boolean).map(t=>'<li>'+e(t)+'</li>').join('')+'</ul>'}
@@ -299,7 +323,7 @@ function level(l){
  $('#qsAgain').onclick=()=>{halt();rec=null;pos=-1;$('#qsOut').innerHTML='';paint()}
  $('#qsSpeed').onchange=ev=>{s.speed=+ev.target.value;save()}
  $('#qsTime').oninput=ev=>{halt();pos=+ev.target.value-1;paint()}
- $('#qsMaps').onclick=ev=>{const k=ev.target.closest('[data-map]');if(k){at=+k.dataset.map;halt();rec=null;pos=-1;order=0;maps();help();paint()}}
+ $('#qsMaps').onclick=ev=>{if(ev.target.id==='gdNew'){l=garden.another(l,1e6+Math.floor(Math.random()*1e9));at=l.places.length-1;halt();rec=null;pos=-1;$('#qsOut').innerHTML='';maps();help();paint();return}const k=ev.target.closest('[data-map]');if(k){at=+k.dataset.map;halt();rec=null;pos=-1;order=0;maps();help();paint()}}
  $('#qsSound').onclick=ev=>{s.sound=!s.sound;save();ev.currentTarget.setAttribute('aria-pressed',s.sound);ev.currentTarget.textContent=(s.sound?'🔊 ':'🔇 ')+T('Sound','Sonido');beep(440)}
  $('#qs').addEventListener('click',ev=>{
   const m=ev.target.closest('[data-mode]'),i=ev.target.closest('[data-idea]')

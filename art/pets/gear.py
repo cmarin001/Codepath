@@ -102,7 +102,7 @@ def dress(body, rig, neck, neck_axis, chest_y, chest_z, crown, crown_scale, reac
     front = Vector()
     if medallion:
         # Mango's own collar has no inventory slot or saved purchase.
-        band = F.ring('ribbon', neck, neck_axis, .050, lift + .012)
+        band = F.ring('ribbon', neck, neck_axis, .040, lift - .004)
         F.drape(band)
         edge = min((v.co for v in band.data.vertices if abs(v.co.x) < .02), key=lambda c: c.y + c.z*.5)
         center = Vector((0, edge.y-.038, edge.z-.114))

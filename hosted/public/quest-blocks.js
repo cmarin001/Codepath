@@ -1,6 +1,6 @@
 // The block editor. It edits the same tree that the languages print, so blocks and code are always the same program.
 import {api,condition,terms} from './quest-lang.js'
-const icons={moveForward:'↑',turnLeft:'↰',turnRight:'↱',jump:'⤴',eat:'🍲',drink:'💧',pickUp:'🎒',drop:'📦',openDoor:'🚪',pull:'🎚️',rest:'💤',if:'?',while:'⟳',repeat:'#'}
+const icons={moveForward:'↑',turnLeft:'↰',turnRight:'↱',jump:'⤴',eat:'🍲',drink:'💧',pickUp:'🎒',drop:'📦',openDoor:'🚪',pull:'🎚️',rest:'💤',sneak:'🐾',greet:'👋',play:'🧶',if:'?',while:'⟳',repeat:'#'}
 export function blocks(box,{tree,allow,forms,es,changed,most}){
  const T=(en,sp)=>es?sp:en,name=n=>{const t=api[n][es?2:1];return t[0].toUpperCase()+t.slice(1)},asks=allow.filter(a=>api[a][0]==='ask'),acts=allow.filter(a=>api[a][0]==='do')
  let list=tree,at=tree.length,picked=null,ids,active=null
