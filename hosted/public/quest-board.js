@@ -18,7 +18,10 @@ const art={
   // A market stall, a fortress wall with a shield, a temple column.
   '<rect x="4" y="20" width="32" height="18" rx="2" class="b1"/><path d="M2 6h36v9a4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 1-9 0z" class="b2"/><path d="M11 6h9v9a4.5 4.5 0 0 1-9 0zM29 6h9v9a4.5 4.5 0 0 1-9 0z" class="b3"/><circle cx="13" cy="26" r="4" class="b3"/><circle cx="21" cy="27" r="4" class="b2"/><circle cx="29" cy="26" r="4" class="b3"/>',
   '<path d="M1 40V5h8v6h7V5h8v6h7V5h8v35z" class="b1"/><path d="M1 18h38M1 29h38" stroke="var(--g2)" stroke-width="2"/><path d="M20 15l9 3v7q0 8-9 12-9-4-9-12v-7z" class="b2"/><path d="M20 19v14M14 25h12" stroke="var(--g3)" stroke-width="3"/>',
-  '<path d="M4 4h32v6H4zM4 32h32v6H4z" class="b2"/><path d="M8 10h24v22H8z" class="b1"/><path d="M13 10v22M20 10v22M27 10v22" stroke="var(--g2)" stroke-width="2"/><circle cx="20" cy="7" r="2" class="b3"/>']
+  '<path d="M4 4h32v6H4zM4 32h32v6H4z" class="b2"/><path d="M8 10h24v22H8z" class="b1"/><path d="M13 10v22M20 10v22M27 10v22" stroke="var(--g2)" stroke-width="2"/><circle cx="20" cy="7" r="2" class="b3"/>',
+  // A carved labyrinth stone and a house of the city.
+  '<rect x="2" y="2" width="36" height="36" rx="3" class="b1"/><path d="M7 33V7h26v26H13V13h14v14h-8v-7" fill="none" stroke="var(--g3)" stroke-width="3"/>',
+  '<path d="M4 38V15L20 3l16 12v23z" class="b1"/><path d="M1 17L20 2l19 15-3 3L20 8 4 20z" class="b2"/><path d="M9 22h7v7H9zM24 22h7v7h-7z" class="b3"/><rect x="17" y="29" width="6" height="9" class="b2"/>']
 }
 const sign=n=>'<path d="M18 22h4v16h-4z" fill="#7a5033"/><rect x="4" y="5" width="32" height="20" rx="4" fill="#fff3d3" stroke="#7a5033" stroke-width="3"/><text x="20" y="21" font-size="16" font-weight="800" text-anchor="middle" fill="#3a2716">'+(+n)+'</text>'
 // A board with several numbers, in rows of three.

@@ -26,9 +26,10 @@
 | `quest-levels.js` | Level plan and deterministic generator, families of worlds 1 to 3 |
 | `quest-later.js` | Families and plan of worlds 4 to 6 |
 | `quest-data.js` | Families and plan of worlds 7 to 9, with the sentence of each rule |
+| `quest-algo.js`, `quest-patterns.js` | The same for world 10 (algorithms) and world 11 (design patterns) |
 | `quest-types.js` | Types of lists, sets, maps, classes, interfaces and lambdas in each language, and what may change |
 | `quest-draw.js` | Shared helpers: route to map, repeatable dice, small program trees |
-| `quest-text.js`, `quest-words.js` | Every sentence, `English\|Español`. The second file holds worlds 7 to 9 |
+| `quest-text.js`, `quest-words.js` | Every sentence, `English\|Español`. The second file holds worlds 7 to 9, and `quest-words10.js` worlds 10 and 11 |
 | `quest-state.js` | Opening of worlds and groups, attempts, mastery and review |
 | `quest-board.js`, `quest-blocks.js`, `quest.js`, `quest.css` | Drawing, block editor and pages |
 
@@ -42,6 +43,7 @@ Progress is saved under `codepath-quest-v1` with the rest of the learner's accou
 - Worlds 1 to 4 need the lessons on logic and control flow. World 5 also needs the lessons on state and on variables and types. World 6 needs state and functions. A module shown by assessment counts.
 - World 5 allows only the questions the exercise uses, so looking at the road cannot replace the variable. World 6 accepts only programs with a function that is called.
 - World 7 needs the lessons on loops and collections, world 8 those on classes and interfaces, world 9 those on lambdas. World 8 accepts only programs with a class that is used, and world 9 refuses anything that changes after it was created.
+- World 10 needs the lessons on binary search and two pointers, world 11 those on the Strategy and Observer patterns. Some levels of world 10 limit how many times the program may look at the list, so a search that goes one by one fails. World 11 checks the shape of the pattern, such as a class that wraps another object. It does not judge whether the design is good.
 - Collections hold whole numbers. Sets and maps cannot be walked with a `for` or printed, because their order differs between languages. Classes have no inheritance other than interfaces.
 - A function sees only its parameters. In Rust a function that moves the cat receives `cat: &mut Cat`.
 - A program stops after 3,000 steps or 60 calls inside each other. Programs are limited to 8,000 characters and 30 nested blocks.
@@ -52,7 +54,7 @@ Progress is saved under `codepath-quest-v1` with the rest of the learner's accou
 1. **Done:** engine, three languages, blocks, unlocking, saving, worlds 1 to 3 (300 levels). See [the level report](../../quest-levels.md).
 2. **Done:** worlds 4 to 6 (300 levels): nested logic and mazes, variables with numbered signs and a guard who asks for the answer, and the learner's own functions with parameters, return values and scope. From world 5 on the learner writes code, without blocks.
 3. **Done:** worlds 7 to 9 (300 levels): lists, sets and maps read from boards; classes, objects and interfaces; lambdas with filter, map, fold and functions that receive functions.
-4. Worlds 10 and 11: algorithms and design patterns, with several characters on the board.
+4. **Done:** worlds 10 and 11 (200 levels): search, sorting, recursion, graphs, dynamic programming and labyrinths without a map; eleven design patterns, some of them with objects that move the hero. Not done: several characters on the board.
 5. Worlds 12 and 13: concurrency and the final trials with written reasoning.
 
 Not done from the brief: links to ranked play, custom input values for a map, and typed (not chosen) explanations in the last trials.

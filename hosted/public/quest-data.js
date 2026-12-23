@@ -404,7 +404,8 @@ learn('capture',captures,r=>r[2]);learn('boards9',pairs,r=>r[2]);learn('again',a
 learn('named',{both:{t:'Tell the guard how many lucky numbers the first board has, and then how many the second.|Dile al guardia cuántos números de la suerte tiene el primer tablero, y luego cuántos el segundo.'},minus:{t:'Tell the guard the sum of all the lucky numbers of both boards.|Dile al guardia la suma de todos los números de la suerte de los dos tableros.'},keep:{t:'Tell the guard the lucky numbers of the first board and then the ones of the second.|Dile al guardia los números de la suerte del primer tablero y luego los del segundo.'}})
 for(const k in higher){const r=higher[k],t1=r.parts[0]==='filter'?filters:changes_,t2=r.parts[1]==='filter'?filters:changes_;for(const a in t1)for(const b of r.parts[1]?Object.keys(t2):['']){if(a===b)continue;phrases[`higher:${k}-${a}${b?'-'+b:''}`]=[0,1].map(i=>mix(part2(r.t,i),{p:part2(t1[a][2],i),q:b?part2(t2[b][2],i):''})).join('|')}}
 
-const C=crafts,repair=(list,bugs)=>({of:g=>g.pick(list)(g),bugs})
+export const repair=(list,bugs)=>({of:g=>g.pick(list)(g),bugs})
+const C=crafts
 export const plans7=[
  [[['plan',1,{from:['go']},'each'],['plan',4,{from:['go','bump','half']}],['tell',1,{from:['echo'],src:['signs'],about:['list','each']},'list'],['tell',5,{from:['evens','big','doubled','running'],about:['each','list']}],['tell',1,{from:['reverse'],about:['index']},'index'],['tell',8,{from:['reverse','later','early','alternate','rotate'],about:['index']}]],
   [['one',7,{from:['where','edges','middle','lasts','penult','rise','same'],about:['index']}],['stack',1,{from:['undo'],about:['stack']},'stack'],['stack',5,{from:['undo','undosum','repeat','queue','waiting','window'],about:['stack']}],['unique',1,{from:['distinct'],about:['set']},'set'],['unique',6,{from:['distinct','dupes','first','missing','total'],about:['set']}]],
@@ -425,3 +426,4 @@ export const plans7=[
   [['again',6,{}],['higher',5,{from:['twice','pickone','count']}],['debug',4,repair([g=>C.boards(g,{from:['wins','shared','tops']}),g=>C.again(g,{from:['trim','near','share']}),g=>C.higher(g,{from:['pickone','count']}),g=>C.paces(g,{})])]],
   [['higher',3,{from:['pickone','change']}],['again',2,{from:['share','trim','near']}]]]
 ]
+export {code,fine,go,heard,nums,starts,ends,mids}

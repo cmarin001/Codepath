@@ -7,15 +7,22 @@ export function every(x,see){if(!x||typeof x!=='object')return;if(Array.isArray(
 export const some=(x,test)=>{let yes=false;every(x,n=>{yes||=!!test(n)});return yes}
 // The functions that move the cat, directly or through another function.
 export function movers(tree){
- const cats=new Set(),fns=tree.filter(s=>s.k==='fn')
- for(let more=true;more;){more=false;for(const f of fns)if(!cats.has(f.name)&&some(f.body,n=>n.k==='call'||n.k==='ask'||n.k==='run'&&cats.has(n.name))){cats.add(f.name);more=true}}
+ // A method is kept as .name: every type that keeps the same promise must receive the cat in the same way.
+ const cats=new Set(),fns=[...tree.filter(s=>s.k==='fn').map(f=>[f.name,f]),...tree.filter(s=>s.k==='class').flatMap(c=>c.body.map(m=>['.'+m.name,m]))]
+ for(let more=true;more;){more=false;for(const [name,f] of fns)if(!cats.has(name)&&some(f.body,n=>n.k==='call'||n.k==='ask'||n.k==='run'&&cats.has(n.mine?'.'+n.name:n.name)||n.k==='send'&&cats.has('.'+n.name))){cats.add(name);more=true}}
  return cats
 }
 export const changes=['add','put','removeAt','drop']
 // Does this method change its own object? own is the class it lives in.
-export function mutates(m,own,seen=[]){
+// all: every class of the program, to follow a change into the objects it keeps.
+export const root=e=>{while(e?.k==='do'&&e.op==='at')e=e.of;return e||{}}
+// Classes that keep the same interface share how each function takes the object, so one that changes counts for all.
+export const shifts=(name,on,all,seen=[])=>{const face=all.find(c=>c.name===on)?.of;return all.some(c=>(c.name===on||c.of===on||face&&c.of===face)&&c.body.some(m=>m.name===name&&mutates(m,c,seen,all)))}
+export function mutates(m,own,seen=[],all=[]){
  if(seen.includes(m))return false
- return some(m.body,n=>n.k==='set'&&n.own||n.k==='setf'||n.k==='do'&&changes.includes(n.op)&&n.of.own||(n.k==='run'&&n.mine||n.k==='send'&&n.of.k==='me')&&(q=>q&&mutates(q,own,[...seen,m]))(own.body.find(q=>q.name===n.name)))
+ const inner=[...seen,m]
+ if(all.length&&some(m.body,n=>n.k==='send'&&root(n.of).own&&shifts(n.name,n.on,all,inner)||n.k==='each'&&n.of.own&&some(n.body,q=>q.k==='send'&&root(q.of).name===n.name&&shifts(q.name,q.on,all,inner))))return true
+ return some(m.body,n=>n.k==='set'&&n.own||n.k==='setf'||n.k==='do'&&changes.includes(n.op)&&n.of.own||(n.k==='run'&&n.mine||n.k==='send'&&n.of.k==='me')&&(q=>q&&mutates(q,own,inner,all))(own.body.find(q=>q.name===n.name)))
 }
 
 // name in each language -> what it does and what it needs. n number, i position, & lent number, p condition, m calculation, r reducer
@@ -46,14 +53,14 @@ const num=v=>({k:'num',v})
 
 export function check(tree,lang){
  const kinds={__proto__:null,int:'a number|un número',bool:'true or false|verdadero o falso',str:'a text|un texto',nothing:'nothing|nada',list:'a list|una lista',mlist:'a list that can change|una lista que puede cambiar',set:'a set|un conjunto',map:'a map|un mapa',size:'a size (usize)|un tamaño (usize)',long:'a long number|un número long',flow:'an unfinished chain|una cadena sin terminar',ints:'an unfinished chain|una cadena sin terminar',lent:'an unfinished chain|una cadena sin terminar',opt:'a number that may be missing|un número que puede faltar',maybe:'a number that may be missing|un número que puede faltar','&int':'a loan. Put * before it|un préstamo. Pon * antes'}
- const kind=t=>kinds[t]||(t.startsWith('fn:')?'a function|una función':t.startsWith('list:')?`a list of ${t.slice(5)}|una lista de ${t.slice(5)}`:t[0]==='&'?'a loan (&)|un préstamo (&)':t+'|'+t)
+ const kind=t=>kinds[t]||(t.startsWith('fn:')?'a function|una función':/^m?list:/.test(t)?`a list of ${item(t)}|una lista de ${item(t)}`:t[0]==='&'?'a loan (&)|un préstamo (&)':t+'|'+t)
  const fns=Object.create(null),classes=Object.create(null),faces=Object.create(null),home=new Map(),deep=[],cats=movers(tree),changed=new Set()
  every(tree,n=>{if(n.k==='set'&&!n.self)changed.add(n.name)})
  let outside=Object.create(null),inside=null,me=null,free=null // free: the variables around the lambda being read
  const rust=lang==='rust',java=lang==='java',agg=t=>/^(m?list|set|map)/.test(t)||!!classes[t]||!!faces[t]
- const item=t=>t.startsWith('list:')?t.slice(5):'int',family=t=>/^m?list/.test(t)?'list':t
- const known=(t,line)=>{const n=t.startsWith('list:')?t.slice(5):t;if(/^[A-Z]/.test(n)&&!classes[n]&&!faces[n])throw fault(line,`I don’t know the type ${n}|No conozco el tipo ${n}`)}
- const fits=(got,type)=>got===type||type==='list'&&got==='mlist'||type==='mlist'&&got==='list'&&java||!!faces[type]&&classes[got]?.of===type
+ const item=t=>/^m?list:/.test(t)?t.replace(/^m?list:/,''):'int',family=t=>/^m?list/.test(t)?'list':t
+ const known=(t,line)=>{const n=t.replace(/^m?list:/,'');if(/^[A-Z]/.test(n)&&!classes[n]&&!faces[n])throw fault(line,`I don’t know the type ${n}|No conozco el tipo ${n}`)}
+ const fits=(got,type)=>got===type||got==='m'+type&&type.startsWith('list:')||java&&type==='m'+got&&got.startsWith('list:')||type==='list'&&got==='mlist'||type==='mlist'&&got==='list'&&java||!!faces[type]&&classes[got]?.of===type
  // In Rust a position is a usize. A plain number and a variable that starts as one take the type they are used with.
  const fit=(e,got,scope)=>!rust?got==='int':got==='size'||e.k==='num'||e.k==='var'&&scope[e.name]?.loose&&!!(scope[e.name].type='size')||e.k==='bin'&&'+-*/%'.includes(e.op)&&got==='int'&&[e.a,e.b].every(x=>fit(x,typeOf(x,scope),scope))
  const hint=(e,type)=>{if(e.k==='make'&&!e.type)e.el??=item(type);if(e.k==='send'&&rust)e.known=type}
@@ -70,9 +77,9 @@ export function check(tree,lang){
  function slot(type,e,scope,line){
   if(rust&&faces[type]){const got=e.k==='box'?'':typeOf(e,scope,line);if(e.k==='box')become(e,e.a);else if(got!==type)throw fault(e.line||line,`Several types can be a ${type}, so keep it in a box: Box::new(…)|Varios tipos pueden ser ${type}, así que guárdalo en una caja: Box::new(…)`)}
   const got=want(type,e,scope,line);if(faces[type]&&classes[got])e.box=true
-  return moved(e,got,scope,line)
+  return moved(e,got,scope,line,true)
  }
- const moved=(e,got,scope,line)=>{if(rust&&e.k==='var'&&agg(got)){if(e.own)throw fault(line,`${e.name} cannot leave its object. Use a clone().|${e.name} no puede salir de su objeto. Usa un clone().`);scope[e.name].moved=true}return got}
+ const moved=(e,got,scope,line,keep)=>{if(rust&&e.k==='var'&&agg(got)){if(keep&&!e.own&&scope[e.name].lent)throw fault(line,`${e.name} is only a loan, so it cannot be kept. Receive the value itself, without &.|${e.name} es solo un préstamo, así que no se puede guardar. Recibe el valor mismo, sin &.`);if(e.own)throw fault(line,`${e.name} cannot leave its object. Use a clone().|${e.name} no puede salir de su objeto. Usa un clone().`);scope[e.name].moved=true}return got}
  const methods=c=>c.body||c.sigs
 
  for(const f of tree){
@@ -92,7 +99,11 @@ export function check(tree,lang){
   if(java&&free&&free[name]===v&&changed.has(name))throw fault(line,`${name} changes, so a lambda of Java cannot use it. Copy it into a final variable.|${name} cambia, así que una lambda de Java no puede usarla. Cópiala en una variable final.`)
   return v
  }
- const room=f=>Object.assign(Object.create(null),Object.fromEntries(f.params.map(p=>[p.name,{type:p.type,mut:java,lent:agg(p.type)}])))
+ // A parameter that the function keeps, inside an object or as its answer. Rust hands that value over; the others are lent.
+ const stays=(f,p)=>agg(p.type)&&some(f.body,n=>{const v=x=>x?.k==='var'&&x.name===p.name&&!x.self;return (n.k==='set'||n.k==='setf'||n.k==='return')&&v(n.value)||n.k==='new'&&n.args.some(v)||n.k==='send'&&['add','push'].includes(n.name)&&n.args.some(v)})
+ if(!rust)for(const f of [...Object.values(fns),...Object.values(classes).flatMap(c=>c.body)])for(const p of f.params)if(stays(f,p))p.kept=true
+ if(rust)for(const f of [...Object.values(fns),...Object.values(classes).flatMap(c=>c.body)])for(const p of f.params)if(agg(p.type)&&!p.lent)p.kept=true
+ const room=f=>Object.assign(Object.create(null),Object.fromEntries(f.params.map(p=>[p.name,{type:p.type,mut:java,lent:agg(p.type)&&!p.kept}])))
  const at_=(f,work)=>{const was=[inside,me,free];inside=f;me=home.get(f)||null;free=null;const v=work();[inside,me,free]=was;return v}
  // A short Kotlin function takes its type from its expression.
  const gives=f=>{if(!f.ret){if(deep.includes(f))throw fault(f.line,`Write what ${f.name} returns: fun ${f.name}(…): Int|Escribe qué devuelve ${f.name}: fun ${f.name}(…): Int`);deep.push(f);f.ret=at_(f,()=>typeOf(f.body[0].value,room(f),f.line));deep.pop()}return f.ret}
@@ -102,6 +113,7 @@ export function check(tree,lang){
   return args.map((a,i)=>{
    const p=f.params[i];let lent=false
    if(rust&&(a.k==='ref'||a.k==='send'&&a.name==='as_ref')){if(!p.lent)throw fault(line,`${f.name} does not ask for a loan here. Remove the &.|${f.name} no pide un préstamo aquí. Quita el &.`);lent=true;a=args[i]=a.k==='ref'?a.a:a.of}
+   if(p.kept&&!(rust&&lent)){slot(p.type,a,scope,line);return ''}
    const got=want(p.type,a,scope,line),far=a.k==='var'&&!a.own&&scope[a.name]?.lent
    if(!agg(p.type))return ''
    if(rust&&p.lent&&!lent&&!far)throw fault(line,`${f.name} only borrows it. Lend it with &.|${f.name} solo lo toma prestado. Préstalo con &.`)
@@ -141,7 +153,7 @@ export function check(tree,lang){
   if(f.params.length!==given.length)throw fault(f.line,f.params[0]==='it'&&given.length>1?`Name the ${given.length} values: a, b ->|Nombra los ${given.length} valores: a, b ->`:`This function receives ${given.length} ${given.length===1?'value':'values'}|Esta función recibe ${given.length} ${given.length===1?'valor':'valores'}`)
   if(rust&&f.amps.some((n,i)=>n!==(i===f.params.length-1?amp:0)))throw fault(f.line,amp?`Here each number arrives as a loan. Write ${'&'.repeat(amp)}${f.params.at(-1)} between the bars.|Aquí cada número llega prestado. Escribe ${'&'.repeat(amp)}${f.params.at(-1)} entre las barras.`:`Here ${f.params[0]} is already a number. Remove the &.|Aquí ${f.params[0]} ya es un número. Quita el &.`)
   f.kinds?.forEach((t,i)=>{if(t&&t!==given[i])want(given[i],{k:'type',type:t,line:f.line},scope,f.line)})
-  if(some(f.give,n=>n.k==='call'||n.k==='ask'||n.k==='run'&&cats.has(n.name)))throw fault(f.line,'A lambda of this game only calculates. The cat moves outside it.|Una lambda de este juego solo calcula. El gato se mueve fuera de ella.')
+  if(some(f.give,n=>n.k==='call'||n.k==='ask'||n.k==='run'&&cats.has(n.name)||n.k==='send'&&cats.has('.'+n.name)))throw fault(f.line,'A lambda of this game only calculates. The cat moves outside it.|Una lambda de este juego solo calcula. El gato se mueve fuera de ella.')
   const inner=Object.create(scope),was=free
   f.params.forEach((p,i)=>{if(java&&scope[p])throw fault(f.line,`${p} already exists outside. In Java a lambda needs another name.|${p} ya existe afuera. En Java una lambda necesita otro nombre.`);inner[p]={type:given[i],mut:false}})
   free=scope;const got=ret?want(ret,f.give,inner,f.line):typeOf(f.give,inner,f.line);free=was
@@ -159,10 +171,11 @@ export function check(tree,lang){
   if(args.length!==need.length)throw fault(line,`${e.name}() takes ${need.length} ${need.length===1?'value':'values'}|${e.name}() recibe ${need.length} ${need.length===1?'valor':'valores'}`)
   // Items of a stream that Rust still lends.
   const amp=type==='lent'?1:0
-  if(el!=='int'&&!['at','size','empty','full','first','last'].includes(op))throw fault(line,`Use a for to visit each ${el}|Usa un for para visitar cada ${el}`)
+  if(el!=='int'&&!['at','size','empty','full','first','last','add','removeAt','pop','shift','pop?'].includes(op))throw fault(line,`Use a for to visit each ${el}|Usa un for para visitar cada ${el}`)
   ;[...need].forEach((c,i)=>{
    if(c==='&'){if(args[i].k!=='ref')throw fault(line,`${e.name} only looks at the value. Lend it with &.|${e.name} solo mira el valor. Préstalo con &.`);args[i]=args[i].a}
-   if(c==='n'||c==='&')want('int',args[i],scope,line)
+   if(c==='n'&&op==='add'&&el!=='int')slot(el,args[i],scope,line)
+   else if(c==='n'||c==='&')want('int',args[i],scope,line)
    if(c==='i')want(rust?'size':'int',args[i],scope,line)
    if(c==='p')lambda(args[i],['int'],'bool',scope,rust?amp+(op==='filter'?1:0):0,line)
    if(c==='m')lambda(args[i],['int'],'int',scope,amp,line)
@@ -179,10 +192,10 @@ export function check(tree,lang){
    case 'add':return doing(op,args,rust&&fam==='list'?'nothing':'bool')
    case 'put':return doing(op,args,'nothing')
    case 'drop':return doing(op,args,fam==='map'?'nothing':'bool')
-   case 'removeAt':return doing(op,args,'int')
-   case 'pop':return doing('removeAt',[last()],'int')
-   case 'shift':return doing('removeAt',[num(0)],'int')
-   case 'pop?':return doing('removeAt',[last()],'opt')
+   case 'removeAt':return doing(op,args,el)
+   case 'pop':return doing('removeAt',[last()],el)
+   case 'shift':return doing('removeAt',[num(0)],el)
+   case 'pop?':if(el!=='int')throw fault(line,'Take it with remove(len() - 1)|Sácalo con remove(len() - 1)');return doing('removeAt',[last()],'opt')
    case 'first':return doing('at',[num(0)],el)
    case 'last':return doing('at',[last()],el)
    case 'at':return doing(op,args,el)
@@ -211,11 +224,13 @@ export function check(tree,lang){
  }
  // Changing what is inside a collection. Each language guards it in its own way.
  function alter(of,type,scope,line){
-  if(!rust&&type==='list')throw fault(line,java?'This list cannot change. Copy it first: new ArrayList<>(…)|Esta lista no puede cambiar. Cópiala primero: new ArrayList<>(…)':'This list is read-only. Create it with mutableListOf, or copy it with toMutableList().|Esta lista es de solo lectura. Créala con mutableListOf o cópiala con toMutableList().')
+  if(!rust&&(type==='list'||type.startsWith('list:')))throw fault(line,java?'This list cannot change. Copy it first: new ArrayList<>(…)|Esta lista no puede cambiar. Cópiala primero: new ArrayList<>(…)':'This list is read-only. Create it with mutableListOf, or copy it with toMutableList().|Esta lista es de solo lectura. Créala con mutableListOf o cópiala con toMutableList().')
   if(rust&&of.k==='var'){const v=find(of,scope,line);if(!v.mut)throw fault(line,v.own?`This function changes ${of.name}, so it needs &mut self|Esta función cambia ${of.name}, así que necesita &mut self`:`${of.name} cannot change. Declare it with let mut.|${of.name} no puede cambiar. Decláralo con let mut.`)}
  }
+ // In Rust a method that moves the cat receives it, like any function.
+ const lends=(m,e,line)=>{if(!rust)return;if(!!m.cat!==!!e.cat)throw fault(line,m.cat?`${e.name} uses the cat, so hand it over first: ${e.name}(cat${m.params.length?', …':''})|${e.name} usa el gato, así que pásalo primero: ${e.name}(cat${m.params.length?', …':''})`:`${e.name} does not receive the cat|${e.name} no recibe el gato`);if(e.cat&&some(e.args,n=>n.k==='ask'||n.cat))throw fault(line,'Save the answer in a variable first. Rust does not lend the cat twice at once.|Guarda primero la respuesta en una variable. Rust no presta el gato dos veces a la vez.')}
  function send(e,scope,line){
-  if(e.of.k==='me'){if(!me)throw fault(line,'this and self only exist inside a class|this y self solo existen dentro de una clase');const m=me.body.find(m=>m.name===e.name);if(!m)throw fault(line,`${me.name} has no ${e.name}()|${me.name} no tiene ${e.name}()`);if(rust&&m.me==='mut'&&inside.me!=='mut')throw fault(line,`${e.name} changes the object, so this function needs &mut self too|${e.name} cambia el objeto, así que esta función también necesita &mut self`);e.refs=hand(m,e.args,scope,line);return gives(m)}
+  if(e.of.k==='me'){if(!me)throw fault(line,'this and self only exist inside a class|this y self solo existen dentro de una clase');const m=me.body.find(m=>m.name===e.name);if(!m)throw fault(line,`${me.name} has no ${e.name}()|${me.name} no tiene ${e.name}()`);lends(m,e,line);if(rust&&m.me==='mut'&&inside.me!=='mut')throw fault(line,`${e.name} changes the object, so this function needs &mut self too|${e.name} cambia el objeto, así que esta función también necesita &mut self`);e.refs=hand(m,e.args,scope,line);return gives(m)}
   const type=typeOf(e.of,scope,line)
   if(type.startsWith('fn:')){
    const name=type.endsWith('bool')?'test':'apply';if(!java||e.name!==name||e.of.k!=='var')throw fault(line,java?`Call it with ${name}(…)|Llámala con ${name}(…)`:`Call it directly: ${e.of.name}(…)|Llámala directamente: ${e.of.name}(…)`)
@@ -225,7 +240,8 @@ export function check(tree,lang){
   const m=methods(c).find(m=>m.name===e.name)
   if(!m){const idea=near(e.name,methods(c).map(m=>m.name));throw fault(line,`${type} has no ${e.name}().${idea?` Did you mean ${idea}()?`:''}|${type} no tiene ${e.name}().${idea?` ¿Querías decir ${idea}()?`:''}`)}
   if(m.hidden&&me!==c)throw fault(line,`${e.name} is private: only ${type} can use it|${e.name} es private: solo ${type} puede usarla`)
-  if(rust&&m.me==='mut'&&e.of.k==='var'&&!find(e.of,scope,line).mut)throw fault(line,`${e.name} changes ${e.of.name}. Declare it with let mut.|${e.name} cambia ${e.of.name}. Decláralo con let mut.`)
+  if(rust&&m.me==='mut'&&root(e.of).k==='var'){const o=root(e.of),v=find(o,scope,line);if(!v.mut)throw fault(line,v.own?`This function changes ${o.name}, so it needs &mut self|Esta función cambia ${o.name}, así que necesita &mut self`:v.item?`${e.name} changes ${o.name}. Walk the list with for ${o.name} in &mut …|${e.name} cambia ${o.name}. Recorre la lista con for ${o.name} in &mut …`:`${e.name} changes ${o.name}. Declare it with let mut.|${e.name} cambia ${o.name}. Decláralo con let mut.`)}
+  lends(m,e,line)
   e.on=type;e.refs=hand(m,e.args,scope,line);return m.ret===undefined?gives(m):m.ret
  }
  function field(e,scope,line){
@@ -266,7 +282,7 @@ export function check(tree,lang){
    if(!e.el){const got=e.items.map(x=>typeOf(x,scope,line)),one=got[0]||'int';e.el=got.every(t=>t===one)?one:classes[one]?.of&&got.every(t=>classes[t]?.of===classes[one].of)?classes[one].of:'int'}
    for(const x of e.items)slot(e.el,x,scope,line)
    if(e.t!=='list'&&e.el!=='int')want('int',e.items[0]||{k:'bool'},scope,line)
-   return e.type=e.t!=='list'?e.t:e.el!=='int'?'list:'+e.el:e.fixed||rust?'list':'mlist'
+   return e.type=e.t!=='list'?e.t:e.el!=='int'?(e.fixed||rust||e.items.length?'list:':'mlist:')+e.el:e.fixed||rust?'list':'mlist'
   }
   if(e.k==='copy'){want('list',e.of,scope,line);return e.type=e.t==='set'?'set':'mlist'}
   if(e.k==='new'){
@@ -317,12 +333,12 @@ export function check(tree,lang){
     const give=gives(inside)
     if(s.value&&give==='nothing')throw fault(s.line,`${inside.name} returns a value but does not say its type|${inside.name} devuelve un valor pero no dice su tipo`)
     if(!s.value&&give!=='nothing')throw fault(s.line,'This return needs a value|Este return necesita un valor')
-    if(s.value)want(give,s.value,scope,s.line)
+    if(s.value&&agg(give)){slot(give,s.value,scope,s.line);if(s.value.k==='var'&&scope[s.value.name])scope[s.value.name].moved=false}else if(s.value)want(give,s.value,scope,s.line)
    }
    if(s.k==='call'&&api[s.name][0]!=='do')throw fault(s.line,api[s.name][0]!=='ask'?`${spell(s.name,lang)}() gives ${api[s.name][0]==='num'?'a number':'a list'}. Save it in a variable or use it in a calculation.|${spell(s.name,lang)}() da ${api[s.name][0]==='num'?'un número':'una lista'}. Guárdalo en una variable o úsalo en un cálculo.`:`${spell(s.name,lang)}() is a question. Use its answer in an if or a while.|${spell(s.name,lang)}() es una pregunta. Usa su respuesta en un if o un while.`)
    if(s.k==='let'){
     const said=s.type;let type
-    if(said){known(said,s.line);hint(s.value,said);if(s.value.k==='lam')s.value.typed=true;const got=agg(said)?slot(said,s.value,scope,s.line):want(said,s.value,scope,s.line);type=java&&/^m?list$/.test(said)?got:said}
+    if(said){known(said,s.line);hint(s.value,said);if(s.value.k==='lam')s.value.typed=true;const got=agg(said)?slot(said,s.value,scope,s.line):want(said,s.value,scope,s.line);type=java&&/^m?list/.test(said)?got:said}
     else type=moved(s.value,typeOf(s.value,scope,s.line),scope,s.line)
     if(type==='nothing')want('int',s.value,scope,s.line)
     if(['flow','ints','lent','opt','maybe'].includes(type)||type[0]==='&')throw fault(s.line,type==='opt'||type==='maybe'?'It may be missing. Say what to use then before saving it.|Puede faltar. Di qué usar entonces antes de guardarlo.':'Finish the chain before saving it: with a list, a sum, a count…|Termina la cadena antes de guardarla: con una lista, una suma, un conteo…')
@@ -352,7 +368,7 @@ export function check(tree,lang){
    if(s.k==='while'){want('bool',s.c,scope,s.line);walk(s.body,scope,true)}
    if(s.k==='repeat'){want('int',s.n,scope,s.line);walk(s.body,scope,true)}
    if(s.k==='each'){
-    let far=false;if(s.of.k==='ref'){s.of=s.of.a;far=true}
+    let far=false,sway=false;if(s.of.k==='ref'){sway=!!s.of.mut;s.of=s.of.a;far=true}
     const t=typeOf(s.of,scope,s.line),lent=!s.of.own&&s.of.k==='var'&&scope[s.of.name]?.lent,el=item(t)
     if(['set','map'].includes(t))throw fault(s.line,'A set or a map has no fixed order, so this game does not walk through it.|Un conjunto o un mapa no tiene un orden fijo, así que este juego no lo recorre.')
     if(!(/^m?list/.test(t)||rust&&['flow','lent'].includes(t)))want('list',s.of,scope,s.line)
@@ -362,10 +378,11 @@ export function check(tree,lang){
      if(el!=='int'&&s.amps)throw fault(s.line,`Remove the & before ${s.name}|Quita el & antes de ${s.name}`)
      if(!loan&&t==='list')moved(s.of,t,scope,s.line)
     }
+    if(sway&&(s.of.k!=='var'||!find(s.of,scope,s.line).mut||el==='int'))throw fault(s.line,el==='int'?'To change numbers of a list, use their positions.|Para cambiar números de una lista, usa sus posiciones.':s.of.own?`This function changes ${s.of.name}, so it needs &mut self|Esta función cambia ${s.of.name}, así que necesita &mut self`:`${s.of.name||'It'} cannot change. Declare it with let mut.|${s.of.name||'Eso'} no puede cambiar. Decláralo con let mut.`)
     if(s.of.k==='flow')s.of=s.of.of
     delete s.amps;if(lent)s.lent=true
     if(java&&scope[s.name])throw fault(s.line,`${s.name} already exists|${s.name} ya existe`)
-    const inner=Object.create(scope);inner[s.name]={type:el,mut:java,...(el!=='int'?{lent:true,dyn:!!faces[el]}:{})};walk(s.body,inner,true)
+    const inner=Object.create(scope);inner[s.name]={type:el,mut:java||sway,...(el!=='int'?{lent:true,item:true,dyn:!!faces[el]}:{})};walk(s.body,inner,true)
    }
    if(s.k==='range'){
     const a=typeOf(s.from,scope,s.line),b=typeOf(s.to,scope,s.line),t=rust&&(a==='size'||b==='size')?'size':'int'
@@ -376,26 +393,26 @@ export function check(tree,lang){
   }
  }
  // Java writes the same type for a list that changes and for one that is only read. Reading is enough unless the function changes it.
- if(java)for(const f of [...Object.values(fns),...Object.values(classes).flatMap(c=>c.body)]){if(f.ret==='mlist')f.ret='list';for(const p of f.params)if(p.type==='mlist'&&!some(f.body,n=>['send','put'].includes(n.k)&&(n.of||n.at.of)?.name===p.name&&!tools.java.flow[n.name]&&!['stream','get','size','isEmpty','contains','getFirst','getLast'].includes(n.name)))p.type='list'}
+ if(java)for(const f of [...Object.values(fns),...Object.values(classes).flatMap(c=>c.body)]){if(/^mlist/.test(f.ret))f.ret=f.ret.slice(1);for(const p of f.params)if(/^mlist/.test(p.type)&&!some(f.body,n=>['send','put'].includes(n.k)&&(n.of||n.at.of)?.name===p.name&&!tools.java.flow[n.name]&&!['stream','get','size','isEmpty','contains','getFirst','getLast'].includes(n.name)))p.type=p.type.slice(1)}
  // ---- classes first: the rest of the program needs their shape
  for(const c of [...Object.values(classes),...Object.values(faces)])for(const m of methods(c)){if(m.k==='fn')home.set(m,c);for(const p of m.params)known(p.type,c.line);if(m.ret)known(m.ret,c.line)}
  for(const c of Object.values(classes)){
-  for(const f of c.fields){known(f.type||'int',c.line);if(f.value){if(f.type)slot(f.type,f.value,Object.create(null),c.line);else f.type=typeOf(f.value,Object.create(null),c.line)}}
+  for(const f of c.fields){known(f.type||'int',c.line);if(f.value){if(f.type){const got=slot(f.type,f.value,Object.create(null),c.line);if(java&&/^mlist:/.test(f.type))f.type=got}else f.type=typeOf(f.value,Object.create(null),c.line)}}
   if(c.of&&!faces[c.of])throw fault(c.line,`There is no ${rust?'trait':'interface'} called ${c.of}|No hay ${rust?'un trait llamado':'una interfaz llamada'} ${c.of}`)
   const face=faces[c.of]
   for(const g of face?.sigs||[]){
    const m=c.body.find(m=>m.name===g.name);if(!m)throw fault(c.line,`${c.name} promises ${c.of}, but ${g.name}() is missing|${c.name} promete ${c.of}, pero falta ${g.name}()`)
    if(gives(m)!==g.ret||m.params.map(p=>p.type).join()!==g.params.map(p=>p.type).join())throw fault(m.line,`${g.name}() must be the same as in ${c.of}|${g.name}() debe ser igual que en ${c.of}`)
+   if(rust&&!!m.cat!==!!g.cat)throw fault(m.line,`${g.name}() must receive the cat as in ${c.of}|${g.name}() debe recibir el gato como en ${c.of}`)
    if(!m.over)throw fault(m.line,{kotlin:`${g.name} fulfils ${c.of}. Write override before fun.|${g.name} cumple ${c.of}. Escribe override antes de fun.`,java:`${g.name} fulfils ${c.of}. It must be public.|${g.name} cumple ${c.of}. Debe ser public.`,rust:`${g.name} goes inside impl ${c.of} for ${c.name}|${g.name} va dentro de impl ${c.of} for ${c.name}`}[lang])
    if(rust&&m.me!==g.me)throw fault(m.line,`${g.name}() must take self as in ${c.of}|${g.name}() debe recibir self como en ${c.of}`)
   }
   if(!java)for(const m of c.body)if(m.over&&!face?.sigs.some(g=>g.name===m.name))throw fault(m.line,`${m.name} is not part of ${c.of||'any interface'}|${m.name} no es parte de ${c.of||'ninguna interfaz'}`)
-  if(some(c.body,n=>n.k==='call'||n.k==='ask'||n.k==='run'&&cats.has(n.name)))throw fault(c.line,'In this game an object keeps data and answers. The cat moves outside the class.|En este juego un objeto guarda datos y responde. El gato se mueve fuera de la clase.')
  }
  for(const f of Object.values(fns)){for(const p of f.params)known(p.type,f.line);if(f.ret)known(f.ret,f.line)}
  walk(tree,Object.create(null),false)
  for(const f of [...Object.values(fns),...home.keys()]){
-  if(rust&&!home.has(f)&&!f.cat&&some(f.body,n=>n.k==='call'||n.k==='ask'||n.cat))throw fault(f.line,`${f.name} uses the cat, so it must receive it: fn ${f.name}(cat: &mut Cat)|${f.name} usa el gato, así que debe recibirlo: fn ${f.name}(cat: &mut Cat)`)
+  if(rust&&!f.cat&&some(f.body,n=>n.k==='call'||n.k==='ask'||n.cat))throw fault(f.line,`${f.name} uses the cat, so it must receive it: fn ${f.name}(${home.has(f)?'&self, ':''}cat: &mut Cat)|${f.name} usa el gato, así que debe recibirlo: fn ${f.name}(${home.has(f)?'&self, ':''}cat: &mut Cat)`)
   at_(f,()=>walk(f.body,room(f),false))
   if(gives(f)!=='nothing'&&!ends(f.body))throw fault(f.line,`${f.name} can finish without returning a value|${f.name} puede terminar sin devolver un valor`)
  }

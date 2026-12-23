@@ -89,4 +89,384 @@ println(data.all { n -> n > 3 } || data.count { n -> n < 5 } > 1)
 val doubled = data.map { n -> n * 2 }
 for (n in doubled) { println(n) }
 for (n in data.filter { n -> big(n) }) { println(n) }`,
+// Patterns and algorithms: objects that keep objects, lists of objects that grow, classes that move the cat, recursion.
+`interface Order {
+fun run(n: Int): Int
+fun back(n: Int): Int
+}
+class Plus(private val x: Int) : Order {
+override fun run(n: Int): Int = n + x
+override fun back(n: Int): Int = n - x
+}
+class Duplicate : Order {
+override fun run(n: Int): Int = n * 2
+override fun back(n: Int): Int = n / 2
+}
+class Book {
+private val past = mutableListOf<Order>()
+private var n = 0
+fun run(o: Order) {
+n = o.run(n)
+past.add(o)
+}
+fun undo() {
+val o = past.removeAt(past.size - 1)
+n = o.back(n)
+}
+fun value(): Int = n
+}
+val b = Book()
+b.run(Plus(3))
+b.run(Duplicate())
+b.run(Plus(1))
+println(b.value())
+b.undo()
+b.undo()
+println(b.value())`,
+`interface Order {
+fun go(times: Int)
+}
+class Step : Order {
+override fun go(times: Int) {
+repeat(times) {
+cat.turnRight()
+}
+}
+}
+class Around : Order {
+override fun go(times: Int) {
+cat.turnLeft()
+cat.turnLeft()
+}
+}
+class Robot(private val a: Order, private val b: Order) {
+fun work(n: Int) {
+a.go(n)
+b.go(n)
+}
+}
+fun twice(o: Order) {
+o.go(1)
+o.go(1)
+}
+val r = Robot(Step(), Around())
+r.work(3)
+r.work(2)
+twice(Step())
+println(1)`,
+`interface Ear {
+fun hear(n: Int)
+fun total(): Int
+}
+class Sum : Ear {
+private var t = 0
+override fun hear(n: Int) {
+t += n
+}
+override fun total(): Int = t
+}
+val ears = mutableListOf<Ear>()
+ears.add(Sum())
+ears.add(Sum())
+for (n in listOf(2, 3)) {
+for (e in ears) {
+e.hear(n)
+}
+}
+ears[0].hear(10)
+println(ears[0].total())
+println(ears.size)`,
+`interface Rule {
+fun apply(n: Int): Int
+}
+class Half : Rule {
+override fun apply(n: Int): Int = n / 2
+}
+class Twice : Rule {
+override fun apply(n: Int): Int = n * 2
+}
+fun make(n: Int): Rule {
+if (n > 3) {
+return Half()
+}
+return Twice()
+}
+val r = make(5)
+println(r.apply(8))
+println(make(1).apply(8))`,
+`interface Rule {
+fun apply(n: Int): Int
+}
+class Half : Rule {
+override fun apply(n: Int): Int = n / 2
+}
+class Twice : Rule {
+override fun apply(n: Int): Int = n * 2
+}
+class Plus(private val inner: Rule, private val more: Int) : Rule {
+override fun apply(n: Int): Int = inner.apply(n) + more
+}
+val r: Rule = Plus(Half(), 3)
+println(r.apply(8))
+val q = Plus(Plus(Twice(), 1), 1)
+println(q.apply(2))`,
+`interface Rule {
+fun apply(n: Int): Int
+}
+class Half : Rule {
+override fun apply(n: Int): Int = n / 2
+}
+class Twice : Rule {
+override fun apply(n: Int): Int = n * 2
+}
+class Cart(private var rule: Rule) {
+fun change(next: Rule) {
+rule = next
+}
+fun price(n: Int): Int = rule.apply(n)
+}
+val c = Cart(Half())
+println(c.price(10))
+c.change(Twice())
+println(c.price(10))`,
+`interface Ear {
+fun hear(n: Int)
+fun total(): Int
+}
+class Sum : Ear {
+private var t = 0
+override fun hear(n: Int) {
+t += n
+}
+override fun total(): Int = t
+}
+class Count : Ear {
+private var t = 0
+override fun hear(n: Int) {
+t += 1
+}
+override fun total(): Int = t
+}
+class Bell(private val ears: List<Ear>) {
+fun ring(n: Int) {
+for (e in ears) {
+e.hear(n)
+}
+}
+fun report(i: Int): Int = ears[i].total()
+}
+val b = Bell(listOf(Sum(), Count()))
+b.ring(4)
+b.ring(5)
+println(b.report(0))
+println(b.report(1))`,
+`interface Ear {
+fun hear(n: Int): Int
+}
+class A : Ear {
+override fun hear(n: Int): Int = n
+}
+class Bell {
+private val ears = mutableListOf<Ear>()
+fun join(e: Ear) {
+ears.add(e)
+}
+fun ring(n: Int): Int {
+var t = 0
+for (e in ears) {
+t += e.hear(n)
+}
+return t
+}
+}
+val b = Bell()
+b.join(A())
+b.join(A())
+println(b.ring(4))`,
+`interface Order {
+fun go()
+}
+class Step : Order {
+override fun go() {
+cat.turnRight()
+}
+}
+class Turn : Order {
+override fun go() {
+cat.turnLeft()
+cat.turnLeft()
+}
+}
+val plan: List<Order> = listOf(Step(), Turn(), Step())
+for (o in plan) {
+o.go()
+}
+println(1)`,
+`interface Rule {
+fun apply(n: Int): Int
+}
+class Half : Rule {
+override fun apply(n: Int): Int = n / 2
+}
+class Twice : Rule {
+override fun apply(n: Int): Int = n * 2
+}
+class Old {
+fun work(a: Int, b: Int): Int = a * b
+}
+class Adapter(private val old: Old) : Rule {
+override fun apply(n: Int): Int = old.work(n, 3)
+}
+val rules: List<Rule> = listOf(Half(), Adapter(Old()))
+for (r in rules) {
+println(r.apply(4))
+}`,
+`interface Mood {
+fun next(n: Int): Mood
+fun steps(): Int
+}
+class Calm : Mood {
+override fun next(n: Int): Mood {
+if (n > 5) {
+return Angry()
+}
+return Calm()
+}
+override fun steps(): Int = 1
+}
+class Angry : Mood {
+override fun next(n: Int): Mood = Calm()
+override fun steps(): Int = 3
+}
+var m: Mood = Calm()
+for (n in listOf(3, 9)) {
+m = m.next(n)
+println(m.steps())
+}`,
+`interface Rule {
+fun apply(n: Int): Int
+}
+class Half : Rule {
+override fun apply(n: Int): Int = n / 2
+}
+class Twice : Rule {
+override fun apply(n: Int): Int = n * 2
+}
+interface Desk {
+fun takes(n: Int): Boolean
+fun answer(n: Int): Int
+}
+class Small : Desk {
+override fun takes(n: Int): Boolean = n < 5
+override fun answer(n: Int): Int = n
+}
+class Rest : Desk {
+override fun takes(n: Int): Boolean = true
+override fun answer(n: Int): Int = 0
+}
+fun ask(desks: List<Desk>, n: Int): Int {
+for (d in desks) {
+if (d.takes(n)) {
+return d.answer(n)
+}
+}
+return 0
+}
+val desks: List<Desk> = listOf(Small(), Rest())
+println(ask(desks, 3))
+println(ask(desks, 8))`,
+`interface Rule {
+fun apply(n: Int): Int
+}
+class Half : Rule {
+override fun apply(n: Int): Int = n / 2
+}
+class Twice : Rule {
+override fun apply(n: Int): Int = n * 2
+}
+class Memo(private val rule: Rule) {
+private val known = mutableMapOf<Int, Int>()
+private var asked = 0
+fun ask(n: Int): Int {
+if (!known.containsKey(n)) {
+known[n] = rule.apply(n)
+asked += 1
+}
+return known.getOrDefault(n, 0)
+}
+fun work(): Int = asked
+}
+val m = Memo(Twice())
+println(m.ask(4) + m.ask(4))
+println(m.work())`,
+`fun sorted(list: List<Int>): List<Int> {
+val l = list.toMutableList()
+for (i in 0 until l.size) {
+for (j in i + 1 until l.size) {
+if (l[j] < l[i]) {
+val t = l[i]
+l[i] = l[j]
+l[j] = t
+}
+}
+}
+return l
+}
+for (n in sorted(listOf(3, 1, 2))) {
+println(n)
+}`,
+`fun find(l: List<Int>, x: Int): Int {
+var low = 0
+var high = l.size - 1
+while (low <= high) {
+val mid = (low + high) / 2
+if (l[mid] == x) {
+return mid
+}
+if (l[mid] < x) {
+low = mid + 1
+} else {
+high = mid - 1
+}
+}
+return -1
+}
+println(find(listOf(1, 3, 5, 9), 9))
+println(find(listOf(1, 3, 5, 9), 4))`,
+`fun sort(l: List<Int>): List<Int> {
+if (l.size < 2) {
+return l
+}
+val p = l[0]
+val out = mutableListOf<Int>()
+for (n in sort(l.filter { n -> n < p })) {
+out.add(n)
+}
+for (n in l.filter { n -> n == p }) {
+out.add(n)
+}
+for (n in sort(l.filter { n -> n > p })) {
+out.add(n)
+}
+return out
+}
+for (n in sort(listOf(3, 1, 2, 3))) {
+println(n)
+}`,
+`fun reach(edges: List<Int>, from: Int): Int {
+val seen = mutableSetOf<Int>()
+seen.add(from)
+val line = mutableListOf<Int>()
+line.add(from)
+while (line.isNotEmpty()) {
+val at = line.removeAt(0)
+for (i in 0 until edges.size / 2) {
+if (edges[i * 2] == at && seen.add(edges[i * 2 + 1])) {
+line.add(edges[i * 2 + 1])
+}
+}
+}
+return seen.size
+}
+println(reach(listOf(1, 2, 2, 3, 4, 5), 1))`
 ]

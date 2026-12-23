@@ -4,25 +4,35 @@ import {changes,some} from './quest-types.js'
 import {build} from './quest-world.js'
 
 // One full run. Returns every event with a picture of the world after it, so the page can move back and forth.
-export function record(place,tree,lang='kotlin',{budget=0,keep=true}={}){
+export function record(place,tree,lang='kotlin',{budget=0,looks=0,keep=true}={}){
  const world=build(place),events=[];let actions=0,problem=null,bad=''
  const snap=()=>keep?world.copy():null
  const first=snap()
  try{
   for(const e of execute(tree,world,lang)){
    if(e.k==='act')actions++;if(e.bad)bad=e.bad
-   if(keep)events.push({...e,world:e.k==='act'?snap():events.at(-1)?.world||first,actions})
+   if(keep)events.push({...e,...(looks?{looks:world.looks||0}:{}),world:e.k==='act'?snap():events.at(-1)?.world||first,actions})
+   if(looks&&world.looks>looks){problem={why:'looks',line:e.line};break}
    if(budget&&actions>budget){problem={why:'budget',line:e.line};break}
   }
  }catch(e){if(!e.text)throw e;problem={why:e.text==='world'?bad:e.text==='loop'?'loop':e.text==='deep'?'deep':e.why||'math',line:e.line,text:e.text}}
+ if(!problem&&looks&&world.looks>looks)problem={why:'looks',line:0}
  if(!problem&&world.left().length)problem={why:'left-'+world.left()[0],line:0}
  return {ok:!problem,problem,actions,events,first,world}
 }
+const known=(t,type,any)=>t.some(x=>(x.k==='face'||any&&x.k==='class')&&x.name===String(type).split(':').pop())
 // What a level asks for besides the result, when the result alone could be reached without the idea it teaches.
 const asked={
  class:t=>t.some(c=>c.k==='class'&&c.fields.length&&some(t,n=>n.k==='new'&&n.name===c.name))&&some(t,n=>n.k==='send'&&n.of.k!=='me'),
  face:t=>t.some(f=>f.k==='face'&&t.filter(c=>c.k==='class'&&c.of===f.name).length>1)&&some(t,n=>n.k==='send'&&n.of.k!=='me'),
  lam:t=>some(t,n=>n.k==='lam'),
+ // A function that comes back to itself, alone or through another one, and that the program really uses.
+ recur:t=>{const fns=Object.fromEntries(t.filter(s=>s.k==='fn').map(f=>[f.name,f])),from=x=>{const seen=new Set,go=y=>some(y,n=>{if(n.k==='run'&&fns[n.name]&&!seen.has(n.name)){seen.add(n.name);go(fns[n.name].body)}});go(x);return seen};return [...from(t.filter(s=>s.k!=='fn'))].some(n=>from(fns[n].body).has(n))},
+ // The shape of a pattern: who keeps, wraps, creates or answers objects known only by their interface.
+ keeps:t=>t.some(c=>c.k==='class'&&c.fields.some(f=>known(t,f.type))),
+ wrap:t=>t.some(c=>c.k==='class'&&c.of&&c.fields.some(f=>known(t,f.type,true))),
+ makes:t=>t.some(f=>f.k==='fn'&&known(t,f.ret)&&some(t,n=>n.k==='run'&&n.name===f.name)),
+ turns:t=>t.some(c=>c.k==='class'&&c.of&&c.body.some(m=>known(t,m.ret)&&some(t,n=>n.k==='send'&&n.name===m.name))),
  // Nothing changes after it is created.
  pure:t=>{const steps=new Set();some(t,n=>{if(n.k==='for')steps.add(n.step)});return !some(t,n=>n.k==='set'&&!steps.has(n)||n.k==='setf'||n.k==='do'&&changes.includes(n.op))}
 }
@@ -42,7 +52,7 @@ export function trial(level,tree,lang='kotlin'){
  if(lacks)return {ok:false,problem:{...lacks,line:0},blocks,at:0}
  if(level.most&&blocks>level.most)return {ok:false,problem:{why:'blocks',line:0},blocks,at:0}
  for(const [at,place] of level.places.entries()){
-  const r=record(place,tree,lang,{budget:level.budget,keep:false});actions+=r.actions
+  const r=record(place,tree,lang,{budget:level.budget,looks:level.looks,keep:false});actions+=r.actions
   if(!r.ok)return {ok:false,at,problem:r.problem,blocks,actions}
  }
  return {ok:true,blocks,actions}

@@ -51,9 +51,17 @@ bad('class A(private var n: Int) { }\nval a = A(1)\nprintln(a.n)','kotlin',3,'pr
 bad('let v = vec![1];\nv.push(2);','rust',2,'mut');bad('let v = vec![1];\nlet w = v;\nprintln!("{}", v.len());','rust',3,'handed over');bad('int k = 1;\nk = 2;\nList<Integer> l = List.of(1);\nSystem.out.println(l.stream().filter(n -> n > k).count());','java',4,'lambda');bad('val f = { n: Int -> n > 1 }\nprintln(f(true))','kotlin',2,'number')
 // Names that JavaScript gives a meaning to are ordinary names, or no names at all.
 for(const n of ['constructor','__proto__','prototype','toString','hasOwnProperty'])for(const code of [`val x = ${n}()`,`val x = ${n}<Int>()`,`val x: ${n} = 3`,`fun f(n: ${n}) { }`,`println(${n}(1))`,`class A(private var ${n}: Int) { fun f(): Int = ${n} }\nprintln(A(3).f())`,`val m = mutableMapOf<Int, Int>()\nm.${n}(1)`,`val l = listOf(1)\nprintln(l.${n})`,`class A(private var n: Int) { }\nval a = A(1)\na.${n}()`]){let r;try{r=run(code,'kotlin')}catch(e){assert(e.text?.includes('|'),code+' → '+e.stack);continue}assert.equal(r.said,'3',code)}
+// ---- looks at a list, functions that call themselves and the shape of a pattern
+const looked=(code,lang='kotlin')=>run(code,lang,sheet).world.looks||0
+assert.equal(looked('val l = cat.readList()\nprintln(l[0] + l[1])'),2);assert.equal(looked('val l = cat.readList()\nfor (n in l) { if (n == 1) break }'),2);assert.equal(looked('val l = cat.readList()\nprintln(l.contains(9))'),3);assert.equal(looked('val l = cat.readList()\nprintln(l.size)'),0);assert.equal(looked('let l = cat.read_list();\nprintln!("{}", l[2]);','rust'),1);assert.equal(looked('List<Integer> l = cat.readList();\nSystem.out.println(l.stream().filter(n -> n > 1).count());','java'),3)
+{const lacks=(need,code,lang='kotlin')=>C.missing({need:[need]},L.parse(code,lang))?.why
+ const down='fun f(n: Int) { if (n > 0) { f(n - 1) } }',pair='interface R { fun f(): Int }\nclass A : R { override fun f(): Int = 1 }\nclass B(private val r: R) : R { override fun f(): Int = r.f() }\n'
+ assert(!lacks('recur',down+'\nf(3)'));assert(lacks('recur',down));assert(lacks('recur','fun f(n: Int) { }\nf(3)'));assert(!lacks('recur','fun a(n: Int) { if (n > 0) { b(n - 1) } }\nfun b(n: Int) { a(n) }\na(3)'))
+ for(const g of langs){const t=c=>L.print(L.parse(c,'kotlin'),g).text;assert(!lacks('wrap',t(pair+'println(B(A()).f())'),g),g);assert(!lacks('keeps',t(pair+'println(B(A()).f())'),g),g);assert(!lacks('makes',t(pair+'fun make(): R { return A() }\nval r = make()\nprintln(r.f())'),g),g)}
+ assert(lacks('wrap','interface R { fun f(): Int }\nclass A : R { override fun f(): Int = 1 }\nprintln(A().f())'));assert(lacks('makes',pair+'println(A().f())'));assert(lacks('turns',pair+'println(A().f())'))}
 // ---- the levels
 // Saved progress points at level numbers. If this changes on purpose, raise the version and run scripts/quest-report.mjs.
-assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35');assert.equal(print(7,8,9),'935c1325488602f8')
+assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35');assert.equal(print(7,8,9),'935c1325488602f8');assert.equal(print(10,11),'1b06fb519b94ea65')
 assert.equal(all.length,Q.playable*100);assert.equal(new Set(all.map(l=>l.id)).size,all.length);assert.equal(new Set(all.map(l=>l.world+l.shape)).size,all.length)
 const text=(s,at)=>{const p=X.both(s);assert(p.length===2&&p.every(x=>x.trim()),at+': '+s)}
 let places=0
@@ -74,7 +82,9 @@ for(const l of all){
  if(l.fn)assert.match(C.trial(l,l.ref.filter(s=>s.k!=='fn').concat({k:'fn',name:'idle',params:[],ret:'nothing',body:[]}).filter(s=>!JSON.stringify(s).includes('"k":"run"'))).problem.why,l.need?/^nofn$|^need-/:/^nofn$/,at)
  if(l.world===5)assert(/"k":"(let|set)"/.test(JSON.stringify(l.ref)),at+'variable')
  if(l.need?.some(n=>n!=='pure'))for(const p of l.places)assert(/^need-|^nofn$/.test(C.missing(l,C.route(p,W.solve(p,moves)))?.why),at+'the idea can be skipped')
- if(l.world===7)assert(/"k":"(each|make|do)"/.test(JSON.stringify(l.ref)),at+'collection');if(l.world>7&&l.family!=='debug')assert(l.need?.length,at+'asks for nothing')
+ if(l.world===7)assert(/"k":"(each|make|do)"/.test(JSON.stringify(l.ref)),at+'collection');if([8,9,11].includes(l.world)&&l.family!=='debug')assert(l.need?.length,at+'asks for nothing')
+ // Reading the whole list first is too much when the level counts the looks.
+ if(l.looks){assert(l.places.every(p=>p.signs));const i=l.ref.findIndex(n=>n.k==='let'&&n.name==='numbers'),walk=body=>({k:'each',name:'z'+body.length,of:{k:'var',name:'numbers'},body}),slow=[...l.ref];slow.splice(i+1,0,l.family==='seek'?walk([walk([])]):walk([]));assert(i>0&&C.trial({...l,most:0},slow).problem?.why==='looks',at+'a slow search passes')}
  if(l.repair)assert(l.start&&!C.trial({...l,most:0},l.start).ok,at+'broken start');if(l.budget)assert.equal(W.solve(l.places[0],moves).length,l.budget,at+'budget')
  assert((l.notes||[]).every(([k,x])=>X.notes[k]&&(X.amounts[k+':'+x]||/^[\dnabc ()+*\/%-]*$/.test(x))),at+JSON.stringify(l.notes));assert(X.families[l.family]&&l.parts.every(p=>X.parts[p]),at+'text');assert(l.concepts.length&&l.concepts.every(c=>X.concepts[c]),at+l.concepts);assert(!l.concept||X.concepts[l.concept])
  for(const p of l.places)assert(p.rows.length<=10&&p.rows[0].length<=11&&p.rows.every(r=>r.length===p.rows[0].length),at+'size')

@@ -1,10 +1,12 @@
 // Level definitions. A level is drawn from a route: the same letters build the map, the rules and the reference program.
-import {api,size,print} from './quest-lang.js'
+import {api,parse,size,print} from './quest-lang.js'
 import {solve} from './quest-world.js'
 import {route,trial} from './quest-check.js'
 import {ask,bin,call,carve,doing,during,not,random,shape,side,times,tools,walk,when} from './quest-draw.js'
 import {inlined,later,plans,unrolled} from './quest-later.js'
 import {crafts,plans7} from './quest-data.js'
+import {algos,plan10} from './quest-algo.js'
+import {patterns,plan11} from './quest-patterns.js'
 import {changes,every} from './quest-types.js'
 import {concepts,families,worlds,proofs} from './quest-text.js'
 export const version=1
@@ -113,7 +115,7 @@ function trip(g,turns,things,most=3){ // a road with things on it, in order
  let r=g.chance(.2)?side(g):'';parts.forEach((p,i)=>r+=(i?side(g):'')+p+spots[i]);return r+'W'
 }
 const make={
- ...later,...crafts,
+ ...later,...crafts,...algos,...patterns,
  fountain:(g,p)=>seq(g,trip(g,p.n??g.int(2,4),'')),
  snack:(g,p)=>seq(g,trip(g,p.n??g.int(1,3),'E'.repeat(p.k||1))),
  puddle:(g,p)=>seq(g,trip(g,p.n??g.int(1,3),'J'.repeat(p.k||1))),
@@ -167,11 +169,15 @@ const plan=[
   [['debug',10,{of:g=>g.pick([()=>make.count(g,{}),()=>make.until(g,{}),()=>make.counts(g,{}),()=>make.sense(g,{kind:g.pick(['puddle','food','both']),s:side(g)}),()=>make.decide(g,{from:[['clear','seek'],['wait','clear']]})])()}],['sense',5,{kind:'snake'}],['decide',5,{from:[['clear','puddle'],['seek','side'],['clear','fork'],['wait','three']]}]],
   [['sense',4,{kind:'hop'}],['sense',4,{kind:'feast'}],['decide',3,{from:[['clear','food','clear'],['seek','puddle'],['wait','side']]}],['debug',4,{of:g=>make.sense(g,{kind:g.pick(['snake','feast','hop']),s:side(g)})}]],
   [['sense',5,{kind:'feast'}]]],
- ...plans,...plans7
+ ...plans,...plans7,plan10,plan11
 ]
 export const bands=[20,20,20,20,15,5]
 
 function calls(tree,out=new Set()){const look=x=>{if(!x||typeof x!=='object')return;if((x.k==='call'||x.k==='ask')&&x.name)out.add(x.name);for(const v of Array.isArray(x)?x:Object.values(x))look(v)};look(tree);return out}
+// A change can leave a program that means nothing, such as a number in the place of a list. That is not a mistake to repair.
+const fails=(level,t)=>{try{return !trial({...level,most:0},t).ok}catch(e){if(e instanceof TypeError)return false;throw e}}
+// A broken program still has to be a program: the three languages must accept it.
+const writable=t=>['kotlin','java','rust'].every(l=>{try{parse(print(t,l).text,l);return true}catch(e){if(e.text)return false;if(/no direct translation/.test(e.message))return false;throw e}})
 const shapes=tree=>new Set(lists(tree).flat().map(s=>s.k).filter(k=>k!=='call'))
 function one(world,n,band,[family,,settings,concept],made){
  for(let attempt=0;attempt<6000;attempt++){
@@ -185,11 +191,11 @@ function one(world,n,band,[family,,settings,concept],made){
   if(!places.length||places.length>16)continue
   // Every place must look different, or it would test nothing new.
   if(new Set(places.map(q=>JSON.stringify(q))).size!==places.length)continue
-  const level={id:`w${world}-${String(n).padStart(3,'0')}`,v:version,world,n,band,family,places,ref:raw.tree}
+  const level={id:`w${world}-${String(n).padStart(3,'0')}`,v:version,world,n,band,family,places,ref:raw.tree,...(raw.looks?{looks:raw.looks}:{})}
   let start=null,bug=''
-  if(raw.repair){const bad=mistakes(raw.tree,world>6).filter(([,t])=>!trial({...level,most:0},t).ok);if(!bad.length)continue
+  if(raw.repair){const bad=mistakes(raw.tree,world>6).filter(([,t])=>fails(level,t));if(!bad.length)continue
    // Later worlds repair their own ideas. A lost turn is a problem of the first gardens.
-   const deep=late?bad.filter(([k])=>settings.bugs?settings.bugs.includes(k):!['turn','missing','extra','order'].includes(k)):bad;if(!deep.length&&(settings.bugs||g.chance(.8)))continue;const pool=deep.length?deep:bad,kind=world>6&&g.pick([...new Set(pool.map(b=>b[0]))]);[bug,start]=g.pick(kind?pool.filter(b=>b[0]===kind):pool)}
+   const deep=late?bad.filter(([k])=>settings.bugs?settings.bugs.includes(k):!['turn','missing','extra','order'].includes(k)):bad;if(!deep.length&&(settings.bugs||g.chance(.8)))continue;const pool=deep.length?deep:bad,kind=world>6&&g.pick([...new Set(pool.map(b=>b[0]))]);[bug,start]=g.pick(kind?pool.filter(b=>b[0]===kind):pool);if(world>9&&!writable(start))continue}
   let key=[raw.repair?'fix-'+bug:raw.ban?'noleft':raw.budget?'budget':'',raw.shape?shape([raw.shape]):shape(raw.routes),world===1?'':print(raw.tree,'kotlin').text.replace(/turn(Left|Right)/g,'turn').replace(/isPathClear(Left|Right)/g,'side').replace(/\d+/g,'n')].join('~')
   if(raw.sig)key=raw.sig;if(made.has(key))continue
   // From world 4 on, the same program may open at most a few levels, so the maps are not the only difference.

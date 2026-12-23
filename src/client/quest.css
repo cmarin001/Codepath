@@ -15,7 +15,7 @@
 #qs .qsWorlds li>*{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:12px 15px;border-radius:14px;border:1px solid var(--edge);background:var(--paper)}
 .qsWorlds b,.qsWorlds small{display:block}.qsWorlds em{font-style:normal;font-size:14px}.qsWorlds .later>*{border-style:dashed!important;opacity:.75}
 .qsNum{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--wash)}
-.gardens .qsNum{background:#2f7d46}.forest .qsNum{background:#1f5a6b}.valley .qsNum{background:#a86a2b}.caves .qsNum{background:#4c4a70}.kingdom .qsNum{background:#365a96}.library .qsNum{background:#8a4632}.guild .qsNum{background:#8d6a12}.fortress .qsNum{background:#5a6270}.temple .qsNum{background:#1f6f6a}
+.gardens .qsNum{background:#2f7d46}.forest .qsNum{background:#1f5a6b}.valley .qsNum{background:#a86a2b}.caves .qsNum{background:#4c4a70}.kingdom .qsNum{background:#365a96}.library .qsNum{background:#8a4632}.guild .qsNum{background:#8d6a12}.fortress .qsNum{background:#5a6270}.temple .qsNum{background:#1f6f6a}.labyrinth .qsNum{background:#6b4a86}.city .qsNum{background:#a04a4f}
 .qsBand{margin:22px 0}.qsLevels{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 #qs .qsLevels button{width:100%;position:relative;padding:7px 3px;display:grid;justify-items:center;line-height:1.25}#qs .qsLevels .done{background:#23563a;border-color:#4fae74}
 .qsNew{color:var(--warn);font-style:normal;font-size:12px}.qsLevels .qsNew{position:absolute;right:7px;top:3px}
@@ -68,6 +68,8 @@
 #qs.w5{--ground:#33507d;--road:#e6d3ae;--g1:#7f8fae;--g2:#5c6c8d;--g3:#e2574c;--paper:#1b2436;--wash:#28344d;--edge:#4a5d85}
 #qs.w7{--ground:#5a3a1a;--road:#e4cf9f;--g1:#7a5226;--g2:#c2452f;--g3:#f1c04a;--paper:#29211a;--wash:#3a2f23;--edge:#6e5a3a}
 #qs.w8{--ground:#2b3038;--road:#c4bfb2;--g1:#59616e;--g2:#3d4450;--g3:#d8a53c;--paper:#1f2329;--wash:#2d333c;--edge:#545d6b}
+#qs.w10{--ground:#251d36;--road:#d9d0e2;--g1:#4d3f66;--g2:#6b4a86;--g3:#d9a441;--paper:#211b2c;--wash:#30273f;--edge:#5c4d73}
+#qs.w11{--ground:#3b2a2c;--road:#ded6c8;--g1:#c98f6b;--g2:#a04a4f;--g3:#f3d27a;--paper:#2a1f21;--wash:#3b2c2e;--edge:#74555a}
 #qs.w9{--ground:#123a3a;--road:#e9e4d4;--g1:#cfc7b0;--g2:#a89c7d;--g3:#2f9a90;--paper:#162728;--wash:#213738;--edge:#3f6160}
 #qs.w6{--ground:#4a2b1c;--road:#d9bd8c;--g1:#6b3f28;--g2:#b5523f;--g3:#4d8a78;--paper:#2a1e18;--wash:#3a2a21;--edge:#6d5140}
 .qsInside{margin:6px 0!important;color:var(--warn)!important;font-size:15px}#qs #qsWords .qsShape{background:var(--wash)}

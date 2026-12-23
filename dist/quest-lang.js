@@ -1,6 +1,6 @@
 // Kotlin, Java and Rust for the adventure: the part of each language that the levels teach.
 // Learner code is parsed into a tree and walked. It never becomes JavaScript, so it can only reach the game.
-import {changes,check,every,movers,mutates,some} from './quest-types.js'
+import {changes,check,every,movers,root,shifts,some} from './quest-types.js'
 export const languages={kotlin:'Kotlin',java:'Java',rust:'Rust'}
 // name: [kind, English, Spanish]. Kinds: do acts, ask answers true or false, num answers a number, list answers a list of numbers. say is the only one that takes a value.
 // Rust writes the same names with underscores.
@@ -77,7 +77,7 @@ export function parse(code,lang){
  const ahead=n=>{for(let j=i;list[j];j++)if(list[j].k!=='nl'&&!n--)return list[j].t;return ''}
  const tries=f=>{const save=i;try{return f()}catch(e){if(!e.text)throw e;return null}finally{i=save}}
  const typeAhead=then=>lang==='java'&&(jvmType()||/^[A-Z]/.test(peek().t)&&peek().k==='id')&&tries(()=>{typeName();ident();return at(then)})
- const values=()=>{const out=[];need('(');while(!at(')')){out.push(expr());if(!eat(','))break}need(')');return out}
+ const values=before=>{const out=[];need('(');before?.();while(!at(')')){out.push(expr());if(!eat(','))break}need(')');return out}
  function simple(){ // an assignment or a call, without its ending
   const t=peek()
   if(t.t==='cat'||t.t==='println'||t.t==='println!'||t.t==='System')return call()
@@ -103,10 +103,11 @@ export function parse(code,lang){
   if(e.k==='send'||e.k==='run')return {...e,line}
   throw fault(line,e.k==='var'?`I don’t understand ${e.name} here|No entiendo ${e.name} aquí`:'This line calculates something and does not use it.|Esta línea calcula algo y no lo usa.')
  }
+ // Rust writes the cat first in the brackets of whatever moves it.
+ const lead=()=>{if(lang!=='rust'||!at('cat')||ahead(1)==='.')return false;next();if(!at(')'))need(',');return true}
  // The values between the brackets of a call. Rust also hands over the cat, first.
  function use(name,line){
-  const args=[];let cat=false
-  if(lang==='rust'&&at('cat')&&!/^\.$/.test(list.slice(i).filter(x=>x.k!=='nl')[1]?.t)){next();cat=true;if(!at(')'))need(',')}
+  const args=[],cat=lead()
   while(!at(')')){args.push(expr());if(!eat(','))break}
   need(')');if(lang==='kotlin'&&at('{')&&list[i].k!=='nl')args.push(lambda())
   return {k:'run',name,args,line,...(cat?{cat}:{})}
@@ -145,7 +146,7 @@ export function parse(code,lang){
   const t=peek(),one={kotlin:'Int',java:'Integer',rust:['i32','_']}[lang]
   if(lang==='rust'){
    if(ahead(0)==='&'&&ahead(1)==='mut')throw fault(t.line,'This game lends values to read them. To change something, use &mut self inside its own type.|Este juego presta los valores para leerlos. Para cambiar algo, usa &mut self dentro de su propio tipo.')
-   if(at('&')&&ahead(1)!=='str'){next();let type;if(eat('[')){if(next().t!=='i32')throw fault(t.line,'Write &[i32]|Escribe &[i32]');need(']');type='list'}else type=typeName();lent=true;return type}
+   if(at('&')&&ahead(1)!=='str'){next();let type;if(eat('[')){if(eat('Box')){need('<');need('dyn');type='list:'+ident();need('>')}else if(/^[A-Z]/.test(peek().t))type='list:'+ident();else{if(next().t!=='i32')throw fault(t.line,'Write &[i32]|Escribe &[i32]');type='list'}need(']')}else type=typeName();lent=true;return type}
    if(eat('dyn'))return ident()
    if(at('impl')||at('fn')){if(next().t==='impl'&&next().t!=='Fn')throw fault(t.line,'Write impl Fn(i32) -> i32|Escribe impl Fn(i32) -> i32');need('(');const from=simpleType();need(')');need('->');return 'fn:'+from+':'+simpleType()}
    if(eat('Vec')){need('<');if(['i32','_'].includes(peek().t)){next();need('>');return 'list'}let type;if(eat('Box')){need('<');need('dyn');type=ident();need('>')}else type=ident();need('>');return 'list:'+type}
@@ -159,7 +160,7 @@ export function parse(code,lang){
     next();if(type==='map'){of_(one,one);return type}
     if(type==='p'||type==='u'){of_(one);return type==='p'?'fn:int:bool':'fn:int:int'}
     if(type==='f'){need('<');const from=simpleType();need(',');const to=simpleType();need('>');return 'fn:'+from+':'+to}
-    if(type.endsWith('list')&&ahead(1)!==one&&/^[A-Z]/.test(ahead(1))&&!types[ahead(1)]){need('<');const el=ident();need('>');return 'list:'+el}
+    if(type.endsWith('list')&&ahead(1)!==one&&/^[A-Z]/.test(ahead(1))&&!types[ahead(1)]){need('<');const el=ident();need('>');return type+':'+el}
     of_(one);return type
    }
    if(lang==='java'&&eat('Integer'))return 'int'
@@ -193,7 +194,7 @@ export function parse(code,lang){
   if(lang==='rust'&&eat('->'))ret=typeName()
   ret??='nothing'
   if(home&&lang==='rust'&&!me)throw fault(line,`${name} works on its own object, so it starts with &self|${name} trabaja con su propio objeto, así que empieza con &self`)
-  if(bare){stop(line);return {name,params,ret,...(me?{me}:{})}}
+  if(bare){stop(line);return {name,params,ret,...(me?{me}:{}),...(cat?{cat}:{})}}
   return {k:'fn',name,params,ret,line,...extra,...(cat?{cat}:{}),body:block(lang==='rust'&&ret!=='nothing')}
  }
  const isMethod=()=>lang!=='java'?at(lang==='rust'?'fn':'fun'):['public','static','void'].includes(peek().t)||typeAhead('(')
@@ -288,7 +289,7 @@ export function parse(code,lang){
    else if(at('.')){
     next();const n=next();if(n.k!=='id'&&n.k!=='key')throw fault(line,'A name goes after the dot|Después del punto va un nombre')
     let turbo;if(lang==='rust'&&eat('::')){need('<');turbo=typeName();need('>')}
-    if(at('(')||lang==='kotlin'&&at('{')&&list[i].k!=='nl'){const args=at('(')?values():[];if(lang==='kotlin'&&at('{')&&list[i].k!=='nl')args.push(lambda());e={k:'send',of:e,name:n.t,args,line:n.line,...(turbo?{turbo}:{})}}
+    if(at('(')||lang==='kotlin'&&at('{')&&list[i].k!=='nl'){let cat=false;const args=at('(')?values(()=>cat=lead()):[];if(lang==='kotlin'&&at('{')&&list[i].k!=='nl')args.push(lambda());e={k:'send',of:e,name:n.t,args,line:n.line,...(turbo?{turbo}:{}),...(cat?{cat}:{})}}
     else e={k:'field',of:e,name:n.t,line:n.line}
    }
    else return e
@@ -352,7 +353,7 @@ export function parse(code,lang){
   if(eat('!'))return {k:'not',a:unary(),line:t.line}
   if(eat('-'))return {k:'bin',op:'-',a:{k:'num',v:0},b:unary(),line:t.line}
   if(lang==='rust'&&eat('*'))return {k:'open',a:unary(),line:t.line}
-  if(lang==='rust'&&eat('&'))return {k:'ref',a:unary(),line:t.line}
+  if(lang==='rust'&&eat('&')){const mut=eat('mut');return {k:'ref',a:unary(),line:t.line,...(mut?{mut}:{})}}
   if(lang==='java'&&at('(')&&ahead(1)==='int'&&ahead(2)===')'){next();next();next();return {k:'as',to:'int',a:unary(),line:t.line}}
   let e=tail(first())
   while(lang==='rust'&&eat('as')){const to=next().t;if(to!=='i32'&&to!=='usize')throw fault(t.line,'Convert with as i32 or as usize|Convierte con as i32 o as usize');if(at('<'))throw fault(t.line,'Rust reads < after as i32 as the start of a type. Put the conversion in brackets.|Rust lee < después de as i32 como el inicio de un tipo. Pon la conversión entre paréntesis.');e={k:'as',to:to==='i32'?'int':'size',a:e,line:t.line}}
@@ -375,7 +376,7 @@ export function parse(code,lang){
    return {k:'format',text:v.replace(/\$(?:\{([^{}]+)\}|([A-Za-z_]\w*))/g,(_,a,b)=>{args.push(b?{k:'var',name:b,line:t.line}:part(a));return '\0'}),args,line:t.line}
   }
   if(t.t==='cat')return {...member(t),k:'ask'}
-  if(t.t==='this'||t.t==='self'){need('.');const name=ident();return at('(')?{k:'send',of:{k:'me'},name,args:values(),line:t.line}:{k:'var',name,self:true,line:t.line}}
+  if(t.t==='this'||t.t==='self'){need('.');const name=ident();if(at('(')){let cat=false;const args=values(()=>cat=lead());return {k:'send',of:{k:'me'},name,args,line:t.line,...(cat?{cat}:{})}}return {k:'var',name,self:true,line:t.line}}
   if(lang==='kotlin'&&makers[t.t]&&(at('(')||at('<'))){const [kind,fixed]=makers[t.t];let el;if(eat('<')){el=typeName();if(kind==='map'){need(',');typeName()}need('>')}const items=values();if(kind==='map'&&items.length)throw fault(t.line,'Start with an empty map and fill it.|Empieza con un mapa vacío y llénalo.');return {k:'make',t:kind,el,items,fixed:!!fixed,line:t.line}}
   if(lang==='java'&&t.t==='new'){
    const n=next(),kind=fresh[n.t];if(!kind)return {k:'new',name:n.t,args:values(),line:t.line}
@@ -428,6 +429,8 @@ export const show=v=>{
 export function* execute(tree,world,lang){
  let left=limit
  const tick=line=>{if(--left<0)throw fault(line,'loop')}
+ // Every value read from a list is one look. Some levels allow only a few.
+ const look=(n=1)=>{world.looks=(world.looks||0)+n}
  const fns=Object.create(null);for(const f of tree)if(f.k==='fn')fns[f.name]=f
  const classes=Object.create(null);for(const c of tree)if(c.k==='class')classes[c.name]=c
  let scopes=[Object.create(null)],floor=0,me=null
@@ -468,8 +471,8 @@ export function* execute(tree,world,lang){
   switch(e.op){
    case 'size':return o.t==='list'?v.length:v.size
    case 'empty':return !(o.t==='list'?v.length:v.size)
-   case 'has':return o.t==='list'?v.includes(a[0]):v.has(a[0])
-   case 'at':if(o.t==='map'){if(!v.has(a[0]))throw odd(line,'index',`The map does not have ${a[0]}.|El mapa no tiene ${a[0]}.`);return v.get(a[0])}return v[spot()]
+   case 'has':if(o.t==='list'){look(v.length);return v.includes(a[0])}return v.has(a[0])
+   case 'at':if(o.t==='map'){if(!v.has(a[0]))throw odd(line,'index',`The map does not have ${a[0]}.|El mapa no tiene ${a[0]}.`);return v.get(a[0])}look();return v[spot()]
    case 'look':return v.has(a[0])?v.get(a[0]):a[1]
    case 'add':if(o.t==='list'){v.push(a[0]);r=true}else{r=!v.has(a[0]);v.add(a[0])}break
    case 'put':if(o.t==='map')v.set(a[0],a[1]);else v[spot()]=a[1];break
@@ -480,7 +483,7 @@ export function* execute(tree,world,lang){
  }
  // filter, map and what closes the chain.
  function* chain(e,line){
-  const o=yield* value(e.of,line),f=e.f?yield* value(e.f,line):null,init=e.init?yield* value(e.init,line):undefined;tick(line)
+  const o=yield* value(e.of,line),f=e.f?yield* value(e.f,line):null,init=e.init?yield* value(e.init,line):undefined;tick(line);if(e.op!=='count')look(o.v.length??0)
   if(e.k==='step'){const out=[];for(const n of o.v){const v=yield* apply(f,[n],line);if(e.op==='map')out.push(v);else if(v)out.push(n)}return list(out,true)}
   if(e.op==='list')return list([...o.v],lang!=='rust')
   if(e.op==='count')return o.v.length
@@ -503,7 +506,7 @@ export function* execute(tree,world,lang){
   if(e.k==='flow')return yield* value(e.of,line)
   if(e.k==='lam')return {t:'fn',lam:e,scopes:[...scopes],me}
   if(e.k==='make'){const v=[];for(const x of e.items)v.push(yield* value(x,line));return e.t==='list'?list(v,!!e.fixed):e.t==='set'?{t:'set',v:new Set(v),fixed:!!e.fixed}:{t:'map',v:new Map}}
-  if(e.k==='copy'){const o=yield* value(e.of,line);return e.t==='set'?{t:'set',v:new Set(o.v)}:list([...o.v],!!e.fixed)}
+  if(e.k==='copy'){const o=yield* value(e.of,line);look(o.v.length??0);return e.t==='set'?{t:'set',v:new Set(o.v)}:list([...o.v],!!e.fixed)}
   if(e.k==='new'){
    tick(line);const c=classes[e.name],args=[],o={t:'obj',of:c,f:Object.create(null)};for(const a of e.args)args.push(yield* value(a,line))
    for(const f of c.fields)o.f[f.name]=f.value&&!e.whole?yield* value(f.value,line):args.shift();return o
@@ -533,7 +536,7 @@ export function* execute(tree,world,lang){
    else if(s.k==='setf'){const o=yield* value(s.of,s.line),v=yield* value(s.value,s.line),was=o.f[s.name];o.f[s.name]=s.op?s.op==='*'?Math.imul(was,v):whole(s.op==='+'?was+v:was-v,s.line):v;yield {k:'set',name:(s.of.name||'…')+'.'+s.name,value:plain(o.f[s.name]),line:s.line,vars:vars()}}
    else if(s.k==='each'){
     const o=yield* value(s.of,s.line),n=o.v.length;let i=0
-    while(true){tick(s.line);if(o.v.length!==n)throw odd(s.line,'fixed','The list changed while the for was walking through it.|La lista cambió mientras el for la recorría.');const more=i<n;yield {k:'loop',value:more,count:more?i+1:null,of:n,line:s.line,vars:vars()};if(!more)break;const signal=yield* loop(s.body,Object.assign(Object.create(null),{[s.name]:o.v[i++]}));if(signal==='break')break;if(signal instanceof Object)return signal}
+    while(true){tick(s.line);if(o.v.length!==n)throw odd(s.line,'fixed','The list changed while the for was walking through it.|La lista cambió mientras el for la recorría.');const more=i<n;yield {k:'loop',value:more,count:more?i+1:null,of:n,line:s.line,vars:vars()};if(!more)break;if(o.t==='list')look();const signal=yield* loop(s.body,Object.assign(Object.create(null),{[s.name]:o.v[i++]}));if(signal==='break')break;if(signal instanceof Object)return signal}
    }   else if(s.k==='return')return {give:s.value?yield* value(s.value,s.line):undefined}
    else if(s.k==='print'){const text=show(yield* value(s.value,s.line));yield {k:'print',text,line:s.line,vars:vars()}}
    else if(s.k==='let'){const v=yield* value(s.value,s.line);scopes.at(-1)[s.name]=v;yield {k:'set',name:s.name,value:plain(v),line:s.line,vars:vars()}}
@@ -573,7 +576,7 @@ function word(e,lang,inside=0,cats){
  const write=word,rust=lang==='rust',java=lang==='java',kotlin=lang==='kotlin',of=()=>word(e.of,lang,9,cats),arg=(x,r)=>{const t=word(x,lang,0,cats);return !rust||!r?rust&&x.box?'Box::new('+t+')':t:r==='as'?t+'.as_ref()':'&'+t}
  // Positions in Rust stay in usize as long as no step on the way can fall below zero.
  const safe=x=>x.k==='as'?safe(x.a):x.k==='num'||x.k==='do'&&x.op==='size'||(x.k==='bin'?x.op==='-'?safe(x.a)&&safe(x.b):x.op==='+'&&safe(x.a)&&safe(x.b)&&!some(x,n=>n.op==='-'):x.k==='var'),place=(x,r=0)=>x.k==='as'?place(x.a,r):x.k==='num'?String(x.v):x.k==='do'?word(x.of,lang,9,cats)+'.len()':x.k==='bin'?(t=>r?'('+t+')':t)(place(x.a)+' '+x.op+' '+place(x.b,1)):word(x,lang,9,cats)+' as usize'
- const at=x=>rust&&safe(x)?place(x):!rust?word(x,lang,0,cats):word(x.k==='as'?x.a:x,lang,8,cats).replace(/^\((.*) as i32\)$/,'$1')+' as usize',args=()=>'('+e.args.map((a,i)=>arg(a,e.refs?.[i])).join(', ')+')'
+ const at=x=>rust&&safe(x)?place(x):!rust?word(x,lang,0,cats):word(x.k==='as'?x.a:x,lang,8,cats).replace(/^\((.*) as i32\)$/,'$1')+' as usize',args=()=>'('+[...(rust&&e.k==='send'&&(e.cat||cats?.has('.'+e.name))?['cat']:[]),...e.args.map((a,i)=>arg(a,e.refs?.[i]))].join(', ')+')'
  const count=t=>rust?inside>7?'('+t+' as i32)':t+' as i32':java&&e.k==='end'?inside>8?'((int) '+t+')':'(int) '+t:t
  if(e.k==='as')return write(e.a,lang,inside,cats)
  if(e.k==='me')return rust?'self':'this'
@@ -582,8 +585,9 @@ function word(e,lang,inside=0,cats){
  if(e.k==='new')return java?'new '+e.name+args():rust&&e.unit?e.name:rust?e.name+'::new'+args():e.name+args()
  if(e.k==='make'){
   const items='('+e.items.map(x=>arg(x)).join(', ')+')',ints=e.t==='map'?'<Int, Int>':'<Int>'
-  if(kotlin)return (e.t==='map'?'mutableMapOf':e.t==='set'?e.fixed?'setOf':'mutableSetOf':e.fixed||e.el&&e.el!=='int'?'listOf':'mutableListOf')+(e.items.length?'':ints)+items
-  if(java)return e.fixed||e.el&&e.el!=='int'?(e.t==='set'?'Set':'List')+'.of'+items:'new '+{list:'ArrayList',set:'HashSet',map:'HashMap'}[e.t]+'<>('+(e.items.length?'List.of'+items:'')+')'
+  const things=e.el&&e.el!=='int',grows=things&&!e.items.length&&!e.fixed
+  if(kotlin)return (e.t==='map'?'mutableMapOf':e.t==='set'?e.fixed?'setOf':'mutableSetOf':e.fixed||things&&!grows?'listOf':'mutableListOf')+(e.items.length?'':things?'<'+e.el+'>':ints)+items
+  if(java)return e.fixed||things&&!grows?(e.t==='set'?'Set':'List')+'.of'+items:'new '+{list:'ArrayList',set:'HashSet',map:'HashMap'}[e.t]+'<>('+(e.items.length?'List.of'+items:'')+')'
   if(e.t==='set'&&e.items.length)throw Error('no direct translation')
   return e.items.length?'vec!['+items.slice(1,-1)+']':{list:'Vec',set:'HashSet',map:'HashMap'}[e.t]+'::new()'
  }
@@ -618,14 +622,14 @@ function word(e,lang,inside=0,cats){
    case 'has':return o+(map?rust?'.contains_key(&':'.containsKey(':rust?'.contains(&':'.contains(')+(rust?write(e.args[0],lang,9,cats):a[0])+')'
    case 'at':return map?rust?o+'[&'+write(e.args[0],lang,9,cats)+']':o+(java?'.get(':'.getValue(')+a[0]+')':java?o+'.get('+a[0]+')':o+'['+at(e.args[0])+']'
    case 'look':return rust?'*'+o+'.get(&'+write(e.args[0],lang,9,cats)+').unwrap_or(&'+write(e.args[1],lang,9,cats)+')':o+'.getOrDefault('+a.join(', ')+')'
-   case 'add':return o+(rust?e.on==='set'?'.insert(':'.push(':'.add(')+a[0]+')'
+   case 'add':return o+(rust?e.on==='set'?'.insert(':'.push(':'.add(')+arg(e.args[0])+')'
    case 'put':return map?rust?o+'.insert('+a.join(', ')+')':java?o+'.put('+a.join(', ')+')':o+'['+a[0]+'] = '+a[1]:java?o+'.set('+a.join(', ')+')':o+'['+at(e.args[0])+'] = '+a[1]
    case 'removeAt':return o+(kotlin?'.removeAt(':'.remove(')+at(e.args[0])+')'
    case 'drop':return o+'.remove('+(rust?'&'+write(e.args[0],lang,9,cats):a[0])+')'
   }
  }
  if(e.k==='run'){
-  const list=e.args.map((a,i)=>arg(a,e.refs?.[i]));if(lang==='rust'&&(e.cat||cats?.has(e.name)))list.unshift('cat')
+  const list=e.args.map((a,i)=>arg(a,e.refs?.[i]));if(lang==='rust'&&(e.cat||cats?.has(e.mine?'.'+e.name:e.name)))list.unshift('cat')
   if(kotlin&&!e.via&&e.args.at(-1)?.k==='lam'){const f=list.pop();return e.name+(list.length?'('+list.join(', ')+')':'')+' '+f}
   return (rust&&e.mine?'self.':'')+named(e.name,lang)+(java&&e.via?'.'+e.via:'')+'('+list.join(', ')+')'
  }
@@ -658,12 +662,12 @@ function given(f,lang,cats,loan){
 const named=(name,lang)=>lang==='rust'?snake(name):name
 const typed={__proto__:null,kotlin:{int:'Int',bool:'Boolean',str:'String'},java:{int:'int',bool:'boolean',str:'String',nothing:'void'},rust:{int:'i32',bool:'bool',str:'&str'}}
 // A loop written another way keeps its meaning only when nothing inside changes its limit.
-const steady=(e,body,cats)=>{if(some(e,n=>n.k==='send'||n.k==='do'&&changes.includes(n.op)||n.k==='do'&&some(body,m=>m.k==='do'&&changes.includes(m.op)&&m.of.name===n.of.name)))return false;const text=JSON.stringify(e);if(text.includes('"k":"ask"')||[...text.matchAll(/"k":"run","name":"(\w+)"/g)].some(m=>cats.has(m[1])))return false;const inner=JSON.stringify(body);return ![...text.matchAll(/"k":"var","name":"(\w+)"/g)].some(m=>inner.includes('"k":"set","name":"'+m[1]+'"'))}
+const steady=(e,body,cats)=>{if(some(e,n=>n.k==='send'||n.k==='do'&&changes.includes(n.op)||n.k==='do'&&some(body,m=>m.k==='do'&&changes.includes(m.op)&&!(n.op==='size'&&n.on==='list'&&m.op==='put')&&m.of.name===n.of.name)))return false;const text=JSON.stringify(e);if(text.includes('"k":"ask"')||[...text.matchAll(/"k":"run","name":"(\w+)"/g)].some(m=>cats.has(m[1])))return false;const inner=JSON.stringify(body);return ![...text.matchAll(/"k":"var","name":"(\w+)"/g)].some(m=>inner.includes('"k":"set","name":"'+m[1]+'"'))}
 // The name of a type. lent: a parameter, which Rust receives as a loan.
 function typeText(t,lang,lent,faces=[]){
  const rust=lang==='rust',one=typed[lang][t];if(one)return one
  if(t.startsWith('fn:')){const [,a,b]=t.split(':');return lang==='kotlin'?'('+typed.kotlin[a]+') -> '+typed.kotlin[b]:rust?'impl Fn('+typed.rust[a]+') -> '+typed.rust[b]:b==='bool'?'Predicate<Integer>':'Function<Integer, Integer>'}
- if(t.startsWith('list:')){const el=t.slice(5);return rust?(lent?'&[':'Vec<')+(faces.includes(el)?'Box<dyn '+el+'>':el)+(lent?']':'>'):'List<'+el+'>'}
+ if(/^m?list:/.test(t)){const el=t.replace(/^m?list:/,'');if(lang==='kotlin'&&t[0]==='m')return 'MutableList<'+el+'>';return rust?(lent?'&[':'Vec<')+(faces.includes(el)?'Box<dyn '+el+'>':el)+(lent?']':'>'):'List<'+el+'>'}
  if(t==='list'||t==='mlist')return rust?lent?'&[i32]':'Vec<i32>':lang==='java'?'List<Integer>':t==='mlist'?'MutableList<Int>':'List<Int>'
  if(t==='set')return rust?(lent?'&':'')+'HashSet<i32>':lang==='java'?'Set<Integer>':'MutableSet<Int>'
  if(t==='map')return rust?(lent?'&':'')+'HashMap<i32, i32>':lang==='java'?'Map<Integer, Integer>':'MutableMap<Int, Int>'
@@ -673,8 +677,9 @@ export function print(tree,lang){
  const lines=[],at=[],end=lang==='kotlin'?'':';',rust=lang==='rust',cats=movers(tree),faces=tree.filter(s=>s.k==='face').map(s=>s.name),classes=tree.filter(s=>s.k==='class')
  const type=new Proxy({},{get:(_,t)=>typeText(t,lang,false,faces)}),lent=t=>typeText(t,lang,true,faces),simple=t=>['int','bool','str'].includes(t)||t.startsWith('fn:')
  // What changes inside a collection or an object. Rust says it with mut, the others leave the variable as val.
- const moved=new Set(),reset=new Set(),deep=(name,on)=>{const c=classes.filter(c=>c.name===on||c.of===on);return c.some(c=>{const m=c.body.find(m=>m.name===name);return m&&mutates(m,c)})}
- every(tree,n=>{if(n.k==='do'&&changes.includes(n.op)||n.k==='setf'||n.k==='send'&&deep(n.name,n.on))moved.add(n.of.name);if(n.k==='set')reset.add(n.name)})
+ const moved=new Set(),reset=new Set(),grown=new Set(),deep=(name,on)=>shifts(name,on,classes)
+ const sways=s=>s.k==='each'&&some(s.body,n=>n.k==='send'&&root(n.of).name===s.name&&deep(n.name,n.on))
+ every(tree,n=>{if(n.k==='do'&&changes.includes(n.op))grown.add(n.of.name);if(n.k==='do'&&changes.includes(n.op)||n.k==='setf'||n.k==='send'&&deep(n.name,n.on))moved.add(root(n.of).name||n.of.name);if(sways(n)&&n.of.k==='var')moved.add(n.of.name);if(n.k==='set')reset.add(n.name)})
  const say=e=>word(e,lang,0,cats),need=ok=>{if(!ok)throw Error('no direct translation')}
  const put=(depth,text,node)=>{
   const pad='    '.repeat(depth),flat=text.replaceAll('\u0001','')
@@ -693,7 +698,7 @@ export function print(tree,lang){
   else if(s.k==='run'||s.k==='do'||s.k==='send')put(d,say(s)+end,s)
   else if(s.k==='let'){
    need(s.type);const big=!simple(s.type),mut=big&&s.type!=='size'&&s.type!=='long'?rust?moved.has(s.name)||reset.has(s.name):reset.has(s.name):s.mut,kind=type[{size:'int',long:'int'}[s.type]||s.type]
-   const said=big&&(faces.includes(s.type)||s.type.startsWith('list:')||rust&&s.value.k==='make'&&!s.value.items.length)?': '+kind:''
+   const said=big&&(faces.includes(s.type)||/^m?list:/.test(s.type)&&(rust||lang==='java'||s.value.k!=='make'||s.value.items.length)||rust&&s.value.k==='make'&&!s.value.items.length)?': '+kind:''
    put(d,{kotlin:(mut?'var ':'val ')+s.name+said,java:(mut?'':'final ')+kind+' '+s.name,rust:'let '+(mut?'mut ':'')+named(s.name,lang)+said}[lang]+' = '+slot(s.value)+end,s)
   }
   else if(s.k==='set')put(d,say({k:'var',name:s.name,own:s.own,shade:s.shade})+' '+s.op+'= '+slot(s.value)+end,s)
@@ -705,15 +710,15 @@ export function print(tree,lang){
    put(0,'}',null);put(0,'',null)
   }
   else if(s.k==='each'){
-   const n=named(s.name,lang),chain=['step','flow'].includes(s.of.k),el=s.of.type?.startsWith('list:')
-   const of=rust&&chain?link(s.of,lang,cats):say(s.of),loan=rust&&!chain&&s.of.k==='var'
-   put(d,lang==='kotlin'?`for (${n} in ${of}) {`:rust?`for ${loan&&!object(s)?'&':''}${n} in ${loan&&!s.lent?'&':''}${of} {`:`for (${object(s)||'int'} ${n} : ${of}) {`,s);walk(s.body,d+1,loops,ret);put(d,'}',null)
+   const n=named(s.name,lang),chain=['step','flow'].includes(s.of.k),el=/^m?list:/.test(s.of.type)
+   const sway=rust&&sways(s),of=rust&&chain?link(s.of,lang,cats):say(s.of),loan=rust&&!chain&&s.of.k==='var'
+   put(d,lang==='kotlin'?`for (${n} in ${of}) {`:rust?`for ${loan&&!object(s)?'&':''}${n} in ${loan&&!s.lent?sway?'&mut ':'&':''}${of} {`:`for (${object(s)||'int'} ${n} : ${of}) {`,s);walk(s.body,d+1,loops,ret);put(d,'}',null)
   }
   else if(s.k==='print'){
    const f=s.value.k==='format'?s.value:null,mark=a=>a.list?'{:?}':'{}';let n=0
    put(d,lang==='kotlin'?'println('+say(s.value)+')':lang==='java'?'System.out.println('+say(s.value).replace(/^\((.*)\)$/,f?'$1':'$&')+');':f?'println!('+[JSON.stringify(f.text).replace(/\\u0000/g,()=>mark(f.args[n++])),...f.args.map(say)].join(', ')+');':'println!("'+mark(s.value)+'", '+say(s.value)+');',s)
   }
-  else if(s.k==='return')put(d,lang==='rust'&&ret&&s===body.at(-1)&&loops===0&&s.value&&fnBody.has(body)?say(s.value):'return'+(s.value?' '+say(s.value):'')+end,s)
+  else if(s.k==='return')put(d,lang==='rust'&&ret&&s===body.at(-1)&&loops===0&&s.value&&fnBody.has(body)?slot(s.value):'return'+(s.value?' '+slot(s.value):'')+end,s)
   else if(s.k==='break'||s.k==='continue')put(d,s.k+end,s)
   else if(s.k==='fn'){
    put(d,head(s)+' {',s);walk(s.body,d+1,0,s.ret!=='nothing');put(d,'}',null);put(0,'',null)
@@ -741,21 +746,21 @@ export function print(tree,lang){
  }}
  walk(tree,0,0);return {text:lines.join('\n'),at}
  // The class of what a for visits, when it is not a number.
- function object(s){const of=s.of.k==='var'&&!s.of.own?[...lets(s.of.name)][0]:s.of.own?classes.flatMap(c=>c.fields).find(f=>f.name===s.of.name)?.type:s.of.type;return of?.startsWith('list:')?of.slice(5):''}
+ function object(s){const of=s.of.k==='var'&&!s.of.own?[...lets(s.of.name)][0]:s.of.own?classes.flatMap(c=>c.fields).find(f=>f.name===s.of.name)?.type:s.of.type;return /^m?list:/.test(of)?of.replace(/^m?list:/,''):''}
  function* lets(name){const found=[];every(tree,n=>{if(n.k==='let'&&n.name===name)found.push(n.type);if(n.k==='fn')for(const p of n.params)if(p.name===name)found.push(p.type)});yield* found}
  // The first line of a function. m.me: it belongs to an object.
  function head(m,bare,open){
-  const ps=m.params.map(p=>lang==='java'?type[p.type]+' '+p.name:named(p.name,lang)+': '+lent(p.type)),gives=m.ret!=='nothing'
-  if(rust&&m.me)ps.unshift(m.me==='mut'?'&mut self':'&self');else if(rust&&cats.has(m.name))ps.unshift('cat: &mut Cat')
+  const ps=m.params.map(p=>lang==='java'?type[p.type]+' '+p.name:named(p.name,lang)+': '+(p.kept?type[p.type]:lent(p.type))),gives=m.ret!=='nothing'
+  if(rust&&m.me){if(cats.has('.'+m.name))ps.unshift('cat: &mut Cat');ps.unshift(m.me==='mut'?'&mut self':'&self')}else if(rust&&cats.has(m.name))ps.unshift('cat: &mut Cat')
   const h=named(m.name,lang)+'('+ps.join(', ')+')'
   return lang==='java'?(m.me?open||'':'static ')+type[m.ret]+' '+h:lang==='kotlin'?(open||'')+'fun '+h+(gives?': '+type[m.ret]:''):'fn '+h+(gives?' -> '+type[m.ret]:'')
  }
  function klass(c){
   const sigs=tree.find(s=>s.k==='face'&&s.name===c.of)?.sigs.map(m=>m.name)||[],gets=c.fields.filter(f=>!f.value),sets=c.fields.filter(f=>f.value)
-  const inside=(m,d)=>{put(d,head({...m,me:mutates(m,c)?'mut':'ref'},false,sigs.includes(m.name)?lang==='java'?'public ':'override ':m.hidden&&!rust?'private ':'')+' {',m);walk(m.body,d+1,0,m.ret!=='nothing');put(d,'}',null)}
+  const inside=(m,d)=>{put(d,head({...m,me:deep(m.name,c.name)?'mut':'ref'},false,sigs.includes(m.name)?lang==='java'?'public ':'override ':m.hidden&&!rust?'private ':'')+' {',m);walk(m.body,d+1,0,m.ret!=='nothing');put(d,'}',null)}
   const spaced=(list,first)=>list.forEach((m,i)=>{if(i||first)put(0,'',null);inside(m,1)})
   if(lang==='kotlin'){
-   const open='class '+c.name+(gets.length?'('+gets.map(f=>(f.hidden?'private ':'')+(f.mut&&(simple(f.type)||reset.has(f.name))?'var ':'val ')+f.name+': '+type[f.type]).join(', ')+')':'')+(c.of?' : '+c.of:'')
+   const open='class '+c.name+(gets.length?'('+gets.map(f=>(f.hidden?'private ':'')+(f.mut&&(simple(f.type)||reset.has(f.name))?'var ':'val ')+f.name+': '+type[/^mlist:/.test(f.type)&&!grown.has(f.name)?f.type.slice(1):f.type]).join(', ')+')':'')+(c.of?' : '+c.of:'')
    if(!sets.length&&!c.body.length){put(0,open,c);return put(0,'',null)}
    put(0,open+' {',c);for(const f of sets)put(1,(f.hidden?'private ':'')+(f.mut&&(simple(f.type)||reset.has(f.name))?'var ':'val ')+f.name+' = '+say(f.value),c);spaced(c.body,sets.length);put(0,'}',null);return put(0,'',null)
   }
