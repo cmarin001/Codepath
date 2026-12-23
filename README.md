@@ -138,7 +138,7 @@ With Node.js 24 run `npm start`. No npm packages are needed. The server accepts 
 
 ## Labs
 
-- [Reading path](src/client/reading.js) pairs lessons with book sections. You can match local PDFs for the current session. No books are bundled.
+- [Reading path](src/client/reading.js) pairs lessons with book sections. You can match local PDFs for the current session. Translate shows the open page in Spanish below the original. It runs on the device and needs a recent desktop Chrome. No books are bundled.
 - `/#architecture` opens drag-and-drop system design missions.
 - `/#workflow` models capacity, circuit breakers and sagas.
 - `/#messages` shows simulated Kafka, Core NATS, JetStream and RabbitMQ delivery.

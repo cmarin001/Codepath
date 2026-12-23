@@ -5,6 +5,8 @@ globalThis.libraryView=(()=>{
  const books=new Map(), marks=new Map()
  let pendingDownload
  let db,lib,panel,doc,key,ref,printed,zoom=1,serial=0,searchId=0,renderId=0,observe,pen=false
+ let translator,translating=false,translateId=0
+ const translated=new Map()
  const el=id=>panel?.querySelector('#br'+id)
  const status=msg=>{if(el('Status'))el('Status').textContent=msg}
  const failure=()=>status(t('Storage unavailable. Changes last only in this tab.','Sin almacenamiento. Los cambios duran solo en esta pestaña.'))
@@ -70,7 +72,7 @@ globalThis.libraryView=(()=>{
  }
  function close(){
    pendingDownload?.abort();pendingDownload=null
-   ++serial;++searchId;++renderId;observe?.disconnect()
+   ++serial;++searchId;++renderId;++translateId;translating=false;translated.clear();observe?.disconnect()
    doc?.destroy();doc=null
    panel?.remove();panel=null;document.body.classList.remove('brActive')
    zoom=1;pen=false
@@ -113,7 +115,7 @@ globalThis.libraryView=(()=>{
    const term=related?companionBooks[i]?.[k]||'':lesson?.[3]||''
    const title=k==='demo'?t('Kotlin practice sheet','Práctica de Kotlin'):shelf[k][0]
    panel.innerHTML=`<header class="brRow"><strong>${esc(title)}</strong>${button('close','✕ '+t('Close','Cerrar'))}</header>
-   <div id="brStatus" role="status"></div><div id="brTools"></div><div id="brScroll"><div id="brPaper"></div></div><div id="brFoot"></div>`
+   <div id="brStatus" role="status"></div><div id="brTools"></div><div id="brScroll"><div id="brPaper"></div><div id="brText" lang="es" hidden></div></div><div id="brFoot"></div>`
    el('Tools').innerHTML=`<p>${privacy()}</p><label>${t('Select your copy of this book','Elige tu ejemplar de este libro')}<input type="file" accept="application/pdf,.pdf"></label>`
    el('Tools').querySelector('input').onchange=e=>{const f=e.target.files[0];if(f)open(k,i,pageLabel,1,f)}
    let source=file||books.get(k)
@@ -147,7 +149,7 @@ globalThis.libraryView=(()=>{
      const locationLabel=related?term:lesson?(preferences.values.language==='es'?spanish.translate(lesson[2]):lesson[2]):printed?t('Printed page ','Página impresa ')+printed:''
      el('Tools').innerHTML=`<div class="brRow">
      ${button('prev','‹')}<input id="brPage" aria-label="${t('Page','Página')}" type="number" min="1" max="${doc.numPages}"> / ${doc.numPages}${button('next','›')}
-     ${button('out','−')}${button('in','+')}${button('pin','☆')}${button('pen',t('Highlight','Resaltar'))}${button('undo','↶')}</div>
+     ${button('out','−')}${button('in','+')}${button('pin','☆')}${button('pen',t('Highlight','Resaltar'))}${button('undo','↶')}${k==='demo'&&preferences.values.language==='es'?'':button('translate',t('Translate','Traducir'))}</div>
      ${link?`<div class="brRow"><small>${esc(locationLabel)}</small>${button('link',t('Set section start','Fijar inicio de sección'))}</div>`:''}
      <div class="brRow"><input type="search" id="brQuery" aria-label="${t('Search text','Buscar texto')}" placeholder="${t('Search text','Buscar texto')}">
      ${button('find',t('Find','Buscar'))}${button('all',t('All books','Todos los libros'))}</div><div id="brResults"></div>`
@@ -197,6 +199,69 @@ globalThis.libraryView=(()=>{
    el('Hint').textContent=''
    panel.querySelector('[data-br=pin]').textContent=m.pins.includes(m.page)?'★':'☆'
    save(key);pins();paint();refresh()
+   if(translating)translatePage()
+ }
+ // Group PDF.js text into paragraphs and code blocks. All-monospace lines count as code.
+ // shortcut: a sentence line made only of inline code splits off as code, upgrade if books show it often
+ function textBlocks({items,styles}){
+   const lines=[],blocks=[],bullet=/^\s*([•■●▪‣–-]|\d+[.)])\s/
+   for(const {str,transform,width,height:size,fontName} of items){
+     if(!str)continue
+     const [,,,,x,y]=transform,mono=styles[fontName]?.fontFamily==='monospace',line=lines.at(-1)
+     const same=line&&Math.abs(y-line.y)<line.size/2
+     if(!str.trim()){if(same)line.text+=' ';continue}
+     if(same&&x>=line.x&&(x-line.right<2*size||(line.code&&mono))){
+       line.text+=str;line.code&&=mono;line.right=x+width;line.size=Math.max(line.size,size)
+     }else lines.push({text:str,x,y,size,code:mono,right:x+width,char:width/str.length})
+   }
+   let last
+   for(const line of lines){
+     const drop=last&&last.y-line.y,block=blocks.at(-1)
+     const joins=last&&line.code===last.code&&drop>0&&(line.code?drop<3*line.size
+       :drop<1.4*line.size&&Math.abs(line.size-last.size)<.15*line.size&&!bullet.test(line.text)&&(line.x-last.x<.8*line.size||bullet.test(last.text)))
+     if(joins)block.push(line);else blocks.push([line])
+     last=line
+   }
+   return blocks.map(block=>{
+     if(!block[0].code)return {code:false,text:block.map(l=>l.text.trim()).join('\n').replace(/([a-z])-\n(?=[a-z])/g,'$1').replace(/\s+/g,' ')}
+     const left=Math.min(...block.map(l=>l.x))
+     return {code:true,text:block.map(l=>' '.repeat(Math.round((l.x-left)/l.char)||0)+l.text.trimEnd()).join('\n')}
+   })
+ }
+ // Book text stays on this device: the browser downloads a language pack and translates locally.
+ async function translatePage(){
+   const id=++translateId,box=el('Text'),n=marks.get(key).page
+   box.hidden=!translating;box.replaceChildren()
+   panel.querySelector('[data-br=translate]')?.setAttribute('aria-pressed',String(translating))
+   if(!translating)return status('')
+   const show=({code,text})=>{const p=document.createElement(code?'pre':'p');p.textContent=text;box.append(p)}
+   if(translated.has(n)){translated.get(n).forEach(show);return status('')}
+   status(t('Preparing the Spanish translator. The first time can take a few minutes.','Preparando el traductor. La primera vez puede tardar unos minutos.'))
+   try{
+     // Create before any other await: the first download needs the click that led here.
+     translator??=Translator.create({sourceLanguage:'en',targetLanguage:'es',monitor:m=>m.addEventListener('downloadprogress',e=>{
+       if(translating)status(t('Downloading Spanish… ','Descargando español… ')+Math.round(e.loaded*100)+'%')
+     })})
+     const engine=await translator
+     if(id!==translateId)return
+     const page=await doc.getPage(n),blocks=textBlocks(await page.getTextContent())
+     if(id!==translateId)return
+     if(!blocks.length)return status(t('No text on this page. Scanned pages cannot be translated.','Esta página no tiene texto. Las páginas escaneadas no se pueden traducir.'))
+     status(t('Translating…','Traduciendo…'))
+     const done=[]
+     for(const block of blocks){
+       const row=block.code?block:{code:false,text:await engine.translate(block.text)}
+       if(id!==translateId)return
+       done.push(row);show(row)
+     }
+     translated.set(n,done);status('')
+   }catch{
+     translator=null
+     if(id!==translateId)return
+     translating=false;box.hidden=!box.childElementCount
+     panel.querySelector('[data-br=translate]').setAttribute('aria-pressed','false')
+     status(t('Translation failed. Press Translate to try again.','No se pudo traducir. Pulsa Traducir para reintentar.'))
+   }
  }
  async function paint(){
    const id=++renderId,m=marks.get(key),paper=el('Paper'),box=el('Scroll')
@@ -293,6 +358,11 @@ globalThis.libraryView=(()=>{
      pen=!pen;panel.classList.toggle('brPen',pen)
      e.target.setAttribute('aria-pressed',String(pen))
      status(pen?t('Drag across a passage. Tap Highlight again to scroll.','Arrastra sobre el texto. Pulsa Resaltar de nuevo para desplazarte.'):'')
+   }
+   if(a==='translate'){
+     if(!('Translator' in globalThis))return status(t('This browser cannot translate. Use a recent Chrome on a computer.','Este navegador no puede traducir. Usa un Chrome reciente en un computador.'))
+     translating=!translating
+     return translatePage()
    }
    if(a==='undo'){m.ink[n]?.pop();save(key);pins();paint()}
    if(a==='help'){
