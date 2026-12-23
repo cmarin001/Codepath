@@ -40,9 +40,11 @@ if (read('hosted/public/learn.html') !== read('hosted/public/index.html'))
   throw Error('Review changed learning entry point')
 const outputs = files.map(name => ['src/client/'+name, adapt(name)])
 outputs.push(['progress.mjs', read('hosted/worker/progress.mjs')])
+// Git may check text out with Windows line endings; only the content has to match.
+const lines = bytes => bytes.toString('latin1').replaceAll('\r\n', '\n')
 for (const [path, content] of outputs) {
   if (update) writeFileSync(path, content)
-  else if (!readFileSync(path).equals(Buffer.from(content))) throw Error('Site mismatch in '+path+'. Review changes and run npm run sync:site')
+  else if (lines(readFileSync(path)) !== lines(Buffer.from(content))) throw Error('Site mismatch in '+path+'. Review changes and run npm run sync:site')
 }
 if (JSON.stringify(files) !== JSON.stringify(readdirSync('src/client').sort()))
   throw Error('Review unexpected standalone assets')
