@@ -17,7 +17,7 @@ copyFileSync(compiled,join(root,'hosted','public','dashboard.css'))
 const files=readdirSync(source).sort()
 const read=name=>readFileSync(join(source,name),'utf8')
 // Loaded on demand, so index.html does not mention them.
-const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','pal3d.js','guides-data.js',...files.filter(f=>/^pet-[-\w]+\.(glb|webp)$/.test(f))]
+const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','pal3d.js','guides-data.js','detective.js','detective-cases.js','detective-scenes.js','detective-db.js','detective-oracle.js','pglite.js',...files.filter(f=>/^pet-[-\w]+\.(glb|webp)$|^pglite-\w+\.bin$/.test(f))]
 const raw=name=>readFileSync(join(source,name))
 const refs=Array.from(read('index.html').matchAll(/(?:src|href)=["']?([^"' >]+)/g),m=>m[1])
 if(JSON.stringify([...refs,...lazy,'index.html','learn.html','favicon.svg'].sort())!==JSON.stringify(files))
@@ -32,7 +32,7 @@ for(const name of files){
 }
 for(const name of readdirSync(target)){
   if(files.includes(name))continue
-  if(check||!/^[-\w]+\.(css|js|html|svg|glb|webp)$/.test(name))throw Error('Unexpected output: '+name)
+  if(check||!/^[-\w]+\.(css|js|html|svg|glb|webp|bin)$/.test(name))throw Error('Unexpected output: '+name)
   unlinkSync(join(target,name))
 }
 console.log((check?'Verified ':'Built ')+files.length+' client files')

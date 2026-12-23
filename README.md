@@ -81,6 +81,23 @@ The six companions use [painted portraits](art/pets/portraits.md) in the picker 
 
 Add a preview folder as a third argument to render stills instead. Market items are saved by position, so only append to `gear`. `three-engine.js` is three.js 0.188.0 (MIT), bundled from `art/pets/three-entry.js` with `npx esbuild art/pets/three-entry.js --bundle --minify --format=esm --legal-comments=inline`.
 
+## The Erased Archive
+
+Open `/#archive` for the big game. Each door is one minigame. The first is an SQL investigation with seven cases. Four questions per case lead to an accusation and an ending. The other doors are placeholders in [archive.js](hosted/public/archive.js).
+
+| File in `hosted/public` | Holds |
+|---|---|
+| `detective-cases.js` | Story, clues, data, questions and answers. Every text is `English\|Español`. |
+| `detective-scenes.js` | One drawing per case and the position of its clues |
+| `detective.js`, `detective.css` | Screens and animations |
+| `detective-db.js` | The database worker and the answer checker |
+| `detective-oracle.js` | Oracle syntax translated to PostgreSQL for cases 6 and 7 |
+| `pglite.js`, `pglite-*.bin` | PostgreSQL for the browser: PGlite 0.6.4 (Apache-2.0), loaded only when a case opens |
+
+Answers are checked by their result. A question is asked again on slightly different data, so a typed constant does not pass. Run `node tests/detective.cjs` after editing a case. It solves every question on the real engine.
+
+To update PGlite, bundle `export {PGlite} from '@electric-sql/pglite'` with esbuild (`--bundle --minify --format=esm`), replace the two top-level imports of `fs` and `path` with empty variables, and gzip `pglite.wasm`, `initdb.wasm` and `pglite.data` as `pglite-engine.bin`, `pglite-init.bin` and `pglite-files.bin`.
+
 ## Module progression
 
 Open `/#module-1` to begin or `/#module-7` for the pattern atlas. Each of the 12 modules contains 100 challenges. A correct concept answer and passing code tests earn one distinct pass. Approval requires 50 passes in that module. Completing 100 earns Sharper. Core lessons, practice drills and repeat completions do not contribute extra credit. Navigation stays open for independent study.

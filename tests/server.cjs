@@ -54,7 +54,7 @@ async function check() {
     assert.equal(first.length,43)
     const progress=async()=> (await get('/auth/progress')).json()
     const put=(id,revision,values,source=origin)=>fetch(base+'/auth/progress',{method:'PUT',headers:{cookie,origin:source,'content-type':'application/json','x-learner':id},body:JSON.stringify({revision,values})})
-    const saved={'codepath-journey-v1':'{"proven":{"think":{"t":1}}}','codepath-saga-v1':'{"coins":50}', 'codepath-ranked-v1':'{"hero":4}', 'codepath-draft-course-0-0':'{"code":"println(8)"}'}
+    const saved={'codepath-detective-v1':'{"cases":{"bread":{"clues":["oven"],"sql":[]}}}','codepath-journey-v1':'{"proven":{"think":{"t":1}}}','codepath-saga-v1':'{"coins":50}', 'codepath-ranked-v1':'{"hero":4}', 'codepath-draft-course-0-0':'{"code":"println(8)"}'}
     assert.equal((await progress()).beginner,false)
     assert.equal((await put(first,0,saved,'https://wrong.example')).status,403)
     assert.equal((await put(first,0,{bad:'thing'})).status,400)
@@ -88,7 +88,7 @@ async function check() {
     assert.equal(await (await get('/learn.html?v=1')).text(),html)
     assert.match(html,/name="learner"/)
     assert.equal((await get('/favicon.svg')).headers.get('content-type'),'image/svg+xml; charset=utf-8')
-    const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','guides-data.js','pal3d.js',...['ember','moss','vesper','nova','mango','limon'].flatMap(w=>['pet-'+w+'.glb','pet-'+w+'.webp','pet-'+w+'-sad.webp'])]
+    const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','guides-data.js','detective.js','detective-cases.js','detective-scenes.js','detective-db.js','detective-oracle.js','pglite.js','pglite-engine.bin','pglite-init.bin','pglite-files.bin','pal3d.js',...['ember','moss','vesper','nova','mango','limon'].flatMap(w=>['pet-'+w+'.glb','pet-'+w+'.webp','pet-'+w+'-sad.webp'])]
     for(const name of lazy){
       const res=await get('/'+name)
       assert.equal(res.status,200)

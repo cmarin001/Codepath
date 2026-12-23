@@ -1,0 +1,89 @@
+/* The Erased Archive. One night palette in both themes, like the roadmap. */
+#dt{--ink:#f4efe6;--soft:#c3b8c0;--paper:#241d2c;--edge:#5a4a5f;--wash:#30263a;--gold:#ffcf7a;--ok:#8fe0b8;color:var(--ink);line-height:1.6;padding-bottom:80px}
+#dt :is(p,li,dd,dt,td,th,label,summary,h1,h2){color:inherit}
+#dt h1{font-size:clamp(25px,4vw,36px);line-height:1.15;letter-spacing:-.02em;margin:12px 0}
+#dt h2{font-size:20px;margin:0 0 10px}
+#dt button{font:inherit;font-weight:600;color:inherit;cursor:pointer;border-radius:12px;padding:9px 15px;border:1px solid var(--edge);background:var(--paper);min-height:44px}
+#dt button.primary{background:#8a3b2c;border-color:#8a3b2c;color:#fff}
+#dt button:hover:not(:disabled){border-color:var(--gold)}
+#dt button:disabled{cursor:default;opacity:.6}
+#dt :focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+#dt #dtPanel:focus{outline:none}
+#dt a{color:var(--gold)}
+#dt .dtSmall,#dt small{color:var(--soft);font-size:14px}
+#dt .dtKick{color:var(--gold);font-weight:700;margin:0;font-size:14px}
+.dtLead{font-size:18px;max-width:64ch}
+.dtTop{display:flex;gap:14px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--soft);width:auto;height:auto}
+.dtDoors{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0 30px}
+.dtDoor{border:2px solid var(--edge);border-radius:80px 80px 10px 10px;background:linear-gradient(#2b2233,#1c1622);padding:34px 14px 18px;text-align:center;display:grid;gap:4px;color:var(--soft)}
+.dtDoor i{font-size:30px;font-style:normal}.dtDoor span{font-size:14px}
+.dtDoor.open{border-color:var(--gold);background:linear-gradient(#6b4527,#33222b);color:var(--ink)}
+.dtCases{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+#dt .dtCases button{width:100%;display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;padding:14px 16px}
+.dtCases b,.dtCases small{display:block}.dtCases em{font-style:normal;color:var(--soft);font-size:14px}
+#dt .dtCases .dtLearn{color:var(--gold)}
+.dtNo{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--wash);font-weight:800}
+#dt .dtCases .now button{border-color:var(--gold);background:var(--wash)}
+.dtCases .done em{color:var(--ok)}.dtCases .done .dtNo{background:#1f4a3a}
+.dtGame{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:20px;align-items:start}
+.dtScene{--x:50%;--y:55%;position:relative;border-radius:18px;overflow:hidden;border:1px solid var(--edge);background:#120e17;isolation:isolate}
+.dtScene>svg{display:block;width:100%;height:auto}
+.dtNight{position:absolute;inset:0;pointer-events:none;transition:opacity 1.1s;background:radial-gradient(circle at var(--x) var(--y),rgba(255,214,130,.12) 0,rgba(10,7,18,.25) 15%,rgba(10,7,18,.74) 36%)}
+.dtScene.calm .dtNight{opacity:.25}.dtScene.lit .dtNight{opacity:0}
+.dtWhere{position:absolute;left:12px;top:8px;margin:0;font-size:14px;background:rgba(18,14,23,.78);padding:3px 10px;border-radius:8px}
+.dtPet{position:absolute;width:15%;left:4%;bottom:1%;filter:drop-shadow(0 5px 5px rgba(0,0,0,.5))}
+#dt .dtSpot{position:absolute;transform:translate(-50%,-50%);width:48px;height:48px;min-height:0;padding:0;border-radius:50%;border:2px solid var(--gold);background:rgba(255,207,122,.16)}
+.dtSpot span{position:absolute;left:50%;top:100%;transform:translateX(-50%);white-space:nowrap;font-size:14px;background:rgba(18,14,23,.9);padding:2px 9px;border-radius:7px;margin-top:4px;opacity:0;pointer-events:none}
+.dtSpot:is(:hover,:focus-visible,.seen) span{opacity:1}
+#dt .dtSpot.seen{border-color:var(--ok);background:rgba(143,224,184,.2)}
+.dtBoard{margin-top:16px;border-radius:14px;padding:14px;background:repeating-linear-gradient(45deg,#4a3428 0 6px,#50392c 6px 12px);border:4px solid #35241c;overflow:hidden}
+.dtBoard ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:14px}
+#dt .dtBoard li{position:relative;background:#f3e8cf;color:#2c211c;padding:16px 11px 9px;font-size:14px;line-height:1.4;box-shadow:0 4px 8px rgba(0,0,0,.35)}
+#dt .dtBoard li.proof{background:#dcefe2}.dtBoard li p{margin:3px 0 0}
+.dtBoard li:before{content:"";position:absolute;top:5px;left:50%;width:10px;height:10px;border-radius:50%;background:#c0392b;box-shadow:0 2px 3px rgba(0,0,0,.5)}
+.dtBoard li:not(:last-child):after{content:"";position:absolute;top:9px;left:55%;width:100%;height:2px;background:#c0392b;transform-origin:left;z-index:1}
+.dtPanel{background:var(--paper);border:1px solid var(--edge);border-radius:18px;padding:clamp(16px,2.5vw,24px);min-width:0;font-size:17px}
+#dt .dtStage{color:var(--soft);font-style:italic}.dtSay b{color:var(--gold);margin-right:4px}
+.dtAsk{font-size:18px;margin:6px 0 12px}
+#dt textarea{width:100%;font:15px/1.55 ui-monospace,Consolas,monospace;padding:13px;border-radius:12px;border:1px solid var(--edge);background:#15111b;color:#f6e9cf;resize:vertical;tab-size:2}
+#dt pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.5 ui-monospace,Consolas,monospace;margin:6px 0;color:inherit;background:none;padding:0}
+#dt pre.dtPrint{background:#15111b;color:#d9ffe8;padding:11px;border-radius:10px}
+.dtActs{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:11px 0}
+.dtWide{overflow:auto;max-height:290px;border-radius:10px;border:1px solid var(--edge)}
+#dt table{border-collapse:collapse;width:100%;font-size:14px;margin:0}
+#dt :is(td,th){padding:7px 11px;text-align:left;border-bottom:1px solid var(--edge);white-space:nowrap}
+#dt th{position:sticky;top:0;background:var(--wash)}#dt td i{color:var(--soft)}
+.dtHelp,.dtMiss,.dtBad,.dtFound,.dtNote{border-radius:12px;padding:11px 14px;margin:10px 0;background:var(--wash)}
+.dtMiss{background:#4a3520}.dtBad{background:#4d2226}.dtFound{background:#1c4534}
+.dtHelp p,.dtFound p{margin:0 0 6px}
+#dt details{border:1px solid var(--edge);border-radius:12px;padding:9px 13px;margin:10px 0;font-size:15px}
+#dt summary{margin:0;cursor:pointer;font-weight:600;min-height:28px}
+.dtTables dl{margin:8px 0 0}.dtTables dt{font-weight:700;font-family:ui-monospace,monospace}.dtTables dd{margin:0 0 7px;overflow-wrap:anywhere;color:var(--soft)}
+.dtSuspects{display:grid;gap:10px;margin:14px 0}#dt .dtSuspects button{text-align:left;padding:13px 16px}
+.dtStamp{position:absolute;inset:0 0 auto auto;padding:9% 5%}
+.dtStamp span{display:inline-block;border:5px solid #e0533d;color:#ff8a75;background:rgba(20,12,16,.72);font-weight:900;font-size:clamp(17px,2.6vw,30px);padding:3px 14px;border-radius:9px;transform:rotate(-9deg)}
+.dtName{position:absolute;left:0;right:0;bottom:0;padding:14px 8px 2.5%;background:linear-gradient(transparent,rgba(12,8,16,.85));text-align:center;font-size:clamp(18px,2.8vw,32px);font-weight:800;color:#fff3cf;text-shadow:0 2px 9px #000,0 0 3px #000}
+.dtName i{font-style:normal;display:inline-block}
+.dtScene .end{opacity:0}.dtScene.lit .end{opacity:1}.dtScene.lit .off{opacity:0}
+.dtScene.lit .curL{transform:translateX(-215px)}.dtScene.lit .curR{transform:translateX(215px)}.dtScene.lit .drawer{transform:translateY(7px)}.dtScene.lit .blink{fill:#7fdcb0}
+@media(max-width:1050px){.dtGame{grid-template-columns:minmax(0,1fr)}.dtLeft{display:contents}.dtScene{order:1}.dtPanel{order:2}.dtBoard{order:3;margin-top:0}}
+@media(max-width:560px){#dt .dtCases button{grid-template-columns:40px minmax(0,1fr)}.dtCases em{grid-column:2}.dtSpot span{white-space:normal;width:110px;text-align:center}}
+@media(prefers-reduced-motion:no-preference){
+.dtSpot:not(.seen){animation:dtPulse 2s infinite}@keyframes dtPulse{50%{box-shadow:0 0 0 11px rgba(255,207,122,.12)}}
+.dtTalk p:last-child{animation:dtUp .45s ease-out}@keyframes dtUp{from{opacity:0;transform:translateY(9px)}}
+.dtBoard li.new{animation:dtPin .75s cubic-bezier(.2,1.3,.4,1)}@keyframes dtPin{0%{opacity:0;transform:translate(60%,-80px) rotate(14deg) scale(1.3)}}
+.dtBoard li:nth-last-child(2):after{animation:dtThread .7s .45s backwards}@keyframes dtThread{from{transform:scaleX(0)}}
+.swing{animation:dtSwing 5s ease-in-out infinite}@keyframes dtSwing{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.dtScene .fire{animation:dtFire .5s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:bottom}@keyframes dtFire{to{transform:scale(1.08,1.16);opacity:.85}}
+.dtScene .star,.dtScene .blink{animation:dtBlink 2.4s calc(var(--i)*.35s) infinite}@keyframes dtBlink{50%{opacity:.35}}
+.dtScene .rain{animation:dtRain .8s linear infinite}@keyframes dtRain{to{transform:translate(-40px,190px)}}
+.dtScene .end{transition:opacity 1.3s .5s}.dtScene :is(.curL,.curR,.drawer){transition:transform 1.8s .3s}
+.dtScene.lit .bell{animation:dtSwing 1.1s ease-in-out infinite}
+.dtScene.lit .van{animation:dtVan 1.2s ease-out}@keyframes dtVan{from{transform:translateX(-60px)}}
+.dtScene.lit .pop{animation:dtPop .6s 1s backwards}@keyframes dtPop{from{opacity:0;translate:0 -24px}}
+.dt-end .dtPet{animation:dtWalk 1.6s ease-out}@keyframes dtWalk{from{transform:translateX(-140%)}25%{transform:translate(-105%,-6%)}50%{transform:translate(-70%,0)}75%{transform:translate(-35%,-6%)}}
+.dtStamp span{animation:dtStamp .45s cubic-bezier(.3,1.6,.5,1)}@keyframes dtStamp{from{opacity:0;transform:rotate(-22deg) scale(2.6)}}
+.dtName i{animation:dtInk .4s calc(.5s + var(--i)*70ms) backwards}@keyframes dtInk{from{opacity:0;transform:translateY(-12px)}}
+.dtPapers i{position:absolute;left:var(--l);bottom:-10%;width:17px;height:22px;background:#f3e8cf;opacity:0;animation:dtPaper 2.8s calc(var(--i)*.13s) ease-in}@keyframes dtPaper{15%{opacity:.95}100%{transform:translateY(-620px) rotate(200deg);opacity:0}}
+}
+.dtTalk+p{display:flex;flex-wrap:wrap;gap:9px;margin:18px 0 0}

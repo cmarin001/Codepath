@@ -22,14 +22,15 @@ function save(){try{(globalThis.progressStore||localStorage).setItem(key,JSON.st
 function status(l){return weak(l)?'Struggling':due(l)?'Due now':master(l)?'Mastered':done(l)?'Revisit':record(l).started?'In progress':'New'}
 function row(l,detail=false){let active=l===next()&&!detail,s=record(l)
 return `<button class="row ${active?'current':''}" onclick="practice(${l.i})"><span class="flex ${weak(l)?'error':done(l)?'done':''}">${icon(weak(l)||due(l)?'review':done(l)?'check':active?'play':'circle',19)}</span><span class=title>${l.title}${detail?'<br><small>'+status(l)+(s.due&&!due(l)?' · '+date(s.due):'')+' · '+(s.log||[]).length+' attempts'+(s.log?.some(x=>!x.ok)?' · Previously missed':'')+'</small>':''}</span>${l.rubric?icon('flag'):''}<span class="tag ${l.level}">${l.level}</span><span class=meta>${icon('clock',16)} ${l.time} min</span>${icon('next',16)}</button>`}
-function go(n){globalThis.libraryView?.close();history.replaceState(null,'',location.pathname+location.search+(n===11?'#roadmap':n===10?'#tutor':n===8?'#practice':n===7?'#ide':n===6?'#terminal':n===5?'#architecture':n===3?'#reading':''));if(page===11)roadmap.leave();page=n;filter='';render();scrollTo(0,0)}
+function go(n,hash){globalThis.libraryView?.close();history.replaceState(null,'',location.pathname+location.search+(n===12?hash||'#archive':n===11?'#roadmap':n===10?'#tutor':n===8?'#practice':n===7?'#ide':n===6?'#terminal':n===5?'#architecture':n===3?'#reading':''));if(page===11)roadmap.leave();if(page===12)archive.leave();page=n;filter='';render();scrollTo(0,0)}
 function toggle(m){openSet.has(m)?openSet.delete(m):openSet.add(m);render()}
 function render(){liveIDE.stop();campaign.clean();stopTrace();masterclass.halt();if(page===4){drawLab();return}
 let n=next(),count=lessons.filter(done).length,total=lessons.length,ready=lessons.filter(due).sort(byDue),all=openSet.size===modules.length
 $('nav').innerHTML=names.map((name,i)=>`<button class="${(page===8?0:page)===i?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code','layers','terminal','code'][i])}${name}${i===1&&ready.length?' ('+ready.length+')':''}</button>`).join('')
 $('nav').insertAdjacentHTML('beforeend', masterclass.navButton())
 if(page===9){masterclass.show();return}
-$('nav').insertAdjacentHTML('afterbegin','<button translate="no" class="'+(page===11?'active':'')+'" onclick="go(11)">'+icon('flag')+(preferences.values.language==='es'?'Mapa':'Roadmap')+'</button><button onclick="go(10)">✦ Tutor</button>')
+$('nav').insertAdjacentHTML('afterbegin','<button translate="no" class="'+(page===11?'active':'')+'" onclick="go(11)">'+icon('flag')+(preferences.values.language==='es'?'Mapa':'Roadmap')+'</button><button onclick="go(10)">✦ Tutor</button><button translate="no" class="'+(page===12?'active':'')+'" onclick="go(12)">'+icon('layers')+(preferences.values.language==='es'?'Archivo':'Archive')+'</button>')
+if(page===12){archive.show();return}
 if(page===11){roadmap.show();return}
 if(page===10){mentor.show();return}
 if(page===8){bank.show();return}
@@ -113,13 +114,13 @@ shell(l,`${ok?(globalThis.saga?.reward('core'+i)||''):''}<h3 class="${ok?'done':
 <div class=actions>${!ok||due(n)||!done(n)?`<button class=primary onclick="practice(${ok?n.i:i},true)">${ok?'Next · '+n.title:'Focused retry'}</button>`:''}<button class=outline onclick="d.close()">Close</button></div>`)
 }
 }
-document.querySelector('#language').addEventListener('change',()=>{if(page===10)mentor.show();const map=$('nav button[onclick="go(11)"]');if(map)map.lastChild.data=preferences.values.language==='es'?'Mapa':'Roadmap';roadmap.lang()})
+document.querySelector('#language').addEventListener('change',()=>{if(page===10)mentor.show();const map=$('nav button[onclick="go(11)"]');if(map)map.lastChild.data=preferences.values.language==='es'?'Mapa':'Roadmap';roadmap.lang();const box=$('nav button[onclick="go(12)"]');if(box)box.lastChild.data=preferences.values.language==='es'?'Archivo':'Archive';archive.lang()})
 render()
 routeToSection();globalThis.saga?.start();window.addEventListener('hashchange',()=>{routeToSection()})
 
 function routeToSection(){
 if(!location.hash||location.hash==='#tutor'){go(10);return}
-if(roadmap.hash())return
+if(roadmap.hash()||archive.hash())return
 if(location.hash==='#ranked'){ranked.show();return}
 const moduleRoute=location.hash.match(/^#module-(\d+)(?:-(\d+))?$/)
 if(moduleRoute){

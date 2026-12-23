@@ -25,7 +25,7 @@ export async function progress(request, db, person, origin) {
   const {revision,values}=input||{}
   if(!Number.isSafeInteger(revision)||revision<0||!values||typeof values!=='object'||Array.isArray(values))return reply({},400)
   for(const [key,val] of Object.entries(values)){
-    if(!/^codepath-(?:(?:history|modules|design|read|drills|ranked|saga|live-kotlin|master|tutor|path|journey)-v1|terminal-1|draft-[a-zA-Z0-9_-]{1,120})$/.test(key)||typeof val!=='string')return reply({},400)
+    if(!/^codepath-(?:(?:history|modules|design|read|drills|ranked|saga|live-kotlin|master|tutor|path|journey|detective)-v1|terminal-1|draft-[a-zA-Z0-9_-]{1,120})$/.test(key)||typeof val!=='string')return reply({},400)
     try{const o=JSON.parse(val);if(!o||typeof o!=='object')return reply({},400)}catch{return reply({},400)}
   }
   const payload=JSON.stringify(values)
