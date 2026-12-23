@@ -1,6 +1,7 @@
 // Reads twelve live roadmap.sh maps, merges topics that mean the same, checks every linked resource and rewrites the catalogue.
 // Run by hand: node scripts/roadmap-refresh.mjs. Topic descriptions are deliberately not copied.
-import {writeFileSync} from 'node:fs'
+import {writeFileSync,existsSync,readFileSync} from 'node:fs'
+const record='docs/journey/roadmap-source.json'
 import {fileURLToPath} from 'node:url'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const get=(url,options={})=>fetch(url,{signal:AbortSignal.timeout(15000),...options})
@@ -240,11 +241,120 @@ const extra={
  'I/O Operations':['The Java I/O API','https://dev.java/learn/api/io/java-io/'],
  'Java Memory Model':['Java Language Specification: Threads and Locks','https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html'],
  'Regular Expressions':['Regular Expressions','https://dev.java/learn/api/date-time-regex/regex/'],
- 'Documentation':['The javadoc command','https://docs.oracle.com/en/java/javase/21/docs/specs/man/javadoc.html']
+ 'Documentation':['The javadoc command','https://docs.oracle.com/en/java/javase/21/docs/specs/man/javadoc.html'],
+ 'PACELC':['PACELC design principle','https://en.wikipedia.org/wiki/PACELC_design_principle'],
+ 'Locks, Mutexes and Semaphores':['Semaphore (programming)','https://en.wikipedia.org/wiki/Semaphore_(programming)'],
+ 'Cyclomatic Complexity':['Cyclomatic complexity','https://en.wikipedia.org/wiki/Cyclomatic_complexity'],
+ 'Avoid Passing Nulls and Booleans':['Flag Argument (Martin Fowler)','https://martinfowler.com/bliki/FlagArgument.html'],
+ 'Encapsulate What Varies':['Information hiding','https://en.wikipedia.org/wiki/Information_hiding'],
+ 'Policy vs Detail':['The Clean Architecture (Robert C. Martin)','https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html'],
+ 'DTOs':['Data Transfer Object (Martin Fowler)','https://martinfowler.com/eaaCatalog/dataTransferObject.html'],
+ 'Entities':['Evans Classification (Martin Fowler)','https://martinfowler.com/bliki/EvansClassification.html'],
+ 'API Integration Patterns':['Enterprise Integration Patterns','https://www.enterpriseintegrationpatterns.com/patterns/messaging/'],
+ 'Hybrid Types':['TypeScript: hybrid types','https://www.typescriptlang.org/docs/handbook/interfaces.html'],
+ 'Parameters, ReturnType and Awaited':['TypeScript: utility types','https://www.typescriptlang.org/docs/handbook/utility-types.html'],
+ 'Stack Traces':['Node.js: Errors','https://nodejs.org/api/errors.html'],
+ 'Exit Codes':['Exit and exit status (Advanced Bash-Scripting Guide)','https://tldp.org/LDP/abs/html/exit-status.html'],
+ 'Visual Audit':['Interface Inventory (Brad Frost)','https://bradfrost.com/blog/post/interface-inventory/'],
+ 'Icons':['Images and icons (GOV.UK Design System)','https://design-system.service.gov.uk/styles/images/'],
+ 'Spacing and Sizing':['Spacing (GOV.UK Design System)','https://design-system.service.gov.uk/styles/spacing/'],
+ 'Color and Dark Mode':['Colour (GOV.UK Design System)','https://design-system.service.gov.uk/styles/colour/'],
+ 'Typography':['Type scale (GOV.UK Design System)','https://design-system.service.gov.uk/styles/type-scale/'],
+ 'Core Components':['Components (GOV.UK Design System)','https://design-system.service.gov.uk/components/'],
+ 'Feedback Components':['Notification banner (GOV.UK Design System)','https://design-system.service.gov.uk/components/notification-banner/'],
+ 'Buttons':['Button (GOV.UK Design System)','https://design-system.service.gov.uk/components/button/'],
+ 'Form Controls':['Text input (GOV.UK Design System)','https://design-system.service.gov.uk/components/text-input/'],
+ 'Experiments and Regional Needs':['Getting started with internationalization (W3C)','https://www.w3.org/International/getting-started/'],
+ 'Component Documentation':['Storybook: how to document components','https://storybook.js.org/docs/writing-docs'],
+ 'Voice and Microcopy':['Content design (GOV.UK)','https://www.gov.uk/guidance/content-design'],
+ 'Grid and Breakpoints':['CSS grid layout (MDN)','https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids'],
+ 'Tabs and Carousels':['Tabs pattern (W3C)','https://www.w3.org/WAI/ARIA/apg/patterns/tabs/'],
+ 'Modals and Tooltips':['Dialog (modal) pattern (W3C)','https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/'],
+ 'Contribution Guidelines':['Propose a component or pattern (GOV.UK Design System)','https://design-system.service.gov.uk/community/propose-a-component-or-pattern/'],
+ 'Component Catalog':['Storybook documentation','https://storybook.js.org/docs'],
+ 'Accessibility Testing':['Evaluating Web Accessibility (W3C)','https://www.w3.org/WAI/test-evaluate/'],
+ 'Component Releases':['Semantic Versioning','https://semver.org/'],
+ 'Design System Project Management':['Roadmap (GOV.UK Design System)','https://design-system.service.gov.uk/community/roadmap/'],
+ 'Design System Analytics':['Measuring success (GOV.UK Service Manual)','https://www.gov.uk/service-manual/measuring-success'],
+ 'Community and Support':['Community (GOV.UK Design System)','https://design-system.service.gov.uk/community/']
 }
 for(const [label,[title,url]] of Object.entries(extra)){
   if(!merged.has(label))throw Error('roadmap.sh no longer has '+label)
   merged.get(label).links.push({kind:'official',title,url,addedByCodepath:true})
+}
+// Free courses and handbooks from freeCodeCamp, chosen by hand: label:[page,title]. Listed first on their topic.
+const fcc='https://www.freecodecamp.org/news/'
+const freeCodeCamp={
+ 'Introduction to Kotlin':['learn-modern-kotlin','Learn Modern Kotlin'],
+ 'Why use Kotlin':['kotlin-vs-java-whats-the-difference','Kotlin VS Java – What’s the Difference?'],
+ 'main Function':['learn-kotlin-complete-course','Learn Kotlin in 14 Hours'],
+ 'Variables':['kotlin-programming-basics-for-beginners','Kotlin Programming Basics for Beginners'],
+ 'Higher-order Functions':['my-favorite-examples-of-functional-programming-in-kotlin-e69217b39112','My favorite examples of functional programming in Kotlin'],
+ 'Functional Programming':['my-favorite-examples-of-functional-programming-in-kotlin-e69217b39112','My favorite examples of functional programming in Kotlin'],
+ 'Coroutines':['concurrency-in-kotlin-server-side-development','Concurrency in Kotlin Server-Side Development'],
+ 'Java Basics':['java-for-absolute-beginners-full-course','Java for Absolute Beginners - Full Course'],
+ 'Introduction to TypeScript':['learn-typescript-beginners-guide','Learn TypeScript – The Ultimate Beginners Guide'],
+ 'TypeScript Types':['basic-typescript-types','How Types Work in TypeScript – Explained with JavaScript + TypeScript Code'],
+ 'TypeScript Interfaces':['how-typescript-interfaces-work','How TypeScript Interfaces Work – Explained with Examples'],
+ 'Types vs Interfaces':['how-typescript-type-aliases-work','How Type Aliases work in TypeScript – Explained with Code Examples'],
+ 'Literal Types':['typescript-literal-and-collective-types','TypeScript Literal and Collective Types'],
+ 'Type Predicates':['what-are-type-predicates-in-typescript','What are Type Predicates in TypeScript? Explained with Code examples'],
+ 'as const and satisfies':['typescript-satisfies-operator','How to Use the TypeScript satisfies Operator'],
+ 'TypeScript Generics':['how-typescript-generics-work','How TypeScript Generics Work – Explained with Examples'],
+ 'Running TypeScript':['learn-typescript-with-this-crash-course','Learn TypeScript With This Crash Course'],
+ 'Introduction to Node.js':['what-is-node-js-explained','What is NodeJS? The JavaScript Engine and Runtime Explained for Beginners'],
+ 'Node.js Modules':['node-js-basics','What is Node.js? Server-Side JavaScript Development Basics'],
+ 'Event Loop':['a-guide-to-the-node-js-event-loop','A Guide to the Node.js Event Loop'],
+ 'Callbacks':['nodejs-callbacks','How Callbacks Work in Node.js'],
+ 'Debugging Node.js':['how-to-debug-node-js-applications','How to Debug Node.js Applications Using the debugger; Statement'],
+ 'fs Module':['how-to-work-with-files-in-node-js','How to Work with Files in Node.js'],
+ 'Express.js':['the-express-handbook','The Express + Node.js Handbook – Learn the Express JavaScript Framework for Beginners'],
+ 'NestJS':['comprehensive-nestjs-course','Comprehensive NestJS Course'],
+ 'Prisma':['build-nodejs-database-using-prisma-orm','How to Build a Node.js Database using Prisma and SQLite'],
+ 'TypeORM and Sequelize':['how-to-setup-typeorm-datasource-nestjs-app','How To Set Up TypeORM DataSource in Your NestJS Project'],
+ 'Building and Consuming APIs in Node.js':['apis-with-nodejs-and-express-course-in-spanish-for-beginners','APIs with Node.js and Express – Course in Spanish for Beginners'],
+ 'What is Bash?':['bash-scripting-tutorial-linux-shell-script-and-command-line-for-beginners','Bash Scripting Tutorial – Linux Shell Script and Command Line for Beginners'],
+ 'Bash Script Anatomy':['shell-scripting-crash-course-how-to-write-bash-scripts-in-linux','Shell Scripting for Beginners – How to Write Bash Scripts in Linux'],
+ 'Bash Arrays':['bash-array-how-to-declare-an-array-of-strings-in-a-bash-script','Bash Array – How to Declare an Array of Strings in a Bash Script'],
+ 'Bash Conditionals':['bash-if-statement-linux-shell-if-else-syntax-example','Bash If Statement – Linux Shell If-Else Syntax Example'],
+ 'Command Substitution':['bash-shell-expansions','Bash and shell expansions: lazy list-making'],
+ 'Moving Between Directories':['the-linux-commands-handbook','The Linux Command Handbook – Learn Linux Commands for Beginners'],
+ 'Files and Directories':['bash-commands-bash-ls-bash-head-bash-mv-and-bash-cat-explained-with-examples','Bash Commands: Bash ls, Bash head, Bash mv, and Bash cat Explained with Examples'],
+ 'Design Principles':['introduction-to-solid-principles','What are the SOLID Principles in Java? Explained With Code Examples'],
+ 'SOLID':['introduction-to-solid-principles','What are the SOLID Principles in Java? Explained With Code Examples'],
+ 'Meaningful Names':['programming-naming-conventions-explained','Programming Naming Conventions – Camel, Snake, Kebab, and Pascal Case Explained'],
+ 'Small Methods and Files':['how-to-write-clean-code','How to Write Clean Code – Tips and Best Practices (Full Handbook)'],
+ 'Use Correct Constructs':['the-clean-code-handbook','The Clean Code Handbook: How to Write Better Code for Agile Software Development'],
+ 'Boundaries':['implementing-a-hexagonal-architecture','How to Implement a Hexagonal Architecture'],
+ 'Architectural Patterns':['an-introduction-to-software-architecture-patterns','The Software Architecture Handbook'],
+ 'Common Algorithms':['learn-data-structures-and-algorithms','Learn Data Structures and Algorithms – Introduction and Learning Resources'],
+ 'Data Structures':['learn-data-structures-and-algorithms','Learn Data Structures and Algorithms – Introduction and Learning Resources'],
+ 'Big O':['big-o-notation-explained-with-examples','Big O Notation Explained with Examples'],
+ 'Concurrency in Multiple Cores':['concurrency-vs-parallelism-whats-the-difference-and-why-should-you-care','Concurrency vs. Parallelism: What’s the Difference and Why Should You Care?'],
+ 'CAP Theorem':['understanding-the-cap-theorem-consistency-availability-and-partition-tolerance-in-system-design','Understanding the CAP Theorem: Consistency, Availability, and Partition Tolerance in System Design'],
+ 'What is a Design System?':['how-to-use-a-design-system','How to Use a Design System – a Case Study'],
+ 'Making a Design System':['how-to-construct-a-design-system-864adbf2a117','How to construct a design system'],
+ 'Design System Stakeholders':['how-to-build-a-design-system-with-a-small-team-53a3276d44ac','How to Build a Design System with a Small Team'],
+ 'Design System Examples':['lessons-learned-from-reading-10-ui-ux-design-systems','Lessons learned from Reading 10 UI/UX design systems'],
+ 'Design Editors and Plugins':['variables-in-figma-handbook','How to Use Variables in Figma – A Handbook for Beginners'],
+ 'Color and Dark Mode':['how-to-handle-dark-mode-with-css-and-javascript','SVG Toggle Button Tutorial – How to Handle Dark Mode with CSS and JavaScript'],
+ 'Typography':['how-to-design-good-typography','Typography for Developers – Free 2-Hour Course for Beginners'],
+ 'Voice and Microcopy':['how-to-boost-conversions-with-ux-focused-microcopy','How to Boost Conversions with UX-Focused Microcopy'],
+ 'Grid and Breakpoints':['breakpoints-for-responsive-web-design','How to Use Breakpoints for Responsive Web Design'],
+ 'Accessibility':['the-web-accessibility-handbook','Everything You Need to Know About Web Accessibility'],
+ 'Modals and Tooltips':['how-to-build-a-modal-with-javascript','How to Build a Modal with JavaScript'],
+ 'Git':['git-and-github-for-beginners','Git and GitHub Tutorial – Version Control for Beginners'],
+ 'PostgreSQL':['posgresql-course-for-beginners','PostgreSQL Course for Beginners'],
+ 'Kafka':['apache-kafka-handbook','The Apache Kafka Handbook – How to Get Started Using Kafka'],
+ 'REST':['apis-for-beginners','APIs for Beginners Tutorial'],
+ 'Microservices':['microservices-architecture-for-humans','Microservices Architecture – Explained in Plain English'],
+ 'What is System Design?':['learn-system-design-principles','Learn System Design Principles and Prepare for an Job Interview']
+}
+for(const [label,[page,title]] of Object.entries(freeCodeCamp)){
+  if(!merged.has(label))throw Error('roadmap.sh no longer has '+label)
+  const t=merged.get(label),url=fcc+page+'/'
+  t.links=t.links.filter(l=>l.url.replace(/\/$/,'')!==fcc+page)
+  t.links.push({kind:/course|hour/i.test(title)?'course':'article',title:title+' (freeCodeCamp)',url,addedByCodepath:true,first:true})
 }
 // The brief's own sources. "org" and "edition" are only filled in where the page itself states them.
 const core=[
@@ -296,7 +406,7 @@ const core=[
  ['quarkus','Quarkus guides','Quarkus','https://quarkus.io/guides/'],
  ['typescript','TypeScript Handbook','Microsoft','https://www.typescriptlang.org/docs/handbook/intro.html'],
  ['node','Node.js documentation','OpenJS Foundation','https://nodejs.org/docs/latest/api/'],
- ['bash','Bash Reference Manual','GNU Project','https://www.gnu.org/software/bash/manual/bash.html'],
+ ['bash','bash(1) manual page','GNU Project, Linux man-pages','https://man7.org/linux/man-pages/man1/bash.1.html'],
  ['cs50','CS50x','Harvard University','https://cs50.harvard.edu/x/'],
  ['ddd','Domain Driven Design','Martin Fowler','https://martinfowler.com/bliki/DomainDrivenDesign.html'],
  ['eaa','Catalog of Patterns of Enterprise Application Architecture','Martin Fowler','https://martinfowler.com/eaaCatalog/'],
@@ -304,12 +414,42 @@ const core=[
  ['designtokens','Design Tokens Community Group','W3C Community Group','https://www.designtokens.org/'],
  ['wcag','WCAG 2 overview','W3C Web Accessibility Initiative','https://www.w3.org/WAI/standards-guidelines/wcag/'],
  ['aria','ARIA Authoring Practices: patterns','W3C Web Accessibility Initiative','https://www.w3.org/WAI/ARIA/apg/patterns/'],
+ ['fcc-kotlin','Learn Modern Kotlin','freeCodeCamp',fcc+'learn-modern-kotlin/'],
+ ['fcc-kotlin2','Learn Kotlin in 14 Hours','freeCodeCamp',fcc+'learn-kotlin-complete-course/'],
+ ['fcc-java','Java for Absolute Beginners - Full Course','freeCodeCamp',fcc+'java-for-absolute-beginners-full-course/'],
+ ['fcc-typescript','Learn TypeScript – The Ultimate Beginners Guide','freeCodeCamp',fcc+'learn-typescript-beginners-guide/'],
+ ['fcc-typescript-es','Learn TypeScript in Spanish – Course for Beginners','freeCodeCamp',fcc+'learn-typescript-in-spanish-course-for-beginners/','es'],
+ ['fcc-tstypes','How TypeScript Generics Work – Explained with Examples','freeCodeCamp',fcc+'how-typescript-generics-work/'],
+ ['fcc-node','What is Node.js? Server-Side JavaScript Development Basics','freeCodeCamp',fcc+'node-js-basics/'],
+ ['fcc-node-es','Learn Node.js and Express in Spanish – Course for Beginners','freeCodeCamp',fcc+'learn-node-js-and-express-in-spanish-course-for-beginners/','es'],
+ ['fcc-nodeapps','Learn Node.js and Express with This Free 8-hour Back End Development Course','freeCodeCamp',fcc+'free-8-hour-node-express-course/'],
+ ['fcc-nodeapps-es','APIs with Node.js and Express – Course in Spanish for Beginners','freeCodeCamp',fcc+'apis-with-nodejs-and-express-course-in-spanish-for-beginners/','es'],
+ ['fcc-shell','The Linux Command Handbook – Learn Linux Commands for Beginners','freeCodeCamp',fcc+'the-linux-commands-handbook/'],
+ ['fcc-bash','Bash Scripting Tutorial – Linux Shell Script and Command Line for Beginners','freeCodeCamp',fcc+'bash-scripting-tutorial-linux-shell-script-and-command-line-for-beginners/'],
+ ['fcc-dsa','Learn Data Structures and Algorithms – Introduction and Learning Resources','freeCodeCamp',fcc+'learn-data-structures-and-algorithms/'],
+ ['fcc-graphs','Graph Algorithms Explained','freeCodeCamp',fcc+'graph-algorithms-explained/'],
+ ['fcc-cleancode','How to Write Clean Code – Tips and Best Practices (Full Handbook)','freeCodeCamp',fcc+'how-to-write-clean-code/'],
+ ['fcc-principles','What are the SOLID Principles in Java? Explained With Code Examples','freeCodeCamp',fcc+'introduction-to-solid-principles/'],
+ ['fcc-domain','How to Implement a Hexagonal Architecture','freeCodeCamp',fcc+'implementing-a-hexagonal-architecture/'],
+ ['fcc-apidesign','APIs for Beginners Tutorial','freeCodeCamp',fcc+'apis-for-beginners/'],
+ ['fcc-designsystem','How to Use a Design System – a Case Study','freeCodeCamp',fcc+'how-to-use-a-design-system/'],
+ ['fcc-containers','Docker Full Course','freeCodeCamp',fcc+'docker-full-course/'],
+ ['fcc-git','Git and GitHub Tutorial – Version Control for Beginners','freeCodeCamp',fcc+'git-and-github-for-beginners/'],
+ ['fcc-git-es','Learn Git and GitHub in Spanish – Course for Beginners','freeCodeCamp',fcc+'learn-git-and-github-in-spanish-course-for-beginners/','es'],
+ ['fcc-sql-es','Learn SQL – Course for Beginners in Spanish','freeCodeCamp',fcc+'learn-sql-course-for-beginners-in-spanish/','es'],
+ ['fcc-sql','Learn SQL for Efficient Data Storage and Retrieval','freeCodeCamp',fcc+'learn-sql-full-course/'],
+ ['fcc-messaging','The Apache Kafka Handbook – How to Get Started Using Kafka','freeCodeCamp',fcc+'apache-kafka-handbook/'],
+ ['fcc-testing','Software Testing – Beginner’s Guide','freeCodeCamp',fcc+'software-testing-for-beginners/'],
+ ['fcc-dscomponents','Web Accessibility Best Practices – How to Ensure Everyone Can Use Your Website','freeCodeCamp',fcc+'web-accessibility-best-practices/'],
  ['rfc9110','RFC 9110: HTTP Semantics','IETF','https://www.rfc-editor.org/rfc/rfc9110.html']
 ].map(([id,title,org,url,lang='en'])=>({id,title,org,url,lang}))
 
-const status={},urls=[...new Set([...topics.flatMap(t=>t.links.map(l=>l.url)),...core.map(c=>c.url)])]
+// A page that answered in the last week is not asked again: sites start refusing everything after a few full runs.
+const last=existsSync(record)?JSON.parse(readFileSync(record,'utf8')):null,fresh=last&&Date.now()-Date.parse(last.checked)<7*864e5
+const status=fresh?Object.fromEntries([...last.topics.flatMap(t=>t.links),...last.core].filter(l=>l.status===200).map(l=>[l.url,200])):{}
+const urls=[...new Set([...topics.flatMap(t=>t.links.map(l=>l.url)),...core.map(c=>c.url)])]
 const site=u=>new URL(u).hostname.split('.').slice(-2).join('.')
-await pool(urls,32,async url=>{
+const check=async url=>{
   try{
     // A deleted video still answers 200 on its page, so ask the video index instead.
     if(/youtube\.com\/watch|youtu\.be\//.test(url)){status[url]=(await get('https://www.youtube.com/oembed?format=json&url='+encodeURIComponent(url))).status;return}
@@ -319,15 +459,18 @@ await pool(urls,32,async url=>{
     status[url]=r.ok&&deep&&site(url)!==site(r.url)&&/^\/(blog\/?)?$/.test(landed)?'moved':r.status
     await r.body?.cancel()
   }catch(e){status[url]='failed'}
-})
-const checked=new Date().toISOString().slice(0,10)
+}
+await pool(urls.filter(u=>!status[u]),32,check)
+// So many requests at once drop some good connections: ask those again, slowly, before giving a link up.
+await pool(urls.filter(u=>status[u]==='failed'),6,check)
+const checked=fresh?last.checked:new Date().toISOString().slice(0,10)
 for(const t of topics)for(const l of t.links)l.status=status[l.url]
 for(const c of core)c.status=status[c.url]
-writeFileSync('docs/journey/roadmap-source.json',JSON.stringify({sources:roads.map(([key,road],i)=>({key,url:'https://roadmap.sh/'+road,updated:maps[i].updatedAt,topics:nodes.filter(n=>n.key===key).length})),checked,topics,core},null,1)+'\n')
+writeFileSync(record,JSON.stringify({sources:roads.map(([key,road],i)=>({key,url:'https://roadmap.sh/'+road,updated:maps[i].updatedAt,topics:nodes.filter(n=>n.key===key).length})),checked,topics,core},null,1)+'\n')
 
 // Official documentation and long reads first, at most four per topic, verified links only.
 const weight={official:0,book:1,opensource:2,article:3,course:4,video:5}
-const pick=t=>t.links.filter(l=>l.status===200&&/^https:/.test(l.url)&&weight[l.kind]!=null).sort((a,b)=>weight[a.kind]-weight[b.kind]).slice(0,4).map(l=>[l.kind,l.title,l.url])
+const pick=t=>t.links.filter(l=>l.status===200&&/^https:/.test(l.url)&&weight[l.kind]!=null).sort((a,b)=>!!b.first-!!a.first||weight[a.kind]-weight[b.kind]).slice(0,4).map(l=>[l.kind,l.title,l.url])
 writeFileSync('hosted/public/resources.js',
  '// Generated by scripts/roadmap-refresh.mjs. Topic names and outbound links from roadmap.sh: '+roads.map(r=>r[1]).join(', ')+'.\n'+
  '// Only links that answered on the date below are listed. Do not edit by hand.\n'+

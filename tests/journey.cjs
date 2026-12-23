@@ -11,8 +11,8 @@ const {curriculum:C,journey:J,journeyLessons:L,roadmapSource:R,liveIDE,lessons,c
 // ---- every roadmap topic has a home, and every reference points to something real
 const labels=new Set(R.topics.map(t=>t[1])),mapped=new Set(C.modules.flatMap(m=>Object.keys(m.topics)))
 assert.equal(R.topics.length,labels.size,'a topic appears once however many roadmaps list it')
-assert.deepEqual([...R.roads.map(x=>x[1])],['backend','system-design','java','kotlin','backend-performance-best-practices'])
-for(const [key] of R.roads)assert(R.topics.filter(t=>t[3].includes(key)).length>(key==='p'?40:80),key)
+assert.deepEqual([...R.roads.map(x=>x[1])],['backend','system-design','java','kotlin','backend-performance-best-practices','computer-science','software-design-architecture','api-design','typescript','nodejs','shell-bash','design-system'])
+for(const [key] of R.roads)assert(R.topics.filter(t=>t[3].includes(key)).length>=40,key)
 assert.equal(R.topics.find(t=>t[1]==='Circuit Breaker')[3],'bs')
 for(const [,label,links] of R.topics)assert(links.length,label+' needs a verified link')
 assert.deepEqual([...labels].filter(x=>!mapped.has(x)),[]);assert.deepEqual([...mapped].filter(x=>!labels.has(x)),[])

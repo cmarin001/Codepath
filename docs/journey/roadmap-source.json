@@ -649,6 +649,14 @@
      "title": "Git & GitHub Crash Course For Beginners",
      "url": "https://www.youtube.com/watch?v=SWYqp7iY_Tc",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Git and GitHub Tutorial – Version Control for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/git-and-github-for-beginners/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -807,6 +815,14 @@
      "kind": "article",
      "title": "Learn PostgreSQL - Full Tutorial for Beginners",
      "url": "https://www.postgresqltutorial.com/",
+     "status": 200
+    },
+    {
+     "kind": "course",
+     "title": "PostgreSQL Course for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/posgresql-course-for-beginners/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -1524,6 +1540,14 @@
      "title": "CAP Theorem - Wikipedia",
      "url": "https://en.wikipedia.org/wiki/CAP_theorem",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Understanding the CAP Theorem: Consistency, Availability, and Partition Tolerance in System Design (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/understanding-the-cap-theorem-consistency-availability-and-partition-tolerance-in-system-design/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -1805,6 +1829,14 @@
      "title": "Understanding RESTful APIs",
      "url": "https://www.youtube.com/watch?v=lsMQRaeKNDk",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "APIs for Beginners Tutorial (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/apis-for-beginners/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -1912,7 +1944,7 @@
      "kind": "article",
      "title": "Caching REST API Response",
      "url": "https://restfulapi.net/caching/",
-     "status": "failed"
+     "status": 200
     },
     {
      "kind": "article",
@@ -2446,6 +2478,14 @@
      "title": "Architectural Pattern - Wikipedia",
      "url": "https://en.wikipedia.org/wiki/Architectural_pattern",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The Software Architecture Handbook (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/an-introduction-to-software-architecture-patterns/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -2539,6 +2579,14 @@
      "kind": "video",
      "title": "Kafka in 100 seconds",
      "url": "https://www.youtube.com/watch?v=uvb00oaa3k8",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The Apache Kafka Handbook – How to Get Started Using Kafka (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/apache-kafka-handbook/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -4889,7 +4937,7 @@
      "kind": "article",
      "title": "Microservices 101",
      "url": "https://thenewstack.io/microservices-101/",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "video",
@@ -4937,6 +4985,14 @@
      "kind": "article",
      "title": "Microservice Architecture Style",
      "url": "https://learn.microsoft.com/en-us/azure/architecture/guide/architecture-styles/microservices",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Microservices Architecture – Explained in Plain English (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/microservices-architecture-for-humans/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -5022,7 +5078,7 @@
      "kind": "official",
      "title": "ScyllaDB",
      "url": "https://www.scylladb.com/",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "opensource",
@@ -5991,6 +6047,14 @@
      "kind": "video",
      "title": "Scaling the Unscalable",
      "url": "https://www.youtube.com/watch?v=a2rcgzludDU",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Learn System Design Principles and Prepare for an Job Interview (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/learn-system-design-principles/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -9015,6 +9079,14 @@
      "title": "Effective Java",
      "url": "https://www.amazon.com/Effective-Java-Joshua-Bloch/dp/0134685997",
      "status": 200
+    },
+    {
+     "kind": "course",
+     "title": "Java for Absolute Beginners - Full Course (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/java-for-absolute-beginners-full-course/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -11195,7 +11267,7 @@
      "kind": "article",
      "title": "A Guide to REST-assured",
      "url": "https://www.baeldung.com/rest-assured-tutorial",
-     "status": 429
+     "status": 200
     }
    ]
   },
@@ -11227,7 +11299,7 @@
      "kind": "official",
      "title": "Cucumber",
      "url": "https://cucumber.io/",
-     "status": "failed"
+     "status": 200
     },
     {
      "kind": "official",
@@ -11283,7 +11355,7 @@
      "kind": "article",
      "title": "Creating a REST API with Javalin",
      "url": "https://www.baeldung.com/javalin-rest-microservices",
-     "status": 429
+     "status": 200
     }
    ]
   },
@@ -11376,6 +11448,14 @@
      "title": "Full 2025 Kotlin Crash Course For Beginners",
      "url": "https://www.youtube.com/watch?v=dzUc9vrsldM",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Learn Modern Kotlin (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/learn-modern-kotlin/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -11397,6 +11477,14 @@
      "kind": "video",
      "title": "Kotlin in 100 Seconds",
      "url": "https://www.youtube.com/watch?v=xT8oP0wy-A0",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin VS Java – What’s the Difference? (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/kotlin-vs-java-whats-the-difference/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -11491,6 +11579,14 @@
      "kind": "official",
      "title": "Variables",
      "url": "https://kotlinlang.org/docs/basic-syntax.html#variables",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Programming Basics for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/kotlin-programming-basics-for-beginners/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -12247,6 +12343,14 @@
      "title": "Higher-Order Functions in Kotlin",
      "url": "https://medium.com/@anandgaur2207/higher-order-functions-in-kotlin-b35fc6b23f8e",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "My favorite examples of functional programming in Kotlin (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/my-favorite-examples-of-functional-programming-in-kotlin-e69217b39112/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -12703,6 +12807,14 @@
      "kind": "article",
      "title": "Kotlin Syntax",
      "url": "https://www.w3schools.com/kotlin/kotlin_syntax.php",
+     "status": 200
+    },
+    {
+     "kind": "course",
+     "title": "Learn Kotlin in 14 Hours (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/learn-kotlin-complete-course/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -13350,6 +13462,14 @@
      "kind": "video",
      "title": "Kotlin Coroutine (High-quality Course)",
      "url": "https://www.youtube.com/watch?v=lmRzRKIsn1g",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Concurrency in Kotlin Server-Side Development (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/concurrency-in-kotlin-server-side-development/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -15321,6 +15441,14 @@
      "title": "Data Structures playlist",
      "url": "https://youtube.com/playlist?list=PLDV1Zeh2NRsB6SWUrDFW2RmDotAfPbeHu&si=_EEf7x58G6lUcMGG",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Learn Data Structures and Algorithms – Introduction and Learning Resources (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/learn-data-structures-and-algorithms/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -15761,7 +15889,7 @@
      "kind": "article",
      "title": "Difference between Big-O and Little-o Notations",
      "url": "https://www.baeldung.com/cs/big-o-vs-little-o-notation",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "video",
@@ -15813,6 +15941,14 @@
      "kind": "video",
      "title": "Big O Notation — Calculating Time Complexity",
      "url": "https://www.youtube.com/watch?v=Z0bH0cMY0E8",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Big O Notation Explained with Examples (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/big-o-notation-explained-with-examples/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -15869,6 +16005,14 @@
      "title": "Top Algorithms and Data Structures",
      "url": "https://medium.com/data-science/top-algorithms-and-data-structures-you-really-need-to-know-ab9a2a91c7b5",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Learn Data Structures and Algorithms – Introduction and Learning Resources (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/learn-data-structures-and-algorithms/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -15903,7 +16047,7 @@
      "kind": "article",
      "title": "Tail vs Non-Tail Recursion",
      "url": "https://www.baeldung.com/cs/tail-vs-non-tail-recursion",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "video",
@@ -16531,7 +16675,7 @@
      "kind": "article",
      "title": "Brute Force Algorithm in Cybersecurity and String Search",
      "url": "https://www.baeldung.com/cs/brute-force-cybersecurity-string-search",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "course",
@@ -17516,7 +17660,14 @@
      "kind": "article",
      "title": "PACELC Theorem",
      "url": "https://www.scylladb.com/glossary/pacelc-theorem/",
-     "status": 403
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "PACELC design principle",
+     "url": "https://en.wikipedia.org/wiki/PACELC_design_principle",
+     "addedByCodepath": true,
+     "status": 200
     }
    ]
   },
@@ -17924,6 +18075,13 @@
      "title": "What is a Semaphore",
      "url": "https://stackoverflow.com/questions/34519/what-is-a-semaphore/40238#40238",
      "status": 403
+    },
+    {
+     "kind": "official",
+     "title": "Semaphore (programming)",
+     "url": "https://en.wikipedia.org/wiki/Semaphore_(programming)",
+     "addedByCodepath": true,
+     "status": 200
     }
    ]
   },
@@ -17946,6 +18104,14 @@
      "title": "Concurrency in Multicore systems",
      "url": "https://cs.stackexchange.com/questions/140793/concurrency-in-multiple-core",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Concurrency vs. Parallelism: What’s the Difference and Why Should You Care? (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/concurrency-vs-parallelism-whats-the-difference-and-why-should-you-care/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -18131,7 +18297,16 @@
     "software-design-architecture/Design Principles",
     "software-design-architecture/Design Principles"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "article",
+     "title": "What are the SOLID Principles in Java? Explained With Code Examples (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/introduction-to-solid-principles/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "XBCxWdpvQyK2iIG2eEA1K",
@@ -18204,7 +18379,7 @@
      "kind": "article",
      "title": "Clean Code – Formatting",
      "url": "https://www.baeldung.com/cs/clean-code-formatting",
-     "status": 429
+     "status": 200
     }
    ]
   },
@@ -18221,6 +18396,14 @@
      "title": "A Guide for Naming Things in Programming",
      "url": "https://levelup.gitconnected.com/a-guide-for-naming-things-in-programming-2dc2d74879f8",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Programming Naming Conventions – Camel, Snake, Kebab, and Pascal Case Explained (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/programming-naming-conventions-explained/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -18231,7 +18414,16 @@
    "from": [
     "software-design-architecture/Keep methods / classes / files small"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "article",
+     "title": "How to Write Clean Code – Tips and Best Practices (Full Handbook) (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-write-clean-code/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "5S5A5wCJUCNPLlHJ5fRjU",
@@ -18262,6 +18454,13 @@
      "title": "How to reduce cyclomatic complexity?",
      "url": "https://kasp9023.medium.com/how-to-make-your-code-more-readable-focus-on-the-happy-path-and-reduce-cyclomatic-complexity-66802b8897b5",
      "status": 403
+    },
+    {
+     "kind": "official",
+     "title": "Cyclomatic complexity",
+     "url": "https://en.wikipedia.org/wiki/Cyclomatic_complexity",
+     "addedByCodepath": true,
+     "status": 200
     }
    ]
   },
@@ -18272,7 +18471,15 @@
    "from": [
     "software-design-architecture/Avoid passing nulls, booleans"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Flag Argument (Martin Fowler)",
+     "url": "https://martinfowler.com/bliki/FlagArgument.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "OoCCy-3W5y7bUcKz_iyBw",
@@ -18297,7 +18504,16 @@
    "from": [
     "software-design-architecture/Use correct constructs"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "article",
+     "title": "The Clean Code Handbook: How to Write Better Code for Agile Software Development (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/the-clean-code-handbook/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "mzt7fvx6ab3tmG1R1NcLO",
@@ -18398,6 +18614,14 @@
      "title": "What is Functional Programming?",
      "url": "https://medium.com/javascript-scene/master-the-javascript-interview-what-is-functional-programming-7f218c68b3a0",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "My favorite examples of functional programming in Kotlin (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/my-favorite-examples-of-functional-programming-in-kotlin-e69217b39112/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -18661,7 +18885,14 @@
      "kind": "article",
      "title": "Overview of Encapsulate What Varies",
      "url": "https://bootcamp.uxdesign.cc/software-design-principles-every-developers-should-know-23d24735518e",
-     "status": 403
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Information hiding",
+     "url": "https://en.wikipedia.org/wiki/Information_hiding",
+     "addedByCodepath": true,
+     "status": 200
     }
    ]
   },
@@ -18753,6 +18984,14 @@
      "kind": "video",
      "title": "Tutorial - What are SOLID principle?",
      "url": "https://www.youtube.com/watch?v=aUCo5cy32kE",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What are the SOLID Principles in Java? Explained With Code Examples (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/introduction-to-solid-principles/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -18846,7 +19085,15 @@
    "from": [
     "software-design-architecture/Policy vs Detail"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "The Clean Architecture (Robert C. Martin)",
+     "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "TXus3R5vVQDBeBag6B5qs",
@@ -18877,6 +19124,14 @@
      "title": "Boundaries in Software Architecture",
      "url": "https://www.open.edu/openlearn/science-maths-technology/approaches-software-development/content-section-1.1.4",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "How to Implement a Hexagonal Architecture (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/implementing-a-hexagonal-architecture/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -19024,6 +19279,13 @@
      "title": "Data Transfer Object pattern and Mappers",
      "url": "https://medium.com/@abdalrhmanalkraien/data-transfer-object-pattern-and-mapper-116508bc9df0",
      "status": 403
+    },
+    {
+     "kind": "official",
+     "title": "Data Transfer Object (Martin Fowler)",
+     "url": "https://martinfowler.com/eaaCatalog/dataTransferObject.html",
+     "addedByCodepath": true,
+     "status": 200
     }
    ]
   },
@@ -19160,7 +19422,15 @@
    "from": [
     "software-design-architecture/Entities"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Evans Classification (Martin Fowler)",
+     "url": "https://martinfowler.com/bliki/EvansClassification.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "ACALE93mL4gnX5ThRIdRp",
@@ -19180,7 +19450,7 @@
      "kind": "article",
      "title": "HTTP: 1.0 vs 1.1 vs 2.0 vs 3.0",
      "url": "https://www.baeldung.com/cs/http-versions",
-     "status": 429
+     "status": 200
     }
    ]
   },
@@ -19574,7 +19844,7 @@
      "kind": "article",
      "title": "Best Practices for REST API Error Handling",
      "url": "https://www.baeldung.com/rest-api-error-handling-best-practices",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "video",
@@ -19893,7 +20163,14 @@
      "kind": "article",
      "title": "API Integration Patterns - Dzone",
      "url": "https://dzone.com/refcardz/api-integration-patterns",
-     "status": 403
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Enterprise Integration Patterns",
+     "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/",
+     "addedByCodepath": true,
+     "status": 200
     }
    ]
   },
@@ -20254,7 +20531,7 @@
      "kind": "article",
      "title": "What is Attribute Based Access Control?",
      "url": "https://www.okta.com/uk/blog/2020/09/attribute-based-access-control-abac/",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "article",
@@ -20422,12 +20699,20 @@
      "kind": "article",
      "title": "What Is TypeScript?",
      "url": "https://thenewstack.io/what-is-typescript/",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "video",
      "title": "Video: Where TypeScript Excels",
      "url": "https://youtu.be/BUo7B6UuoJ4",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Learn TypeScript – The Ultimate Beginners Guide (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/learn-typescript-beginners-guide/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -20451,7 +20736,7 @@
      "kind": "article",
      "title": "TypeScript vs. JavaScript",
      "url": "https://thenewstack.io/typescript-vs-javascript/",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "official",
@@ -20487,7 +20772,7 @@
      "kind": "article",
      "title": "TypeScript Getting Started",
      "url": "https://thenewstack.io/typescript-tutorial-a-guide-to-using-the-programming-language/",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "official",
@@ -20543,6 +20828,14 @@
      "title": "TypeScript Official - Playground",
      "url": "https://www.typescriptlang.org/play",
      "status": 200
+    },
+    {
+     "kind": "course",
+     "title": "Learn TypeScript With This Crash Course (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/learn-typescript-with-this-crash-course/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -20567,6 +20860,14 @@
      "kind": "article",
      "title": "Number, String, Boolean, Symbol and Object",
      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#the-primitives-string-number-and-boolean",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How Types Work in TypeScript – Explained with JavaScript + TypeScript Code (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/basic-typescript-types/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -20610,6 +20911,14 @@
      "kind": "official",
      "title": "Object Types - Interfaces",
      "url": "https://www.typescriptlang.org/docs/handbook/2/objects.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How TypeScript Interfaces Work – Explained with Examples (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-typescript-interfaces-work/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -20750,6 +21059,14 @@
      "kind": "official",
      "title": "satisfies Keyword",
      "url": "https://www.typescriptlang.org/docs/handbook/release-notes/typescript-4-9.html#the-satisfies-operator",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to Use the TypeScript satisfies Operator (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/typescript-satisfies-operator/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -20893,6 +21210,14 @@
      "title": "Interfaces vs Types in TypeScript",
      "url": "https://stackoverflow.com/questions/37233735/interfaces-vs-types-in-typescript",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "How Type Aliases work in TypeScript – Explained with Code Examples (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-typescript-type-aliases-work/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -20969,6 +21294,14 @@
      "title": "Type Guards and Differentiating Types",
      "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html#using-type-predicates",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What are Type Predicates in TypeScript? Explained with Code examples (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/what-are-type-predicates-in-typescript/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -21012,7 +21345,15 @@
    "from": [
     "typescript/Hybrid Types"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "TypeScript: hybrid types",
+     "url": "https://www.typescriptlang.org/docs/handbook/interfaces.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "tZFWeWHdOUJcCEtHfXH9p",
@@ -21050,6 +21391,14 @@
      "kind": "official",
      "title": "Hello World of Generics",
      "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html#hello-world-of-generics",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How TypeScript Generics Work – Explained with Examples (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-typescript-generics-work/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -21183,7 +21532,15 @@
     "typescript/InstanceType",
     "typescript/Awaited"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "TypeScript: utility types",
+     "url": "https://www.typescriptlang.org/docs/handbook/utility-types.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "2F7vOL__v9dLBohA263aj",
@@ -21257,6 +21614,14 @@
      "kind": "official",
      "title": "Literal Types",
      "url": "https://www.typescriptlang.org/docs/handbook/2/everyday-types.html#literal-types",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "TypeScript Literal and Collective Types (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/typescript-literal-and-collective-types/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -21566,6 +21931,14 @@
      "title": "Node.js: The Documentary | An Origin Story",
      "url": "https://youtu.be/LB8KwiiUGy0",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is NodeJS? The JavaScript Engine and Runtime Explained for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/what-is-node-js-explained/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -21689,6 +22062,14 @@
      "kind": "video",
      "title": "Creating a Module in Node.js",
      "url": "https://www.youtube.com/watch?v=Cxo4UKpHv5s",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is Node.js? Server-Side JavaScript Development Basics (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/node-js-basics/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -21969,7 +22350,15 @@
    "from": [
     "nodejs/Callstack / Stack Trace"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Node.js: Errors",
+     "url": "https://nodejs.org/api/errors.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "XEGTeGWw05xWYOfUo3POE",
@@ -21995,12 +22384,6 @@
     },
     {
      "kind": "article",
-     "title": "Freecodecamp.org - Debugging",
-     "url": "https://www.freecodecamp.org/news/how-to-debug-node-js-applications/",
-     "status": 200
-    },
-    {
-     "kind": "article",
      "title": "Wikipedia - What is Debugging?",
      "url": "https://en.wikipedia.org/wiki/Debugging",
      "status": 200
@@ -22010,6 +22393,14 @@
      "title": "Debugging Node.js with Chrome DevTools",
      "url": "https://medium.com/@paul_irish/debugging-node-js-nightlies-with-chrome-devtools-7c4a1b95ae27",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "How to Debug Node.js Applications Using the debugger; Statement (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-debug-node-js-applications/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -22109,6 +22500,14 @@
      "kind": "article",
      "title": "What are Callbacks?",
      "url": "https://developer.mozilla.org/en-US/docs/Glossary/Callback_function",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How Callbacks Work in Node.js (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/nodejs-callbacks/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -22227,6 +22626,14 @@
      "title": "Event Loop in Node.js - Mixu's Node book",
      "url": "https://book.mixu.net/node/ch2.html#the-event-loop-understanding-how-node-executes-javascript-code",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "A Guide to the Node.js Event Loop (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/a-guide-to-the-node-js-event-loop/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -22274,6 +22681,14 @@
      "kind": "article",
      "title": "fs-extra vs fs",
      "url": "https://ar.al/2021/03/07/fs-extra-to-fs/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to Work with Files in Node.js (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-work-with-files-in-node-js/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -22632,6 +23047,14 @@
      "title": "What is an API (in 5 minutes)",
      "url": "https://youtu.be/ByGJQzlzxQg?si=9EB9lgRvEOgt3xPJ",
      "status": 200
+    },
+    {
+     "kind": "course",
+     "title": "APIs with Node.js and Express – Course in Spanish for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/apis-with-nodejs-and-express-course-in-spanish-for-beginners/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -22665,6 +23088,14 @@
      "kind": "article",
      "title": "Sample Project",
      "url": "https://auth0.com/blog/create-a-simple-and-stylish-node-express-app/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The Express + Node.js Handbook – Learn the Express JavaScript Framework for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/the-express-handbook/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -22709,6 +23140,14 @@
      "kind": "video",
      "title": "Beginner NestJS Tutorial",
      "url": "https://www.youtube.com/watch?v=GHTA143_b-s",
+     "status": 200
+    },
+    {
+     "kind": "course",
+     "title": "Comprehensive NestJS Course (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/comprehensive-nestjs-course/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -23082,6 +23521,14 @@
      "title": "Prisma Documentation",
      "url": "https://www.prisma.io/docs/",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to Build a Node.js Database using Prisma and SQLite (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/build-nodejs-database-using-prisma-orm/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -23158,6 +23605,14 @@
      "title": "Getting started with Sequelize",
      "url": "https://levelup.gitconnected.com/the-ultimate-guide-to-get-started-with-sequelize-orm-238588d3516e",
      "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "How To Set Up TypeORM DataSource in Your NestJS Project (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-setup-typeorm-datasource-nestjs-app/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -23633,12 +24088,6 @@
      "status": 200
     },
     {
-     "kind": "article",
-     "title": "Bash Scripting Tutorial – Linux Shell Script and Command Line for Beginners",
-     "url": "https://www.freecodecamp.org/news/bash-scripting-tutorial-linux-shell-script-and-command-line-for-beginners/",
-     "status": 200
-    },
-    {
      "kind": "video",
      "title": "What's the difference between Programming and Scripting?",
      "url": "https://www.youtube.com/watch?v=7-0iBZxNq74",
@@ -23696,6 +24145,14 @@
      "kind": "video",
      "title": "How to configure or customize Bash: My first steps for my setup",
      "url": "https://www.youtube.com/watch?v=wy1q5egFW6I",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Bash Scripting Tutorial – Linux Shell Script and Command Line for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/bash-scripting-tutorial-linux-shell-script-and-command-line-for-beginners/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -23940,6 +24397,14 @@
      "title": "Absolute and Relative Paths",
      "url": "https://www.youtube.com/watch?v=ephId3mYu9o",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The Linux Command Handbook – Learn Linux Commands for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/the-linux-commands-handbook/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -24021,6 +24486,14 @@
      "kind": "article",
      "title": "Deleting or removing directories (rmdir command)",
      "url": "https://www.ibm.com/docs/en/aix/7.2.0?topic=directories-deleting-removing-rmdir-command",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Bash Commands: Bash ls, Bash head, Bash mv, and Bash cat Explained with Examples (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/bash-commands-bash-ls-bash-head-bash-mv-and-bash-cat-explained-with-examples/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -24442,6 +24915,14 @@
      "title": "How to use Command Substitution in Bash",
      "url": "https://www.youtube.com/watch?v=b8U_fz0pc-g",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Bash and shell expansions: lazy list-making (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/bash-shell-expansions/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -24669,6 +25150,14 @@
      "title": "Comments - Bash Scripting",
      "url": "https://www.youtube.com/watch?v=Ky9AiwIeORA",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Shell Scripting for Beginners – How to Write Bash Scripts in Linux (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/shell-scripting-crash-course-how-to-write-bash-scripts-in-linux/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -24777,7 +25266,7 @@
      "kind": "article",
      "title": "Guide to Naming Conventions for Shell Variables",
      "url": "https://www.baeldung.com/linux/shell-variable-naming-conventions",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "article",
@@ -24915,7 +25404,7 @@
      "kind": "article",
      "title": "Extracting a Substring in Bash",
      "url": "https://www.baeldung.com/linux/bash-substring",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "article",
@@ -25059,6 +25548,14 @@
      "kind": "article",
      "title": "The Type System of Bash",
      "url": "https://www.celantur.com/blog/bash-type-system/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Bash Array – How to Declare an Array of Strings in a Bash Script (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/bash-array-how-to-declare-an-array-of-strings-in-a-bash-script/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -25248,6 +25745,13 @@
      "title": "Linux bash exit status and how to set exit status in bash",
      "url": "https://www.cyberciti.biz/faq/linux-bash-exit-status-set-exit-statusin-bash/",
      "status": 403
+    },
+    {
+     "kind": "official",
+     "title": "Exit and exit status (Advanced Bash-Scripting Guide)",
+     "url": "https://tldp.org/LDP/abs/html/exit-status.html",
+     "addedByCodepath": true,
+     "status": 200
     }
    ]
   },
@@ -25296,6 +25800,14 @@
      "title": "Bash Conditional Expressions (Bash Reference Manual)",
      "url": "https://www.gnu.org/software/bash/manual/html_node/Bash-Conditional-Expressions.html",
      "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Bash If Statement – Linux Shell If-Else Syntax Example (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/bash-if-statement-linux-shell-if-else-syntax-example/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -25580,7 +26092,7 @@
      "kind": "article",
      "title": "Jobs and Job Control in Bash Shell",
      "url": "https://www.baeldung.com/linux/jobs-job-control-bash",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "video",
@@ -26654,7 +27166,7 @@
      "kind": "article",
      "title": "Using gzip and gunzip in Linux",
      "url": "https://www.baeldung.com/linux/gzip-and-gunzip",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "article",
@@ -26690,7 +27202,7 @@
      "kind": "article",
      "title": "Guide to the Linux bzip2 Command With Examples",
      "url": "https://www.baeldung.com/linux/bzip2-guide",
-     "status": 429
+     "status": 200
     },
     {
      "kind": "article",
@@ -26829,6 +27341,14 @@
      "title": "Design Systems, when and how much?",
      "url": "https://www.youtube.com/watch?v=Hx02SaL_IH0",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to Use a Design System – a Case Study (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-use-a-design-system/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -26915,6 +27435,14 @@
      "title": "Designing the Design System",
      "url": "https://www.designbetter.co/design-systems-handbook/designing-design-system",
      "status": "moved"
+    },
+    {
+     "kind": "article",
+     "title": "How to Build a Design System with a Small Team (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-build-a-design-system-with-a-small-team-53a3276d44ac/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -26948,6 +27476,14 @@
      "kind": "article",
      "title": "Atlassian Design System",
      "url": "https://atlassian.design/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Lessons learned from Reading 10 UI/UX design systems (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/lessons-learned-from-reading-10-ui-ux-design-systems/",
+     "addedByCodepath": true,
+     "first": true,
      "status": 200
     }
    ]
@@ -27136,6 +27672,14 @@
      "title": "Create a Design System with Figma - Full Course",
      "url": "https://www.youtube.com/watch?v=RYDiDpW2VkM",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to construct a design system (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-construct-a-design-system-864adbf2a117/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -27149,7 +27693,15 @@
     "design-system/Identify Existing Design Process",
     "design-system/...other"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Interface Inventory (Brad Frost)",
+     "url": "https://bradfrost.com/blog/post/interface-inventory/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "aak3227IDDJMh0MquQX6m",
@@ -27163,7 +27715,15 @@
     "design-system/Reserved Icons",
     "design-system/Icon"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Images and icons (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/styles/images/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "-MrrapoyFWKhSeE2PZ9mb",
@@ -27176,7 +27736,15 @@
     "design-system/Spacking",
     "design-system/Sizes"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Spacing (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/styles/spacing/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "2prUeRYbSJTYjo2quJIKs",
@@ -27187,7 +27755,23 @@
     "design-system/Functional Colors",
     "design-system/Dark Mode"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Colour (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/styles/colour/",
+     "addedByCodepath": true,
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "SVG Toggle Button Tutorial – How to Handle Dark Mode with CSS and JavaScript (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-handle-dark-mode-with-css-and-javascript/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "ODQ8zrHc2rsc8PN-APKvz",
@@ -27198,7 +27782,23 @@
     "design-system/Readability",
     "design-system/Performance"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Type scale (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/styles/type-scale/",
+     "addedByCodepath": true,
+     "status": 200
+    },
+    {
+     "kind": "course",
+     "title": "Typography for Developers – Free 2-Hour Course for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-design-good-typography/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "_dIMuXWI73ogboGjnLIpT",
@@ -27214,7 +27814,15 @@
     "design-system/Card",
     "design-system/List"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Components (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/components/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "5DUobzueMZbScyTZTHpCS",
@@ -27226,7 +27834,15 @@
     "design-system/Loading Indicator",
     "design-system/Toast"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Notification banner (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/components/notification-banner/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "s6oqvHgwK4Cwyx-JENBbY",
@@ -27236,7 +27852,15 @@
     "design-system/Buttons",
     "design-system/Button"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Button (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/components/button/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "hzVwLVzAij6TgPTcNHyhv",
@@ -27253,7 +27877,15 @@
     "design-system/Select",
     "design-system/Textarea"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Text input (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/components/text-input/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "ILRDAnpfGHCZq-FBlbfDO",
@@ -27263,7 +27895,15 @@
     "design-system/A/B Tests & Experiments",
     "design-system/Regional Requirements"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Getting started with internationalization (W3C)",
+     "url": "https://www.w3.org/International/getting-started/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "-b4GjLpL_ppDMJSiChTef",
@@ -27273,7 +27913,15 @@
     "design-system/Documentation",
     "design-system/Documentation"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Storybook: how to document components",
+     "url": "https://storybook.js.org/docs/writing-docs",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "toyNbBB5tbyiJZkzuklIv",
@@ -27284,7 +27932,23 @@
     "design-system/Tone of Voice",
     "design-system/Microcopy Guidelines"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Content design (GOV.UK)",
+     "url": "https://www.gov.uk/guidance/content-design",
+     "addedByCodepath": true,
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to Boost Conversions with UX-Focused Microcopy (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-boost-conversions-with-ux-focused-microcopy/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "Wn8CylBz-hyl9-iXcUVTO",
@@ -27363,6 +28027,14 @@
      "title": "WebAIMs Website (Web Accessibility In Mind)",
      "url": "https://webaim.org/",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Everything You Need to Know About Web Accessibility (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/the-web-accessibility-handbook/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
     }
    ]
   },
@@ -27394,7 +28066,23 @@
     "design-system/Grid Relation",
     "design-system/Grid Relation"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "CSS grid layout (MDN)",
+     "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Grids",
+     "addedByCodepath": true,
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to Use Breakpoints for Responsive Web Design (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/breakpoints-for-responsive-web-design/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "yWEXfjzuzk99dxjZlG4Cq",
@@ -27404,7 +28092,15 @@
     "design-system/Carousel",
     "design-system/Tabs"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Tabs pattern (W3C)",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/tabs/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "IjNitkG25vNo30rB4ckNV",
@@ -27414,7 +28110,23 @@
     "design-system/Modal",
     "design-system/Tooltip"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Dialog (modal) pattern (W3C)",
+     "url": "https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/",
+     "addedByCodepath": true,
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to Build a Modal with JavaScript (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/how-to-build-a-modal-with-javascript/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "jggrr5nZOe6FY3ZrZJTOw",
@@ -27425,7 +28137,16 @@
     "design-system/Design Editor",
     "design-system/Plugins"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "article",
+     "title": "How to Use Variables in Figma – A Handbook for Beginners (freeCodeCamp)",
+     "url": "https://www.freecodecamp.org/news/variables-in-figma-handbook/",
+     "addedByCodepath": true,
+     "first": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "TiCNCRpMPgZUhn7JdaIZA",
@@ -27438,7 +28159,15 @@
     "design-system/PR Templates",
     "design-system/Contribution Guidelines"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Propose a component or pattern (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/community/propose-a-component-or-pattern/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "VeLiPzbGr22_Mh_8T2Gnf",
@@ -27447,7 +28176,15 @@
    "from": [
     "design-system/Component Catalog"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Storybook documentation",
+     "url": "https://storybook.js.org/docs",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "yhP8EhyCWWRBLkYPyOFeg",
@@ -27456,7 +28193,15 @@
    "from": [
     "design-system/Accessibility Testing"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Evaluating Web Accessibility (W3C)",
+     "url": "https://www.w3.org/WAI/test-evaluate/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "CfWCQNaCJGL-egRhFhc4B",
@@ -27465,7 +28210,15 @@
    "from": [
     "design-system/Release Strategy"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Semantic Versioning",
+     "url": "https://semver.org/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "JfXwzkN29UGz17FYHHE3A",
@@ -27477,7 +28230,15 @@
     "design-system/Milestones",
     "design-system/Ticketing"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Roadmap (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/community/roadmap/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "G8dOkM_4hP7wPF3QJ8y4g",
@@ -27489,7 +28250,15 @@
     "design-system/Tooling Analytics",
     "design-system/Service and Health Metrics"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Measuring success (GOV.UK Service Manual)",
+     "url": "https://www.gov.uk/service-manual/measuring-success",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "eG8ranXuINtcqWfeMH5GW",
@@ -27501,7 +28270,15 @@
     "design-system/Open Hours",
     "design-system/FAQs"
    ],
-   "links": []
+   "links": [
+    {
+     "kind": "official",
+     "title": "Community (GOV.UK Design System)",
+     "url": "https://design-system.service.gov.uk/community/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   }
  ],
  "core": [
@@ -27891,11 +28668,11 @@
   },
   {
    "id": "bash",
-   "title": "Bash Reference Manual",
-   "org": "GNU Project",
-   "url": "https://www.gnu.org/software/bash/manual/bash.html",
+   "title": "bash(1) manual page",
+   "org": "GNU Project, Linux man-pages",
+   "url": "https://man7.org/linux/man-pages/man1/bash.1.html",
    "lang": "en",
-   "status": "failed"
+   "status": 200
   },
   {
    "id": "cs50",
@@ -27950,6 +28727,222 @@
    "title": "ARIA Authoring Practices: patterns",
    "org": "W3C Web Accessibility Initiative",
    "url": "https://www.w3.org/WAI/ARIA/apg/patterns/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-kotlin",
+   "title": "Learn Modern Kotlin",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-modern-kotlin/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-kotlin2",
+   "title": "Learn Kotlin in 14 Hours",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-kotlin-complete-course/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-java",
+   "title": "Java for Absolute Beginners - Full Course",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/java-for-absolute-beginners-full-course/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-typescript",
+   "title": "Learn TypeScript – The Ultimate Beginners Guide",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-typescript-beginners-guide/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-typescript-es",
+   "title": "Learn TypeScript in Spanish – Course for Beginners",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-typescript-in-spanish-course-for-beginners/",
+   "lang": "es",
+   "status": 200
+  },
+  {
+   "id": "fcc-tstypes",
+   "title": "How TypeScript Generics Work – Explained with Examples",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/how-typescript-generics-work/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-node",
+   "title": "What is Node.js? Server-Side JavaScript Development Basics",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/node-js-basics/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-node-es",
+   "title": "Learn Node.js and Express in Spanish – Course for Beginners",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-node-js-and-express-in-spanish-course-for-beginners/",
+   "lang": "es",
+   "status": 200
+  },
+  {
+   "id": "fcc-nodeapps",
+   "title": "Learn Node.js and Express with This Free 8-hour Back End Development Course",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/free-8-hour-node-express-course/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-nodeapps-es",
+   "title": "APIs with Node.js and Express – Course in Spanish for Beginners",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/apis-with-nodejs-and-express-course-in-spanish-for-beginners/",
+   "lang": "es",
+   "status": 200
+  },
+  {
+   "id": "fcc-shell",
+   "title": "The Linux Command Handbook – Learn Linux Commands for Beginners",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/the-linux-commands-handbook/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-bash",
+   "title": "Bash Scripting Tutorial – Linux Shell Script and Command Line for Beginners",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/bash-scripting-tutorial-linux-shell-script-and-command-line-for-beginners/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-dsa",
+   "title": "Learn Data Structures and Algorithms – Introduction and Learning Resources",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-data-structures-and-algorithms/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-graphs",
+   "title": "Graph Algorithms Explained",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/graph-algorithms-explained/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-cleancode",
+   "title": "How to Write Clean Code – Tips and Best Practices (Full Handbook)",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/how-to-write-clean-code/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-principles",
+   "title": "What are the SOLID Principles in Java? Explained With Code Examples",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/introduction-to-solid-principles/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-domain",
+   "title": "How to Implement a Hexagonal Architecture",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/implementing-a-hexagonal-architecture/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-apidesign",
+   "title": "APIs for Beginners Tutorial",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/apis-for-beginners/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-designsystem",
+   "title": "How to Use a Design System – a Case Study",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/how-to-use-a-design-system/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-containers",
+   "title": "Docker Full Course",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/docker-full-course/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-git",
+   "title": "Git and GitHub Tutorial – Version Control for Beginners",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/git-and-github-for-beginners/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-git-es",
+   "title": "Learn Git and GitHub in Spanish – Course for Beginners",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-git-and-github-in-spanish-course-for-beginners/",
+   "lang": "es",
+   "status": 200
+  },
+  {
+   "id": "fcc-sql-es",
+   "title": "Learn SQL – Course for Beginners in Spanish",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-sql-course-for-beginners-in-spanish/",
+   "lang": "es",
+   "status": 200
+  },
+  {
+   "id": "fcc-sql",
+   "title": "Learn SQL for Efficient Data Storage and Retrieval",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/learn-sql-full-course/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-messaging",
+   "title": "The Apache Kafka Handbook – How to Get Started Using Kafka",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/apache-kafka-handbook/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-testing",
+   "title": "Software Testing – Beginner’s Guide",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/software-testing-for-beginners/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "fcc-dscomponents",
+   "title": "Web Accessibility Best Practices – How to Ensure Everyone Can Use Your Website",
+   "org": "freeCodeCamp",
+   "url": "https://www.freecodecamp.org/news/web-accessibility-best-practices/",
    "lang": "en",
    "status": 200
   },

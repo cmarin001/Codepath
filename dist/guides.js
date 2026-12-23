@@ -29,7 +29,7 @@ async function show(name){
  if(at!==name||page!==11)return
  draw();scrollTo(0,0);document.querySelector('#jyStage').focus({preventScroll:true})
 }
-const langs={kt:'Kotlin',java:'Java',sql:'SQL',sh:'Shell'}
+const langs={kt:'Kotlin',java:'Java',sql:'SQL',sh:'Shell',ts:'TypeScript',js:'JavaScript'}
 function draw(){
  const i=all.findIndex(x=>x.name===at),{m}=all[i],[what,use,trap,q,right,a,b,why,lang,code]=data[at],topic=roadmapSource.topics.find(t=>t[1]===at)
  const near=Object.keys(m.topics),refs=m.topics[at],locked=curriculum.missing(m,roadmap.evidence()).length>0,now=evidence(at),h=s=>'<h2>'+s+'</h2>'
