@@ -105,7 +105,7 @@ To update PGlite, bundle `export {PGlite} from '@electric-sql/pglite'` with esbu
 
 ## MOTIFF: the coding adventure
 
-Open `/#motiff`. Learners write programs with blocks, Kotlin, Java or Rust, and Mango or Limón follows them. The first world opens after passing the lessons on logic and control flow. Worlds 1 to 6 are playable (600 levels). The other seven are listed as not built. See the [design and status](docs/superpowers/specs/2026-12-23-motiff-adventure-design.md) and the [level report](docs/quest-levels.md).
+Open `/#motiff`. Learners write programs with blocks, Kotlin, Java or Rust, and Mango or Limón follows them. The first world opens after passing the lessons on logic and control flow. Worlds 1 to 9 are playable (900 levels). The other four are listed as not built. See the [design and status](docs/superpowers/specs/2026-12-23-motiff-adventure-design.md) and the [level report](docs/quest-levels.md).
 
 Programs run in the page on a runner for the part of each language that the levels teach. `node tests/quest.cjs` checks every level. `node hosted/tests/quest-real.mjs` compares the runner with the real Kotlin and Java compilers. After changing levels, run `node scripts/quest-report.mjs` and update the fingerprints in the test.
 

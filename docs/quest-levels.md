@@ -1,8 +1,8 @@
 # MOTIFF adventure: level report
 
-Written by `node scripts/quest-report.mjs`. Fingerprints of the level definitions, for worlds 1 to 3 and 4 to 6: `a2cc2526ee4adc8d 93ded46de150ff35`.
+Written by `node scripts/quest-report.mjs`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6 and 7 to 9: `a2cc2526ee4adc8d 93ded46de150ff35 935c1325488602f8`.
 
-**600 playable, validated levels in 6 of 13 worlds.** The goal is 1,300. Worlds 7 to 13 have a name and a theme but no levels.
+**900 playable, validated levels in 9 of 13 worlds.** The goal is 1,300. Worlds 10 to 13 have a name and a theme but no levels.
 
 | World | Name | Levels | Different exercises | Different programs | Maps | Repair levels | Copied route rejected |
 |---|---|---|---|---|---|---|---|
@@ -12,6 +12,9 @@ Written by `node scripts/quest-report.mjs`. Fingerprints of the level definition
 | 4 | The Caves of Logic | 100 | 100 | 86 | 353 | 15 | 100 |
 | 5 | The Kingdom of Variables | 100 | 100 | 94 | 367 | 13 | 100 |
 | 6 | The Ancient Library | 100 | 100 | 96 | 280 | 15 | 100 |
+| 7 | The Merchant’s Guild | 100 | 100 | 100 | 400 | 13 | 100 |
+| 8 | The Fortress of Objects | 100 | 100 | 100 | 384 | 15 | 100 |
+| 9 | The Temple of Immutability | 100 | 100 | 100 | 400 | 14 | 100 |
 
 What each check means:
 
@@ -21,5 +24,6 @@ What each check means:
 - **Copied route rejected.** The shortest route of each map, written step by step, must fail the level. In world 1 a fixed sequence is the lesson, so this does not apply.
 - **Unfinished programs.** The empty program and the reference without its last instruction must fail.
 - **Functions.** World 6 only accepts a program with a function that is called. World 5 leaves out the questions that would avoid the variable.
+- **Collections, objects and lambdas.** World 7 gives numbers that change from map to map. World 8 only accepts a class of the learner that is created and used, and an interface with two classes where the level teaches it. World 9 refuses anything that changes after it was created, and 93 of its levels also require a lambda.
 
 The full list is in [quest-levels.json](quest-levels.json).

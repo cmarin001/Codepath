@@ -7,7 +7,7 @@ const V=name=>({k:'var',name}),N=v=>({k:'num',v}),read=ask('readSign')
 const val=(name,value,type='int')=>({k:'let',name,mut:false,type,value}),box=(name,value,type='int')=>({k:'let',name,mut:true,type,value})
 const set=(name,op,value)=>({k:'set',name,op,value}),many=(n,body)=>({k:'repeat',n,body}),say=arg=>({k:'call',name:'say',arg})
 const fn=(name,params,ret,body)=>({k:'fn',name,params:params.map(p=>{const [n,type='int']=p.split(':');return {name:n,type}}),ret,body}),run=(name,...args)=>({k:'run',name,args}),give=value=>({k:'return',value})
-const bare=x=>JSON.parse(JSON.stringify(x,(k,v)=>k==='line'?undefined:v))
+export const bare=x=>JSON.parse(JSON.stringify(x,(k,v)=>k==='line'?undefined:v))
 // A calculation written once: the text goes to the mission, the tree to the program and the result to the map.
 const math=text=>bare(parse(`var n = 0\nvar a = 0\nvar b = 0\nvar c = 0\nvar t = 0\nprintln(${text})`,'kotlin').at(-1).value)
 export function calc(e,env){
@@ -15,7 +15,7 @@ export function calc(e,env){
  const a=calc(e.a,env),b=calc(e.b,env)
  return {'+':a+b,'-':a-b,'*':a*b,'/':Math.trunc(a/b),'%':a%b,'>':a>b,'<':a<b,'>=':a>=b,'<=':a<=b,'==':a===b,'!=':a!==b,'&&':a&&b,'||':a||b}[e.op]
 }
-const other=s=>s==='L'?'R':'L',spread=(list,n=3)=>new Set(list).size>=Math.min(n,list.length)
+export const other=s=>s==='L'?'R':'L',spread=(list,n=3)=>new Set(list).size>=Math.min(n,list.length)
 const bends=(g,min,max,s)=>Array.from({length:g.int(min,max)},()=>s||side(g))
 const turning=(kind,s)=>kind==='both'?[when(ask('isPathClearLeft'),doing('L'),doing('R'))]:doing(s)
 const until=c=>during(not(ask(c)),[]),loop=(c,body)=>({...until(c),body})
@@ -117,10 +117,10 @@ const worlds4={
 // ---------- world 5
 const gate='YG' // the guard and the gate he opens
 const tails=(g,s)=>g.pick([s+'F',s+'FF',s+'F'+other(s)+'F',s+'FE'+'F',s+'J',s+'F'+s+'F',s+'FFEF'])
-const pick4=(g,make,ok)=>{const out=[];for(let i=0;i<60&&out.length<4;i++){const x=make();if(x&&!out.some(y=>JSON.stringify(y)===JSON.stringify(x)))out.push(x)}return out.length>2&&ok(out)?out:null}
+export const pick4=(g,make,ok)=>{const out=[];for(let i=0;i<60&&out.length<4;i++){const x=make();if(x&&!out.some(y=>JSON.stringify(y)===JSON.stringify(x)))out.push(x)}return out.length>2&&ok(out)?out:null}
 // Walking code on roads that may bend. The work for one square stays with the step.
 const stroll=(kind,s,step,extra=[])=>kind==='none'&&!extra.length?step:kind==='none'?[{...extra[0],else:step}]:[when(ask('isPathClear'),step,extra.length?[{...extra[0],else:turning(kind,s)}]:turning(kind,s))]
-const winding=(g,kind,s,tokens)=>{let r=tokens[0];for(const t of tokens.slice(1))r+=(kind!=='none'&&g.chance(.35)?kind==='both'?side(g):s:'')+t;return r}
+export const winding=(g,kind,s,tokens)=>{let r=tokens[0];for(const t of tokens.slice(1))r+=(kind!=='none'&&g.chance(.35)?kind==='both'?side(g):s:'')+t;return r}
 
 const folds={ // before the loop, at each sign, the answer, and the same thing on a list
  sum:[[box('t',N(0))],[set('t','+',read)],'t',l=>l.reduce((a,b)=>a+b,0)],

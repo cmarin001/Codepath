@@ -1,7 +1,7 @@
 // Shared pencil of the level families: small trees for programs, a repeatable dice and the map drawn from a route.
 // Route letters: F walk  L R turn  J jump  E food  K key  O open the door ahead  P parcel  H house  W fountain
 // a b c levers  G gate ahead  T timed gate ahead  Z rest  d a door left closed  q a puddle left alone  B bridge ahead  S stone road ahead
-// N sign with a number  Y guard who waits for a number
+// N sign with a number  M board with several numbers  Y guard who waits for numbers
 export const call=name=>({k:'call',name}),ask=name=>({k:'ask',name}),not=a=>({k:'not',a}),bin=(op,a,b)=>({k:'bin',op,a,b})
 export const when=(c,then,other=null)=>({k:'if',c,then,else:other}),during=(c,body)=>({k:'while',c,body}),times=(n,body)=>({k:'repeat',n:{k:'num',v:n},body})
 export const act={F:'moveForward',L:'turnLeft',R:'turnRight',J:'jump',E:'eat',K:'pickUp',O:'openDoor',P:'pickUp',H:'drop',W:'drink',a:'pull',b:'pull',c:'pull',Z:'rest'}
@@ -23,7 +23,7 @@ export function carve(routes,{d=1,back=false,bridge=true,flags,nums=[],say,open}
    else if(c==='F'){const k=at(),old=cells.get(k);if(old===undefined)cells.set(k,'.');else if(old==='~'||!back&&!again&&!'DGT=%'.includes(old))return null;links.add([x+','+y,k].sort().join('|'));[x,y]=k.split(',').map(Number);if(old==='T')wait=t}
    else if(c==='J'){const m=at(),k=at(2);if(!(again&&cells.get(m)==='~')&&(!free(m)||!free(k)))return null;cells.set(m,'~');if(free(k))cells.set(k,'.');links.add([x+','+y,m].sort().join('|'));links.add([m,k].sort().join('|'));[x,y]=k.split(',').map(Number)}
    else if('OGTBSdq'.includes(c)){const k=at();if(!free(k)){if(again)continue;return null}cells.set(k,{O:'D',d:'D',G:'G',T:'T',B:'=',S:'%',q:'~'}[c]);links.add([x+','+y,k].sort().join('|'))}
-   else if(c!=='Z'){const k=x+','+y,put={E:'f',K:'k',P:'p',H:'H',W:'W',N:'n',Y:'Q'}[c]||c;if(cells.get(k)!=='.'&&!(again&&cells.get(k)===put))return null;cells.set(k,put);if('abc'.includes(c))plan+=c;if(c==='N'&&!signs.has(k))signs.set(k,nums[signs.size])}
+   else if(c!=='Z'){const k=x+','+y,put={E:'f',K:'k',P:'p',H:'H',W:'W',N:'n',M:'m',Y:'Q'}[c]||c;if(cells.get(k)!=='.'&&!(again&&cells.get(k)===put))return null;cells.set(k,put);if('abc'.includes(c))plan+=c;if((c==='N'||c==='M')&&!signs.has(k))signs.set(k,nums[signs.size])}
    if(act[c])t++
   }
   order=plan||order

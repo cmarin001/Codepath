@@ -1,5 +1,6 @@
 // Judges a program: it runs in every place of the level, and the result decides. The reference program is never compared by text.
 import {api,execute,parse,print,size} from './quest-lang.js'
+import {changes,some} from './quest-types.js'
 import {build} from './quest-world.js'
 
 // One full run. Returns every event with a picture of the world after it, so the page can move back and forth.
@@ -13,14 +14,23 @@ export function record(place,tree,lang='kotlin',{budget=0,keep=true}={}){
    if(keep)events.push({...e,world:e.k==='act'?snap():events.at(-1)?.world||first,actions})
    if(budget&&actions>budget){problem={why:'budget',line:e.line};break}
   }
- }catch(e){if(!e.text)throw e;problem={why:e.text==='world'?bad:e.text==='loop'?'loop':e.text==='deep'?'deep':'math',line:e.line,text:e.text}}
+ }catch(e){if(!e.text)throw e;problem={why:e.text==='world'?bad:e.text==='loop'?'loop':e.text==='deep'?'deep':e.why||'math',line:e.line,text:e.text}}
  if(!problem&&world.left().length)problem={why:'left-'+world.left()[0],line:0}
  return {ok:!problem,problem,actions,events,first,world}
+}
+// What a level asks for besides the result, when the result alone could be reached without the idea it teaches.
+const asked={
+ class:t=>t.some(c=>c.k==='class'&&c.fields.length&&some(t,n=>n.k==='new'&&n.name===c.name))&&some(t,n=>n.k==='send'&&n.of.k!=='me'),
+ face:t=>t.some(f=>f.k==='face'&&t.filter(c=>c.k==='class'&&c.of===f.name).length>1)&&some(t,n=>n.k==='send'&&n.of.k!=='me'),
+ lam:t=>some(t,n=>n.k==='lam'),
+ // Nothing changes after it is created.
+ pure:t=>{const steps=new Set();some(t,n=>{if(n.k==='for')steps.add(n.step)});return !some(t,n=>n.k==='set'&&!steps.has(n)||n.k==='setf'||n.k==='do'&&changes.includes(n.op))}
 }
 // What a level leaves out: some instructions, or a program without a function of its own.
 export function missing(level,tree){
  const text=JSON.stringify(tree),used=level.ban?.find(n=>text.includes('"name":"'+n+'"'))
  if(used)return {why:'ban',name:used}
+ const need=level.need?.find(n=>!asked[n](tree));if(need)return {why:'need-'+need}
  const fns=level.fn?tree.filter(s=>s.k==='fn'&&(level.fn==='any'||s.ret!=='nothing')):null
  return fns&&!fns.some(f=>text.includes('"k":"run","name":"'+f.name+'"'))?{why:'nofn'}:null
 }

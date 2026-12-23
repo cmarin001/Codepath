@@ -15,7 +15,7 @@
 #qs .qsWorlds li>*{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:12px 15px;border-radius:14px;border:1px solid var(--edge);background:var(--paper)}
 .qsWorlds b,.qsWorlds small{display:block}.qsWorlds em{font-style:normal;font-size:14px}.qsWorlds .later>*{border-style:dashed!important;opacity:.75}
 .qsNum{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;font-weight:800;background:var(--wash)}
-.gardens .qsNum{background:#2f7d46}.forest .qsNum{background:#1f5a6b}.valley .qsNum{background:#a86a2b}.caves .qsNum{background:#4c4a70}.kingdom .qsNum{background:#365a96}.library .qsNum{background:#8a4632}
+.gardens .qsNum{background:#2f7d46}.forest .qsNum{background:#1f5a6b}.valley .qsNum{background:#a86a2b}.caves .qsNum{background:#4c4a70}.kingdom .qsNum{background:#365a96}.library .qsNum{background:#8a4632}.guild .qsNum{background:#8d6a12}.fortress .qsNum{background:#5a6270}.temple .qsNum{background:#1f6f6a}
 .qsBand{margin:22px 0}.qsLevels{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 #qs .qsLevels button{width:100%;position:relative;padding:7px 3px;display:grid;justify-items:center;line-height:1.25}#qs .qsLevels .done{background:#23563a;border-color:#4fae74}
 .qsNew{color:var(--warn);font-style:normal;font-size:12px}.qsLevels .qsNew{position:absolute;right:7px;top:3px}
@@ -66,6 +66,9 @@
 #qs.w3{--ground:#8a5a2c;--road:#ecd59c;--g1:#9b5f33;--g2:#bd7c42;--paper:#2c231a;--wash:#3c2f22;--edge:#6e5537}
 #qs.w4{--ground:#191a2b;--road:#8d86a3;--g1:#34334f;--g2:#4c4a70;--g3:#5fd3c4;--paper:#1c1d2d;--wash:#292a40;--edge:#4b4c70}
 #qs.w5{--ground:#33507d;--road:#e6d3ae;--g1:#7f8fae;--g2:#5c6c8d;--g3:#e2574c;--paper:#1b2436;--wash:#28344d;--edge:#4a5d85}
+#qs.w7{--ground:#5a3a1a;--road:#e4cf9f;--g1:#7a5226;--g2:#c2452f;--g3:#f1c04a;--paper:#29211a;--wash:#3a2f23;--edge:#6e5a3a}
+#qs.w8{--ground:#2b3038;--road:#c4bfb2;--g1:#59616e;--g2:#3d4450;--g3:#d8a53c;--paper:#1f2329;--wash:#2d333c;--edge:#545d6b}
+#qs.w9{--ground:#123a3a;--road:#e9e4d4;--g1:#cfc7b0;--g2:#a89c7d;--g3:#2f9a90;--paper:#162728;--wash:#213738;--edge:#3f6160}
 #qs.w6{--ground:#4a2b1c;--road:#d9bd8c;--g1:#6b3f28;--g2:#b5523f;--g3:#4d8a78;--paper:#2a1e18;--wash:#3a2a21;--edge:#6d5140}
 .qsInside{margin:6px 0!important;color:var(--warn)!important;font-size:15px}#qs #qsWords .qsShape{background:var(--wash)}
 @media(max-width:1000px){.qsGame{grid-template-columns:minmax(0,1fr)}.qsLeft{position:static;max-height:none;overflow:visible;padding:0}.qsBoard{max-width:460px}}

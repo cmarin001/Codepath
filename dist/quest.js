@@ -16,7 +16,7 @@ const $=q=>x.root.querySelector(q),load=()=>{let v;try{v=JSON.parse(store().getI
 let saved=true
 const save=()=>{try{store().setItem(key(),JSON.stringify(s));saved=true}catch{saved=false}}
 // A lesson counts when it was passed, or when a module that contains it was shown by assessment. Java and Rust also teach variables and functions.
-const know=u=>roadmap.evidence()(u).passed||curriculum.modules.some(m=>journey.proven(m.id)&&(curriculum.units(m).includes(u)||u[0]==='l'&&['java','rust'].includes(m.id)))
+const know=u=>roadmap.evidence()(u).passed||curriculum.modules.some(m=>journey.proven(m.id)&&(curriculum.units(m).includes(u)||u[0]==='l'&&+u.slice(2)<4&&['java','rust'].includes(m.id)))
 const link=(h,text,cls='outline')=>'<button class="'+cls+'" data-go="'+h+'">'+text+'</button>'
 const starRow=r=>'<span class="qsStars" aria-label="'+R.marks(r)+' / 3">'+[1,2,4].map(b=>'<i class="'+(r&&r.s&b?'on':'')+'">★</i>').join('')+'</span>'
 
@@ -65,6 +65,7 @@ function mission(l){
  if(l.rule)out.push(tr(extra.rule).replace('{x}',said(l.rule)))
  for(const [k,v] of l.notes||[])out.push(tr(notes[k]).replace('{x}',()=>amounts[k+':'+v]?tr(amounts[k+':'+v]):v))
  if(l.fn)out.push(tr(extra['fn'+l.fn]))
+ for(const n of l.need||[])out.push(tr(extra['need-'+n]))
  out.push(...l.parts.map(p=>tr(parts[p])));if(l.places[0].order)out.push(tr(extra.sign).replace('{x}',[...l.places[0].order.toUpperCase()].join(', ')))
  if(l.code){const asks=l.allow.filter(a=>api[a][0]!=='do').map(a=>nameIn(a,s.lang)+'()');out.push(asks.length?tr(extra.only).replace('{x}',asks.join(', ')):tr(extra.none))}
  else if(l.ban.length)out.push(T('turnLeft is not available.','turnLeft no está disponible.'))
@@ -73,7 +74,17 @@ function mission(l){
  return out.filter(Boolean)
 }
 const plainly=c=>c.k==='ask'?api[c.name][es()?2:1]:c.k!=='not'&&!['&&','||'].includes(c.op)?write(c,s.lang):c.k==='not'?T('it is not true that ','no es cierto que ')+plainly(c.a):plainly(c.a)+(c.op==='&&'?T(' and ',' y '):T(' or ',' o '))+plainly(c.b)
-function outline(tree,d=0){return tree.map(k=>{const pad='  '.repeat(d);return pad+(k.k==='call'?api[k.name][es()?2:1]+(k.arg?': '+write(k.arg,s.lang):''):k.k==='let'?T('keep in ','guardar en ')+k.name+': '+plainly(k.value):k.k==='set'?T('change ','cambiar ')+k.name+': '+(k.op?k.name+' '+k.op+' ':'')+plainly(k.value):k.k==='run'?T('call ','llamar a ')+write(k,s.lang):k.k==='return'?T('answer ','responder ')+plainly(k.value):k.k==='fn'?T('function ','función ')+k.name+(k.params.length?' ('+k.params.map(p=>p.name).join(', ')+')':'')+':\n'+outline(k.body,d+1)+'\n':k.k==='if'?T('if ','si ')+plainly(k.c)+':\n'+outline(k.then,d+1)+(k.else?.length?'\n'+pad+T('if not:','si no:')+'\n'+outline(k.else,d+1):''):k.k==='while'?T('while ','mientras ')+plainly(k.c)+':\n'+outline(k.body,d+1):T('repeat '+write(k.n,s.lang)+' times:','repetir '+write(k.n,s.lang)+' veces:')+'\n'+outline(k.body,d+1))}).join('\n')}
+// The nodes of the later worlds, said in words. The older ones follow in outline.
+const deeper={
+ each:(k,d)=>T('for each '+k.name+' of ','para cada '+k.name+' de ')+write(k.of,s.lang)+':\n'+outline(k.body,d+1),
+ range:(k,d)=>T('count with '+k.name+' from '+write(k.from,s.lang)+(k.down?' down to ':k.open?' to just before ':' to ')+write(k.to,s.lang),'contar con '+k.name+' desde '+write(k.from,s.lang)+(k.down?' bajando hasta ':k.open?' hasta antes de ':' hasta ')+write(k.to,s.lang))+':\n'+outline(k.body,d+1),
+ do:k=>write(k,s.lang),
+ send:k=>T('ask the object: ','pedirle al objeto: ')+write(k,s.lang),
+ setf:k=>T('change ','cambiar ')+write(k.of,s.lang)+'.'+k.name+': '+(k.op||'=')+' '+plainly(k.value),
+ class:(k,d)=>T('class ','clase ')+k.name+(k.of?T(', which keeps the promise ',', que cumple la promesa ')+k.of:'')+(k.fields.length?T(', with its own ',', con sus propios datos: ')+k.fields.map(f=>f.name).join(', '):'')+':\n'+outline(k.body,d+1),
+ face:k=>T('promise ','promesa ')+k.name+': '+k.sigs.map(m=>m.name+'('+m.params.map(p=>p.name).join(', ')+')').join(', ')
+}
+function outline(tree,d=0){return tree.map(k=>{const pad='  '.repeat(d);return pad+(deeper[k.k]?deeper[k.k](k,d):k.k==='call'?api[k.name][es()?2:1]+(k.arg?': '+write(k.arg,s.lang):''):k.k==='let'?T('keep in ','guardar en ')+k.name+': '+plainly(k.value):k.k==='set'?T('change ','cambiar ')+k.name+': '+(k.op?k.name+' '+k.op+' ':'')+plainly(k.value):k.k==='run'?T('call ','llamar a ')+write(k,s.lang):k.k==='return'?T('answer ','responder ')+plainly(k.value):k.k==='fn'?T('function ','función ')+k.name+(k.params.length?' ('+k.params.map(p=>p.name).join(', ')+')':'')+':\n'+outline(k.body,d+1)+'\n':k.k==='if'?T('if ','si ')+plainly(k.c)+':\n'+outline(k.then,d+1)+(k.else?.length?'\n'+pad+T('if not:','si no:')+'\n'+outline(k.else,d+1):''):k.k==='while'?T('while ','mientras ')+plainly(k.c)+':\n'+outline(k.body,d+1):T('repeat '+write(k.n,s.lang)+' times:','repetir '+write(k.n,s.lang)+' veces:')+'\n'+outline(k.body,d+1))}).join('\n')}
 // The first square where the good program does something other than walking, or where the broken one leaves the plan.
 function focus(l,at){
  const good=record(l.places[at],l.ref),spot=ev=>[ev.world.state.x,ev.world.state.y]
@@ -84,13 +95,16 @@ const colour=(code,lang)=>tokens(code,lang).map(t=>{const c={note:'c',str:'s',nu
 let sound
 function beep(f,ms=70){if(!s.sound)return;try{sound??=new AudioContext();const o=sound.createOscillator(),g=sound.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.06,sound.currentTime);g.gain.exponentialRampToValueAtTime(.001,sound.currentTime+ms/1000);o.connect(g).connect(sound.destination);o.start();o.stop(sound.currentTime+ms/1000)}catch{}}
 
+// The numbers of the boards as text, because the animal may stand on them.
+const boards=p=>Object.values(p.signs||{}).filter(Array.isArray).map((v,i,all)=>'<span>📋 '+T('Board','Tablero')+(all.length>1?' '+(i+1):'')+': <b>'+v.join(', ')+'</b></span>').join('')
+
 // ---- a new idea: what, why, an example, and a prediction before seeing it run
 function teach(id,done){
  const c=concepts[id],place=demo(c[3],c[5]),tree=parse(c[4],'kotlin'),r=record(place,tree),end=r.world.state,code=print(tree,s.lang).text
  const path=[];for(const v of [{world:r.first},...r.events]){const q=[v.world.state.x,v.world.state.y];if(!path.some(p=>p+''===q+''))path.push(q)}
  for(const [y,row] of place.rows.entries())for(const [cx,ch] of [...row].entries())if(!'#~'.includes(ch)&&!path.some(p=>p+''===cx+','+y))path.push([cx,y])
  const answer=[end.x,end.y]+'',spots=[...path.filter(p=>p+''!==answer).slice(-2),path.find(p=>p+''===answer)].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
- $('#qs').insertAdjacentHTML('beforeend','<div class="qsTeach" role="dialog" aria-modal="true" aria-labelledby="qsTeachT"><div><p class="qsKick">'+T('New idea','Idea nueva')+'</p><h2 id="qsTeachT">'+e(c[0])+'</h2><p>'+e(c[1])+'</p><p><b>'+T('Why it matters. ','Por qué importa. ')+'</b>'+e(c[2])+'</p><div class="qsDemo"><pre>'+colour(code,s.lang)+'</pre><div id="qsDemo"></div></div><p id="qsAsk"><b>'+T('Predict: where does '+heroName()+' stop?','Predice: ¿dónde se detiene '+heroName()+'?')+'</b></p><div class="qsRow" id="qsPick">'+spots.map((_,i)=>'<button class="outline" data-i="'+i+'">'+'ABC'[i]+'</button>').join('')+'</div><p class="qsRow"><button class="'+(s.seen[id]?'primary':'outline')+'" id="qsTeachGo">'+(s.seen[id]?T('Back to the level','Volver al nivel'):T('Skip','Saltar'))+'</button></p></div></div>')
+ $('#qs').insertAdjacentHTML('beforeend','<div class="qsTeach" role="dialog" aria-modal="true" aria-labelledby="qsTeachT"><div><p class="qsKick">'+T('New idea','Idea nueva')+'</p><h2 id="qsTeachT">'+e(c[0])+'</h2><p>'+e(c[1])+'</p><p><b>'+T('Why it matters. ','Por qué importa. ')+'</b>'+e(c[2])+'</p><div class="qsDemo"><pre>'+colour(code,s.lang)+'</pre><div><div class="qsSky">'+boards(place)+'</div><div id="qsDemo"></div></div></div><p id="qsAsk"><b>'+T('Predict: where does '+heroName()+' stop?','Predice: ¿dónde se detiene '+heroName()+'?')+'</b></p><div class="qsRow" id="qsPick">'+spots.map((_,i)=>'<button class="outline" data-i="'+i+'">'+'ABC'[i]+'</button>').join('')+'</div><p class="qsRow"><button class="'+(s.seen[id]?'primary':'outline')+'" id="qsTeachGo">'+(s.seen[id]?T('Back to the level','Volver al nivel'):T('Skip','Saltar'))+'</button></p></div></div>')
  const box=$('.qsTeach'),b=board($('#qsDemo'),{who:hero()===4?'mango':'limon',es:es(),theme:0,small:true});extras.push(b);b.draw(r.first,{spots})
  let timer;const close=()=>{clearInterval(timer);b.stop();box.remove();s.seen[id]=1;save();done()}
  $('#qsTeachGo').onclick=close;box.onkeydown=ev=>{if(ev.key==='Escape')close();if(ev.key==='Tab'){const f=[...box.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===f.length-1){ev.preventDefault();f.at(ev.shiftKey?-1:0).focus()}}}
@@ -100,6 +114,11 @@ function teach(id,done){
   $('#qsTeachGo').className='primary';$('#qsTeachGo').textContent=T('Try it yourself','Ahora tú')+' →';$('#qsTeachGo').focus()}
  $('#qsPick button').focus({preventScroll:true})
 }
+
+// Where the roadmap explains the idea of a level from world 7 on.
+const lesson=l=>['','','','','','','l:4','l:9','l:11'][l.world-1].replace(/.*/,u=>({set:'l:5',map:'l:5',stack:'l:6',face:'l:10',many:'l:10',compose2:'l:10',hof:'l:12',lamvalue:'l:12'})[l.concepts.find(c=>['set','map','stack','face','many','compose2','hof','lamvalue'].includes(c))]||u)
+// Words that follow a dot, by world. The first ones appear as buttons while the learner writes.
+const after={kotlin:[['size','add','removeAt','contains','containsKey','getOrDefault','isEmpty','isNotEmpty','remove'],['filter','map','sum','count','any','all','none','fold','maxOrNull','minOrNull']],java:[['size','get','add','remove','contains','containsKey','getOrDefault','put','isEmpty'],['stream','filter','map','mapToInt','toList','sum','count','anyMatch','allMatch','noneMatch','reduce']],rust:[['len','push','remove','contains','contains_key','get','insert','is_empty','unwrap_or'],['iter','copied','filter','map','collect','sum','count','any','all','fold']]}
 
 // ---- one level
 function level(l){
@@ -126,7 +145,7 @@ function level(l){
 
  function maps(){
   $('#qsMaps').innerHTML=l.places.length>1?'<span>'+T('Map','Mapa')+'</span>'+l.places.map((_,i)=>'<button data-map="'+i+'" aria-pressed="'+(i===at)+'">'+(i+1)+'</button>').join(''):''
-  const f=l.places[at].flags;$('#qsSky').innerHTML=f?Object.entries(f).map(([k,v])=>'<span class="'+(v?'on':'')+'">'+({isRaining:v?'🌧️':'🌤️',isNight:v?'🌙':'☀️',isLanternLit:v?'🏮':'▫️'})[k]+' '+e(facts[k][v?0:1])+'</span>').join(''):''
+  const f=l.places[at].flags;$('#qsSky').innerHTML=f?Object.entries(f).map(([k,v])=>'<span class="'+(v?'on':'')+'">'+({isRaining:v?'🌧️':'🌤️',isNight:v?'🌙':'☀️',isLanternLit:v?'🏮':'▫️'})[k]+' '+e(facts[k][v?0:1])+'</span>').join(''):boards(l.places[at])
   $('#qsBoard').classList.toggle('night',!!f?.isNight);$('#qsBoard').classList.toggle('rain',!!f?.isRaining)
  }
  function edit(){
@@ -152,10 +171,11 @@ function level(l){
  // Completion: the names this level offers, filtered by the word under the cursor.
  // Later worlds also offer the shapes of the language and the names the learner already created.
  const shapes=()=>{const k=lang(),w=(a,b,c)=>({kotlin:a,java:b,rust:c})[k],c=k==='rust'?t=>t+' {\n    \n}':t=>t.replace(/^(if|while) (.*)$/,'$1 ($2)')+' {\n    \n}'
-  return !l.code?[]:[w('val n = cat.readSign()','int n = cat.readSign();','let n = cat.read_sign();'),w('var n = 0','int n = 0;','let mut n = 0;'),w('n += 1','n += 1;','n += 1;'),c('if n > 0'),c('while n > 0'),w('repeat(n) {\n    \n}','for (int i = 0; i < n; i++) {\n    \n}','for _ in 0..n {\n    \n}'),...(l.fn?[w('fun step(n: Int) {\n    \n}','static void step(int n) {\n    \n}','fn step(cat: &mut Cat, n: i32) {\n    \n}'),w('fun find(n: Int): Int {\n    return n\n}','static int find(int n) {\n    return n;\n}','fn find(n: i32) -> i32 {\n    n\n}')]:[])]}
- const mine=()=>[...new Set([...text.matchAll(/\b(?:val|var|let(?: mut)?|int|boolean|void|fun|fn)\s+([A-Za-z_]\w*)/g)].map(m=>m[1]).filter(n=>n!=='mut'))]
- function suggest(){const area=$('#qsText'),a=area.selectionStart,part=/[A-Za-z_]*$/.exec(area.value.slice(0,a))[0],dot=/cat\.[A-Za-z_]*$/.test(area.value.slice(0,a)),list=[...(l.code&&!dot&&part?mine():[]),...l.allow.map(n=>nameIn(n,lang()))].filter(n=>n.toLowerCase().startsWith(part.toLowerCase())&&n!==part);return {part,list,a,dot}}
- function words(){const w=suggest();$('#qsWords').innerHTML=w.list.slice(0,14).map(n=>'<button class="outline" data-w="'+n+'">'+n+'</button>').join('')+(w.part?'':shapes().map((t,i)=>'<button class="outline qsShape" data-s="'+i+'">'+esc(t.replace(/\{\s*\}/,'{ }').replace(/\s+/g,' '))+'</button>').join(''))}
+  const lists=[w('val numbers = cat.readList()','List<Integer> numbers = cat.readList();','let numbers = cat.read_list();'),w('val list = mutableListOf<Int>()','List<Integer> list = new ArrayList<>();','let mut list: Vec<i32> = Vec::new();'),w('for (n in numbers) {\n    \n}','for (int n : numbers) {\n    \n}','for &n in &numbers {\n    \n}')].map((t,i)=>i||l.allow.includes('readList')?t:'')
+  return !l.code?[]:[l.allow.includes('readSign')?w('val n = cat.readSign()','int n = cat.readSign();','let n = cat.read_sign();'):'',w('var n = 0','int n = 0;','let mut n = 0;'),w('n += 1','n += 1;','n += 1;'),c('if n > 0'),c('while n > 0'),w('repeat(n) {\n    \n}','for (int i = 0; i < n; i++) {\n    \n}','for _ in 0..n {\n    \n}'),...(l.fn?[w('fun step(n: Int) {\n    \n}','static void step(int n) {\n    \n}','fn step(cat: &mut Cat, n: i32) {\n    \n}'),w('fun find(n: Int): Int {\n    return n\n}','static int find(int n) {\n    return n;\n}','fn find(n: i32) -> i32 {\n    n\n}')]:[]),...(l.world===7?[...lists,w('val seen = mutableSetOf<Int>()','Set<Integer> seen = new HashSet<>();','let mut seen: HashSet<i32> = HashSet::new();'),w('val times = mutableMapOf<Int, Int>()','Map<Integer, Integer> times = new HashMap<>();','let mut times: HashMap<i32, i32> = HashMap::new();')]:l.world===8?[...lists,w('class Purse {\n    private var coins = 0\n\n    fun add(n: Int) {\n        coins += n\n    }\n}','class Purse {\n    private int coins = 0;\n\n    void add(int n) {\n        coins += n;\n    }\n}','struct Purse {\n    coins: i32,\n}\n\nimpl Purse {\n    fn new() -> Purse {\n        Purse { coins: 0 }\n    }\n\n    fn add(&mut self, n: i32) {\n        self.coins += n;\n    }\n}'),w('val purse = Purse()','Purse purse = new Purse();','let mut purse = Purse::new();'),...(l.need?.includes('face')?[w('interface Rule {\n    fun apply(n: Int): Int\n}','interface Rule {\n    int apply(int n);\n}','trait Rule {\n    fn apply(&self, n: i32) -> i32;\n}'),w('class Twice : Rule {\n    override fun apply(n: Int): Int = n * 2\n}','class Twice implements Rule {\n    public int apply(int n) {\n        return n * 2;\n    }\n}','struct Twice;\n\nimpl Rule for Twice {\n    fn apply(&self, n: i32) -> i32 {\n        n * 2\n    }\n}')]:[])]:l.world===9?[lists[0],lists[2],w('val some = numbers.filter { n -> n > 0 }','List<Integer> some = numbers.stream().filter(n -> n > 0).toList();','let some: Vec<i32> = numbers.iter().copied().filter(|n| *n > 0).collect();'),w('val total = numbers.sum()','int total = numbers.stream().mapToInt(n -> n).sum();','let total: i32 = numbers.iter().sum();'),w('val lucky = { n: Int -> n % 3 == 0 }','Predicate<Integer> lucky = n -> n % 3 == 0;','let lucky = |n: i32| n % 3 == 0;')]:[])].filter(t=>t&&(!l.need?.includes('pure')||!/var n|mut n|int n = 0|n \+= 1|while/.test(t)))}
+ const mine=()=>[...new Set([...text.matchAll(/\b(?:val|var|let(?: mut)?|int|boolean|void|fun|fn|class|interface|struct|trait|[A-Z]\w*(?:<[\w, ]+>)?)\s+([A-Za-z_]\w*)/g)].map(m=>m[1]).filter(n=>!['mut','implements','for'].includes(n)))]
+ function suggest(){const area=$('#qsText'),a=area.selectionStart,part=/[A-Za-z_]*$/.exec(area.value.slice(0,a))[0],dot=/cat\.[A-Za-z_]*$/.test(area.value.slice(0,a)),link=l.world>6&&!dot&&/[\w)\]}]\??\.\s*[A-Za-z_]*$/.test(area.value.slice(0,a)),list=(link?[...(l.world===8?mine().filter(n=>new RegExp('(fun|fn|void|int|boolean) '+n+'\\(').test(text)):[]),...after[lang()][0].slice(0,l.world===9?1:99),...(l.world===9?after[lang()][1]:[])]:[...(l.code&&!dot&&part?mine():[]),...l.allow.map(n=>nameIn(n,lang()))]).filter(n=>n.toLowerCase().startsWith(part.toLowerCase())&&n!==part);return {part,list,a,dot}}
+ function words(){const w=suggest();$('#qsWords').innerHTML=w.list.slice(0,14).map(n=>'<button class="outline" data-w="'+n+'">'+n+'</button>').join('')+(w.part?'':shapes().map((t,i)=>'<button class="outline qsShape" data-s="'+i+'">'+esc(t.split('\n').length>4?t.split('\n')[0]+' … }':t.replace(/\{\s*\}/,'{ }').replace(/\s+/g,' '))+'</button>').join(''))}
  function put(w,name){
   const area=$('#qsText'),own=api[Object.keys(api).find(n=>nameIn(n,lang())===name)],tail=!own?'':'()'+(own[0]==='do'&&lang()!=='kotlin'?';':'');area.focus()
   if(!own){area.setRangeText(name,w.a-w.part.length,w.a,'end');return area.oninput()}
@@ -178,11 +198,11 @@ function level(l){
   watch(v)
  }
  const pace=v=>(v?.k==='act'?430:210)/s.speed
- const tell=v=>v.bad&&v.k==='ask'?'<code>cat.'+nameIn(v.name,lang())+'()</code>':v.k==='fn'?T('Enters ','Entra en ')+'<code>'+esc(v.name)+'('+v.args.join(', ')+')</code>':v.k==='back'?(v.value===undefined?T('Leaves ','Sale de ')+'<code>'+esc(v.name)+'</code>':'<code>'+esc(v.name)+'</code> '+T('answers','responde')+' <b>'+esc(v.value)+'</b>'):v.k==='ask'?'<code>cat.'+nameIn(v.name,lang())+'()</code> → <b class="'+v.value+'">'+v.value+'</b>':v.k==='act'?'<code>cat.'+nameIn(v.name,lang())+'('+(v.arg??'')+')</code>':v.k==='print'?T('Prints: ','Imprime: ')+esc(v.text):v.k==='set'?'<code>'+esc(v.name)+' = '+esc(v.value)+'</code>':v.k==='if'?(v.value?T('The condition is true: enter the block.','La condición es verdadera: entra al bloque.'):T('The condition is false: skip the block.','La condición es falsa: salta el bloque.')):v.value?(v.count?T('Lap '+v.count+' of '+v.of+'.','Vuelta '+v.count+' de '+v.of+'.'):T('Another lap.','Otra vuelta.')):T('The loop ends.','El ciclo termina.')
+ const tell=v=>v.k==='lam'?'λ '+T('receives','recibe')+' <b>'+esc(v.args.join(', '))+'</b> → <b class="'+esc(v.value)+'">'+esc(v.value)+'</b>':v.bad&&v.k==='ask'?'<code>cat.'+nameIn(v.name,lang())+'()</code>':v.k==='fn'?T('Enters ','Entra en ')+'<code>'+esc(v.name)+'('+v.args.join(', ')+')</code>':v.k==='back'?(v.value===undefined?T('Leaves ','Sale de ')+'<code>'+esc(v.name)+'</code>':'<code>'+esc(v.name)+'</code> '+T('answers','responde')+' <b>'+esc(v.value)+'</b>'):v.k==='ask'?'<code>cat.'+nameIn(v.name,lang())+'()</code> → <b class="'+v.value+'">'+v.value+'</b>':v.k==='act'?'<code>cat.'+nameIn(v.name,lang())+'('+(v.arg??'')+')</code>':v.k==='print'?T('Prints: ','Imprime: ')+esc(v.text):v.k==='set'?'<code>'+esc(v.name)+' = '+esc(v.value)+'</code>':v.k==='if'?(v.value?T('The condition is true: enter the block.','La condición es verdadera: entra al bloque.'):T('The condition is false: skip the block.','La condición es falsa: salta el bloque.')):v.value?(v.count?T('Lap '+v.count+' of '+v.of+'.','Vuelta '+v.count+' de '+v.of+'.'):T('Another lap.','Otra vuelta.')):T('The loop ends.','El ciclo termina.')
  function watch(v){
   const vars=Object.entries(v?.vars||{}),out=(rec?.events.slice(0,pos+1)||[]).filter(q=>q.k==='print').map(q=>q.text),st=world().state,bag=[st.key&&T('key','llave'),st.parcel&&T('parcel','paquete')].filter(Boolean)
   const inside=[];for(const q of rec?.events.slice(0,pos+1)||[])q.k==='fn'?inside.push(q.name):q.k==='back'&&inside.pop()
-  $('#qsWatch').innerHTML=(inside.length?'<p class="qsInside">'+T('Inside ','Dentro de ')+'<code>'+inside.map(esc).join(' › ')+'</code>. '+T('Only its own variables are visible.','Solo se ven sus propias variables.')+'</p>':'')+'<dl class="qsVars"><dt>'+T('Actions','Acciones')+'</dt><dd>'+(v?.actions||0)+(l.budget?' / '+l.budget:'')+'</dd><dt>'+T('Bag','Bolsa')+'</dt><dd>'+(bag.join(', ')||T('empty','vacía'))+'</dd>'+vars.map(([k,q])=>'<dt><code>'+esc(k)+'</code></dt><dd>'+esc(q)+'</dd>').join('')+'</dl>'+(out.length?'<pre class="qsConsole">'+esc(out.slice(-12).join('\n'))+'</pre>':'')
+  $('#qsWatch').innerHTML=(inside.length?'<p class="qsInside">'+T('Inside ','Dentro de ')+'<code>'+inside.map(esc).join(' › ')+'</code>. '+(inside.at(-1).includes('.')?T('It sees its own variables and the data of the object.','Ve sus propias variables y los datos del objeto.'):T('Only its own variables are visible.','Solo se ven sus propias variables.'))+'</p>':'')+'<dl class="qsVars"><dt>'+T('Actions','Acciones')+'</dt><dd>'+(v?.actions||0)+(l.budget?' / '+l.budget:'')+'</dd><dt>'+T('Bag','Bolsa')+'</dt><dd>'+(bag.join(', ')||T('empty','vacía'))+'</dd>'+vars.map(([k,q])=>'<dt><code>'+esc(k)+'</code></dt><dd>'+esc(q)+'</dd>').join('')+'</dl>'+(out.length?'<pre class="qsConsole">'+esc(out.slice(-12).join('\n'))+'</pre>':'')
  }
  function start(){ // reads the program and runs it once in memory. The page then shows that run.
   let t
@@ -228,9 +248,9 @@ function level(l){
   save()
   globalThis.saga?.react?.(result.ok?'win':'retry')
   if(!result.ok){
-   beep(170,220);const here=!rec.ok,rule=['blocks','nofn','ban'].includes(result.problem.why)&&result.problem.why
+   beep(170,220);const here=!rec.ok,rule=/^(blocks|nofn|ban|need-.*)$/.test(result.problem.why)&&result.problem.why
    $('#qsOut').innerHTML='<div class="qsMiss"><b>'+esc(mentor.voice(hero(),'retry'))+'</b>'+(here?why(rec.problem):rule?'<p>'+e(problems[rule])+(rule==='blocks'?' '+result.blocks+' / '+l.most+'.':'')+'</p>':'<p>'+T('It works on this map, but not on map '+(result.at+1)+'. The program assumed something that is not always true.','Funciona en este mapa, pero no en el mapa '+(result.at+1)+'. El programa supuso algo que no siempre es cierto.')+'</p><button class="primary" id="qsSee">'+T('See map '+(result.at+1),'Ver el mapa '+(result.at+1))+' →</button>')+
-   (r.t>=3&&!r.s?'<p class="qsRow">'+T('Stuck? The lesson explains this idea.','¿Atascado? La lección explica esta idea.')+' <button class="outline" data-lesson="'+(l.world===6?'l:1':l.world===5?'n:state':l.world>1&&l.concepts.some(c=>['and','or','not'].includes(c))?'n:truth':'n:flow')+'">'+T('Open the lesson','Abrir la lección')+'</button> '+T('Your program stays saved here.','Tu programa queda guardado aquí.')+'</p>':'')+'</div>'
+   (r.t>=3&&!r.s?'<p class="qsRow">'+T('Stuck? The lesson explains this idea.','¿Atascado? La lección explica esta idea.')+' <button class="outline" data-lesson="'+(l.world>6?lesson(l):l.world===6?'l:1':l.world===5?'n:state':l.world>1&&l.concepts.some(c=>['and','or','not'].includes(c))?'n:truth':'n:flow')+'">'+T('Open the lesson','Abrir la lección')+'</button> '+T('Your program stays saved here.','Tu programa queda guardado aquí.')+'</p>':'')+'</div>'
    $('#qsOut').scrollIntoView({block:'nearest'})
    if($('#qsSee'))$('#qsSee').onclick=()=>{at=result.at;maps();rec=null;run()}
    return

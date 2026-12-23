@@ -35,9 +35,25 @@ bad('cat.moveForward(3)','kotlin',1,'loop');bad('fetch("x")','java',1);bad('cat.
 assert.equal(run('while (true) { }','java').problem.why,'loop');assert.equal(run('while (true) {\n cat.turnLeft()\n}','kotlin').problem.why,'loop')
 for(const junk of ['','{','}}','((((','cat.','"','for (','let','if','@','cat.jump(','val x: = 3','\\','while(','fn main() {','😀']) for(const l of langs){try{L.parse(junk,l)}catch(e){assert(e.text?.includes('|'),`${l} ${junk}: ${e.stack}`)}}
 assert.throws(()=>L.parse('('.repeat(3000),'kotlin'));assert.throws(()=>L.parse('if (true) {'.repeat(300),'kotlin'),e=>!!e.text)
+// ---- collections, objects and lambdas
+const {samples}=await import('./quest-samples.mjs')
+for(const code of samples){const said=run(code,'kotlin').said;assert(said);for(const g of langs){const t=L.print(L.parse(code,'kotlin'),g).text;assert.equal(run(t,g).said,said,g+'\n'+t);for(const h of langs)assert.equal(run(L.print(L.parse(t,g),h).text,h).said,said,g+' to '+h)}}
+const sheet={rows:['#####','#m.W#','#####'],x:1,y:1,d:1,signs:{'1,1':[4,1,4]}}
+for(const [g,code] of Object.entries({
+ kotlin:'import java.util.*\nval seen = mutableSetOf<Int>()\nfor (n in cat.readList()) if (!seen.add(n)) println("again $n")\nval l = cat.readList().toMutableList()\nl += 7\nl[0]++\nprintln("$l ${seen.size} ${l.size - 1}")',
+ java:'import java.util.*;\nSet<Integer> seen = new HashSet<>();\nfor (int n : cat.readList()) if (!seen.add(n)) System.out.println("again " + n);\nvar l = new ArrayList<>(cat.readList());\nl.add(7);\nl.set(0, l.get(0) + 1);\nSystem.out.println(l + " " + seen.size() + " " + (l.size() - 1));',
+ rust:'use std::collections::HashSet;\nlet mut seen = HashSet::new();\nlet mut l = cat.read_list();\nfor &n in &l { if !seen.insert(n) { println!("again {n}"); } }\nl.push(7);\nl[0] += 1;\nprintln!("{:?} {} {}", l, seen.len(), l.len() - 1);'})){let r;try{r=run(code,g,sheet)}catch(e){console.log('SAMPLE',g,e.line,e.text||e);continue}assert.equal(r.said,'again 4,[5, 1, 4, 7] 2 3',g+JSON.stringify(r.problem))}
+const why=(code,lang,place)=>run(code,lang,place).problem?.why
+assert.equal(why('val l = listOf(1, 2)\nprintln(l[2])','kotlin'),'index');assert.equal(why('List<Integer> l = cat.readList();\nList<Integer> k = l;\nSystem.out.println(k.get(9));','java',sheet),'index');assert.equal(why('cat.moveForward()\nval l = cat.readList()','kotlin',sheet),'noboard')
+assert.equal(why('val l = mutableListOf(1, 2)\nfor (n in l) { l.add(n) }','kotlin'),'fixed','a list cannot change under its own for')
+bad('val l = listOf(1)\nl.add(2)','kotlin',2);bad('val l = mutableListOf<Int>()\nl.push(1)','kotlin',2);bad('val l = mutableListOf<Int>()\nl.add(true)','kotlin',2,'number');bad('println(3.size)','kotlin',1);bad('val n = 3\nn.add(1)','kotlin',2)
+bad('class A(private var n: Int) { }\nval a = A(1)\nprintln(a.n)','kotlin',3,'private');bad('class A(private var n: Int) { }\nval a = A()','kotlin',2);bad('interface R { fun f(n: Int): Int }\nclass A : R { }','kotlin',2,'f');bad('val a = B()','kotlin',1,'B')
+bad('let v = vec![1];\nv.push(2);','rust',2,'mut');bad('let v = vec![1];\nlet w = v;\nprintln!("{}", v.len());','rust',3,'handed over');bad('int k = 1;\nk = 2;\nList<Integer> l = List.of(1);\nSystem.out.println(l.stream().filter(n -> n > k).count());','java',4,'lambda');bad('val f = { n: Int -> n > 1 }\nprintln(f(true))','kotlin',2,'number')
+// Names that JavaScript gives a meaning to are ordinary names, or no names at all.
+for(const n of ['constructor','__proto__','prototype','toString','hasOwnProperty'])for(const code of [`val x = ${n}()`,`val x = ${n}<Int>()`,`val x: ${n} = 3`,`fun f(n: ${n}) { }`,`println(${n}(1))`,`class A(private var ${n}: Int) { fun f(): Int = ${n} }\nprintln(A(3).f())`,`val m = mutableMapOf<Int, Int>()\nm.${n}(1)`,`val l = listOf(1)\nprintln(l.${n})`,`class A(private var n: Int) { }\nval a = A(1)\na.${n}()`]){let r;try{r=run(code,'kotlin')}catch(e){assert(e.text?.includes('|'),code+' → '+e.stack);continue}assert.equal(r.said,'3',code)}
 // ---- the levels
 // Saved progress points at level numbers. If this changes on purpose, raise the version and run scripts/quest-report.mjs.
-assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35')
+assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35');assert.equal(print(7,8,9),'935c1325488602f8')
 assert.equal(all.length,Q.playable*100);assert.equal(new Set(all.map(l=>l.id)).size,all.length);assert.equal(new Set(all.map(l=>l.world+l.shape)).size,all.length)
 const text=(s,at)=>{const p=X.both(s);assert(p.length===2&&p.every(x=>x.trim()),at+': '+s)}
 let places=0
@@ -55,8 +71,10 @@ for(const l of all){
  if(l.world>1)for(const p of l.places)assert(!C.trial(l,C.route(p,W.solve(p,moves))).ok,at+'a copied route passes')
  // The idea of the level cannot be skipped: without the inner loop or the function the program does not fit.
  if(l.family==='nest')assert(M.unrolled(l.ref)>l.most,at+'inner loop');if(l.fn==='any')assert(M.inlined(l.ref)>l.most,at+'function')
- if(l.fn)assert.equal(C.trial(l,l.ref.filter(s=>s.k!=='fn').concat({k:'fn',name:'idle',params:[],ret:'nothing',body:[]}).filter(s=>!JSON.stringify(s).includes('"k":"run"'))).problem.why,'nofn',at)
+ if(l.fn)assert.match(C.trial(l,l.ref.filter(s=>s.k!=='fn').concat({k:'fn',name:'idle',params:[],ret:'nothing',body:[]}).filter(s=>!JSON.stringify(s).includes('"k":"run"'))).problem.why,l.need?/^nofn$|^need-/:/^nofn$/,at)
  if(l.world===5)assert(/"k":"(let|set)"/.test(JSON.stringify(l.ref)),at+'variable')
+ if(l.need?.some(n=>n!=='pure'))for(const p of l.places)assert(/^need-|^nofn$/.test(C.missing(l,C.route(p,W.solve(p,moves)))?.why),at+'the idea can be skipped')
+ if(l.world===7)assert(/"k":"(each|make|do)"/.test(JSON.stringify(l.ref)),at+'collection');if(l.world>7&&l.family!=='debug')assert(l.need?.length,at+'asks for nothing')
  if(l.repair)assert(l.start&&!C.trial({...l,most:0},l.start).ok,at+'broken start');if(l.budget)assert.equal(W.solve(l.places[0],moves).length,l.budget,at+'budget')
  assert((l.notes||[]).every(([k,x])=>X.notes[k]&&(X.amounts[k+':'+x]||/^[\dnabc ()+*\/%-]*$/.test(x))),at+JSON.stringify(l.notes));assert(X.families[l.family]&&l.parts.every(p=>X.parts[p]),at+'text');assert(l.concepts.length&&l.concepts.every(c=>X.concepts[c]),at+l.concepts);assert(!l.concept||X.concepts[l.concept])
  for(const p of l.places)assert(p.rows.length<=10&&p.rows[0].length<=11&&p.rows.every(r=>r.length===p.rows[0].length),at+'size')
