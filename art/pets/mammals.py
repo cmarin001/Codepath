@@ -39,7 +39,12 @@ class Mango(Cat):
     paw, tip = 1.29, 0
     girth = (1.09, 1.06)
 class Limon(Cat):
-    eyes, blaze, sock, tip = (.32, .62, .08), 0, .45, 0
+    """Copper tabby with emerald eyes, a honey ruff and striped ginger paws."""
+    eyes, pupil = (.035, .65, .29), (.59, .43)
+    ear, tongue = (.107, .221, .31, .80), False
+    nose_mat = ('coral', (.88, .20, .14))
+    tail_r = [.074, .126, .158, .149, .060]
+    blaze, tip = 0, 0
 class Nova(Cat):
     eyes, blaze, tip = (.90, .62, .06), 0, 0
     ear = (.106, .225, .36, .78)
@@ -92,7 +97,7 @@ trunk((0, -.38, .64), (.155, .17, .20))          # chest
 H = Vector(A.H)
 s.limb([(0, -.34, .70, .165), (0, -.46, .82, .15), (0, -.52, .92, .14)])  # neck
 s.ball((0, -.44, .72), (.200, .175, .20), (.3, 0, 0))   # ruff
-if A is Mango:
+if A in (Mango, Limon):
     s.ball((0, -.425, .675), (.238, .188, .24), (.3, 0, 0))
     for side in (-1, 1):
         for j in range(3):
@@ -168,6 +173,10 @@ def kitten(p, n):
     elif tail > .5: st = smoothstep(.35, .7, .5 + .5*math.sin((q.y*.7 + q.z)*27 + w*16))
     elif q.z < .46: st = smoothstep(.4, .75, .5 + .5*math.sin(q.z*44 + w*30))
     else: st = smoothstep(.42, .76, .5 + .5*math.sin(q.y*23 + w*36 + math.sin(q.z*8)*1.3)) * smoothstep(.46, .54, q.z)
+    if A is Limon:
+        white = chin if head else .42 * bib
+        if head:
+            st = max(st, smoothstep(.018, .006, abs(q.z - 1.05 - .38*(ax-.16) + w*.3)) * smoothstep(.12, .16, ax))
     if A is Mango:
         if head:
             ridge = .048 + .075*smoothstep(1.17, 1.02, q.z)
@@ -223,7 +232,7 @@ def fur(p, n):
     face_ = head * smoothstep(-.62, -.76, p.y)
     cheek = head * smoothstep(.12, .19, side) * smoothstep(.02, -.06, low)
     length = .58 + .42 * tail + .55 * ruff + .22 * cheek - .34 * paw - .36 * face_
-    if A is Mango: length += .24 * cheek + .24 * ruff + .16 * tail
+    if A in (Mango, Limon): length += .24 * cheek + .24 * ruff + .16 * tail
     if A is Fox: length -= .30 * smoothstep(.34, .22, p.z) + .30 * head * smoothstep(-.17, -.24, (p.y * A.long - H.y) / HS)      # slim legs and muzzle
     length *= (1 - nose) * smoothstep(.052, .115, eyes)
     shade = .62 + .38 * smoothstep(-1, .5, n.z)
@@ -242,7 +251,7 @@ for x, side in ((1, 'L'), (-1, 'R')):
     c, yaw = h(x*ex, ey, ez), x * .34
     R = A.eye_r * HS; k = A.eye_r / .058 * HS
     rigid += [(ball_object('eyeDark' + side, c, R, dark), 'eye' + side),
-              (cap('iris' + side, c, R * 1.012, .99 if A is Mango else .80, iris, yaw=yaw), 'eye' + side),
+              (cap('iris' + side, c, R * 1.012, .99 if A in (Mango, Limon) else .80, iris, yaw=yaw), 'eye' + side),
               (cap('pupil' + side, c, R * 1.028, A.pupil[0], dark, (A.pupil[1], 1), yaw=yaw), 'eye' + side)]
     rigid.append((shine('shineA' + side, c, R, (.019, -.0545, .025), .0135 * k, white, yaw), 'eye' + side))
     rigid.append((shine('shineB' + side, c, R, (-.016, -.058, -.018), .0068 * k, white, yaw), 'eye' + side))
