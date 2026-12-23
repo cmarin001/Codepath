@@ -52,10 +52,11 @@ const become=(e,node)=>{for(const k in e)delete e[k];return Object.assign(e,node
 const num=v=>({k:'num',v})
 
 export function check(tree,lang){
- const kinds={__proto__:null,int:'a number|un número',bool:'true or false|verdadero o falso',str:'a text|un texto',nothing:'nothing|nada',list:'a list|una lista',mlist:'a list that can change|una lista que puede cambiar',set:'a set|un conjunto',map:'a map|un mapa',size:'a size (usize)|un tamaño (usize)',long:'a long number|un número long',flow:'an unfinished chain|una cadena sin terminar',ints:'an unfinished chain|una cadena sin terminar',lent:'an unfinished chain|una cadena sin terminar',opt:'a number that may be missing|un número que puede faltar',maybe:'a number that may be missing|un número que puede faltar','&int':'a loan. Put * before it|un préstamo. Pon * antes'}
- const kind=t=>kinds[t]||(t.startsWith('fn:')?'a function|una función':/^m?list:/.test(t)?`a list of ${item(t)}|una lista de ${item(t)}`:t[0]==='&'?'a loan (&)|un préstamo (&)':t+'|'+t)
+ const kinds={__proto__:null,int:'a number|un número',bool:'true or false|verdadero o falso',str:'a text|un texto',nothing:'nothing|nada',list:'a list|una lista',mlist:'a list that can change|una lista que puede cambiar',set:'a set|un conjunto',map:'a map|un mapa',size:'a size (usize)|un tamaño (usize)',long:'a long number|un número long',flow:'an unfinished chain|una cadena sin terminar',ints:'an unfinished chain|una cadena sin terminar',lent:'an unfinished chain|una cadena sin terminar',opt:'a number that may be missing|un número que puede faltar',maybe:'a number that may be missing|un número que puede faltar','&int':'a loan. Put * before it|un préstamo. Pon * antes',count:'a shared counter|un contador compartido',lock:'a lock|un candado',mail:'a queue|una cola'}
+ const kind=t=>kinds[t]||(t.startsWith('job:')?'a running task|una tarea en marcha':t.startsWith('fn:')?'a function|una función':/^m?list:/.test(t)?`a list of ${item(t)}|una lista de ${item(t)}`:t[0]==='&'?'a loan (&)|un préstamo (&)':t+'|'+t)
  const fns=Object.create(null),classes=Object.create(null),faces=Object.create(null),home=new Map(),deep=[],cats=movers(tree),changed=new Set()
  every(tree,n=>{if(n.k==='set'&&!n.self)changed.add(n.name)})
+ let crew=null,task=null,held=[] // the team, the task and the locks around the line being read
  let outside=Object.create(null),inside=null,me=null,free=null // free: the variables around the lambda being read
  const rust=lang==='rust',java=lang==='java',agg=t=>/^(m?list|set|map)/.test(t)||!!classes[t]||!!faces[t]
  const item=t=>/^m?list:/.test(t)?t.replace(/^m?list:/,''):'int',family=t=>/^m?list/.test(t)?'list':t
@@ -96,6 +97,12 @@ export function check(tree,lang){
   }
   if(!v)throw fault(line,inside&&outside[name]?`${name} lives outside this function. Receive it as a parameter.|${name} vive fuera de esta función. Recíbela como parámetro.`:`${name} does not exist yet|${name} todavía no existe`)
   if(v.moved)throw fault(line,`${name} was handed over before, so it is empty now. Lend it with & instead.|${name} ya se entregó antes, así que ahora está vacía. Préstala con &.`)
+  if(task&&task.outer[name]===v){ // it lives outside the task that uses it
+   if(changed.has(name)&&v.mut)throw fault(line,`${name} changes, and several tasks could touch it at once. Share a counter, or copy it into a value that does not change.|${name} cambia, y varias tareas podrían tocarla a la vez. Comparte un contador, o cópiala en un valor que no cambie.`)
+   if(classes[v.type]||faces[v.type])throw fault(line,'In this game tasks share numbers, lists, counters, locks and queues, not objects.|En este juego las tareas comparten números, listas, contadores, candados y colas, no objetos.')
+   if(rust&&!task.move&&crew.base[name]!==v)throw fault(line,`${name} was born inside the team, so the task must take it: move |||${name} nació dentro del equipo, así que la tarea debe llevársela: move ||`)
+   if(rust&&task.move&&(agg(v.type)||v.solid))task.takes.add(v);v.shared=true
+  }
   if(java&&free&&free[name]===v&&changed.has(name))throw fault(line,`${name} changes, so a lambda of Java cannot use it. Copy it into a final variable.|${name} cambia, así que una lambda de Java no puede usarla. Cópiala en una variable final.`)
   return v
  }
@@ -157,6 +164,7 @@ export function check(tree,lang){
   const inner=Object.create(scope),was=free
   f.params.forEach((p,i)=>{if(java&&scope[p])throw fault(f.line,`${p} already exists outside. In Java a lambda needs another name.|${p} ya existe afuera. En Java una lambda necesita otro nombre.`);inner[p]={type:given[i],mut:false}})
   free=scope;const got=ret?want(ret,f.give,inner,f.line):typeOf(f.give,inner,f.line);free=was
+  if(some(f.give,n=>n.k==='await'||n.k==='share'))throw fault(f.line,'A lambda of this game only calculates. Read what is shared before it.|Una lambda de este juego solo calcula. Lee lo compartido antes.')
   return got
  }
  // Methods of the game’s own collections, by the type that receives them.
@@ -224,14 +232,46 @@ export function check(tree,lang){
  }
  // Changing what is inside a collection. Each language guards it in its own way.
  function alter(of,type,scope,line){
+  if(crew){const o=root(of),v=o.k==='var'&&!o.own&&scope[o.name];if(v&&(v.shared||task&&task.outer[o.name]===v))throw fault(line,`Several tasks can see ${o.name}, so nobody may change it now. Each task can answer its own part.|Varias tareas pueden ver ${o.name}, así que nadie puede cambiarla ahora. Cada tarea puede responder su propia parte.`)}
   if(!rust&&(type==='list'||type.startsWith('list:')))throw fault(line,java?'This list cannot change. Copy it first: new ArrayList<>(…)|Esta lista no puede cambiar. Cópiala primero: new ArrayList<>(…)':'This list is read-only. Create it with mutableListOf, or copy it with toMutableList().|Esta lista es de solo lectura. Créala con mutableListOf o cópiala con toMutableList().')
   if(rust&&of.k==='var'){const v=find(of,scope,line);if(!v.mut)throw fault(line,v.own?`This function changes ${of.name}, so it needs &mut self|Esta función cambia ${of.name}, así que necesita &mut self`:`${of.name} cannot change. Declare it with let mut.|${of.name} no puede cambiar. Decláralo con let mut.`)}
  }
  // In Rust a method that moves the cat receives it, like any function.
  const lends=(m,e,line)=>{if(!rust)return;if(!!m.cat!==!!e.cat)throw fault(line,m.cat?`${e.name} uses the cat, so hand it over first: ${e.name}(cat${m.params.length?', …':''})|${e.name} usa el gato, así que pásalo primero: ${e.name}(cat${m.params.length?', …':''})`:`${e.name} does not receive the cat|${e.name} no recibe el gato`);if(e.cat&&some(e.args,n=>n.k==='ask'||n.cat))throw fault(line,'Save the answer in a variable first. Rust does not lend the cat twice at once.|Guarda primero la respuesta en una variable. Rust no presta el gato dos veces a la vez.')}
- function send(e,scope,line){
+ // What a shared tool can do. need: in Rust it answers a Result, which unwrap opens.
+ const gears={kotlin:{count:{get:'get',set:'set',addAndGet:'add'},mail:{send:'send',receive:'take'}},java:{count:{get:'get',set:'set',addAndGet:'add'},mail:{add:'send',put:'send',take:'take'}},rust:{count:{load:'get',store:'set',fetch_add:'add'},mail:{send:'send',recv:'take'}}}[lang]
+ function share(e,type,scope,line,open){
+  const {name}=e.of,job=type.startsWith('job:'),alone=()=>{if(e.args.length)throw fault(line,`${e.name} takes nothing between its brackets|${e.name} no lleva nada entre paréntesis`)}
+  if(e.of.k!=='var')throw fault(line,'Use the name of the shared value|Usa el nombre del valor compartido')
+  if(job){
+   const right=rust?'join':java?'get':type==='job:nothing'?'join':'await'
+   if(e.name!==right)throw fault(line,`Wait for this task with ${name}.${right}()${rust?'.unwrap()':''}|Espera esta tarea con ${name}.${right}()${rust?'.unwrap()':''}`)
+   if(!crew||task)throw fault(line,'In this game only the main program waits for a task, inside the same team.|En este juego solo el programa principal espera a una tarea, dentro del mismo equipo.')
+   if(rust&&!open)throw fault(line,'join gives a Result. Open it with .unwrap()|join da un Result. Ábrelo con .unwrap()')
+   alone();const v=scope[name];if(v.asked)throw fault(line,`You already waited for ${name}. Keep its answer in a variable.|Ya esperaste a ${name}. Guarda su respuesta en una variable.`);v.asked=true
+   become(e,{k:'await',name,type:type.slice(4),line});return e.type
+  }
+  const op=gears[type]?.[e.name]
+  if(!op){const idea=near(e.name,Object.keys(gears[type]||{})),[a,b]=kind(type).split('|');if(rust&&type==='lock'&&e.name==='lock')throw fault(line,'Keep the lock in a guard: let _guard = door.lock().unwrap();|Guarda el candado en un guardián: let _guard = door.lock().unwrap();');throw fault(line,`${e.name}() does not exist here for ${a}.${idea?` Did you mean ${idea}()?`:''}|${e.name}() no existe aquí para ${b}.${idea?` ¿Querías decir ${idea}()?`:''}`)}
+  if(rust&&type==='count'){if(e.args.at(-1)?.k!=='seq')throw fault(line,`${e.name} also says the order: Ordering::SeqCst|${e.name} también dice el orden: Ordering::SeqCst`);e.args.pop()}
+  if(rust&&type==='mail'){
+   if(!open)throw fault(line,`${e.name} gives a Result. Open it with .unwrap()|${e.name} da un Result. Ábrelo con .unwrap()`)
+   if((op==='take')!==!!e.of.box)throw fault(line,'The first name of the pair sends and the second receives|El primer nombre de la pareja envía y el segundo recibe')
+  }
+  if(op==='take'&&task)throw fault(line,'In this game only the main program receives.|En este juego solo el programa principal recibe.')
+  if(type==='mail'&&!crew)throw fault(line,'The queue is used inside the team, while the tasks run.|La cola se usa dentro del equipo, mientras las tareas corren.')
+  if(['get','take'].includes(op))alone();else if(e.args.length!==1)throw fault(line,`${e.name} needs one value|${e.name} necesita un valor`)
+  const arg=e.args[0];if(arg)want('int',arg,scope,line)
+  become(e,{k:'share',op,name,...(arg?{arg}:{}),type:['get','take'].includes(op)?'int':'nothing',line});return e.type
+ }
+ // Who moves each animal: the main program of a team or one of its tasks, never two of them.
+ const movesIn=(x,skip)=>{const out=new Map(),go=n=>{if(!n||typeof n!=='object')return;if(Array.isArray(n))return n.forEach(go);if(skip&&n.k==='task')return;if(n.k==='call'||n.k==='ask'){if(!out.has(n.who||'cat'))out.set(n.who||'cat',n.line)}else if(n.k==='run'&&cats.has(n.name)&&!out.has('cat'))out.set('cat',n.line);Object.values(n).forEach(go)};go(x);return out}
+ const claim=(moves,by,line)=>{for(const [who,at] of moves){if(crew.heroes.has(who)&&crew.heroes.get(who)!==by)throw fault(at||line,`Two tasks would move ${who} at the same time. Give each animal to only one.|Dos tareas moverían a ${who} al mismo tiempo. Dale cada animal a una sola.`);crew.heroes.set(who,by)}}
+ function send(e,scope,line,open){
+  if(rust&&e.name==='unwrap'&&e.of.k==='send'&&['join','recv','send'].includes(e.of.name)){const inner=e.of,t=send(inner,scope,line,true);if(inner.k==='send')throw fault(line,'There is no Result to open here|Aquí no hay un Result que abrir');become(e,inner);return t}
   if(e.of.k==='me'){if(!me)throw fault(line,'this and self only exist inside a class|this y self solo existen dentro de una clase');const m=me.body.find(m=>m.name===e.name);if(!m)throw fault(line,`${me.name} has no ${e.name}()|${me.name} no tiene ${e.name}()`);lends(m,e,line);if(rust&&m.me==='mut'&&inside.me!=='mut')throw fault(line,`${e.name} changes the object, so this function needs &mut self too|${e.name} cambia el objeto, así que esta función también necesita &mut self`);e.refs=hand(m,e.args,scope,line);return gives(m)}
   const type=typeOf(e.of,scope,line)
+  if(['count','lock','mail'].includes(type)||type.startsWith('job:'))return share(e,type,scope,line,open)
   if(type.startsWith('fn:')){
    const name=type.endsWith('bool')?'test':'apply';if(!java||e.name!==name||e.of.k!=='var')throw fault(line,java?`Call it with ${name}(…)|Llámala con ${name}(…)`:`Call it directly: ${e.of.name}(…)|Llámala directamente: ${e.of.name}(…)`)
    become(e,{k:'run',name:e.of.name,args:e.args,line});return hold(e,type,scope,line)
@@ -269,6 +309,7 @@ export function check(tree,lang){
   if(e.k==='format'){for(const a of e.args)print(a,scope,line,true);return 'str'}
   if(e.k==='send'){const t=send(e,scope,line);return e.type=t}
   if(e.k==='field')return field(e,scope,line)?.type||e.type
+  if(e.k==='gear'||e.k==='seq')throw fault(line,'Keep it in a variable of its own first|Guárdalo primero en una variable propia')
   if(e.k==='ref')return '&'+typeOf(e.a,scope,line)
   if(e.k==='open'){const t=typeOf(e.a,scope,line);if(t!=='&int')throw fault(line,'There is no loan to open here. Remove the *.|Aquí no hay un préstamo que abrir. Quita el *.');become(e,{...e.a,type:'int'});return 'int'}
   if(e.k==='as'){const t=typeOf(e.a,scope,line);if(!['int','size','long'].includes(t))want('int',e.a,scope,line);return e.to}
@@ -309,6 +350,7 @@ export function check(tree,lang){
    return e.type=e.on==='map'?'int':item(t)
   }
   if(e.op==='&&'||e.op==='||'){want('bool',e.a,scope,line);want('bool',e.b,scope,line);return 'bool'}
+  if(java&&(e.op==='=='||e.op==='!=')){typeOf(e.a,scope,line);typeOf(e.b,scope,line);if([e.a,e.b].every(x=>x.k==='await'||x.op==='take'))throw fault(line,'get() and take() give objects, and == would compare the objects. Keep each one in an int first.|get() y take() dan objetos, y == compararía los objetos. Guarda cada uno en un int primero.')}
   if(e.op==='=='||e.op==='!='){const a=typeOf(e.a,scope,line),b=typeOf(e.b,scope,line);if(['size','long'].includes(a)||['size','long'].includes(b))mixed(e,scope,line);else{if(!['int','bool','str'].includes(a))want('int',e.a,scope,line);want(a,e.b,scope,line)}return 'bool'}
   if(e.op==='+'&&!rust&&typeOf(e.a,scope,line)==='str'){print(e.b,scope,line,true);return 'str'}
   if(e.op==='+'&&java&&typeOf(e.b,scope,line)==='str')return 'str'
@@ -325,9 +367,35 @@ export function check(tree,lang){
  function walk(body,outer,loop){
   const scope=Object.create(outer)
   for(const s of body){
+   if((s.k==='call'||s.k==='ask')&&s.who&&inside)throw fault(s.line,'In this game a function only moves cat. Move friend in the main program or in a task.|En este juego una función solo mueve a cat. Mueve a friend en el programa principal o en una tarea.')
+   if(s.k==='team'){
+    if(inside||crew)throw fault(s.line,crew?'One team at a time: close this one before opening another.|Un equipo a la vez: cierra este antes de abrir otro.':'Open the team in the main program, not inside a function.|Abre el equipo en el programa principal, no dentro de una función.')
+    crew={base:scope,name:s.name,heroes:new Map()};delete s.name;claim(movesIn(s.body,true),0,s.line);walk(s.body,scope,false);crew=null
+   }
+   if(s.k==='task'){
+    if(!crew||task)throw fault(s.line,task?'In this game a task does not open more tasks.|En este juego una tarea no abre más tareas.':'A task needs a team around it, which waits until everyone finishes.|Una tarea necesita un equipo alrededor, que espera a que todos terminen.')
+    if(s.by&&s.by!==crew.name)throw fault(s.line,`The team is called ${crew.name}|El equipo se llama ${crew.name}`)
+    const moves=movesIn([s.body,s.give]);if(loop&&moves.size)throw fault(s.line,'Each lap opens another task, and all of them would move the same animal.|Cada vuelta abre otra tarea, y todas moverían al mismo animal.')
+    claim(moves,s,s.line);task={outer:scope,move:s.move,takes:new Set()};let gives_='nothing'
+    if(s.give){gives_=typeOf(s.give,scope,s.line);if(!['int','bool','list','mlist'].includes(gives_))want('int',s.give,scope,s.line)}else walk(s.body,scope,false)
+    for(const v of task.takes)v.moved=true;task=null;delete s.move;delete s.by
+    if(s.name)add(scope,s,{type:'job:'+gives_});else if(s.give)throw fault(s.line,'Nobody will ask for this answer. Give the task a name.|Nadie va a pedir esta respuesta. Ponle un nombre a la tarea.')
+    if(s.give)s.type=gives_
+   }
+   if(s.k==='guard'){
+    const v=find({name:s.name},scope,s.line);if(!crew)throw fault(s.line,'A lock is used inside the team, while the tasks run.|Un candado se usa dentro del equipo, mientras las tareas corren.')
+    if(v.type!=='lock')throw fault(s.line,`${s.name} is not a lock|${s.name} no es un candado`);if(held.includes(s.name))throw fault(s.line,`This task already holds ${s.name}, so it would wait for itself forever.|Esta tarea ya tiene ${s.name}, así que se esperaría a sí misma para siempre.`)
+    held.push(s.name);walk(s.body,scope,false);held.pop()
+   }
+   if(s.k==='let'&&(s.value.k==='gear'||rust&&s.value.k==='ref'&&s.value.a.k==='gear')){
+    const lent=s.value.k==='ref';if(lent)s.value=s.value.a;const {t,value}=s.value;if(!lent&&t==='mail'&&rust)throw fault(s.line,'Share both ends of the queue: = &mpsc::channel::<i32>();|Comparte los dos extremos de la cola: = &mpsc::channel::<i32>();')
+    if((t==='mail'&&rust)!==!!s.out)throw fault(s.line,'A queue of Rust has two ends: let (mail, inbox) = …|Una cola de Rust tiene dos extremos: let (mail, inbox) = …')
+    if(value)want('int',value,scope,s.line);s.mut=false;s.type=t;add(scope,s,{type:t,mut:false,...(rust&&!lent?{solid:true}:{})});if(!inside)outside[s.name]=true;continue
+   }
+   if(s.k==='let'&&s.out)throw fault(s.line,'Only a queue is opened as a pair|Solo una cola se abre como pareja')
    if(s.k==='call'&&s.arg)want('int',s.arg,scope,s.line)
    if(s.k==='run')runs(s,scope,s.line)
-   if(s.k==='send'){typeOf(s,scope,s.line);if(!['send','run'].includes(s.k)&&!(s.k==='do'&&changes.includes(s.op)))throw fault(s.line,'This line calculates something and does not use it.|Esta línea calcula algo y no lo usa.')}
+   if(s.k==='send'){typeOf(s,scope,s.line);if(s.k==='await'){if(s.type!=='nothing'&&lang==='kotlin')throw fault(s.line,'await gives an answer. Keep it in a variable or use it.|await da una respuesta. Guárdala en una variable o úsala.')}else if(s.k==='share'){if(s.op==='get')throw fault(s.line,'This line reads the counter and does not use it.|Esta línea lee el contador y no lo usa.')}else if(!['send','run'].includes(s.k)&&!(s.k==='do'&&changes.includes(s.op)))throw fault(s.line,'This line calculates something and does not use it.|Esta línea calcula algo y no lo usa.')}
    if(s.k==='return'){
     if(!inside)throw fault(s.line,'return only works inside a function|return solo funciona dentro de una función')
     const give=gives(inside)

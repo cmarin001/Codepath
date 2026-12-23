@@ -1,6 +1,6 @@
 // The learner's record in the adventure: what is open, what is solved and what needs review. Pure rules, no page.
 import {bands,playable,worlds} from './quest-levels.js'
-export const blank=()=>({lang:'kotlin',mode:'both',hero:null,sound:false,speed:1,seen:{},levels:{},code:{},concepts:{}})
+export const blank=()=>({lang:'kotlin',mode:'both',hero:null,sound:false,speed:1,seen:{},levels:{},code:{},concepts:{},said:{}})
 export const clean=s=>s&&typeof s==='object'&&s.levels?{...blank(),...s}:blank()
 export const id=(world,n)=>`w${world}-${String(n).padStart(3,'0')}`
 const solved=(s,world,from=1,to=100)=>{let k=0;for(let n=from;n<=to;n++)if(s.levels[id(world,n)]?.s)k++;return k}

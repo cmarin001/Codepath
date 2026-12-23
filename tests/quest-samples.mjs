@@ -468,5 +468,56 @@ line.add(edges[i * 2 + 1])
 }
 return seen.size
 }
-println(reach(listOf(1, 2, 2, 3, 4, 5), 1))`
+println(reach(listOf(1, 2, 2, 3, 4, 5), 1))`,
+`val total = AtomicInteger(0)
+val best = AtomicInteger(0)
+val door = Mutex()
+val numbers = listOf(1, 2, 3, 4)
+runBlocking(Dispatchers.Default) {
+for (n in numbers) {
+launch {
+total.addAndGet(n)
+door.withLock {
+if (best.get() < n) {
+best.set(n)
+}
+}
+}
+}
+}
+println(total.get())
+println(best.get())`,
+`fun sum(l: List<Int>): Int {
+var t = 0
+for (n in l) {
+t += n
+}
+return t
+}
+val a = listOf(1, 2, 3)
+val b = listOf(4, 5)
+runBlocking(Dispatchers.Default) {
+val x = async { sum(a) }
+val y = async { sum(b) }
+println(x.await() + y.await())
+}`,
+`val mail = Channel<Int>(Channel.UNLIMITED)
+val a = listOf(1, 2, 3)
+runBlocking(Dispatchers.Default) {
+val job = launch {
+for (n in a) {
+mail.send(n * 2)
+}
+mail.send(0)
+}
+while (true) {
+val n = mail.receive()
+if (n == 0) {
+break
+}
+println(n)
+}
+job.join()
+println(9)
+}`
 ]

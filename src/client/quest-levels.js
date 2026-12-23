@@ -1,12 +1,14 @@
 // Level definitions. A level is drawn from a route: the same letters build the map, the rules and the reference program.
 import {api,parse,size,print} from './quest-lang.js'
 import {solve} from './quest-world.js'
-import {route,trial} from './quest-check.js'
+import {record,route,trial} from './quest-check.js'
 import {ask,bin,call,carve,doing,during,not,random,shape,side,times,tools,walk,when} from './quest-draw.js'
 import {inlined,later,plans,unrolled} from './quest-later.js'
 import {crafts,plans7} from './quest-data.js'
 import {algos,plan10} from './quest-algo.js'
 import {patterns,plan11} from './quest-patterns.js'
+import {pair,plan12,squads} from './quest-team.js'
+import {plan13,trials} from './quest-trial.js'
 import {changes,every} from './quest-types.js'
 import {concepts,families,worlds,proofs} from './quest-text.js'
 export const version=1
@@ -82,6 +84,15 @@ function mistakes(tree,rich){
   if(s.k==='repeat'&&s.n.k==='run'&&s.n.args.length===1)change('uncalled',a=>a[i][j].n=s.n.args[0])
   if(s.k==='return'&&s.value.k==='var')change('answer',a=>a[i][j].value={k:'num',v:0})
   if(s.k==='return'&&s.value.k==='bin'&&swaps[s.value.op])change('operator',a=>a[i][j].value.op=swaps[s.value.op])
+  // Tasks: the care that is missing. Alone, each program would look right.
+  if(s.k==='share'&&s.op==='add')change('getset',a=>Object.assign(a[i][j],{op:'set',arg:{k:'bin',op:'+',a:{k:'share',op:'get',name:s.name,type:'int'},b:a[i][j].arg}}))
+  if(s.k==='share'&&s.op==='send'&&j<l.length-2)change('late',a=>a[i].push(...a[i].splice(j,1)))
+  if(s.k==='guard'){change('unlock',a=>a[i].splice(j,1,...a[i][j].body));if(s.body[0]?.k==='guard')change('lockorder',a=>{const x=a[i][j];[x.name,x.body[0].name]=[x.body[0].name,x.name]})}
+  if(s.k==='await')change('nojoin',a=>a[i].splice(j,1))
+  if(s.k==='team'){
+   if(s.body.some(t=>t.give))change('serial',a=>{const x=a[i][j].body,own=[];x.forEach((t,q)=>{if(t.give){own.push(t.name);x[q]={k:'let',name:t.name,mut:false,type:t.type,value:t.give}}});every(x,n=>{if(n.k==='await'&&own.includes(n.name))n.k='var'})})
+   if(l[j+1]&&JSON.stringify(l[j+1]).includes('"op":"get"'))change('early',a=>a[i][j].body.push(...a[i].splice(j+1,1)))
+  }
   if(s.k==='repeat'&&s.n.k==='num'){change('count',a=>a[i][j].n.v++);change('count',a=>a[i][j].n.v--)}
   if(s.k==='while'){change('until',a=>a[i][j].c=s.c.k==='not'?s.c.a:not(a[i][j].c));if(s.body.length>1)change('outside',a=>{const x=a[i][j].body.pop();a[i].splice(j+1,0,x)});if(s.c.k==='bin'&&s.c.op==='&&')change('operator',a=>a[i][j].c.op='||');if(s.c.op==='>')change('operator',a=>a[i][j].c.op='>=')}
  }))
@@ -115,7 +126,7 @@ function trip(g,turns,things,most=3){ // a road with things on it, in order
  let r=g.chance(.2)?side(g):'';parts.forEach((p,i)=>r+=(i?side(g):'')+p+spots[i]);return r+'W'
 }
 const make={
- ...later,...crafts,...algos,...patterns,
+ ...later,...crafts,...algos,...patterns,...squads,...trials,
  fountain:(g,p)=>seq(g,trip(g,p.n??g.int(2,4),'')),
  snack:(g,p)=>seq(g,trip(g,p.n??g.int(1,3),'E'.repeat(p.k||1))),
  puddle:(g,p)=>seq(g,trip(g,p.n??g.int(1,3),'J'.repeat(p.k||1))),
@@ -169,7 +180,7 @@ const plan=[
   [['debug',10,{of:g=>g.pick([()=>make.count(g,{}),()=>make.until(g,{}),()=>make.counts(g,{}),()=>make.sense(g,{kind:g.pick(['puddle','food','both']),s:side(g)}),()=>make.decide(g,{from:[['clear','seek'],['wait','clear']]})])()}],['sense',5,{kind:'snake'}],['decide',5,{from:[['clear','puddle'],['seek','side'],['clear','fork'],['wait','three']]}]],
   [['sense',4,{kind:'hop'}],['sense',4,{kind:'feast'}],['decide',3,{from:[['clear','food','clear'],['seek','puddle'],['wait','side']]}],['debug',4,{of:g=>make.sense(g,{kind:g.pick(['snake','feast','hop']),s:side(g)})}]],
   [['sense',5,{kind:'feast'}]]],
- ...plans,...plans7,plan10,plan11
+ ...plans,...plans7,plan10,plan11,plan12,plan13
 ]
 export const bands=[20,20,20,20,15,5]
 
@@ -192,6 +203,9 @@ function one(world,n,band,[family,,settings,concept],made){
   // Every place must look different, or it would test nothing new.
   if(new Set(places.map(q=>JSON.stringify(q))).size!==places.length)continue
   const level={id:`w${world}-${String(n).padStart(3,'0')}`,v:version,world,n,band,family,places,ref:raw.tree,...(raw.looks?{looks:raw.looks}:{})}
+  // A clock: working one after the other must take too long on some map. The time allowed is halfway, or one moment more than needed when clock is 2.
+  if(raw.clock){let gap=0;for(const q of places){const w=record(q,raw.tree,'kotlin',{keep:false}).world,free=w.work-w.time;gap=Math.max(gap,free);q.time=w.time+(raw.clock===2?1:Math.max(1,free>>1))}if(gap<3)continue}
+  if(raw.wrong?.some(f=>trial({...level,most:0},f(raw.tree)).ok))continue
   let start=null,bug=''
   if(raw.repair){const bad=mistakes(raw.tree,world>6).filter(([,t])=>fails(level,t));if(!bad.length)continue
    // Later worlds repair their own ideas. A lost turn is a problem of the first gardens.
@@ -199,7 +213,7 @@ function one(world,n,band,[family,,settings,concept],made){
   let key=[raw.repair?'fix-'+bug:raw.ban?'noleft':raw.budget?'budget':'',raw.shape?shape([raw.shape]):shape(raw.routes),world===1?'':print(raw.tree,'kotlin').text.replace(/turn(Left|Right)/g,'turn').replace(/isPathClear(Left|Right)/g,'side').replace(/\d+/g,'n')].join('~')
   if(raw.sig)key=raw.sig;if(made.has(key))continue
   // From world 4 on, the same program may open at most a few levels, so the maps are not the only difference.
-  const same=raw.repair?'fix'+bug+raw.core:raw.core,times_=late?made.get(same)||0:0;if(late&&times_>=(raw.places?5:raw.repair?1:settings.same||2))continue
+  const same=raw.repair?'fix'+bug+raw.core:raw.core,times_=late?made.get(same)||0:0;if(late&&times_>=(raw.places&&world<12?5:raw.repair?1:settings.same||2))continue
   const names=calls(raw.tree),doors=[...names].some(x=>['pickUp','openDoor'].includes(x))
   const allow=[...new Set([...everyday,...names,...(world===2&&!raw.cases?['isPathClear']:[])])].filter(a=>!raw.ban?.includes(a))
   if(raw.budget){const best=solve(places[0],allow.filter(a=>api[a][0]==='do'));if(!best||best.length!==trial(level,raw.tree).actions)continue;level.budget=best.length}
@@ -230,4 +244,4 @@ export function levelsOf(world){
 export const playable=plan.length
 export const byId=id=>{const m=/^w(\d+)-(\d+)$/.exec(id);return m&&levelsOf(+m[1])[m[2]-1]}
 export {concepts,families,worlds,proofs}
-export const demo=(road,more)=>carve(road.split('|'),{d:1,...more})
+export const demo=(road,more)=>more?.duo?pair(road,more.duo,more):carve(road.split('|'),{d:1,...more})

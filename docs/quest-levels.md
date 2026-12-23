@@ -1,8 +1,8 @@
 # MOTIFF adventure: level report
 
-Written by `node scripts/quest-report.mjs`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6, 7 to 9 and 10 to 11: `a2cc2526ee4adc8d 93ded46de150ff35 935c1325488602f8 1b06fb519b94ea65`.
+Written by `node scripts/quest-report.mjs`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6, 7 to 9, 10 to 11 and 12 to 13: `a2cc2526ee4adc8d 93ded46de150ff35 935c1325488602f8 1b06fb519b94ea65 312b1a7edba3478f`.
 
-**1100 playable, validated levels in 11 of 13 worlds.** The goal is 1,300. Worlds 12 to 13 have a name and a theme but no levels.
+**1300 playable, validated levels in 13 of 13 worlds.** That is the whole goal of 1,300.
 
 | World | Name | Levels | Different exercises | Different programs | Maps | Repair levels | Copied route rejected |
 |---|---|---|---|---|---|---|---|
@@ -17,6 +17,8 @@ Written by `node scripts/quest-report.mjs`. Fingerprints of the level definition
 | 9 | The Temple of Immutability | 100 | 100 | 100 | 400 | 14 | 100 |
 | 10 | The Labyrinth of Algorithms | 100 | 100 | 96 | 400 | 14 | 100 |
 | 11 | The City of Patterns | 100 | 100 | 97 | 400 | 15 | 100 |
+| 12 | The Realm of Concurrency | 100 | 100 | 98 | 395 | 15 | 100 |
+| 13 | The Sovereign’s Trial | 100 | 100 | 100 | 397 | 14 | 100 |
 
 What each check means:
 
@@ -30,5 +32,7 @@ What each check means:
 
 - **Algorithms.** 12 levels of world 10 count every look at the list and refuse a search that goes one by one. 26 only accept a function that calls itself. The other levels accept any program with the right answer inside the instruction limit.
 - **Patterns.** Every level of world 11 needs an interface with at least two classes. 64 also check the shape of the pattern: a class that keeps or wraps another object, a function that creates them, or states that answer the next one. Whether the design is good is not measured.
+- **Concurrency.** Every level of world 12 needs a task. Programs with tasks run in 8 orders of turns on every map, always the same ones. 58 levels have a time limit that the same work done one after the other does not meet. 44 have two animals. This finds the usual races and deadlocks, but eight orders are not a proof that none exists.
+- **The Sovereign's Trial.** The levels of world 13 chain ideas of the other worlds. The answer of each one is worked out apart from the program. The written explanation is compared by the learner with a model. Nobody grades it.
 
 The full list is in [quest-levels.json](quest-levels.json).

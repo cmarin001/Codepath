@@ -1,9 +1,13 @@
 // Checks every level of the adventure and the way programs run.
 const assert=require('node:assert/strict'),fs=require('node:fs'),{pathToFileURL}=require('node:url')
 const dir=[__dirname+'/../dist/',__dirname+'/../public/'].find(d=>fs.existsSync(d+'quest-lang.js')),load=f=>import(pathToFileURL(dir+f).href)
-;(async()=>{
+// Without QUEST_PART it shares the levels among four processes. QUEST_PART=0/1 checks all of them in this one.
+if(!process.env.QUEST_PART){let levels=0,maps=0,left=4;for(let i=0;i<4;i++)require('node:child_process').execFile(process.execPath,[__filename],{env:{...process.env,QUEST_PART:i+'/4'},maxBuffer:1e8},(e,out,err)=>{if(e){console.error(err||e);process.exitCode=1}const m=/^(\d+) levels and (\d+)/m.exec(out);if(m){levels+=+m[1];maps+=+m[2]}if(!--left&&!process.exitCode)console.log(levels+' levels and '+maps+' maps checked in 3 languages.')})}
+else (async()=>{
 const L=await load('quest-lang.js'),W=await load('quest-world.js'),C=await load('quest-check.js'),Q=await load('quest-levels.js'),X=await load('quest-text.js'),M=await load('quest-later.js')
 const all=Array.from({length:Q.playable},(_,i)=>Q.levelsOf(i+1)).flat()
+const [part,share]=process.env.QUEST_PART.split('/').map(Number);assert(part<share,'QUEST_PART')
+const {plan}=await load('quest-plan.js'),{kit}=await load('quest.js'),{reasons}=await load('quest-trial.js')
 const calls=path=>path.map(name=>({k:'call',name})),print=(...w)=>require('node:crypto').createHash('sha256').update(JSON.stringify(w.map(Q.levelsOf))).digest('hex').slice(0,16),langs=Object.keys(L.languages)
 // ---- the languages
 const run=(code,lang,place={rows:['#####','#...#','#####'],x:1,y:1,d:1})=>{const r=C.record(place,L.parse(code,lang),lang);return {...r,said:r.events.filter(e=>e.k==='print').map(e=>e.text).join()}}
@@ -54,18 +58,34 @@ for(const n of ['constructor','__proto__','prototype','toString','hasOwnProperty
 // ---- looks at a list, functions that call themselves and the shape of a pattern
 const looked=(code,lang='kotlin')=>run(code,lang,sheet).world.looks||0
 assert.equal(looked('val l = cat.readList()\nprintln(l[0] + l[1])'),2);assert.equal(looked('val l = cat.readList()\nfor (n in l) { if (n == 1) break }'),2);assert.equal(looked('val l = cat.readList()\nprintln(l.contains(9))'),3);assert.equal(looked('val l = cat.readList()\nprintln(l.size)'),0);assert.equal(looked('let l = cat.read_list();\nprintln!("{}", l[2]);','rust'),1);assert.equal(looked('List<Integer> l = cat.readList();\nSystem.out.println(l.stream().filter(n -> n > 1).count());','java'),3)
+for(const c of ['filter { n -> n > 1 }','map { n -> n * 2 }','filter { n -> n > 1 }.map { n -> n * 2 }','sum()','toMutableList()']){const t=L.parse('val l = cat.readList()\nval r = l.'+c,'kotlin');assert.equal(new Set(langs.map(g=>looked(L.print(t,g).text,g))).size,1,c+' costs the same in every language')}
 {const lacks=(need,code,lang='kotlin')=>C.missing({need:[need]},L.parse(code,lang))?.why
  const down='fun f(n: Int) { if (n > 0) { f(n - 1) } }',pair='interface R { fun f(): Int }\nclass A : R { override fun f(): Int = 1 }\nclass B(private val r: R) : R { override fun f(): Int = r.f() }\n'
  assert(!lacks('recur',down+'\nf(3)'));assert(lacks('recur',down));assert(lacks('recur','fun f(n: Int) { }\nf(3)'));assert(!lacks('recur','fun a(n: Int) { if (n > 0) { b(n - 1) } }\nfun b(n: Int) { a(n) }\na(3)'))
  for(const g of langs){const t=c=>L.print(L.parse(c,'kotlin'),g).text;assert(!lacks('wrap',t(pair+'println(B(A()).f())'),g),g);assert(!lacks('keeps',t(pair+'println(B(A()).f())'),g),g);assert(!lacks('makes',t(pair+'fun make(): R { return A() }\nval r = make()\nprintln(r.f())'),g),g)}
  assert(lacks('wrap','interface R { fun f(): Int }\nclass A : R { override fun f(): Int = 1 }\nprintln(A().f())'));assert(lacks('makes',pair+'println(A().f())'));assert(lacks('turns',pair+'println(A().f())'))}
+// ---- tasks
+{const open=body=>'runBlocking(Dispatchers.Default) {\n'+body+'\n}',two=(a,b)=>open('launch {\n'+a+'\n}\nlaunch {\n'+b+'\n}'),land={rows:['#####','#...#','#####'],x:1,y:1,d:1}
+ const ends=(code,place=land)=>langs.map(g=>{const t=L.parse(L.print(L.parse(code,'kotlin'),g).text,g);return new Set(Array.from({length:C.turns},(_,order)=>{const r=C.record(place,t,g,{order});return r.problem&&!r.problem.why.startsWith('left')?r.problem.why:r.events.filter(e=>e.k==='print').map(e=>e.text).join()}))})
+ const race='val t = AtomicInteger(0)\n'+two('t.set(t.get() + 1)','t.set(t.get() + 1)')+'\nprintln(t.get())'
+ for(const s of ends(race))assert.deepEqual([...s].sort(),['1','2'],'a lost sum must show in some order')
+ for(const s of ends(race.replaceAll('t.set(t.get() + 1)','t.addAndGet(1)')))assert.deepEqual([...s],['2'])
+ for(const s of ends('val m = Mutex()\n'+race.replaceAll('t.set(t.get() + 1)','m.withLock {\nt.set(t.get() + 1)\n}')))assert.deepEqual([...s],['2'])
+ const both=(x,y)=>x+'.withLock {\n'+y+'.withLock {\nprintln(1)\n}\n}',locks='val a = Mutex()\nval b = Mutex()\n'
+ for(const s of ends(locks+two(both('a','b'),both('b','a'))))assert(s.has('stuck')&&s.has('1,1'),'a deadlock shows only sometimes')
+ for(const s of ends(locks+two(both('a','b'),both('a','b'))))assert.deepEqual([...s],['1,1'])
+ for(const s of ends('val q = Channel<Int>(Channel.UNLIMITED)\n'+open('launch {\nq.send(1)\n}\nval a = q.receive()\nval b = q.receive()\nprintln(a + b)')))assert.deepEqual([...s],['stuck'],'nobody sends the second value')
+ for(const s of ends('friend.moveForward()'))assert.deepEqual([...s],['alone'])
+ for(const s of ends(open('launch {\nfriend.moveForward()\n}\ncat.moveForward()'),{...land,friend:{x:3,y:1,d:3}}))assert.deepEqual([...s],['bump'])
+ bad(open('launch {\ncat.moveForward()\n}\ncat.moveForward()'),'kotlin',3,'same time');bad('var n = 0\n'+open('launch {\nn += 1\n}'),'kotlin',4)}
 // ---- the levels
 // Saved progress points at level numbers. If this changes on purpose, raise the version and run scripts/quest-report.mjs.
-assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35');assert.equal(print(7,8,9),'935c1325488602f8');assert.equal(print(10,11),'1b06fb519b94ea65')
+assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35');assert.equal(print(7,8,9),'935c1325488602f8');assert.equal(print(10,11),'1b06fb519b94ea65');assert.equal(print(12,13),'312b1a7edba3478f')
 assert.equal(all.length,Q.playable*100);assert.equal(new Set(all.map(l=>l.id)).size,all.length);assert.equal(new Set(all.map(l=>l.world+l.shape)).size,all.length)
 const text=(s,at)=>{const p=X.both(s);assert(p.length===2&&p.every(x=>x.trim()),at+': '+s)}
-let places=0
-for(const l of all){
+let places=0,checked=0
+for(const [i,l] of all.entries()){
+ if(i%share!==part)continue;checked++
  const at=l.id+' ',good=C.trial(l,l.ref),moves=l.allow.filter(a=>L.api[a][0]==='do');places+=l.places.length
  assert(good.ok,at+'reference');assert.equal(good.actions,l.par.actions);assert(Object.values(C.stars(l,good)).every(Boolean),at+'three stars are possible')
  for(const p of l.places)assert(W.solve(p,moves),at+'has a place without solution')
@@ -85,12 +105,20 @@ for(const l of all){
  if(l.world===7)assert(/"k":"(each|make|do)"/.test(JSON.stringify(l.ref)),at+'collection');if([8,9,11].includes(l.world)&&l.family!=='debug')assert(l.need?.length,at+'asks for nothing')
  // Reading the whole list first is too much when the level counts the looks.
  if(l.looks){assert(l.places.every(p=>p.signs));const i=l.ref.findIndex(n=>n.k==='let'&&n.name==='numbers'),walk=body=>({k:'each',name:'z'+body.length,of:{k:'var',name:'numbers'},body}),slow=[...l.ref];slow.splice(i+1,0,l.family==='seek'?walk([walk([])]):walk([]));assert(i>0&&C.trial({...l,most:0},slow).problem?.why==='looks',at+'a slow search passes')}
+ // The third hint says the program in words. It once failed on break, so every program goes through it, the broken ones too.
+ for(const tree of [l.ref,l.start])if(tree)for(const g of langs)for(const es of [false,true]){let words;try{words=plan(tree,g,es)}catch(e){assert.fail(at+'outline '+g+': '+e.message)}assert(words.trim()&&!/undefined|null|NaN|\[object/.test(words),at+g+' outline\n'+words)}
+ for(const k of [...(l.fn?['fn'+l.fn]:[]),...(l.need||[]).map(n=>'need-'+n)])assert(X.extra[k],at+'has no text for '+k);if(l.need)for(const n of l.need)assert(X.problems['need-'+n],at+n)
+ if(l.world>11)for(const g of langs)assert(kit(l,g).length>2,at+'shapes '+g)
+ if(l.world===12)assert(l.need?.includes('team'),at+'asks for no task')
+ if(l.world===13&&l.notes.some(([k])=>k.startsWith('trial')))assert(l.notes.filter(([k])=>k.startsWith('trial')).every(([k,v])=>reasons[k+':'+v]),at+'reasons')
+ // With a time limit, the same work done one after the other is too slow on some map.
+ if(l.places[0].time)assert(l.places.some(p=>{const w=C.record(p,l.ref,'kotlin',{keep:false}).world;return w.time<=p.time&&w.work>p.time}),at+'the limit asks for nothing')
  if(l.repair)assert(l.start&&!C.trial({...l,most:0},l.start).ok,at+'broken start');if(l.budget)assert.equal(W.solve(l.places[0],moves).length,l.budget,at+'budget')
  assert((l.notes||[]).every(([k,x])=>X.notes[k]&&(X.amounts[k+':'+x]||/^[\dnabc ()+*\/%-]*$/.test(x))),at+JSON.stringify(l.notes));assert(X.families[l.family]&&l.parts.every(p=>X.parts[p]),at+'text');assert(l.concepts.length&&l.concepts.every(c=>X.concepts[c]),at+l.concepts);assert(!l.concept||X.concepts[l.concept])
  for(const p of l.places)assert(p.rows.length<=10&&p.rows[0].length<=11&&p.rows.every(r=>r.length===p.rows[0].length),at+'size')
 }
 for(const [id,f] of Object.entries(X.families)){f[0].forEach(t=>text(t,id));f.slice(1).forEach(t=>text(t,id))}
-for(const [id,c] of Object.entries(X.concepts)){text(c[0],id);text(c[1],id);text(c[2],id);const r=C.record(Q.demo(c[3],c[5]),L.parse(c[4],'kotlin'));assert(!r.problem||r.problem.why.startsWith('left'),id+' demo '+JSON.stringify(r.problem))}
+for(const [id,c] of Object.entries(X.concepts)){text(c[0],id);text(c[1],id);text(c[2],id);for(const g of langs){const r=C.record(Q.demo(c[3],c[5]),L.parse(L.print(L.parse(c[4],'kotlin'),g).text,g),g);assert(!r.problem||r.problem.why.startsWith('left'),id+' demo '+g+JSON.stringify(r.problem))}}
 for(const x of [X.parts,X.extra,X.problems,X.notes,X.amounts])for(const [k,v] of Object.entries(x))text(v,k)
 for(const x of X.worlds){text(x.name,'world');text(x.learn,'world');for(const h of [4,5])x.say?.[h].forEach(t=>text(t,'say'))}
 assert(X.proofs.every(w=>w.length===5&&w.every(q=>q.length===4)))
@@ -104,5 +132,5 @@ assert(R.attempt(t,l0,{...ok,actions:ok.actions+2},C.stars(l0,{...ok,actions:ok.
 assert.deepEqual(R.clean(null).levels,{});assert.deepEqual(R.clean([]).levels,{})
 // Conditions survive the trip through the block editor.
 for(const l of all.filter(l=>l.rule))assert.deepEqual(L.condition(L.terms(l.rule)),l.rule,l.id)
-console.log(all.length+' levels and '+places+' maps checked in 3 languages.')
+console.log(checked+' levels and '+places+' maps checked in 3 languages.')
 })().catch(e=>{console.error(e);process.exit(1)})

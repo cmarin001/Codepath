@@ -20,7 +20,10 @@ export const api={
 const snake=s=>s.replace(/[A-Z]/g,c=>'_'+c.toLowerCase()),spell=(name,lang)=>lang==='rust'?snake(name):name
 export const nameIn=spell
 export const fault=(line,text)=>Object.assign(Error(text),{line,text})
-const words={kotlin:'val var if else while for in until repeat true false break continue fun return downTo class interface override private this',java:'int boolean String final if else while for true false break continue void static public class return interface implements private new this',rust:'let mut if else while for in loop true false break continue fn return struct impl trait dyn self Self as move use'}
+// The tools that several tasks can share: what each language calls them.
+const gears={__proto__:null,AtomicInteger:'count',AtomicI32:'count',Mutex:'lock',Object:'lock',Channel:'mail',LinkedBlockingQueue:'mail'}
+const inbox=s=>s.out||(s.name==='mail'?'inbox':s.name+'_in')
+const words={kotlin:'val var if else while for in until repeat true false break continue fun return downTo class interface override private this',java:'int boolean String final if else while for true false break continue void static public class return interface implements private new this try synchronized',rust:'let mut if else while for in loop true false break continue fn return struct impl trait dyn self Self as move use'}
 
 export function tokens(code,lang){
  const out=[],keys=new Set(words[lang].split(' '))
@@ -46,6 +49,8 @@ export function parse(code,lang){
  let list=tokens(code,lang).filter(t=>t.k!=='space'&&t.k!=='note');const bad=list.find(t=>t.k==='bad')
  if(bad)throw fault(bad.line,`I don’t know the character ${bad.t}|No conozco el carácter ${bad.t}`)
  let i=0,depth=0
+ // friend is the second animal, unless the learner uses that name for something else.
+ const pal=!/\b(?:val|var|let|mut|int|boolean|String|for|in|[A-Z]\w*>?)\s+\(?&?friend\b|\bfriend\s*:/.test(code),hero=(t,n=1)=>t==='cat'||pal&&t==='friend'&&ahead(n)==='.',boxes=Object.create(null)
  const last=()=>list.filter(t=>t.k!=='nl').at(-1)?.line||1
  const skip=()=>{while(list[i]?.k==='nl')i++}
  // Looking ahead never moves past a line break: in Kotlin that break ends the instruction.
@@ -80,7 +85,7 @@ export function parse(code,lang){
  const values=before=>{const out=[];need('(');before?.();while(!at(')')){out.push(expr());if(!eat(','))break}need(')');return out}
  function simple(){ // an assignment or a call, without its ending
   const t=peek()
-  if(t.t==='cat'||t.t==='println'||t.t==='println!'||t.t==='System')return call()
+  if(hero(t.t)||t.t==='println'||t.t==='println!'||t.t==='System')return call()
   if(t.k==='op'&&(t.t==='++'||t.t==='--')){next();return {k:'set',name:ident(),op:t.t[0],value:{k:'num',v:1},line:t.line}}
   if(['this','self','*'].includes(t.t)||t.k==='id'&&!['=','+=','-=','*=','++','--','('].includes(ahead(1)))return reach(t)
   if(/^[A-Z]/.test(t.t))throw fault(t.line,`Keep the new ${t.t} in a variable, or it is lost.|Guarda el nuevo ${t.t} en una variable, o se pierde.`)
@@ -116,7 +121,7 @@ export function parse(code,lang){
  function call(){
   const t=next()
   if(t.t==='System'){for(const x of ['.','out','.','println'])need(x)}
-  if(t.t!=='cat'){
+  if(t.t!=='cat'&&t.t!=='friend'){
    need('(');let value={k:'str',v:''}
    if(lang==='rust'){
     const f=next();if(f.k!=='str')throw fault(f.line,'println! starts with a text: println!("{}", x)|println! empieza con un texto: println!("{}", x)')
@@ -131,12 +136,12 @@ export function parse(code,lang){
   return {...member(t),k:'call'}
  }
  function member(t){
-  need('.');const n=next(),name=spelled(n.t)
+  need('.');const n=next(),name=spelled(n.t),who=t.t==='friend'?{who:'friend'}:{}
   if(!name){const idea=near(n.t,Object.keys(api).map(a=>spell(a,lang)));throw fault(n.line,`cat has no ${n.t}().${idea?` Did you mean ${idea}()?`:''}|cat no tiene ${n.t}().${idea?` ¿Querías decir ${idea}()?`:''}`)}
   need('(',`Add () to do it: cat.${n.t}()|Agrega () para hacerlo: cat.${n.t}()`);
-  if(api[name][3]){if(at(')'))throw fault(n.line,`${n.t}() needs a value: cat.${n.t}(3)|${n.t}() necesita un valor: cat.${n.t}(3)`);const arg=expr();need(')');return {name,arg,line:t.line}}
+  if(api[name][3]){if(at(')'))throw fault(n.line,`${n.t}() needs a value: cat.${n.t}(3)|${n.t}() necesita un valor: cat.${n.t}(3)`);const arg=expr();need(')');return {name,arg,line:t.line,...who}}
   if(!at(')'))throw fault(n.line,`${n.t}() takes nothing inside the brackets. Repeat it with a loop.|${n.t}() no lleva nada entre paréntesis. Repítela con un ciclo.`);need(')')
-  return {name,line:t.line}
+  return {name,line:t.line,...who}
  }
  const of_=(...names)=>{need('<');names.forEach((n,k)=>{if(k)need(',');const t=next();if(![n].flat().includes(t.t))throw fault(t.line,`In this game collections keep whole numbers: ${[n].flat()[0]}|En este juego las colecciones guardan números enteros: ${[n].flat()[0]}`)});need('>')}
  // Every type of the game, written as each language writes it. lent remembers the & of Rust.
@@ -289,14 +294,61 @@ export function parse(code,lang){
    else if(at('.')){
     next();const n=next();if(n.k!=='id'&&n.k!=='key')throw fault(line,'A name goes after the dot|Después del punto va un nombre')
     let turbo;if(lang==='rust'&&eat('::')){need('<');turbo=typeName();need('>')}
-    if(at('(')||lang==='kotlin'&&at('{')&&list[i].k!=='nl'){let cat=false;const args=at('(')?values(()=>cat=lead()):[];if(lang==='kotlin'&&at('{')&&list[i].k!=='nl')args.push(lambda());e={k:'send',of:e,name:n.t,args,line:n.line,...(turbo?{turbo}:{}),...(cat?{cat}:{})}}
+    if(at('(')||lang==='kotlin'&&at('{')&&list[i].k!=='nl'){let cat=false;const args=at('(')?values(()=>cat=lead()):[];if(lang==='kotlin'&&at('{')&&list[i].k!=='nl')args.push(lambda());if(n.t==='recv'&&boxes[e.name])e={...e,name:boxes[e.name],box:true};e={k:'send',of:e,name:n.t,args,line:n.line,...(turbo?{turbo}:{}),...(cat?{cat}:{})}}
     else e={k:'field',of:e,name:n.t,line:n.line}
    }
    else return e
   }
  }
+ // ---- tasks that run at the same time
+ // A task is a block, or one expression whose value is asked for later.
+ function job(line){
+  if(at('{')){const body=block(lang==='rust');if(lang==='rust'&&body.length===1&&body[0].tail){const v=body[0].value;return v.k==='ask'&&api[v.name][0]==='do'?{body:[{...v,k:'call'}]}:{give:v,body:[]}}if(body.some(s=>s.k==='return'))throw fault(line,'A task that answers is one expression. Put the work in a function and call it here.|Una tarea que responde es una sola expresión. Pon el trabajo en una función y llámala aquí.');return {body}}
+  if(hero(peek().t)&&api[spelled(ahead(2))]?.[0]==='do')return {body:[simple()]}
+  return {give:expr(),body:[]}
+ }
+ function crew(line){
+  const [a,b,c]=[ahead(0),ahead(1),ahead(2)]
+  if(lang==='kotlin'){
+   if(a==='runBlocking'&&(b==='{'||b==='(')){next();if(eat('(')){if(!at(')')){need('Dispatchers');need('.');need('Default')}need(')')}return {k:'team',body:block(),line}}
+   if(a==='launch'&&b==='{'){next();return {k:'task',body:block(),line}}
+   if((a==='val'||a==='var')&&c==='='&&['launch','async'].includes(ahead(3))&&ahead(4)==='{'){next();const name=ident();next();if(next().t==='launch')return {k:'task',name,body:block(),line};need('{');const give=expr();need('}','In this game async holds one expression. Put the rest in a function.|En este juego async lleva una sola expresión. Pon lo demás en una función.');stop(line);return {k:'task',name,give,body:[],line}}
+   if(b==='.'&&c==='withLock'){const name=ident();next();next();return {k:'guard',name,body:block(),line}}
+  }
+  if(lang==='java'){
+   if(eat('try')){need('(');if(!eat('var'))ident();const name=ident();need('=');need('Executors');need('.');const n=next();if(!/^new(VirtualThreadPerTaskExecutor|CachedThreadPool)$/.test(n.t))throw fault(line,'Write Executors.newVirtualThreadPerTaskExecutor()|Escribe Executors.newVirtualThreadPerTaskExecutor()');need('(');need(')');eat(';');need(')');return {k:'team',name,body:block(),line}}
+   if(eat('synchronized')){need('(');const name=ident();need(')');return {k:'guard',name,body:block(),line}}
+   const submit=n=>ahead(n+1)==='.'&&ahead(n+2)==='submit'&&ahead(n+3)==='('&&ahead(n+4)==='('&&ahead(n+5)===')'
+   const n=a==='final'?1:0,after=ahead(n)==='var'?n+1:ahead(n)==='Future'&&ahead(n+1)==='<'&&ahead(n+3)==='>'?n+4:-1
+   if(after>0&&ahead(after+1)==='='&&submit(after+2)||b==='.'&&submit(0)){let name;if(b!=='.'||a==='final'){for(let q=0;q<after;q++)next();name=ident();next()}const by=ident();next();next();need('(');need('(');need(')');need('->');const w=job(line);need(')');stop(line);return {k:'task',...(name?{name}:{}),...w,by,line}}
+  }
+  if(lang==='rust'){
+   const n=a==='std'?2:0
+   if(ahead(n)==='thread'&&ahead(n+2)==='scope'){for(let q=0;q<n+3;q++)next();need('(');need('|');const name=ident();need('|');const body=block();need(')');stop(line);return {k:'team',name,body,line}}
+   const named=a==='let'&&c==='=';if(named&&ahead(4)==='.'&&ahead(5)==='spawn'||b==='.'&&c==='spawn'){let name;if(named){next();name=ident();next()}const by=ident();next();next();need('(');const move=eat('move');if(!eat('||')){need('|');need('|')}const w=job(line);need(')');stop(line);return {k:'task',...(name?{name}:{}),...w,by,...(move?{move}:{}),line}}
+   // let _guard = door.lock().unwrap(); keeps the lock until its block ends.
+   if(named&&ahead(4)==='.'&&ahead(5)==='lock'){next();ident();next();const name=ident();for(const x of ['.','lock','(',')','.','unwrap','(',')'])need(x);stop(line);const body=[];while(!at('}')&&peek().k!=='end')body.push(statement());return {k:'guard',name,body,line}}
+   if(a==='{'){const body=block();if(body.length===1&&body[0].k==='guard')return body[0];throw fault(line,'A block on its own is only used here to hold a lock: { let _guard = door.lock().unwrap(); … }|Un bloque suelto solo se usa aquí para guardar un candado: { let _guard = door.lock().unwrap(); … }')}
+  }
+  return null
+ }
+ // A counter, a lock or a queue that tasks share.
+ function gear(t){
+  if(lang==='rust'){
+   if(t.t==='Ordering'){need('::');ident();return {k:'seq'}}
+   if(!['AtomicI32','Mutex','mpsc'].includes(t.t)||!at('::'))return null
+   next();if(t.t==='mpsc'){need('channel');if(eat('::')){need('<');need('i32');need('>')}need('(');need(')');return {k:'gear',t:'mail',line:t.line}}
+   need('new');need('(');if(t.t==='Mutex'){need('(','In this game a Mutex keeps nothing inside: Mutex::new(())|En este juego un Mutex no guarda nada adentro: Mutex::new(())');need(')');need(')');return {k:'gear',t:'lock',line:t.line}}
+   const value=expr();need(')');return {k:'gear',t:'count',value,line:t.line}
+  }
+  const fresh=lang==='java'&&t.t==='new',n=fresh?peek().t:t.t,kind=lang==='java'&&!fresh?null:gears[n];if(!kind||!['(','<'].includes(ahead(fresh?1:0))||lang==='kotlin'&&n==='Object')return null
+  if(fresh)next();if(eat('<')){eat(lang==='java'?'Integer':'Int');need('>')}need('(')
+  const value=kind==='count'?at(')')?{k:'num',v:0}:expr():null
+  if(n==='Channel'){const why='Write Channel<Int>(Channel.UNLIMITED), so whoever sends never waits.|Escribe Channel<Int>(Channel.UNLIMITED), para que quien envía nunca espere.';need('Channel',why);need('.',why);need('UNLIMITED',why)}
+  need(')');return {k:'gear',t:kind,...(value?{value}:{}),line:t.line}
+ }
  function statement(tail){
-  const t=peek(),line=t.line
+  const t=peek(),line=t.line,group=crew(line);if(group)return group
   if(t.t===';'){next();return {k:'none',line}}
   if(eat('if')){
    const c=test(),then=body(tail);let other=null
@@ -341,8 +393,9 @@ export function parse(code,lang){
  function declare(){
   const t=next(),line=t.line;let mut=lang!=='rust'&&t.t!=='val'&&t.t!=='final',type
   if(lang==='java'&&(t.t==='var'||t.t==='final'&&eat('var')))type=undefined
-  else if(lang==='java'){if(t.t!=='final')i--;if(!jvmType()&&!/^[A-Z]/.test(peek().t))throw fault(line,'A variable starts with its type: int, boolean or String|Una variable empieza con su tipo: int, boolean o String');type=typeName()}
+  else if(lang==='java'){if(t.t!=='final')i--;const kind=gears[peek().t]||(at('BlockingQueue')?'mail':'');if(kind&&ahead(1)!=='='){next();if(eat('<')){need('Integer');need('>')}const name=ident();need('=');return {k:'let',name,mut:false,value:expr(),line}}if(!jvmType()&&!/^[A-Z]/.test(peek().t))throw fault(line,'A variable starts with its type: int, boolean or String|Una variable empieza con su tipo: int, boolean o String');type=typeName()}
   if(lang==='rust')mut=eat('mut')
+  if(lang==='rust'&&eat('(')){const name=ident();need(',');const out=ident();need(')');need('=');boxes[out]=name;return {k:'let',name,out,mut:false,value:expr(),line}}
   const name=ident()
   if(lang!=='java'&&eat(':'))type=typeName()
   need('=');return {k:'let',name,mut,type,value:expr(),line}
@@ -375,7 +428,8 @@ export function parse(code,lang){
    const part=code=>{const was=[list,i];list=tokens(code,lang).filter(q=>q.k!=='space').map(q=>({...q,line:t.line}));i=0;try{if(list.some(q=>q.k==='bad'))throw fault(t.line,'I can’t read what is inside ${ }|No puedo leer lo que hay dentro de ${ }');const e=expr();if(peek().k!=='end')throw fault(t.line,'Only one value goes inside ${ }|Dentro de ${ } va un solo valor');return e}finally{[list,i]=was}}
    return {k:'format',text:v.replace(/\$(?:\{([^{}]+)\}|([A-Za-z_]\w*))/g,(_,a,b)=>{args.push(b?{k:'var',name:b,line:t.line}:part(a));return '\0'}),args,line:t.line}
   }
-  if(t.t==='cat')return {...member(t),k:'ask'}
+  if(hero(t.t,0))return {...member(t),k:'ask'}
+  const tool=gear(t);if(tool)return tool
   if(t.t==='this'||t.t==='self'){need('.');const name=ident();if(at('(')){let cat=false;const args=values(()=>cat=lead());return {k:'send',of:{k:'me'},name,args,line:t.line,...(cat?{cat}:{})}}return {k:'var',name,self:true,line:t.line}}
   if(lang==='kotlin'&&makers[t.t]&&(at('(')||at('<'))){const [kind,fixed]=makers[t.t];let el;if(eat('<')){el=typeName();if(kind==='map'){need(',');typeName()}need('>')}const items=values();if(kind==='map'&&items.length)throw fault(t.line,'Start with an empty map and fill it.|Empieza con un mapa vacío y llénalo.');return {k:'make',t:kind,el,items,fixed:!!fixed,line:t.line}}
   if(lang==='java'&&t.t==='new'){
@@ -424,13 +478,20 @@ export const show=v=>{
  if(v.t==='list')return cut(v.v.map(show),'[',']')
  if(v.t==='set')return cut([...v.v],'{','}')
  if(v.t==='map')return cut([...v.v].map(([k,x])=>k+': '+x),'{','}')
+ if(v.t==='count')return String(v.n)
+ if(v.t==='lock')return v.held?'🔒':'🔓'
+ if(v.t==='mail')return cut(v.q.map(m=>m.v),'[',']')
+ if(v.t==='job')return v.done?'✓':'…'
  return v.t==='obj'?v.of.name+cut(Object.entries(v.f).map(([k,x])=>k+' = '+show(x)),'(',')'):'ƒ'
 }
 export function* execute(tree,world,lang){
  let left=limit
  const tick=line=>{if(--left<0)throw fault(line,'loop')}
  // Every value read from a list is one look. Some levels allow only a few.
- const look=(n=1)=>{world.looks=(world.looks||0)+n}
+ const look=(n=1)=>{world.looks=(world.looks||0)+n;spend(n)}
+ // Each task has a clock. An action or a look at a list costs one moment, and whoever waits catches up with the other.
+ let now={clock:0};world.time=0;world.work=0
+ const spend=n=>{now.clock+=n;world.work+=n;if(now.clock>world.time)world.time=now.clock},meet=t=>{now.clock=Math.max(now.clock,t)}
  const fns=Object.create(null);for(const f of tree)if(f.k==='fn')fns[f.name]=f
  const classes=Object.create(null);for(const c of tree)if(c.k==='class')classes[c.name]=c
  let scopes=[Object.create(null)],floor=0,me=null
@@ -483,7 +544,8 @@ export function* execute(tree,world,lang){
  }
  // filter, map and what closes the chain.
  function* chain(e,line){
-  const o=yield* value(e.of,line),f=e.f?yield* value(e.f,line):null,init=e.init?yield* value(e.init,line):undefined;tick(line);if(e.op!=='count')look(o.v.length??0)
+  const o=yield* value(e.of,line),f=e.f?yield* value(e.f,line):null,init=e.init?yield* value(e.init,line):undefined;tick(line);// toList() and collect() after a filter only hand over what was already looked at.
+  if(e.op!=='count'&&!(e.op==='list'&&e.of.k==='step'))look(o.v.length??0)
   if(e.k==='step'){const out=[];for(const n of o.v){const v=yield* apply(f,[n],line);if(e.op==='map')out.push(v);else if(v)out.push(n)}return list(out,true)}
   if(e.op==='list')return list([...o.v],lang!=='rust')
   if(e.op==='count')return o.v.length
@@ -504,6 +566,8 @@ export function* execute(tree,world,lang){
   if(e.k==='field')return (yield* value(e.of,line)).f[e.name]
   if(e.k==='step'||e.k==='end')return yield* chain(e,line)
   if(e.k==='flow')return yield* value(e.of,line)
+  if(e.k==='share'||e.k==='await')return yield* shared(e,line)
+  if(e.k==='gear')return e.t==='count'?{t:'count',n:yield* value(e.value,line)}:e.t==='lock'?{t:'lock',held:null,free:0}:{t:'mail',q:[]}
   if(e.k==='lam')return {t:'fn',lam:e,scopes:[...scopes],me}
   if(e.k==='make'){const v=[];for(const x of e.items)v.push(yield* value(x,line));return e.t==='list'?list(v,!!e.fixed):e.t==='set'?{t:'set',v:new Set(v),fixed:!!e.fixed}:{t:'map',v:new Map}}
   if(e.k==='copy'){const o=yield* value(e.of,line);look(o.v.length??0);return e.t==='set'?{t:'set',v:new Set(o.v)}:list([...o.v],!!e.fixed)}
@@ -511,7 +575,7 @@ export function* execute(tree,world,lang){
    tick(line);const c=classes[e.name],args=[],o={t:'obj',of:c,f:Object.create(null)};for(const a of e.args)args.push(yield* value(a,line))
    for(const f of c.fields)o.f[f.name]=f.value&&!e.whole?yield* value(f.value,line):args.shift();return o
   }
-  if(e.k==='ask'){tick(line);let v=world.ask(e.name);if(Array.isArray(v)){v=list([...v],lang!=='rust');yield {k:'ask',name:e.name,value:show(v),line,vars:vars()};return v}if(typeof v==='string'){yield {k:'ask',name:e.name,bad:v,line,vars:vars()};throw fault(line,'world')}yield {k:'ask',name:e.name,value:v,line,vars:vars()};return v}
+  if(e.k==='ask'){tick(line);let v=world.ask(e.name,e.who);const who=e.who?{who:e.who}:{};if(Array.isArray(v)){v=list([...v],lang!=='rust');yield {k:'ask',name:e.name,value:show(v),line,vars:vars(),...who};return v}if(typeof v==='string'){yield {k:'ask',name:e.name,bad:v,line,vars:vars(),...who};throw fault(line,'world')}yield {k:'ask',name:e.name,value:v,line,vars:vars(),...who};return v}
   if(e.k==='not')return !(yield* value(e.a,line))
   if(e.k==='format'){const all=[];for(const a of e.args)all.push(show(yield* value(a,line)));tick(line);let n=0;return e.text.replace(/\0/g,()=>all[n++]).slice(0,300)}
   const a=yield* value(e.a,line)
@@ -525,14 +589,56 @@ export function* execute(tree,world,lang){
   if(b===0)throw fault(line,'Nothing can be divided by zero.|Nada se puede dividir entre cero.')
   return whole(e.op==='/'?Math.trunc(a/b):a%b,line)
  }
+ // ---- tasks. They take turns: only one moves at a time, and world.turns says who goes next.
+ let gang=null
+ function* crew(s){
+  const jobs=[],start=now,keep=[scopes,me,floor,gang],kind=world.turns||0;let turn=0,dice=kind*2654435769|0
+  const open=(it,line,name)=>{const j={t:'job',id:jobs.length,name,it:null,scopes:[...scopes,Object.create(null)],me,floor,clock:now.clock,until:null,last:0,done:false,line};j.it=it(j);jobs.push(j);return j}
+  const pick=able=>{
+   let l=able.filter(j=>!j.nap);if(!l.length){for(const j of able)j.nap=false;l=able}
+   if(!kind)return l.reduce((a,b)=>b.clock<a.clock||b.clock===a.clock&&b.last<a.last?b:a)
+   if(kind<3)return l.at(kind===1?-1:0)
+   // Everyone is opened first, and then each one does a little. Two readers of the same number meet here.
+   if(kind===3)return l[0].id?l.reduce((a,b)=>b.last<a.last?b:a):l[0]
+   dice=Math.imul(dice^dice>>>15,1|dice)+0x6D2B79F5|0;return l[(dice>>>8)%l.length]
+  }
+  gang={open};open(()=>run(s.body),s.line)
+  for(;;){
+   const left=jobs.filter(j=>!j.done);if(!left.length)break
+   const able=left.filter(j=>!j.until||j.until());if(!able.length)throw Object.assign(fault(left[0].at||left[0].line,'stuck'),{why:'stuck'})
+   const j=pick(able);j.last=++turn;j.until=null;[scopes,me,floor,now]=[j.scopes,j.me,j.floor,j]
+   const r=j.it.next();[j.scopes,j.me,j.floor]=[scopes,me,floor]
+   if(r.done){j.done=true;continue}
+   if(r.value.k==='wait'){j.until=r.value.until;j.at=r.value.line;continue}
+   j.nap=r.value.name==='rest';yield {...r.value,task:j.id}
+  }
+  [scopes,me,floor,gang]=keep;now=start;meet(Math.max(...jobs.map(j=>j.clock)))
+ }
+ function* shared(e,line){
+  const o=home(e.name)[e.name],say=(k,value)=>({k,name:e.name,value,line,vars:vars()});let v=e.arg?yield* value(e.arg,line):undefined;tick(line)
+  if(e.k==='await'){if(!o.done)yield {k:'wait',until:()=>o.done,line};meet(o.clock);yield say('join',plain(o.value));return o.value}
+  if(e.op==='get'){v=o.n;yield say('get',v);return v}
+  if(e.op==='set'||e.op==='add'){o.n=e.op==='set'?v:o.n+v|0;yield say('set',o.n);return}
+  if(e.op==='send'){o.q.push({v,clock:now.clock});yield say('mail',v);return}
+  if(!o.q.length)yield {k:'wait',until:()=>o.q.length>0,line}
+  const m=o.q.shift();meet(m.clock);yield say('take',m.v);return m.v
+ }
  function* loop(body,scope){scopes.push(scope||Object.create(null));const signal=yield* run(body);scopes.pop();return signal}
  function* run(body){
   for(const s of body){
    if(s.k==='fn'||s.k==='class'||s.k==='face')continue
    tick(s.line)
-   if(s.k==='call'){const arg=s.arg?yield* value(s.arg,s.line):undefined,bad=world.act(s.name,arg);yield {k:'act',name:s.name,...(s.arg?{arg}:{}),bad,line:s.line,vars:vars()};if(bad)throw fault(s.line,'world')}
+   if(s.k==='call'){const arg=s.arg?yield* value(s.arg,s.line):undefined,bad=world.act(s.name,arg,s.who);spend(1);yield {k:'act',name:s.name,...(s.arg?{arg}:{}),...(s.who?{who:s.who}:{}),bad,line:s.line,vars:vars()};if(bad)throw fault(s.line,'world')}
    else if(s.k==='run')yield* enter(s,s.line)
    else if(s.k==='do'||s.k==='send')yield* value(s,s.line)
+   else if(s.k==='share'||s.k==='await')yield* shared(s,s.line)
+   else if(s.k==='team')yield* crew(s)
+   else if(s.k==='task'){const j=gang.open(j=>s.give?function*(){j.value=yield* value(s.give,s.line)}():run(s.body),s.line,s.name);if(s.name)scopes.at(-1)[s.name]=j;yield {k:'task',name:s.name||'',value:j.id,line:s.line,vars:vars()}}
+   else if(s.k==='guard'){
+    const o=home(s.name)[s.name];if(o.held)yield {k:'wait',until:()=>!o.held,line:s.line}
+    o.held=now;meet(o.free);yield {k:'lock',name:s.name,value:true,line:s.line,vars:vars()}
+    yield* loop(s.body);o.held=null;o.free=now.clock;yield {k:'lock',name:s.name,value:false,line:s.line,vars:vars()}
+   }
    else if(s.k==='setf'){const o=yield* value(s.of,s.line),v=yield* value(s.value,s.line),was=o.f[s.name];o.f[s.name]=s.op?s.op==='*'?Math.imul(was,v):whole(s.op==='+'?was+v:was-v,s.line):v;yield {k:'set',name:(s.of.name||'…')+'.'+s.name,value:plain(o.f[s.name]),line:s.line,vars:vars()}}
    else if(s.k==='each'){
     const o=yield* value(s.of,s.line),n=o.v.length;let i=0
@@ -638,7 +744,13 @@ function word(e,lang,inside=0,cats){
   if(lang==='kotlin'){const inner=e.args.map(a=>write(a,lang,0,cats));if(inner.some(a=>/["{}]/.test(a)))throw Error('text');let n=0;return JSON.stringify(e.text).replace(/\\u0000/g,()=>'${'+inner[n++]+'}')}
   const bits=e.text.split('\0');return '('+bits.flatMap((b,i)=>[...(b||!i?[JSON.stringify(b)]:[]),...(i<e.args.length?[write(e.args[i],lang,9,cats)]:[])]).join(' + ')+')'
  }
- if(e.k==='ask')return 'cat.'+spell(e.name,lang)+'()'
+ if(e.k==='ask')return (e.who||'cat')+'.'+spell(e.name,lang)+'()'
+ if(e.k==='await')return named(e.name,lang)+(kotlin?e.type==='nothing'?'.join()':'.await()':java?'.get()':'.join().unwrap()')
+ if(e.k==='share'){
+  const n=named(e.name,lang),a=e.arg?word(e.arg,lang,0,cats):'',seq='Ordering::SeqCst'
+  return e.op==='take'?rust?named(inbox({name:e.name,out:cats?.boxes?.[e.name]}),lang)+'.recv().unwrap()':n+(java?'.take()':'.receive()'):e.op==='send'?n+(java?'.add(':'.send(')+a+')'+(rust?'.unwrap()':''):rust?n+{get:'.load('+seq,set:'.store('+a+', '+seq,add:'.fetch_add('+a+', '+seq}[e.op]+')':n+{get:'.get(',set:'.set(',add:'.addAndGet('}[e.op]+a+')'
+ }
+ if(e.k==='gear')return rust?'&'+(e.t==='count'?'AtomicI32::new('+word(e.value,lang,0,cats)+')':e.t==='lock'?'Mutex::new(())':'mpsc::channel::<i32>()'):java?'new '+(e.t==='count'?'AtomicInteger('+word(e.value,lang,0,cats)+')':e.t==='lock'?'Object()':'LinkedBlockingQueue<Integer>()'):e.t==='count'?'AtomicInteger('+word(e.value,lang,0,cats)+')':e.t==='lock'?'Mutex()':'Channel<Int>(Channel.UNLIMITED)'
  if(e.k==='not'){const a=write(e.a,lang,9,cats);return '!'+a}
  if(e.k==='bin'){const rank={'||':1,'&&':2,'==':3,'!=':3,'<':4,'>':4,'<=':4,'>=':4,'+':5,'-':5}[e.op]||6,left=write(e.a,lang,rank,cats),text=(rust&&e.op==='<'&&/ as (i32|usize)$/.test(left)?'('+left+')':left)+' '+e.op+' '+write(e.b,lang,rank+1,cats);return rank<inside?'('+text+')':text}
  if(e.k==='var')return (e.own&&(rust||e.shade)?rust?'self.':'this.':'')+named(e.name,lang)
@@ -662,7 +774,7 @@ function given(f,lang,cats,loan){
 const named=(name,lang)=>lang==='rust'?snake(name):name
 const typed={__proto__:null,kotlin:{int:'Int',bool:'Boolean',str:'String'},java:{int:'int',bool:'boolean',str:'String',nothing:'void'},rust:{int:'i32',bool:'bool',str:'&str'}}
 // A loop written another way keeps its meaning only when nothing inside changes its limit.
-const steady=(e,body,cats)=>{if(some(e,n=>n.k==='send'||n.k==='do'&&changes.includes(n.op)||n.k==='do'&&some(body,m=>m.k==='do'&&changes.includes(m.op)&&!(n.op==='size'&&n.on==='list'&&m.op==='put')&&m.of.name===n.of.name)))return false;const text=JSON.stringify(e);if(text.includes('"k":"ask"')||[...text.matchAll(/"k":"run","name":"(\w+)"/g)].some(m=>cats.has(m[1])))return false;const inner=JSON.stringify(body);return ![...text.matchAll(/"k":"var","name":"(\w+)"/g)].some(m=>inner.includes('"k":"set","name":"'+m[1]+'"'))}
+const steady=(e,body,cats)=>{if(some(e,n=>n.k==='send'||n.k==='do'&&changes.includes(n.op)||n.k==='do'&&some(body,m=>m.k==='do'&&changes.includes(m.op)&&!(n.op==='size'&&n.on==='list'&&m.op==='put')&&m.of.name===n.of.name)))return false;const text=JSON.stringify(e);if(/"k":"(ask|share|await)"/.test(text)||[...text.matchAll(/"k":"run","name":"(\w+)"/g)].some(m=>cats.has(m[1])))return false;const inner=JSON.stringify(body);return ![...text.matchAll(/"k":"var","name":"(\w+)"/g)].some(m=>inner.includes('"k":"set","name":"'+m[1]+'"'))}
 // The name of a type. lent: a parameter, which Rust receives as a loan.
 function typeText(t,lang,lent,faces=[]){
  const rust=lang==='rust',one=typed[lang][t];if(one)return one
@@ -677,6 +789,7 @@ export function print(tree,lang){
  const lines=[],at=[],end=lang==='kotlin'?'':';',rust=lang==='rust',cats=movers(tree),faces=tree.filter(s=>s.k==='face').map(s=>s.name),classes=tree.filter(s=>s.k==='class')
  const type=new Proxy({},{get:(_,t)=>typeText(t,lang,false,faces)}),lent=t=>typeText(t,lang,true,faces),simple=t=>['int','bool','str'].includes(t)||t.startsWith('fn:')
  // What changes inside a collection or an object. Rust says it with mut, the others leave the variable as val.
+ cats.boxes={};every(tree,n=>{if(n.k==='let'&&n.out)cats.boxes[n.name]=n.out})
  const moved=new Set(),reset=new Set(),grown=new Set(),deep=(name,on)=>shifts(name,on,classes)
  const sways=s=>s.k==='each'&&some(s.body,n=>n.k==='send'&&root(n.of).name===s.name&&deep(n.name,n.on))
  every(tree,n=>{if(n.k==='do'&&changes.includes(n.op))grown.add(n.of.name);if(n.k==='do'&&changes.includes(n.op)||n.k==='setf'||n.k==='send'&&deep(n.name,n.on))moved.add(root(n.of).name||n.of.name);if(sways(n)&&n.of.k==='var')moved.add(n.of.name);if(n.k==='set')reset.add(n.name)})
@@ -693,8 +806,25 @@ export function print(tree,lang){
  const taken=new Set();every(tree,n=>{if(['let','each','range'].includes(n.k))taken.add(n.name);if(n.k==='fn')for(const p of n.params)taken.add(p.name)})
  const fnBody=new Set();every(tree,n=>{if(n.k==='fn')fnBody.add(n.body)})
  const cond=c=>lang==='rust'?say(c):'('+say(c)+')'
+ // The name of the team, and the variables born inside it: a task of Rust takes those with move.
+ let gang='',near_=new Set()
+ const born=(x,out=new Set())=>{if(Array.isArray(x))for(const v of x)born(v,out);else if(x&&typeof x==='object'&&x.k!=='task'){if(['let','each','range'].includes(x.k))out.add(x.name);for(const v of Object.values(x))if(typeof v==='object')born(v,out)}return out}
  const walk=(body,d,loops,ret)=>{for(let s of body){
-  if(s.k==='call')put(d,'cat.'+spell(s.name,lang)+'('+(s.arg?say(s.arg):'')+')'+end,s)
+  if(s.k==='team'){
+   gang=['team','crew','group'].find(n=>!taken.has(n));if(rust)gang=['s','t','scope'].find(n=>!taken.has(n));near_=born(s.body)
+   put(d,lang==='kotlin'?'runBlocking(Dispatchers.Default) {':rust?`thread::scope(|${gang}| {`:`try (var ${gang} = Executors.newVirtualThreadPerTaskExecutor()) {`,s);walk(s.body,d+1,0,false);put(d,rust?'});':'}',null)
+  }
+  else if(s.k==='task'){
+   const own=born([s.body]),far=rust&&some([s.body,s.give],n=>['var','share','guard'].includes(n.k)&&near_.has(n.name)&&!own.has(n.name)),name=s.name&&named(s.name,lang)
+   const head=lang==='kotlin'?(name?'val '+name+' = ':'')+(s.give?'async {':'launch {'):rust?(name?'let '+name+' = ':'')+gang+'.spawn('+(far?'move ':'')+'||'+(s.give?'':' {'):(name?'var '+name+' = ':'')+gang+'.submit(() ->'+(s.give?'':' {')
+   if(s.give)put(d,head+' '+say(s.give)+(lang==='kotlin'?' }':');'),s);else{put(d,head,s);walk(s.body,d+1,0,false);put(d,lang==='kotlin'?'}':'});',null)}
+  }
+  else if(s.k==='guard'){
+   put(d,lang==='kotlin'?s.name+'.withLock {':rust?'{':'synchronized ('+s.name+') {',s);if(rust)put(d+1,'let _guard = '+named(s.name,lang)+'.lock().unwrap();',s);walk(s.body,d+1,loops,false);put(d,'}',null)
+  }
+  else if(s.k==='share'||s.k==='await')put(d,say(s)+end,s)
+  else if(s.k==='let'&&s.value.k==='gear')put(d,(lang==='kotlin'?'val '+s.name:rust?'let '+(s.value.t==='mail'?'('+named(s.name,lang)+', '+named(inbox(s),lang)+')':named(s.name,lang)):'final '+{count:'AtomicInteger',lock:'Object',mail:'LinkedBlockingQueue<Integer>'}[s.value.t]+' '+s.name)+' = '+say(s.value)+end,s)
+  else if(s.k==='call')put(d,(s.who||'cat')+'.'+spell(s.name,lang)+'('+(s.arg?say(s.arg):'')+')'+end,s)
   else if(s.k==='run'||s.k==='do'||s.k==='send')put(d,say(s)+end,s)
   else if(s.k==='let'){
    need(s.type);const big=!simple(s.type),mut=big&&s.type!=='size'&&s.type!=='long'?rust?moved.has(s.name)||reset.has(s.name):reset.has(s.name):s.mut,kind=type[{size:'int',long:'int'}[s.type]||s.type]

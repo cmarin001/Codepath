@@ -3,7 +3,7 @@ import fs from 'node:fs'
 import {createHash} from 'node:crypto'
 import {levelsOf,playable,worlds,version} from '../hosted/public/quest-levels.js'
 import {bandNames} from '../hosted/public/quest-text.js'
-import {route,trial} from '../hosted/public/quest-check.js'
+import {route,trial,turns} from '../hosted/public/quest-check.js'
 import {solve} from '../hosted/public/quest-world.js'
 import {api,print as write} from '../hosted/public/quest-lang.js'
 const en=s=>s.split(/(?<!\|)\|(?!\|)/)[0],rows=[],worldRows=[]
@@ -19,13 +19,13 @@ for(let w=1;w<=playable;w++){
  }
  worldRows.push(`| ${w} | ${en(worlds[w-1].name)} | ${all.length} | ${new Set(all.map(l=>l.shape)).size} | ${new Set(all.map(l=>write(l.start||l.ref,'kotlin').text.replace(/Left|Right/g,'').replace(/\d+/g,'n'))).size} | ${all.reduce((n,l)=>n+l.places.length,0)} | ${broken} | ${w>1?copied:'not applicable'} |`)
 }
-const print=[[1,2,3],[4,5,6],[7,8,9],[10,11]].map(w=>createHash('sha256').update(JSON.stringify(w.map(levelsOf))).digest('hex').slice(0,16)).join(' ')
+const print=[[1,2,3],[4,5,6],[7,8,9],[10,11],[12,13]].map(w=>createHash('sha256').update(JSON.stringify(w.map(levelsOf))).digest('hex').slice(0,16)).join(' ')
 fs.writeFileSync('docs/quest-levels.json',JSON.stringify({version,fingerprint:print,levels:rows},null,0).replaceAll('},{','},\n{')+'\n')
 fs.writeFileSync('docs/quest-levels.md',`# MOTIFF adventure: level report
 
-Written by \`node scripts/quest-report.mjs\`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6, 7 to 9 and 10 to 11: \`${print}\`.
+Written by \`node scripts/quest-report.mjs\`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6, 7 to 9, 10 to 11 and 12 to 13: \`${print}\`.
 
-**${rows.length} playable, validated levels in ${playable} of 13 worlds.** The goal is 1,300. Worlds ${playable+1} to 13 have a name and a theme but no levels.
+**${rows.length} playable, validated levels in ${playable} of 13 worlds.** That is the whole goal of 1,300.
 
 | World | Name | Levels | Different exercises | Different programs | Maps | Repair levels | Copied route rejected |
 |---|---|---|---|---|---|---|---|
@@ -43,6 +43,8 @@ What each check means:
 
 - **Algorithms.** ${levelsOf(10).filter(l=>l.looks).length} levels of world 10 count every look at the list and refuse a search that goes one by one. ${levelsOf(10).filter(l=>l.need?.includes('recur')).length} only accept a function that calls itself. The other levels accept any program with the right answer inside the instruction limit.
 - **Patterns.** Every level of world 11 needs an interface with at least two classes. ${levelsOf(11).filter(l=>l.need.length>1).length} also check the shape of the pattern: a class that keeps or wraps another object, a function that creates them, or states that answer the next one. Whether the design is good is not measured.
+- **Concurrency.** Every level of world 12 needs a task. Programs with tasks run in ${turns} orders of turns on every map, always the same ones. ${levelsOf(12).filter(l=>l.places[0].time).length} levels have a time limit that the same work done one after the other does not meet. ${levelsOf(12).filter(l=>l.places[0].friend).length} have two animals. This finds the usual races and deadlocks, but eight orders are not a proof that none exists.
+- **The Sovereign's Trial.** The levels of world 13 chain ideas of the other worlds. The answer of each one is worked out apart from the program. The written explanation is compared by the learner with a model. Nobody grades it.
 
 The full list is in [quest-levels.json](quest-levels.json).
 `)

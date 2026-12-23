@@ -27,9 +27,11 @@
 | `quest-later.js` | Families and plan of worlds 4 to 6 |
 | `quest-data.js` | Families and plan of worlds 7 to 9, with the sentence of each rule |
 | `quest-algo.js`, `quest-patterns.js` | The same for world 10 (algorithms) and world 11 (design patterns) |
+| `quest-team.js`, `quest-trial.js` | The same for world 12 (concurrency) and world 13 (chained trials, with the reasons of the model explanation) |
+| `quest-plan.js` | Says a program in plain words, for the third hint |
 | `quest-types.js` | Types of lists, sets, maps, classes, interfaces and lambdas in each language, and what may change |
 | `quest-draw.js` | Shared helpers: route to map, repeatable dice, small program trees |
-| `quest-text.js`, `quest-words.js` | Every sentence, `English\|Español`. The second file holds worlds 7 to 9, and `quest-words10.js` worlds 10 and 11 |
+| `quest-text.js`, `quest-words.js` | Every sentence, `English\|Español`. The second file holds worlds 7 to 9, `quest-words10.js` worlds 10 and 11, and `quest-words12.js` worlds 12 and 13 |
 | `quest-state.js` | Opening of worlds and groups, attempts, mastery and review |
 | `quest-board.js`, `quest-blocks.js`, `quest.js`, `quest.css` | Drawing, block editor and pages |
 
@@ -44,6 +46,10 @@ Progress is saved under `codepath-quest-v1` with the rest of the learner's accou
 - World 5 allows only the questions the exercise uses, so looking at the road cannot replace the variable. World 6 accepts only programs with a function that is called.
 - World 7 needs the lessons on loops and collections, world 8 those on classes and interfaces, world 9 those on lambdas. World 8 accepts only programs with a class that is used, and world 9 refuses anything that changes after it was created.
 - World 10 needs the lessons on binary search and two pointers, world 11 those on the Strategy and Observer patterns. Some levels of world 10 limit how many times the program may look at the list, so a search that goes one by one fails. World 11 checks the shape of the pattern, such as a class that wraps another object. It does not judge whether the design is good.
+- World 12 needs the lessons on coroutine scopes, concurrent lookups and lost updates, world 13 those on the payment summary and the concurrent ledger. Tasks take turns on one thread, in eight fixed orders, so a race or a deadlock fails the same way every time. Eight orders are not a proof. The real compilers run the same programs on real threads in `quest-real.mjs`.
+- Every task has a clock: an action or a look at a list costs one moment. A level with a time limit fails when the work is done one after the other.
+- `friend` is the second animal. Two animals cannot share a square, and only one task may move each of them.
+- In world 13 the learner may write why the program works and compare it with a model. The text stays on the learner's record. Nobody grades it.
 - Collections hold whole numbers. Sets and maps cannot be walked with a `for` or printed, because their order differs between languages. Classes have no inheritance other than interfaces.
 - A function sees only its parameters. In Rust a function that moves the cat receives `cat: &mut Cat`.
 - A program stops after 3,000 steps or 60 calls inside each other. Programs are limited to 8,000 characters and 30 nested blocks.
@@ -55,6 +61,6 @@ Progress is saved under `codepath-quest-v1` with the rest of the learner's accou
 2. **Done:** worlds 4 to 6 (300 levels): nested logic and mazes, variables with numbered signs and a guard who asks for the answer, and the learner's own functions with parameters, return values and scope. From world 5 on the learner writes code, without blocks.
 3. **Done:** worlds 7 to 9 (300 levels): lists, sets and maps read from boards; classes, objects and interfaces; lambdas with filter, map, fold and functions that receive functions.
 4. **Done:** worlds 10 and 11 (200 levels): search, sorting, recursion, graphs, dynamic programming and labyrinths without a map; eleven design patterns, some of them with objects that move the hero. Not done: several characters on the board.
-5. Worlds 12 and 13: concurrency and the final trials with written reasoning.
+5. **Done:** worlds 12 and 13 (200 levels): tasks, shared counters, locks, queues, waiting and deadlocks, with two animals on the board; final trials that chain ideas of the other worlds, with written reasoning.
 
-Not done from the brief: links to ranked play, custom input values for a map, and typed (not chosen) explanations in the last trials.
+Not done from the brief: links to ranked play and custom input values for a map. The written explanations are not graded.

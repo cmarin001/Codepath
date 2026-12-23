@@ -21,7 +21,10 @@ const art={
   '<path d="M4 4h32v6H4zM4 32h32v6H4z" class="b2"/><path d="M8 10h24v22H8z" class="b1"/><path d="M13 10v22M20 10v22M27 10v22" stroke="var(--g2)" stroke-width="2"/><circle cx="20" cy="7" r="2" class="b3"/>',
   // A carved labyrinth stone and a house of the city.
   '<rect x="2" y="2" width="36" height="36" rx="3" class="b1"/><path d="M7 33V7h26v26H13V13h14v14h-8v-7" fill="none" stroke="var(--g3)" stroke-width="3"/>',
-  '<path d="M4 38V15L20 3l16 12v23z" class="b1"/><path d="M1 17L20 2l19 15-3 3L20 8 4 20z" class="b2"/><path d="M9 22h7v7H9zM24 22h7v7h-7z" class="b3"/><rect x="17" y="29" width="6" height="9" class="b2"/>']
+  '<path d="M4 38V15L20 3l16 12v23z" class="b1"/><path d="M1 17L20 2l19 15-3 3L20 8 4 20z" class="b2"/><path d="M9 22h7v7H9zM24 22h7v7h-7z" class="b3"/><rect x="17" y="29" width="6" height="9" class="b2"/>',
+  // Two gears that turn together, and a pillar with a crown.
+  '<rect x="1" y="1" width="38" height="38" rx="4" class="b2"/><circle cx="14" cy="15" r="8" fill="none" stroke="var(--g1)" stroke-width="5" stroke-dasharray="4 2.3"/><circle cx="14" cy="15" r="6" class="b1"/><circle cx="14" cy="15" r="2" class="b3"/><circle cx="27" cy="27" r="7" fill="none" stroke="var(--g3)" stroke-width="4" stroke-dasharray="3.5 2"/><circle cx="27" cy="27" r="5" class="b3"/><circle cx="27" cy="27" r="2" class="b2"/>',
+  '<path d="M4 33h32v6H4zM7 14h26v5H7z" class="b2"/><path d="M10 19h20v14H10z" class="b1"/><path d="M16 19v14M24 19v14" stroke="var(--g2)" stroke-width="2"/><path d="M10 13L8 3l7 5 5-7 5 7 7-5-2 10z" class="b3"/>']
 }
 const sign=n=>'<path d="M18 22h4v16h-4z" fill="#7a5033"/><rect x="4" y="5" width="32" height="20" rx="4" fill="#fff3d3" stroke="#7a5033" stroke-width="3"/><text x="20" y="21" font-size="16" font-weight="800" text-anchor="middle" fill="#3a2716">'+(+n)+'</text>'
 // A board with several numbers, in rows of three.
@@ -34,10 +37,15 @@ const looks=[['up','arriba'],['right','la derecha'],['down','abajo'],['left','la
 const poses={moveForward:'walk',jump:'jump',eat:'bat',drink:'crouch',pickUp:'crouch',drop:'crouch',openDoor:'beg',pull:'bat',say:'beg',rest:'sleep',win:'win',sad:'sad',turnLeft:'idle',turnRight:'idle',idle:'idle'}
 
 export function board(box,{who,es,theme=0,small=false}){
- let pet=null,frame=0,last=0,turn=0,want=0,size=0,shown='',alive=true,spin=0
+ let shown='',alive=true,friend=null
  const still=matchMedia('(prefers-reduced-motion: reduce)').matches
- box.className='qsBoard'+(small?' small':'');box.innerHTML='<div class="qsGrid" role="img"></div><div class="qsPet"><i class="qsNose" aria-hidden="true"></i><img src="pet-'+who+'.webp" alt=""></div>'
- const grid=box.querySelector('.qsGrid'),mover=box.querySelector('.qsPet')
+ box.className='qsBoard'+(small?' small':'');box.innerHTML='<div class="qsGrid" role="img"></div>'
+ const grid=box.querySelector('.qsGrid')
+ // One animal on the board. In the later worlds there are two.
+ function animal(who,cls=''){
+ let pet=null,frame=0,last=0,turn=0,want=0,size=0
+ box.insertAdjacentHTML('beforeend','<div class="qsPet '+cls+'"><i class="qsNose" aria-hidden="true"></i><img src="pet-'+who+'.webp" alt=""></div>')
+ const mover=box.lastElementChild
  // The 3D animal arrives later. Until then, and without WebGL, the painted portrait takes its place.
  if(!small)import('./pal3d.js').then(m=>m.animal(who)).then(p=>{
   if(!alive)return p.dispose()
@@ -46,18 +54,9 @@ export function board(box,{who,es,theme=0,small=false}){
  function tick(now){if(!alive)return;const dt=Math.min(.05,(now-last)/1000);last=now;turn+=(want-turn)*Math.min(1,dt*12);pet.turn.rotation.y=turn;pet.draw(dt);frame=requestAnimationFrame(tick)}
  function fit(force){const s=grid.firstElementChild?.getBoundingClientRect().width||40;if(pet&&(force||Math.abs(s-size)>1)){size=s;pet.size(s*1.15,2,1.9,.3)}}
  const watch=new ResizeObserver(()=>fit());watch.observe(grid)
- const api={
-  draw(w,{pose='idle',ms=0,mark=null,spots=[]}={}){
-   const s=w.state,key=JSON.stringify([s.rows,s.pulled,w.open('G'),w.open('T'),mark,spots,s.said])
-   if(key!==shown){
-    shown=key;grid.style.setProperty('--cols',s.rows[0].length);if(!small)box.style.maxWidth=s.rows[0].length*84+'px'
-    grid.innerHTML=s.rows.flatMap((r,y)=>r.map((c,x)=>{
-     const road=c!=='#',open=c==='G'||c==='T'?w.open(c):false,done='abc'.includes(c)&&s.pulled.includes(c),spot=spots.findIndex(p=>p[0]===x&&p[1]===y)
-     return '<div class="'+(road?'road':'wall')+(open?' open':'')+(mark&&mark[0]===x&&mark[1]===y?' mark':'')+'">'+(c==='.'?'':'<svg viewBox="0 0 40 40" aria-hidden="true">'+('abc'.includes(c)?lever(c,done):c==='#'?art['#'][theme%art['#'].length]:c==='n'?sign(s.signs[x+','+y]):c==='m'?wall(s.signs[x+','+y]):c==='Q'?guard(s.told.includes(';'+x+','+y+';')):art[c])+'</svg>')+(spot>=0?'<b>'+'ABC'[spot]+'</b>':'')+'</div>'
-    })).join('')
-    const things=[...s.rows.flat().filter(c=>names[c]).map(c=>names[c].split('|')[es?1:0]),...Object.entries(s.signs).map(([k,v])=>(Array.isArray(v)?es?'tablero con ':'board with ':es?'letrero con ':'sign with ')+v+(es?' en columna ':' at column ')+k.replace(',',es?' fila ':' row '))];mover.style.setProperty('--cols',s.rows[0].length)
-    grid.setAttribute('aria-label',(es?'Mapa. ':'Map. ')+[...new Set(things)].join(', '))
-   }
+ return {
+  move(s,pose,ms,cols){
+   mover.style.setProperty('--cols',cols)
    mover.style.transitionDuration=(still?0:ms)+'ms';mover.style.transform='translate('+s.x*100+'%,'+s.y*100+'%)'
    // The short way round, so a left turn never spins to the right.
    const target=[Math.PI,Math.PI/2,0,-Math.PI/2][s.d];want+=Math.atan2(Math.sin(target-want),Math.cos(target-want))
@@ -65,8 +64,28 @@ export function board(box,{who,es,theme=0,small=false}){
    mover.classList.toggle('hop',pose==='jump'&&ms>0&&!still)
    if(pet){if(still){pet.still(poses[pose]||'idle',pose==='jump'?.3:.05);pet.turn.rotation.y=want;pet.draw(0)}else pet.play(poses[pose]||'idle',pose==='moveForward'?Math.min(3,900/Math.max(200,ms)):1)}
   },
-  where:w=>[es?`Columna ${w.state.x}, fila ${w.state.y}, mirando hacia ${looks[w.state.d][1]}`:`Column ${w.state.x}, row ${w.state.y}, facing ${looks[w.state.d][0]}`][0],
-  stop(){alive=false;cancelAnimationFrame(frame);watch.disconnect();pet?.dispose()}
+  stop(){cancelAnimationFrame(frame);watch.disconnect();pet?.dispose()}
+ }
+ }
+ const hero=animal(who)
+ const api={
+  draw(w,{pose='idle',who:acts='',ms=0,mark=null,spots=[]}={}){
+   const s=w.state,key=JSON.stringify([s.rows,s.pulled,w.open('G'),w.open('T'),mark,spots,s.said])
+   if(key!==shown){
+    shown=key;grid.style.setProperty('--cols',s.rows[0].length);if(!small)box.style.maxWidth=s.rows[0].length*84+'px'
+    grid.innerHTML=s.rows.flatMap((r,y)=>r.map((c,x)=>{
+     const road=c!=='#',open=c==='G'||c==='T'?w.open(c):false,done='abc'.includes(c)&&s.pulled.includes(c),spot=spots.findIndex(p=>p[0]===x&&p[1]===y)
+     return '<div class="'+(road?'road':'wall')+(open?' open':'')+(mark&&mark[0]===x&&mark[1]===y?' mark':'')+'">'+(c==='.'?'':'<svg viewBox="0 0 40 40" aria-hidden="true">'+('abc'.includes(c)?lever(c,done):c==='#'?art['#'][theme%art['#'].length]:c==='n'?sign(s.signs[x+','+y]):c==='m'?wall(s.signs[x+','+y]):c==='Q'?guard(s.told.includes(';'+x+','+y+';')):art[c])+'</svg>')+(spot>=0?'<b>'+'ABC'[spot]+'</b>':'')+'</div>'
+    })).join('')
+    const things=[...s.rows.flat().filter(c=>names[c]).map(c=>names[c].split('|')[es?1:0]),...Object.entries(s.signs).map(([k,v])=>(Array.isArray(v)?es?'tablero con ':'board with ':es?'letrero con ':'sign with ')+v+(es?' en columna ':' at column ')+k.replace(',',es?' fila ':' row '))]
+    grid.setAttribute('aria-label',(es?'Mapa. ':'Map. ')+[...new Set(things)].join(', '))
+   }
+   const cols=s.rows[0].length,both=pose==='win'||pose==='sad'
+   if(s.friend)friend??=animal(who==='mango'?'limon':'mango','friend')
+   hero.move(s,both||!acts?pose:'idle',ms,cols);friend?.move(s.friend,both||acts?pose:'idle',ms,cols)
+  },
+  where(w){const at=s=>es?`columna ${s.x}, fila ${s.y}, mirando hacia ${looks[s.d][1]}`:`column ${s.x}, row ${s.y}, facing ${looks[s.d][0]}`,s=w.state,t=s.friend?'cat: '+at(s)+' · friend: '+at(s.friend):at(s);return s.friend?t:t[0].toUpperCase()+t.slice(1)},
+  stop(){alive=false;hero.stop();friend?.stop()}
  }
  return api
 }
