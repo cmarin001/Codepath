@@ -1,50 +1,13 @@
 // Level definitions. A level is drawn from a route: the same letters build the map, the rules and the reference program.
-// Route letters: F walk  L R turn  J jump  E food  K key  O open the door ahead  P parcel  H house  W fountain
-// a b c levers  G gate ahead  T timed gate ahead  Z rest  d a door left closed  q a puddle left alone  B bridge ahead
-import {size,print} from './quest-lang.js'
-import {build,solve} from './quest-world.js'
-import {trial} from './quest-check.js'
+import {api,size,print} from './quest-lang.js'
+import {solve} from './quest-world.js'
+import {route,trial} from './quest-check.js'
+import {ask,bin,call,carve,doing,during,not,random,shape,side,times,tools,walk,when} from './quest-draw.js'
+import {inlined,later,plans,unrolled} from './quest-later.js'
 import {concepts,families,worlds,proofs} from './quest-text.js'
 export const version=1
 
-const call=name=>({k:'call',name}),ask=name=>({k:'ask',name}),not=a=>({k:'not',a}),bin=(op,a,b)=>({k:'bin',op,a,b})
-const when=(c,then,other=null)=>({k:'if',c,then,else:other}),during=(c,body)=>({k:'while',c,body}),times=(n,body)=>({k:'repeat',n:{k:'num',v:n},body})
-const act={F:'moveForward',L:'turnLeft',R:'turnRight',J:'jump',E:'eat',K:'pickUp',O:'openDoor',P:'pickUp',H:'drop',W:'drink',a:'pull',b:'pull',c:'pull',Z:'rest'}
-const doing=route=>[...route].filter(c=>act[c]).map(c=>call(act[c]))
-function random(text){let h=2166136261;for(const c of text)h=Math.imul(h^c.charCodeAt(0),16777619);return ()=>{h=h+0x6D2B79F5|0;let t=Math.imul(h^h>>>15,1|h);t=t+Math.imul(t^t>>>7,61|t)^t;return ((t^t>>>14)>>>0)/4294967296}}
-const tools=r=>({int:(a,b)=>a+Math.floor(r()*(b-a+1)),pick:a=>a[Math.floor(r()*a.length)],chance:p=>r()<p,
- // A written-out shuffle. Sorting with a random comparison gives other levels in other browsers.
- mix:a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}})
-
-// Draws one or more routes that share a start. Returns null when a route touches itself, so no shortcut appears by accident.
-function carve(routes,{d=1,back=false,bridge=true,flags}={}){
- const cells=new Map([['0,0','.']]),links=new Set(),step=[[0,-1],[1,0],[0,1],[-1,0]]
- let wait=0,order=''
- for(const [ri,route] of routes.entries()){
-  const again=ri>0;let x=0,y=0,h=d,t=0,plan=''
-  const at=(n=1)=>(x+step[h][0]*n)+','+(y+step[h][1]*n),free=k=>!cells.has(k)
-  for(const c of route){
-   if(c==='L')h=(h+3)%4;else if(c==='R')h=(h+1)%4
-   else if(c==='F'){const k=at(),old=cells.get(k);if(old===undefined)cells.set(k,'.');else if(old==='~'||!back&&!again&&!'DGT=%'.includes(old))return null;links.add([x+','+y,k].sort().join('|'));[x,y]=k.split(',').map(Number);if(old==='T')wait=t}
-   else if(c==='J'){const m=at(),k=at(2);if(!(again&&cells.get(m)==='~')&&(!free(m)||!free(k)))return null;cells.set(m,'~');if(free(k))cells.set(k,'.');links.add([x+','+y,m].sort().join('|'));links.add([m,k].sort().join('|'));[x,y]=k.split(',').map(Number)}
-   else if('OGTBSdq'.includes(c)){const k=at();if(!free(k)){if(again)continue;return null}cells.set(k,{O:'D',d:'D',G:'G',T:'T',B:'=',S:'%',q:'~'}[c]);links.add([x+','+y,k].sort().join('|'))}
-   else if(c!=='Z'){const k=x+','+y,put={E:'f',K:'k',P:'p',H:'H',W:'W'}[c]||c;if(cells.get(k)!=='.'&&!(again&&cells.get(k)===put))return null;cells.set(k,put);if('abc'.includes(c))plan+=c}
-   if(act[c])t++
-  }
-  order=plan||order
- }
- const xs=[...cells.keys()].map(k=>k.split(',').map(Number)),x0=Math.min(...xs.map(p=>p[0])),y0=Math.min(...xs.map(p=>p[1])),w=Math.max(...xs.map(p=>p[0]))-x0+1,h=Math.max(...xs.map(p=>p[1]))-y0+1
- if(w>9||h>8)return null
- for(const [x,y] of xs)for(const [a,b] of [[1,0],[0,1]]){const k=(x+a)+','+(y+b);if(cells.has(k)&&!links.has([x+','+y,k].sort().join('|')))return null}
- const rows=Array.from({length:h+2},()=>Array(w+2).fill('#'));for(const [k,c] of cells){const [x,y]=k.split(',').map(Number);rows[y-y0+1][x-x0+1]=c}
- return {rows:rows.map(r=>r.join('')),x:1-x0,y:1-y0,d,...(wait?{wait}:{}),...(order?{order}:{}),...(flags?{flags,bridge}:{})}
-}
-const mirror=s=>s.replace(/[LR]/g,c=>c==='L'?'R':'L')
-// Two levels are the same exercise when only lengths, side or direction change.
-const shape=routes=>{const s=routes.map(r=>r.replace(/F+/g,'F')).join('/'),m=mirror(s);return s<m?s:m}
-
 // ---------- pieces: a decision or loop, the code that handles it, and every situation it can meet
-const walk=(g,min=1,max=3)=>'F'.repeat(g.int(min,max)),side=g=>g.pick(['L','R'])
 const sides={L:'turnLeft',R:'turnRight'}
 const pieces={
  plain:g=>{const r=walk(g)+side(g)+walk(g);return [doing(r),[r]]},
@@ -94,6 +57,7 @@ function bridge(g,n,joins,extra=[]){
 // ---------- mistakes to repair
 const clone=t=>JSON.parse(JSON.stringify(t))
 function lists(tree,out=[]){out.push(tree);for(const s of tree)for(const k of ['then','else','body'])if(s[k])lists(s[k],out);return out}
+const swaps={'&&':'||','||':'&&','>':'<','<':'>','>=':'>','==':'!=','!=':'==','-':'+','+':'-'}
 function mistakes(tree){
  const out=[],change=(kind,f)=>{const t=clone(tree);f(lists(t));out.push([kind,t])},all=lists(tree)
  all.forEach((l,i)=>l.forEach((s,j)=>{
@@ -101,11 +65,21 @@ function mistakes(tree){
    if(s.name.startsWith('turn'))change('turn',a=>a[i][j].name=s.name==='turnLeft'?'turnRight':'turnLeft')
    if(s.name!=='drink')change('missing',a=>a[i].splice(j,1))
    if(s.name==='moveForward')change('extra',a=>a[i].splice(j,0,call(s.name)))
+   if(s.arg?.b?.k==='num')change('amount',a=>a[i][j].arg.b.v++)
    if(l[j+1]?.k==='call'&&l[j+1].name!==s.name&&l[j+1].name!=='drink')change('order',a=>a[i].splice(j,2,a[i][j+1],a[i][j]))
   }
-  if(s.k==='if'){if(s.else)change('branches',a=>{const x=a[i][j];[x.then,x.else]=[x.else,x.then]});if(s.c.k==='not')change('not',a=>a[i][j].c=a[i][j].c.a);if(s.c.k==='bin')change('operator',a=>a[i][j].c.op=s.c.op==='&&'?'||':'&&')}
-  if(s.k==='repeat'){change('count',a=>a[i][j].n.v++);change('count',a=>a[i][j].n.v--)}
-  if(s.k==='while'){change('until',a=>a[i][j].c=s.c.k==='not'?s.c.a:not(a[i][j].c));if(s.body.length>1)change('outside',a=>{const x=a[i][j].body.pop();a[i].splice(j+1,0,x)});if(s.c.k==='bin')change('operator',a=>a[i][j].c.op='||')}
+  if(s.k==='if'){if(s.else)change('branches',a=>{const x=a[i][j];[x.then,x.else]=[x.else,x.then]});if(s.c.k==='not')change('not',a=>a[i][j].c=a[i][j].c.a);if(s.c.k==='bin'&&swaps[s.c.op])change('operator',a=>a[i][j].c.op=swaps[s.c.op])}
+  if(s.k==='repeat'&&s.n.k==='bin'&&s.n.b.k==='num')change('amount',a=>a[i][j].n.b.v++)
+  if(s.k==='let'&&s.value.k==='num')change('start',a=>a[i][j].value.v+=s.value.v?-1:1)
+  if(s.k==='let'&&s.value.k==='bool')change('start',a=>a[i][j].value.v=!s.value.v)
+  if(s.k==='set'){change('forgot',a=>a[i].splice(j,1));if(s.op)change('replaced',a=>a[i][j].op='');if(s.value.k==='num')change('amount',a=>a[i][j].value.v++)}
+  if(s.k==='run'&&s.args.length===2)change('swapped',a=>a[i][j].args.reverse())
+  if(s.k==='run'&&s.args[0]?.k==='num')change('amount',a=>a[i][j].args[0].v++)
+  if(s.k==='repeat'&&s.n.k==='run'&&s.n.args.length===1)change('uncalled',a=>a[i][j].n=s.n.args[0])
+  if(s.k==='return'&&s.value.k==='var')change('answer',a=>a[i][j].value={k:'num',v:0})
+  if(s.k==='return'&&s.value.k==='bin'&&swaps[s.value.op])change('operator',a=>a[i][j].value.op=swaps[s.value.op])
+  if(s.k==='repeat'&&s.n.k==='num'){change('count',a=>a[i][j].n.v++);change('count',a=>a[i][j].n.v--)}
+  if(s.k==='while'){change('until',a=>a[i][j].c=s.c.k==='not'?s.c.a:not(a[i][j].c));if(s.body.length>1)change('outside',a=>{const x=a[i][j].body.pop();a[i].splice(j+1,0,x)});if(s.c.k==='bin'&&s.c.op==='&&')change('operator',a=>a[i][j].c.op='||');if(s.c.op==='>')change('operator',a=>a[i][j].c.op='>=')}
  }))
  return out
 }
@@ -119,6 +93,7 @@ function trip(g,turns,things,most=3){ // a road with things on it, in order
  let r=g.chance(.2)?side(g):'';parts.forEach((p,i)=>r+=(i?side(g):'')+p+spots[i]);return r+'W'
 }
 const make={
+ ...later,
  fountain:(g,p)=>seq(g,trip(g,p.n??g.int(2,4),'')),
  snack:(g,p)=>seq(g,trip(g,p.n??g.int(1,3),'E'.repeat(p.k||1))),
  puddle:(g,p)=>seq(g,trip(g,p.n??g.int(1,3),'J'.repeat(p.k||1))),
@@ -171,7 +146,8 @@ const plan=[
   [['sense',4,{kind:'puddle'},'inside'],['sense',4,{kind:'food'}],['sense',4,{kind:'corner'}],['sense',3,{kind:'both'}],['until',5,{}]],
   [['debug',10,{of:g=>g.pick([()=>make.count(g,{}),()=>make.until(g,{}),()=>make.counts(g,{}),()=>make.sense(g,{kind:g.pick(['puddle','food','both']),s:side(g)}),()=>make.decide(g,{from:[['clear','seek'],['wait','clear']]})])()}],['sense',5,{kind:'snake'}],['decide',5,{from:[['clear','puddle'],['seek','side'],['clear','fork'],['wait','three']]}]],
   [['sense',4,{kind:'hop'}],['sense',4,{kind:'feast'}],['decide',3,{from:[['clear','food','clear'],['seek','puddle'],['wait','side']]}],['debug',4,{of:g=>make.sense(g,{kind:g.pick(['snake','feast','hop']),s:side(g)})}]],
-  [['sense',5,{kind:'feast'}]]]
+  [['sense',5,{kind:'feast'}]]],
+ ...plans
 ]
 export const bands=[20,20,20,20,15,5]
 
@@ -180,10 +156,10 @@ const shapes=tree=>new Set(lists(tree).flat().map(s=>s.k).filter(k=>k!=='call'))
 function one(world,n,band,[family,,settings,concept],made){
  for(let attempt=0;attempt<6000;attempt++){
   const g=tools(random(`${version}/${world}/${n}/${attempt}`)),p={...settings,s:g.pick(['L','R'])},raw=make[family](g,p);if(!raw)continue
-  const d=g.int(0,3),places=[]
-  for(const r of raw.routes){
+  const d=g.int(0,3),places=raw.places||[],late=world>3
+  for(const [i,r] of raw.routes.entries()){
    const roads=r.split('|')
-   for(const flags of raw.cases||[null]){const q=carve(roads,{d,back:raw.back,flags,bridge:flags?truth(raw.rule,flags):true});if(!q){places.length=0;break}places.push(q)}
+   for(const flags of raw.cases||[null]){const q=carve(roads,{d,back:raw.back,flags,bridge:flags?truth(raw.rule,flags):true,nums:raw.nums?.[i],say:raw.says?.[i],open:raw.opens?.[i]});if(!q){places.length=0;break}places.push(q)}
    if(!places.length)break
   }
   if(!places.length||places.length>16)continue
@@ -191,24 +167,29 @@ function one(world,n,band,[family,,settings,concept],made){
   if(new Set(places.map(q=>JSON.stringify(q))).size!==places.length)continue
   const level={id:`w${world}-${String(n).padStart(3,'0')}`,v:version,world,n,band,family,places,ref:raw.tree}
   let start=null,bug=''
-  if(raw.repair){const bad=mistakes(raw.tree).filter(([,t])=>!trial({...level,most:0},t).ok);if(!bad.length)continue;[bug,start]=g.pick(bad)}
-  const key=[raw.repair?'fix-'+bug:raw.ban?'noleft':raw.budget?'budget':'',raw.shape?shape([raw.shape]):shape(raw.routes),world===1?'':print(raw.tree,'kotlin').text.replace(/turn(Left|Right)/g,'turn').replace(/isPathClear(Left|Right)/g,'side').replace(/\d+/g,'n')].join('~')
-  if(made.has(key))continue
+  if(raw.repair){const bad=mistakes(raw.tree).filter(([,t])=>!trial({...level,most:0},t).ok);if(!bad.length)continue
+   // Later worlds repair their own ideas. A lost turn is a problem of the first gardens.
+   const deep=late?bad.filter(([k])=>settings.bugs?settings.bugs.includes(k):!['turn','missing','extra','order'].includes(k)):bad;if(!deep.length&&(settings.bugs||g.chance(.8)))continue;[bug,start]=g.pick(deep.length?deep:bad)}
+  let key=[raw.repair?'fix-'+bug:raw.ban?'noleft':raw.budget?'budget':'',raw.shape?shape([raw.shape]):shape(raw.routes),world===1?'':print(raw.tree,'kotlin').text.replace(/turn(Left|Right)/g,'turn').replace(/isPathClear(Left|Right)/g,'side').replace(/\d+/g,'n')].join('~')
+  if(raw.sig)key=raw.sig;if(made.has(key))continue
+  // From world 4 on, the same program may open at most a few levels, so the maps are not the only difference.
+  const same=raw.repair?'fix'+bug+raw.core:raw.core,times_=late?made.get(same)||0:0;if(late&&times_>=(raw.places?5:raw.repair?1:settings.same||2))continue
   const names=calls(raw.tree),doors=[...names].some(x=>['pickUp','openDoor'].includes(x))
   const allow=[...new Set([...everyday,...names,...(world===2&&!raw.cases?['isPathClear']:[])])].filter(a=>!raw.ban?.includes(a))
-  if(raw.budget){const best=solve(places[0],allow.filter(a=>!a.startsWith('is')));if(!best||best.length!==trial(level,raw.tree).actions)continue;level.budget=best.length}
-  const kinds=shapes(raw.tree),forms=[...(world>1?['if']:[]),...(world>2?['repeat','while']:[])].filter(f=>world<3||kinds.has(f)||f!=='if')
-  Object.assign(level,{concept:concept||'',concepts:conceptsOf(raw,family,kinds,names),allow,forms,most:world===3?size(raw.tree)+1:0,start,bug,rule:raw.rule||null,parts:world===1?[]:family==='sense'?[p.kind]:raw.parts||[],repair:!!raw.repair,ban:raw.ban||[],shape:key,minutes:[2,3,5,7,9,12][band]})
+  if(raw.budget){const best=solve(places[0],allow.filter(a=>api[a][0]==='do'));if(!best||best.length!==trial(level,raw.tree).actions)continue;level.budget=best.length}
+  const kinds=shapes(raw.tree),total=size(raw.tree),forms=[...(world>1?['if']:[]),...(world>2?['repeat','while']:[])].filter(f=>world<3||kinds.has(f)||f!=='if')
+  Object.assign(level,{concept:concept||'',concepts:conceptsOf(raw,family,kinds,names),allow,forms,most:world===3?total+1:late?total+(raw.slack||(world===4&&kinds.has('if')?3:world===5?2:1)):0,start,bug,rule:raw.rule||null,parts:world===1?[]:family==='sense'?[p.kind]:raw.parts||[],repair:!!raw.repair,ban:raw.ban||(world>4?Object.keys(api).filter(a=>api[a][0]!=='do'&&!names.has(a)):[]),shape:key,minutes:[2,3,5,7,9,12][band],code:world>4||undefined,fn:raw.fn,notes:late?raw.notes||[]:undefined})
+  if(raw.flat&&unrolled(raw.tree)<=level.most||raw.inline&&inlined(raw.tree)<=level.most)continue
   const good=trial(level,raw.tree);if(!good.ok)continue
-  level.par={actions:good.actions,blocks:size(raw.tree)}
+  level.par={actions:good.actions,blocks:total}
   // A fixed route copied from one place must not pass a level about choosing or repeating.
-  if(world>1){const only=solve(places[0],allow.filter(a=>!/^(is|has)/.test(a)));if(!only||trial(level,only.map(call)).ok)continue}
-  made.add(key);return level
+  if(world>1){const only=solve(places[0],allow.filter(a=>api[a][0]==='do'));if(!only||trial(level,route(places[0],only)).ok)continue}
+  made.set(key,1);if(late)made.set(same,times_+1);return level
  }
  throw Error(`no level for w${world}-${n} ${family} ${JSON.stringify(settings)}`)
 }
 function conceptsOf(raw,family,kinds,names){
- const out=[],c=JSON.stringify(raw.tree);if(raw.repair)out.push('debug');if(raw.budget)out.push('budget')
+ const out=[],c=JSON.stringify(raw.tree);if(raw.repair)out.push('debug');if(raw.about)return [...new Set([...out,...raw.about])].slice(0,4);if(raw.budget)out.push('budget')
  if(kinds.has('repeat'))out.push('repeat');if(kinds.has('while'))out.push(kinds.has('if')?'inside':'while')
  if(kinds.has('if'))out.push('if');if(c.includes('"&&"'))out.push('and');if(c.includes('"||"'))out.push('or');if(c.includes('"not"'))out.push('not')
  if(!kinds.size)out.push('order');if(names.has('openDoor'))out.push('door');if(names.has('pull'))out.push('lever');if(names.has('drop'))out.push('carry')
@@ -217,10 +198,10 @@ function conceptsOf(raw,family,kinds,names){
 const ready={}
 export function levelsOf(world){
  if(!plan[world-1])return []
- if(!ready[world]){const made=new Set(),out=[];let n=1;plan[world-1].forEach((rows,band)=>{for(const row of rows)for(let i=0;i<row[1];i++)out.push(one(world,n++,band,i?[...row.slice(0,3)]:row,made))});ready[world]=out}
+ if(!ready[world]){const made=new Map(),out=[];let n=1;plan[world-1].forEach((rows,band)=>{for(const row of rows)for(let i=0;i<row[1];i++)out.push(one(world,n++,band,i?[...row.slice(0,3)]:row,made))});ready[world]=out}
  return ready[world]
 }
 export const playable=plan.length
 export const byId=id=>{const m=/^w(\d+)-(\d+)$/.exec(id);return m&&levelsOf(+m[1])[m[2]-1]}
 export {concepts,families,worlds,proofs}
-export const demo=route=>carve([route],{d:1})
+export const demo=(road,more)=>carve(road.split('|'),{d:1,...more})

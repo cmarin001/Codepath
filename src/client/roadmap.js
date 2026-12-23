@@ -169,6 +169,6 @@ function hash(){
 }
 addEventListener?.('resize',()=>{if(page===11&&chosen&&!exam&&!journey.active())lines()})
 const preview=profile=>curriculum.byId[curriculum.route(profile,evidence()).start]
-return {preview,show:()=>{journey.close();guides.close();show()},lang:()=>{if(page!==11)return;guides.active()?guides.lang():journey.active()?journey.lang():show()},leave:()=>{exam=null;journey.halt();journey.close();guides.close()},hash,begin,current,evidence,prove,questions,openModule,openRef,work,reveal:name=>{chosen=curriculum.modules.find(m=>m.topics[name]).id;found=name;go(11);const row=document.querySelector('.rmTopics .found');row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center'})}}
+return {preview,openUnit,unitName,show:()=>{journey.close();guides.close();show()},lang:()=>{if(page!==11)return;guides.active()?guides.lang():journey.active()?journey.lang():show()},leave:()=>{exam=null;journey.halt();journey.close();guides.close()},hash,begin,current,evidence,prove,questions,openModule,openRef,work,reveal:name=>{chosen=curriculum.modules.find(m=>m.topics[name]).id;found=name;go(11);const row=document.querySelector('.rmTopics .found');row.tabIndex=-1;row.focus({preventScroll:true});row.scrollIntoView({block:'center'})}}
 })()
 globalThis.roadmap=roadmap

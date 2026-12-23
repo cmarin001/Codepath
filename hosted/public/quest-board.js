@@ -11,12 +11,18 @@ const art={
  T:'<path d="M5 6h30M5 34h30M8 4v32M32 4v32" stroke="#c9a05a" stroke-width="3"/><circle cx="20" cy="20" r="9" fill="#f3ead2" stroke="#7a5a33" stroke-width="2"/><path d="M20 20v-6M20 20l4 3" stroke="#40301c" stroke-width="2"/>',
  '=':'<rect x="0" y="6" width="40" height="28" fill="#3d86b3"/><rect x="0" y="9" width="40" height="22" fill="#a9794c"/><path d="M6 9v22M14 9v22M22 9v22M30 9v22M38 9v22" stroke="#7a5230" stroke-width="2"/>',
  '%':'<g fill="#9aa2a8" stroke="#6b7379"><rect x="3" y="4" width="15" height="13" rx="4"/><rect x="21" y="3" width="16" height="15" rx="4"/><rect x="4" y="21" width="17" height="15" rx="4"/><rect x="24" y="22" width="13" height="13" rx="4"/></g>',
- '#':['<circle cx="13" cy="24" r="11" class="b1"/><circle cx="27" cy="25" r="11" class="b1"/><circle cx="20" cy="15" r="11" class="b2"/><circle cx="16" cy="12" r="2" class="b3"/><circle cx="27" cy="22" r="2" class="b3"/>','<path d="M20 2l13 18H7z" class="b2"/><path d="M20 12l16 20H4z" class="b1"/><rect x="17" y="31" width="6" height="7" fill="#6b4a30"/>','<path d="M4 33l7-20 12-7 11 11 3 16z" class="b1"/><path d="M11 13l12-7 11 11-14 3z" class="b2"/>']
+ '#':['<circle cx="13" cy="24" r="11" class="b1"/><circle cx="27" cy="25" r="11" class="b1"/><circle cx="20" cy="15" r="11" class="b2"/><circle cx="16" cy="12" r="2" class="b3"/><circle cx="27" cy="22" r="2" class="b3"/>','<path d="M20 2l13 18H7z" class="b2"/><path d="M20 12l16 20H4z" class="b1"/><rect x="17" y="31" width="6" height="7" fill="#6b4a30"/>','<path d="M4 33l7-20 12-7 11 11 3 16z" class="b1"/><path d="M11 13l12-7 11 11-14 3z" class="b2"/>',
+  '<path d="M0 40V9l6-9h28l6 9v31z" class="b1"/><path d="M5 0l4 15 4-15zM17 0l5 22 5-22zM30 0l3 11 3-11z" class="b2"/><path d="M9 40l4-13 5 13zM25 40l3-9 4 9z" class="b3"/>',
+  '<path d="M3 40V12h6V6h6v6h10V6h6v6h6v28z" class="b1"/><path d="M3 21h34M3 30h34M14 12v9M26 12v9M9 21v9M20 21v9M31 21v9M14 30v10M26 30v10" stroke="var(--g2)" stroke-width="2"/><path d="M20 6V0l8 3-8 3z" class="b3"/>',
+  '<rect x="2" y="1" width="36" height="38" rx="2" class="b1"/><path d="M5 4h30v14H5zM5 21h30v15H5z" fill="#0004"/><path d="M7 18V7h4v11zM18 18V6h3v12zM27 18V8h5v10zM12 36V25h4v11zM24 36V24h3v12z" class="b2"/><path d="M12 18V9h5v9zM22 18V8h4v10zM7 36V26h4v10zM17 36V24h6v12zM28 36V27h5v9z" class="b3"/>']
 }
+const sign=n=>'<path d="M18 22h4v16h-4z" fill="#7a5033"/><rect x="4" y="5" width="32" height="20" rx="4" fill="#fff3d3" stroke="#7a5033" stroke-width="3"/><text x="20" y="21" font-size="16" font-weight="800" text-anchor="middle" fill="#3a2716">'+(+n)+'</text>'
+// The guard is an owl. His lamp turns green when he has heard the right number.
+const guard=done=>'<ellipse cx="20" cy="36" rx="12" ry="3" fill="#0004"/><path d="M9 12L8 3l8 4h8l8-4-1 9v14a11 10 0 0 1-22 0z" fill="#8a6a4a"/><ellipse cx="20" cy="27" rx="7" ry="8" fill="#e6d2ac"/><circle cx="15" cy="14" r="5" fill="#fff"/><circle cx="25" cy="14" r="5" fill="#fff"/><circle cx="15" cy="14" r="2.4" fill="#22190f"/><circle cx="25" cy="14" r="2.4" fill="#22190f"/><path d="M18 18h4l-2 4z" fill="#e8a13a"/><circle cx="33" cy="31" r="4" fill="'+(done?'#6fd39b':'#e4604e')+'"/>'
 const lever=(c,done)=>'<rect x="9" y="27" width="22" height="8" rx="3" fill="#6f7780"/><path d="M20 28L'+(done?'30 11':'10 11')+'" stroke="#c9d1d8" stroke-width="4"/><circle cx="'+(done?30:10)+'" cy="10" r="5" fill="'+(done?'#6fd39b':'#e4604e')+'"/><text x="20" y="35" font-size="9" font-weight="800" text-anchor="middle" fill="#fff">'+c.toUpperCase()+'</text>'
-const names={f:'food|comida',k:'key|llave',p:'parcel|paquete',H:'house|casa',W:'fountain|fuente','~':'puddle|charco',D:'closed door|puerta cerrada',G:'gate|reja',T:'timed gate|reja con reloj','=':'bridge|puente','%':'stone road|camino de piedra',a:'lever A|palanca A',b:'lever B|palanca B',c:'lever C|palanca C'}
+const names={f:'food|comida',k:'key|llave',p:'parcel|paquete',H:'house|casa',W:'fountain|fuente','~':'puddle|charco',D:'closed door|puerta cerrada',G:'gate|reja',T:'timed gate|reja con reloj','=':'bridge|puente','%':'stone road|camino de piedra',a:'lever A|palanca A',b:'lever B|palanca B',c:'lever C|palanca C',Q:'guard|guardia'}
 const looks=[['up','arriba'],['right','la derecha'],['down','abajo'],['left','la izquierda']]
-const poses={moveForward:'walk',jump:'jump',eat:'bat',drink:'crouch',pickUp:'crouch',drop:'crouch',openDoor:'beg',pull:'bat',rest:'sleep',win:'win',sad:'sad',turnLeft:'idle',turnRight:'idle',idle:'idle'}
+const poses={moveForward:'walk',jump:'jump',eat:'bat',drink:'crouch',pickUp:'crouch',drop:'crouch',openDoor:'beg',pull:'bat',say:'beg',rest:'sleep',win:'win',sad:'sad',turnLeft:'idle',turnRight:'idle',idle:'idle'}
 
 export function board(box,{who,es,theme=0,small=false}){
  let pet=null,frame=0,last=0,turn=0,want=0,size=0,shown='',alive=true,spin=0
@@ -33,14 +39,14 @@ export function board(box,{who,es,theme=0,small=false}){
  const watch=new ResizeObserver(()=>fit());watch.observe(grid)
  const api={
   draw(w,{pose='idle',ms=0,mark=null,spots=[]}={}){
-   const s=w.state,key=JSON.stringify([s.rows,s.pulled,w.open('G'),w.open('T'),mark,spots])
+   const s=w.state,key=JSON.stringify([s.rows,s.pulled,w.open('G'),w.open('T'),mark,spots,s.said])
    if(key!==shown){
     shown=key;grid.style.setProperty('--cols',s.rows[0].length);if(!small)box.style.maxWidth=s.rows[0].length*84+'px'
     grid.innerHTML=s.rows.flatMap((r,y)=>r.map((c,x)=>{
      const road=c!=='#',open=c==='G'||c==='T'?w.open(c):false,done='abc'.includes(c)&&s.pulled.includes(c),spot=spots.findIndex(p=>p[0]===x&&p[1]===y)
-     return '<div class="'+(road?'road':'wall')+(open?' open':'')+(mark&&mark[0]===x&&mark[1]===y?' mark':'')+'">'+(c==='.'?'':'<svg viewBox="0 0 40 40" aria-hidden="true">'+('abc'.includes(c)?lever(c,done):c==='#'?art['#'][theme%3]:art[c])+'</svg>')+(spot>=0?'<b>'+'ABC'[spot]+'</b>':'')+'</div>'
+     return '<div class="'+(road?'road':'wall')+(open?' open':'')+(mark&&mark[0]===x&&mark[1]===y?' mark':'')+'">'+(c==='.'?'':'<svg viewBox="0 0 40 40" aria-hidden="true">'+('abc'.includes(c)?lever(c,done):c==='#'?art['#'][theme%art['#'].length]:c==='n'?sign(s.signs[x+','+y]):c==='Q'?guard(s.told.includes(';'+x+','+y+';')):art[c])+'</svg>')+(spot>=0?'<b>'+'ABC'[spot]+'</b>':'')+'</div>'
     })).join('')
-    const things=s.rows.flat().filter(c=>names[c]).map(c=>names[c].split('|')[es?1:0]);mover.style.setProperty('--cols',s.rows[0].length)
+    const things=[...s.rows.flat().filter(c=>names[c]).map(c=>names[c].split('|')[es?1:0]),...Object.entries(s.signs).map(([k,v])=>(es?'letrero con ':'sign with ')+v+(es?' en columna ':' at column ')+k.replace(',',es?' fila ':' row '))];mover.style.setProperty('--cols',s.rows[0].length)
     grid.setAttribute('aria-label',(es?'Mapa. ':'Map. ')+[...new Set(things)].join(', '))
    }
    mover.style.transitionDuration=(still?0:ms)+'ms';mover.style.transform='translate('+s.x*100+'%,'+s.y*100+'%)'

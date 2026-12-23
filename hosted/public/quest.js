@@ -1,8 +1,8 @@
 // The Coding Adventure: worlds, levels and the player that shows a program running. Rules live in the other quest files.
-import {api,languages,parse,print,toBlocks,tokens,nameIn} from './quest-lang.js'
-import {record,trial,stars} from './quest-check.js'
+import {api,languages,parse,print,toBlocks,tokens,nameIn,write} from './quest-lang.js'
+import {missing,record,trial,stars} from './quest-check.js'
 import {bands,byId,concepts,demo,families,levelsOf,playable,proofs,worlds} from './quest-levels.js'
-import {bandNames,both,parts,extra,facts,problems,advice} from './quest-text.js'
+import {amounts,bandNames,both,parts,extra,facts,notes,problems,advice} from './quest-text.js'
 import * as R from './quest-state.js'
 import {board} from './quest-board.js'
 import {blocks} from './quest-blocks.js'
@@ -15,7 +15,8 @@ const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const $=q=>x.root.querySelector(q),load=()=>{let v;try{v=JSON.parse(store().getItem(key()))}catch{}return R.clean(v)}
 let saved=true
 const save=()=>{try{store().setItem(key(),JSON.stringify(s));saved=true}catch{saved=false}}
-const know=id=>journey.proven('logic')||roadmap.evidence()('n:'+id).passed
+// A lesson counts when it was passed, or when a module that contains it was shown by assessment. Java and Rust also teach variables and functions.
+const know=u=>roadmap.evidence()(u).passed||curriculum.modules.some(m=>journey.proven(m.id)&&(curriculum.units(m).includes(u)||u[0]==='l'&&['java','rust'].includes(m.id)))
 const link=(h,text,cls='outline')=>'<button class="'+cls+'" data-go="'+h+'">'+text+'</button>'
 const starRow=r=>'<span class="qsStars" aria-label="'+R.marks(r)+' / 3">'+[1,2,4].map(b=>'<i class="'+(r&&r.s&b?'on':'')+'">★</i>').join('')+'</span>'
 
@@ -30,7 +31,7 @@ export function show(ctx){
 export function leave(){player?.stop();player=null;view?.stop?.();view=null;for(const b of extras.splice(0))b.stop()}
 const extras=[]
 const go=h=>{history.pushState(null,'',location.pathname+location.search+'#motiff'+(h?'-'+h:''));show(x);scrollTo(0,0)}
-function frame(body,cls=''){x.root.innerHTML='<section id="qs" translate="no" class="'+cls+'">'+body+'</section>';$('#qs').addEventListener('click',ev=>{const b=ev.target.closest('[data-go],[data-lesson],[data-hero]');if(!b)return;if(b.dataset.go!==undefined)go(b.dataset.go);if(b.dataset.lesson){s.back=location.hash;save();journey.show(b.dataset.lesson)}if(b.dataset.hero){s.hero=+b.dataset.hero;save();const keep=L&&view?.state();show(x);if(keep)view?.restore(keep)}})}
+function frame(body,cls=''){x.root.innerHTML='<section id="qs" translate="no" class="'+cls+'">'+body+'</section>';$('#qs').addEventListener('click',ev=>{const b=ev.target.closest('[data-go],[data-lesson],[data-hero]');if(!b)return;if(b.dataset.go!==undefined)go(b.dataset.go);if(b.dataset.lesson)roadmap.openUnit(b.dataset.lesson);if(b.dataset.hero){s.hero=+b.dataset.hero;save();const keep=L&&view?.state();show(x);if(keep)view?.restore(keep)}})}
 const heroes=()=>'<div class="qsHeroes" role="group" aria-label="'+T('Companion','Compañero')+'">'+[4,5].map(h=>'<button data-hero="'+h+'" aria-pressed="'+(hero()===h)+'"><img src="pet-'+(h===4?'mango':'limon')+'.webp" alt=""> '+(h===4?T('King Mango','Rey Mango'):T('Grandmaster Limón','Gran maestro Limón'))+'</button>').join('')+'</div>'
 
 // ---- the thirteen worlds
@@ -43,7 +44,7 @@ function map(){
   return '<li class="'+(r.open?'open':r.built?'shut':'later')+' '+(w.id||'')+'"><'+(r.built?'button data-go="'+(i+1)+'"':'div')+'><span class="qsNum">'+(i+1)+'</span><span><b>'+e(w.name)+'</b><small>'+e(w.learn)+'</small></span><em>'+(r.open?n+' / 100':r.built?'🔒 '+T('Locked','Cerrado'):T('Not built yet','Aún sin construir'))+'</em></'+(r.built?'button':'div')+'></li>'}).join('')+'</ol>')
  $('[data-hub]').onclick=()=>x.hub()
 }
-const needs=r=>(r.need.length?'<p>'+T('To enter, pass these lessons. Reading them is not enough: each one ends with its own exercises.','Para entrar, supera estas lecciones. Leerlas no basta: cada una termina con sus ejercicios.')+'</p><p class="qsRow">'+r.need.map(l=>'<button class="primary" data-lesson="'+l+'">'+esc(journey.tr(journey.byId[l].title))+' →</button>').join('')+'</p>':'')+(r.before?'<p>'+T('Solve '+r.before+' more levels of the previous world.','Resuelve '+r.before+' niveles más del mundo anterior.')+'</p>':'')
+const needs=r=>(r.need.length?'<p>'+T('To enter, pass these lessons. Reading them is not enough: each one ends with its own exercises.','Para entrar, supera estas lecciones. Leerlas no basta: cada una termina con sus ejercicios.')+'</p><p class="qsRow">'+r.need.map(l=>'<button class="primary" data-lesson="'+l+'">'+esc(journey.tr(roadmap.unitName(l)))+' →</button>').join('')+'</p>':'')+(r.before?'<p>'+T('Solve '+r.before+' more levels of the previous world.','Resuelve '+r.before+' niveles más del mundo anterior.')+'</p>':'')
 function closed(l){frame('<nav class="qsTop">'+link(l.world,'← '+e(worlds[l.world-1].name))+'</nav><h1>🔒 '+T('Not open yet','Todavía cerrado')+'</h1>'+(needs(R.world(s,l.world,know))||'<p>'+T('Solve more levels of the earlier groups first.','Resuelve primero más niveles de los grupos anteriores.')+'</p>'))}
 function land(n){
  const w=worlds[n-1],r=R.world(s,n,know)
@@ -62,19 +63,22 @@ const said=c=>c.k==='ask'?tr(facts[c.name][0]):c.k==='not'?tr(facts[c.a.name][1]
 function mission(l){
  const out=[l.repair?tr(extra.repair):'',tr(families[l.family][1])]
  if(l.rule)out.push(tr(extra.rule).replace('{x}',said(l.rule)))
+ for(const [k,v] of l.notes||[])out.push(tr(notes[k]).replace('{x}',()=>amounts[k+':'+v]?tr(amounts[k+':'+v]):v))
+ if(l.fn)out.push(tr(extra['fn'+l.fn]))
  out.push(...l.parts.map(p=>tr(parts[p])));if(l.places[0].order)out.push(tr(extra.sign).replace('{x}',[...l.places[0].order.toUpperCase()].join(', ')))
- if(l.ban.length)out.push(T('turnLeft is not available.','turnLeft no está disponible.'))
+ if(l.code){const asks=l.allow.filter(a=>api[a][0]!=='do').map(a=>nameIn(a,s.lang)+'()');out.push(asks.length?tr(extra.only).replace('{x}',asks.join(', ')):tr(extra.none))}
+ else if(l.ban.length)out.push(T('turnLeft is not available.','turnLeft no está disponible.'))
  if(l.budget)out.push(T('Energy: '+l.budget+' actions.','Energía: '+l.budget+' acciones.'))
  if(l.places.length>1)out.push(T('The same program must work on all '+l.places.length+' maps.','El mismo programa debe funcionar en los '+l.places.length+' mapas.'))
  return out.filter(Boolean)
 }
-const plainly=c=>c.k==='ask'?api[c.name][es()?2:1]:c.k==='not'?T('it is not true that ','no es cierto que ')+plainly(c.a):plainly(c.a)+(c.op==='&&'?T(' and ',' y '):T(' or ',' o '))+plainly(c.b)
-function outline(tree,d=0){return tree.map(k=>{const pad='  '.repeat(d);return pad+(k.k==='call'?api[k.name][es()?2:1]:k.k==='if'?T('if ','si ')+plainly(k.c)+':\n'+outline(k.then,d+1)+(k.else?.length?'\n'+pad+T('if not:','si no:')+'\n'+outline(k.else,d+1):''):k.k==='while'?T('while ','mientras ')+plainly(k.c)+':\n'+outline(k.body,d+1):T('repeat '+k.n.v+' times:','repetir '+k.n.v+' veces:')+'\n'+outline(k.body,d+1))}).join('\n')}
+const plainly=c=>c.k==='ask'?api[c.name][es()?2:1]:c.k!=='not'&&!['&&','||'].includes(c.op)?write(c,s.lang):c.k==='not'?T('it is not true that ','no es cierto que ')+plainly(c.a):plainly(c.a)+(c.op==='&&'?T(' and ',' y '):T(' or ',' o '))+plainly(c.b)
+function outline(tree,d=0){return tree.map(k=>{const pad='  '.repeat(d);return pad+(k.k==='call'?api[k.name][es()?2:1]+(k.arg?': '+write(k.arg,s.lang):''):k.k==='let'?T('keep in ','guardar en ')+k.name+': '+plainly(k.value):k.k==='set'?T('change ','cambiar ')+k.name+': '+(k.op?k.name+' '+k.op+' ':'')+plainly(k.value):k.k==='run'?T('call ','llamar a ')+write(k,s.lang):k.k==='return'?T('answer ','responder ')+plainly(k.value):k.k==='fn'?T('function ','función ')+k.name+(k.params.length?' ('+k.params.map(p=>p.name).join(', ')+')':'')+':\n'+outline(k.body,d+1)+'\n':k.k==='if'?T('if ','si ')+plainly(k.c)+':\n'+outline(k.then,d+1)+(k.else?.length?'\n'+pad+T('if not:','si no:')+'\n'+outline(k.else,d+1):''):k.k==='while'?T('while ','mientras ')+plainly(k.c)+':\n'+outline(k.body,d+1):T('repeat '+write(k.n,s.lang)+' times:','repetir '+write(k.n,s.lang)+' veces:')+'\n'+outline(k.body,d+1))}).join('\n')}
 // The first square where the good program does something other than walking, or where the broken one leaves the plan.
 function focus(l,at){
  const good=record(l.places[at],l.ref),spot=ev=>[ev.world.state.x,ev.world.state.y]
  if(l.start){const bad=record(l.places[at],l.start),i=good.events.findIndex((v,k)=>bad.events[k]?.name!==v.name||bad.events[k]?.value!==v.value);return spot(good.events[Math.max(0,i-1)]||good.events[0])}
- return spot(good.events.find(v=>v.name!=='moveForward')||good.events[0])
+ return spot(good.events.find(v=>v.name!=='moveForward'&&(!l.code||v.k==='act'||v.k==='ask'))||good.events[0])
 }
 const colour=(code,lang)=>tokens(code,lang).map(t=>{const c={note:'c',str:'s',num:'n',key:'k',bad:'x'}[t.k]||(t.k==='id'&&(t.t==='cat'?'o':Object.keys(api).some(a=>nameIn(a,lang)===t.t)?'f':''));return c?'<i class="'+c+'">'+esc(t.t)+'</i>':esc(t.t)}).join('')
 let sound
@@ -82,7 +86,7 @@ function beep(f,ms=70){if(!s.sound)return;try{sound??=new AudioContext();const o
 
 // ---- a new idea: what, why, an example, and a prediction before seeing it run
 function teach(id,done){
- const c=concepts[id],place=demo(c[3]),tree=parse(c[4],'kotlin'),r=record(place,tree),end=r.world.state,code=print(tree,s.lang).text
+ const c=concepts[id],place=demo(c[3],c[5]),tree=parse(c[4],'kotlin'),r=record(place,tree),end=r.world.state,code=print(tree,s.lang).text
  const path=[];for(const v of [{world:r.first},...r.events]){const q=[v.world.state.x,v.world.state.y];if(!path.some(p=>p+''===q+''))path.push(q)}
  for(const [y,row] of place.rows.entries())for(const [cx,ch] of [...row].entries())if(!'#~'.includes(ch)&&!path.some(p=>p+''===cx+','+y))path.push([cx,y])
  const answer=[end.x,end.y]+'',spots=[...path.filter(p=>p+''!==answer).slice(-2),path.find(p=>p+''===answer)].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
@@ -102,16 +106,17 @@ function level(l){
  L=l;const w=worlds[l.world-1],mem=s.levels[l.id],drafts=s.code[l.id]??={}
  const fresh=()=>l.start?JSON.parse(JSON.stringify(l.start)):[]
  let tree=fresh(),text='',at=0,rec=null,pos=-1,timer=0,playing=false,hints=0,editor=null,breaks=new Set(),judged=false,spot=null,lines=[]
- const lang=()=>s.lang
- if(drafts[lang()]!==undefined){text=drafts[lang()];try{const t=toBlocks(parse(text,lang()));if(t)tree=t;else if(s.mode!=='code')s.mode='code'}catch{s.mode='code'}}
+ const lang=()=>s.lang,mode=()=>l.code?'code':s.mode
+ if(drafts[lang()]!==undefined){text=drafts[lang()];try{const t=toBlocks(parse(text,lang()));if(t)tree=t;else if(!l.code)s.mode='code'}catch{if(!l.code)s.mode='code'}}
  else text=print(tree,lang()).text
+ const missionText=()=>'<h2>'+T('Your mission','Tu misión')+'</h2>'+mission(l).map(m=>'<p>'+esc(m)+'</p>').join('')+'<p class="qsSmall">'+T('You practise: ','Practicas: ')+l.concepts.map(c=>'<button class="qsIdea" data-idea="'+c+'">'+e(concepts[c][0])+'</button>').join(' ')+'</p>'
  const said=w.say[hero()],voice=said[l.n%said.length]
  frame('<nav class="qsTop">'+link(l.world,'← '+e(w.name))+'<span>'+e(bandNames[l.band])+' · '+l.n+' / 100 · ≈ '+l.minutes+' min</span>'+starRow(mem)+'<button class="outline" id="qsSound" aria-pressed="'+!!s.sound+'">'+(s.sound?'🔊':'🔇')+' '+T('Sound','Sonido')+'</button></nav>'+
  '<h1>'+l.n+'. '+e(title(l))+'</h1><div class="qsGame"><div class="qsLeft"><div class="qsMaps" id="qsMaps"></div><div id="qsSky" class="qsSky"></div><div id="qsBoard"></div><p class="qsNow" id="qsNow" role="status"></p>'+
  '<div class="qsPlay"><button class="primary" id="qsRun">▶ '+T('Run','Ejecutar')+'</button><button class="outline" id="qsStep">'+T('One step','Un paso')+' →</button><button class="outline" id="qsBack" aria-label="'+T('One step back','Un paso atrás')+'">←</button><button class="outline" id="qsAgain">⟲ '+T('Restart','Reiniciar')+'</button><label>'+T('Speed','Velocidad')+' <select id="qsSpeed">'+[[.5,T('slow','lenta')],[1,'normal'],[2.5,T('fast','rápida')],[8,T('very fast','muy rápida')]].map(([v,n])=>'<option value="'+v+'" '+(s.speed==v?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
  '<label class="qsTime">'+T('Timeline','Línea de tiempo')+' <input type="range" id="qsTime" min="0" max="0" value="0" disabled><span id="qsCount"></span></label><div id="qsWatch"></div><div id="qsOut" aria-live="polite"></div></div>'+
- '<div class="qsRight"><div class="qsSay"><img src="pet-'+(hero()===4?'mango':'limon')+'.webp" alt=""><p>'+e(voice)+'</p></div><div class="qsMission"><h2>'+T('Your mission','Tu misión')+'</h2>'+mission(l).map(m=>'<p>'+esc(m)+'</p>').join('')+'<p class="qsSmall">'+T('You practise: ','Practicas: ')+l.concepts.map(c=>'<button class="qsIdea" data-idea="'+c+'">'+e(concepts[c][0])+'</button>').join(' ')+'</p></div>'+
- '<div class="qsModes" role="group" aria-label="'+T('Editor','Editor')+'">'+[['blocks',T('Blocks','Bloques')],['both',T('Blocks and code','Bloques y código')],['code',T('Code','Código')]].map(([m,n])=>'<button data-mode="'+m+'" aria-pressed="'+(s.mode===m)+'">'+n+'</button>').join('')+'<label>'+T('Language','Lenguaje')+' <select id="qsLang">'+Object.entries(languages).map(([k,n])=>'<option value="'+k+'" '+(k===lang()?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
+ '<div class="qsRight"><div class="qsSay"><img src="pet-'+(hero()===4?'mango':'limon')+'.webp" alt=""><p>'+e(voice)+'</p></div><div class="qsMission">'+missionText()+'</div>'+
+ '<div class="qsModes" role="group" aria-label="'+T('Editor','Editor')+'">'+(l.code?'<b>'+T('From this world on you write code.','Desde este mundo escribes código.')+'</b>':[['blocks',T('Blocks','Bloques')],['both',T('Blocks and code','Bloques y código')],['code',T('Code','Código')]].map(([m,n])=>'<button data-mode="'+m+'" aria-pressed="'+(s.mode===m)+'">'+n+'</button>').join(''))+'<label>'+T('Language','Lenguaje')+' <select id="qsLang">'+Object.entries(languages).map(([k,n])=>'<option value="'+k+'" '+(k===lang()?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
  '<div id="qsEdit"></div><div class="qsHints"><h2>'+T('Hints','Pistas')+'</h2><div id="qsHints"></div><button class="outline" id="qsHint"></button></div></div></div>','w'+l.world)
  const world=()=>rec?pos<0?rec.first:rec.events[pos].world:record(l.places[at],[]).first
  const b=board($('#qsBoard'),{who:hero()===4?'mango':'limon',es:es(),theme:l.world-1})
@@ -126,8 +131,8 @@ function level(l){
  }
  function edit(){
   $('#qs').querySelectorAll('[data-mode]').forEach(m=>m.setAttribute('aria-pressed',m.dataset.mode===s.mode))
-  const box=$('#qsEdit'),blocky=s.mode!=='code'
-  box.innerHTML=(blocky?'<div id="qsBlocks"></div>':'')+(s.mode==='both'?'<div class="qsCode" id="qsView"></div>':'')+(blocky?'':'<div class="qsCode live"><div class="qsGutter" id="qsGutter"></div><div class="qsPaper"><pre id="qsInk" aria-hidden="true"></pre><textarea id="qsText" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="8000" aria-label="'+T('Program','Programa')+'"></textarea></div></div><div class="qsRow" id="qsWords"></div><p class="qsSmall">'+T('Click a line number to pause there. Tab completes a word.','Haz clic en un número de línea para pausar ahí. Tab completa una palabra.')+'</p>')
+  const box=$('#qsEdit'),blocky=mode()!=='code'
+  box.innerHTML=(blocky?'<div id="qsBlocks"></div>':'')+(mode()==='both'?'<div class="qsCode" id="qsView"></div>':'')+(blocky?'':'<div class="qsCode live"><div class="qsGutter" id="qsGutter"></div><div class="qsPaper"><pre id="qsInk" aria-hidden="true"></pre><textarea id="qsText" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="8000" aria-label="'+T('Program','Programa')+'"></textarea></div></div><div class="qsRow" id="qsWords"></div><p class="qsSmall">'+T('Click a line number to pause there. Tab completes a word.','Haz clic en un número de línea para pausar ahí. Tab completa una palabra.')+'</p>')
   editor=null
   if(blocky)editor=blocks($('#qsBlocks'),{tree,allow:l.allow,forms:l.forms,es:es(),most:l.most,changed(){text=print(tree,lang()).text;edited()}})
   else{
@@ -138,16 +143,28 @@ function level(l){
     else if(ev.key==='Tab'&&!ev.shiftKey){const w=suggest();if(w.part&&w.list.length){ev.preventDefault();put(w,w.list[0])}}
     else if(ev.key==='Enter'){const a=area.selectionStart,row=area.value.slice(0,a).split('\n').at(-1),pad=/^\s*/.exec(row)[0]+(row.trimEnd().endsWith('{')?'    ':'');if(pad){ev.preventDefault();area.setRangeText('\n'+pad,a,area.selectionEnd,'end');area.oninput()}}
    }
-   $('#qsWords').onclick=ev=>{const k=ev.target.closest('button');if(k)put(suggest(),k.dataset.w)}
+   $('#qsWords').onclick=ev=>{const k=ev.target.closest('button');if(!k)return;k.dataset.s?shapeIn(shapes()[k.dataset.s]):put(suggest(),k.dataset.w)}
    $('#qsGutter').onclick=ev=>{const n=+ev.target.closest('button')?.dataset.line;if(!n)return;breaks.has(n)?breaks.delete(n):breaks.add(n);paint()}
    words()
   }
   paint()
  }
  // Completion: the names this level offers, filtered by the word under the cursor.
- function suggest(){const area=$('#qsText'),a=area.selectionStart,part=/[A-Za-z_]*$/.exec(area.value.slice(0,a))[0],list=l.allow.map(n=>nameIn(n,lang())).filter(n=>n.toLowerCase().startsWith(part.toLowerCase())&&n!==part);return {part,list,a,dot:/cat\.[A-Za-z_]*$/.test(area.value.slice(0,a))}}
- function words(){const w=suggest();$('#qsWords').innerHTML=w.list.slice(0,14).map(n=>'<button class="outline" data-w="'+n+'">'+n+'</button>').join('')}
- function put(w,name){const area=$('#qsText'),ask=api[Object.keys(api).find(n=>nameIn(n,lang())===name)][0]==='ask',tail=ask?'()':'()'+(lang()==='kotlin'?'':';');area.focus();area.setRangeText((w.dot?'':'cat.')+name+tail,w.a-w.part.length,w.a,'end');area.oninput()}
+ // Later worlds also offer the shapes of the language and the names the learner already created.
+ const shapes=()=>{const k=lang(),w=(a,b,c)=>({kotlin:a,java:b,rust:c})[k],c=k==='rust'?t=>t+' {\n    \n}':t=>t.replace(/^(if|while) (.*)$/,'$1 ($2)')+' {\n    \n}'
+  return !l.code?[]:[w('val n = cat.readSign()','int n = cat.readSign();','let n = cat.read_sign();'),w('var n = 0','int n = 0;','let mut n = 0;'),w('n += 1','n += 1;','n += 1;'),c('if n > 0'),c('while n > 0'),w('repeat(n) {\n    \n}','for (int i = 0; i < n; i++) {\n    \n}','for _ in 0..n {\n    \n}'),...(l.fn?[w('fun step(n: Int) {\n    \n}','static void step(int n) {\n    \n}','fn step(cat: &mut Cat, n: i32) {\n    \n}'),w('fun find(n: Int): Int {\n    return n\n}','static int find(int n) {\n    return n;\n}','fn find(n: i32) -> i32 {\n    n\n}')]:[])]}
+ const mine=()=>[...new Set([...text.matchAll(/\b(?:val|var|let(?: mut)?|int|boolean|void|fun|fn)\s+([A-Za-z_]\w*)/g)].map(m=>m[1]).filter(n=>n!=='mut'))]
+ function suggest(){const area=$('#qsText'),a=area.selectionStart,part=/[A-Za-z_]*$/.exec(area.value.slice(0,a))[0],dot=/cat\.[A-Za-z_]*$/.test(area.value.slice(0,a)),list=[...(l.code&&!dot&&part?mine():[]),...l.allow.map(n=>nameIn(n,lang()))].filter(n=>n.toLowerCase().startsWith(part.toLowerCase())&&n!==part);return {part,list,a,dot}}
+ function words(){const w=suggest();$('#qsWords').innerHTML=w.list.slice(0,14).map(n=>'<button class="outline" data-w="'+n+'">'+n+'</button>').join('')+(w.part?'':shapes().map((t,i)=>'<button class="outline qsShape" data-s="'+i+'">'+esc(t.replace(/\{\s*\}/,'{ }').replace(/\s+/g,' '))+'</button>').join(''))}
+ function put(w,name){
+  const area=$('#qsText'),own=api[Object.keys(api).find(n=>nameIn(n,lang())===name)],tail=!own?'':'()'+(own[0]==='do'&&lang()!=='kotlin'?';':'');area.focus()
+  if(!own){area.setRangeText(name,w.a-w.part.length,w.a,'end');return area.oninput()}
+  area.setRangeText((w.dot?'':'cat.')+name+tail,w.a-w.part.length,w.a,'end')
+  if(own[3]){const at=area.selectionStart-tail.length+1;area.setSelectionRange(at,at)}
+  area.oninput()
+ }
+ // A shape enters on its own line, with the indentation of the line where the cursor is.
+ function shapeIn(t){const area=$('#qsText'),a=area.selectionStart,row=area.value.slice(0,a).split('\n').at(-1),pad=/^\s*/.exec(row)[0];area.focus();area.setRangeText((row.trim()?'\n'+pad:'')+t.replaceAll('\n','\n'+pad),a,area.selectionEnd,'end');area.oninput()}
  function paint(){
   const v=rec?.events[pos],now=rec?.problem&&pos===rec.events.length-1&&rec.problem.line||v?.line||0
   const row=(t,i)=>'<span class="'+(i+1===now?'now':'')+'">'+(colour(t,lang())||' ')+'</span>'
@@ -161,14 +178,15 @@ function level(l){
   watch(v)
  }
  const pace=v=>(v?.k==='act'?430:210)/s.speed
- const tell=v=>v.k==='ask'?'<code>cat.'+nameIn(v.name,lang())+'()</code> → <b class="'+v.value+'">'+v.value+'</b>':v.k==='act'?'<code>cat.'+nameIn(v.name,lang())+'()</code>':v.k==='print'?T('Prints: ','Imprime: ')+esc(v.text):v.k==='set'?'<code>'+esc(v.name)+' = '+esc(v.value)+'</code>':v.k==='if'?(v.value?T('The condition is true: enter the block.','La condición es verdadera: entra al bloque.'):T('The condition is false: skip the block.','La condición es falsa: salta el bloque.')):v.value?(v.count?T('Lap '+v.count+' of '+v.of+'.','Vuelta '+v.count+' de '+v.of+'.'):T('Another lap.','Otra vuelta.')):T('The loop ends.','El ciclo termina.')
+ const tell=v=>v.bad&&v.k==='ask'?'<code>cat.'+nameIn(v.name,lang())+'()</code>':v.k==='fn'?T('Enters ','Entra en ')+'<code>'+esc(v.name)+'('+v.args.join(', ')+')</code>':v.k==='back'?(v.value===undefined?T('Leaves ','Sale de ')+'<code>'+esc(v.name)+'</code>':'<code>'+esc(v.name)+'</code> '+T('answers','responde')+' <b>'+esc(v.value)+'</b>'):v.k==='ask'?'<code>cat.'+nameIn(v.name,lang())+'()</code> → <b class="'+v.value+'">'+v.value+'</b>':v.k==='act'?'<code>cat.'+nameIn(v.name,lang())+'('+(v.arg??'')+')</code>':v.k==='print'?T('Prints: ','Imprime: ')+esc(v.text):v.k==='set'?'<code>'+esc(v.name)+' = '+esc(v.value)+'</code>':v.k==='if'?(v.value?T('The condition is true: enter the block.','La condición es verdadera: entra al bloque.'):T('The condition is false: skip the block.','La condición es falsa: salta el bloque.')):v.value?(v.count?T('Lap '+v.count+' of '+v.of+'.','Vuelta '+v.count+' de '+v.of+'.'):T('Another lap.','Otra vuelta.')):T('The loop ends.','El ciclo termina.')
  function watch(v){
   const vars=Object.entries(v?.vars||{}),out=(rec?.events.slice(0,pos+1)||[]).filter(q=>q.k==='print').map(q=>q.text),st=world().state,bag=[st.key&&T('key','llave'),st.parcel&&T('parcel','paquete')].filter(Boolean)
-  $('#qsWatch').innerHTML='<dl class="qsVars"><dt>'+T('Actions','Acciones')+'</dt><dd>'+(v?.actions||0)+(l.budget?' / '+l.budget:'')+'</dd><dt>'+T('Bag','Bolsa')+'</dt><dd>'+(bag.join(', ')||T('empty','vacía'))+'</dd>'+vars.map(([k,q])=>'<dt><code>'+esc(k)+'</code></dt><dd>'+esc(q)+'</dd>').join('')+'</dl>'+(out.length?'<pre class="qsConsole">'+esc(out.slice(-12).join('\n'))+'</pre>':'')
+  const inside=[];for(const q of rec?.events.slice(0,pos+1)||[])q.k==='fn'?inside.push(q.name):q.k==='back'&&inside.pop()
+  $('#qsWatch').innerHTML=(inside.length?'<p class="qsInside">'+T('Inside ','Dentro de ')+'<code>'+inside.map(esc).join(' › ')+'</code>. '+T('Only its own variables are visible.','Solo se ven sus propias variables.')+'</p>':'')+'<dl class="qsVars"><dt>'+T('Actions','Acciones')+'</dt><dd>'+(v?.actions||0)+(l.budget?' / '+l.budget:'')+'</dd><dt>'+T('Bag','Bolsa')+'</dt><dd>'+(bag.join(', ')||T('empty','vacía'))+'</dd>'+vars.map(([k,q])=>'<dt><code>'+esc(k)+'</code></dt><dd>'+esc(q)+'</dd>').join('')+'</dl>'+(out.length?'<pre class="qsConsole">'+esc(out.slice(-12).join('\n'))+'</pre>':'')
  }
  function start(){ // reads the program and runs it once in memory. The page then shows that run.
   let t
-  try{t=parse(text,lang());const used=l.ban.find(n=>JSON.stringify(t).includes('"'+n+'"'));if(used)throw Object.assign(Error(),{line:text.split('\n').findIndex(r=>r.includes(nameIn(used,lang())))+1,text:'turnLeft is not available on this level.|turnLeft no está disponible en este nivel.'})}
+  try{t=parse(text,lang());const no=missing(l,t);if(no?.why==='ban'){const n=nameIn(no.name,lang());throw Object.assign(Error(),{line:text.split('\n').findIndex(r=>r.includes(n))+1,text:n+' is not available on this level.|'+n+' no está disponible en este nivel.'})}}
   catch(err){if(!err.text){if(err instanceof RangeError)err=Object.assign(err,{line:1,text:'This program has too many brackets inside each other.|Este programa tiene demasiados paréntesis unos dentro de otros.'});else throw err}
    $('#qsOut').innerHTML='<div class="qsBad"><b>'+T('I can’t read line ','No puedo leer la línea ')+err.line+'</b><pre>'+esc(text.split('\n')[err.line-1]||'')+'</pre><p>'+e(err.text)+'</p></div>';beep(160,160);return false}
   if(!t.length){$('#qsOut').innerHTML='<div class="qsBad"><p>'+T('The program is empty. Add the first instruction.','El programa está vacío. Agrega la primera instrucción.')+'</p></div>';return false}
@@ -185,6 +203,8 @@ function level(l){
  }
  function roll(){
   if(!playing)return
+  // An endless program shows its first laps and then goes straight to the verdict.
+  if(rec?.problem?.why==='loop'&&pos>120)pos=Math.max(pos,rec.events.length-2)
   const more=advance(),v=rec?.events[pos]
   if(!more){halt();return}
   const line=rec.events[pos+1]?.line
@@ -200,7 +220,7 @@ function level(l){
  function why(p){
   const row=text.split('\n')[p.line-1]?.trim(),where=row?T('line ','la línea ')+p.line+' ('+row+')':T('the end','el final')
   const smart=l.world>1&&(p.why==='wall'||p.why==='wet')
-  return '<p>'+esc(tr(problems[p.why]||p.text).replace('{line}',where))+'</p><p>'+esc(b.where(rec.world))+'. '+(rec.events.findLast(q=>q.k==='ask')?T('Last answer: ','Última respuesta: ')+'<code>'+nameIn(rec.events.findLast(q=>q.k==='ask').name,lang())+'() = '+rec.events.findLast(q=>q.k==='ask').value+'</code>.':'')+'</p><p><b>'+heroName()+':</b> '+e((advice[p.why]||advice.other)[smart?1:0]||advice.other[0])+'</p>'
+  return '<p>'+esc(tr(problems[p.why]||p.text).replace('{line}',where).replace('{heard}',rec.world.state.heard))+'</p><p>'+esc(b.where(rec.world))+'. '+(rec.events.findLast(q=>q.k==='ask')?T('Last answer: ','Última respuesta: ')+'<code>'+nameIn(rec.events.findLast(q=>q.k==='ask').name,lang())+'() = '+rec.events.findLast(q=>q.k==='ask').value+'</code>.':'')+'</p><p><b>'+heroName()+':</b> '+e((advice[p.why]||advice.other)[smart?1:0]||advice.other[0])+'</p>'
  }
  function judge(){
   if(judged)return;judged=true
@@ -208,9 +228,9 @@ function level(l){
   save()
   globalThis.saga?.react?.(result.ok?'win':'retry')
   if(!result.ok){
-   beep(170,220);const here=!rec.ok,blocks_=result.problem.why==='blocks'
-   $('#qsOut').innerHTML='<div class="qsMiss"><b>'+esc(mentor.voice(hero(),'retry'))+'</b>'+(here?why(rec.problem):blocks_?'<p>'+e(problems.blocks)+' '+result.blocks+' / '+l.most+'.</p>':'<p>'+T('It works on this map, but not on map '+(result.at+1)+'. The program assumed something that is not always true.','Funciona en este mapa, pero no en el mapa '+(result.at+1)+'. El programa supuso algo que no siempre es cierto.')+'</p><button class="primary" id="qsSee">'+T('See map '+(result.at+1),'Ver el mapa '+(result.at+1))+' →</button>')+
-   (r.t>=3&&!r.s?'<p class="qsRow">'+T('Stuck? The lesson explains this idea.','¿Atascado? La lección explica esta idea.')+' <button class="outline" data-lesson="'+(l.world===1?'flow':l.concepts.some(c=>['and','or','not'].includes(c))?'truth':'flow')+'">'+T('Open the lesson','Abrir la lección')+'</button> '+T('Your program stays saved here.','Tu programa queda guardado aquí.')+'</p>':'')+'</div>'
+   beep(170,220);const here=!rec.ok,rule=['blocks','nofn','ban'].includes(result.problem.why)&&result.problem.why
+   $('#qsOut').innerHTML='<div class="qsMiss"><b>'+esc(mentor.voice(hero(),'retry'))+'</b>'+(here?why(rec.problem):rule?'<p>'+e(problems[rule])+(rule==='blocks'?' '+result.blocks+' / '+l.most+'.':'')+'</p>':'<p>'+T('It works on this map, but not on map '+(result.at+1)+'. The program assumed something that is not always true.','Funciona en este mapa, pero no en el mapa '+(result.at+1)+'. El programa supuso algo que no siempre es cierto.')+'</p><button class="primary" id="qsSee">'+T('See map '+(result.at+1),'Ver el mapa '+(result.at+1))+' →</button>')+
+   (r.t>=3&&!r.s?'<p class="qsRow">'+T('Stuck? The lesson explains this idea.','¿Atascado? La lección explica esta idea.')+' <button class="outline" data-lesson="'+(l.world===6?'l:1':l.world===5?'n:state':l.world>1&&l.concepts.some(c=>['and','or','not'].includes(c))?'n:truth':'n:flow')+'">'+T('Open the lesson','Abrir la lección')+'</button> '+T('Your program stays saved here.','Tu programa queda guardado aquí.')+'</p>':'')+'</div>'
    $('#qsOut').scrollIntoView({block:'nearest'})
    if($('#qsSee'))$('#qsSee').onclick=()=>{at=result.at;maps();rec=null;run()}
    return
@@ -252,15 +272,16 @@ function level(l){
  $('#qs').addEventListener('click',ev=>{
   const m=ev.target.closest('[data-mode]'),i=ev.target.closest('[data-idea]')
   if(i){halt();return teach(i.dataset.idea,()=>i.focus())}
-  if(!m||m.dataset.mode===s.mode)return
+  if(!m||l.code||m.dataset.mode===s.mode)return
   if(s.mode==='code'){let t=null;try{t=toBlocks(parse(text,lang()))}catch{}if(!t&&text.trim()){$('#qsOut').innerHTML='<div class="qsBad"><p>'+T('This code can’t be shown as blocks: it has a mistake or uses variables. It stays here as code.','Este código no se puede mostrar en bloques: tiene un error o usa variables. Sigue aquí como código.')+'</p></div>';return}tree=t||[];text=print(tree,lang()).text}
   halt();rec=null;pos=-1;s.mode=m.dataset.mode;keep();edit()
  })
  $('#qsLang').onchange=ev=>{
-  let t=null;try{t=toBlocks(parse(text,lang()))}catch{}
+  let t=null,code=null;try{const now=parse(text,lang());t=l.code?null:toBlocks(now);if(!t&&now.length){code=print(now,ev.target.value).text;parse(code,ev.target.value)}}catch{code=null}
   s.lang=ev.target.value;halt();rec=null;pos=-1;breaks.clear()
-  // A program with variables has no blocks, so each language keeps its own draft.
-  if(t){tree=t;text=print(tree,lang()).text}else text=drafts[lang()]??''
+  // What cannot be said the same way in the other language waits in its own draft.
+  if(t){tree=t;text=print(tree,lang()).text}else text=code??drafts[lang()]??(l.start?print(fresh(),lang()).text:'')
+  $('.qsMission').innerHTML=missionText()
   keep();help();edit()
  }
  view={stop(){clearTimeout(timer);playing=false;b.stop()},state:()=>({at,hints}),restore(k){at=k.at;hints=k.hints;maps();help();paint()}}

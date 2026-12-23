@@ -2,9 +2,9 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{pathToFileURL}=require('node:url')
 const dir=[__dirname+'/../dist/',__dirname+'/../public/'].find(d=>fs.existsSync(d+'quest-lang.js')),load=f=>import(pathToFileURL(dir+f).href)
 ;(async()=>{
-const L=await load('quest-lang.js'),W=await load('quest-world.js'),C=await load('quest-check.js'),Q=await load('quest-levels.js'),X=await load('quest-text.js')
+const L=await load('quest-lang.js'),W=await load('quest-world.js'),C=await load('quest-check.js'),Q=await load('quest-levels.js'),X=await load('quest-text.js'),M=await load('quest-later.js')
 const all=Array.from({length:Q.playable},(_,i)=>Q.levelsOf(i+1)).flat()
-const calls=path=>path.map(name=>({k:'call',name})),langs=Object.keys(L.languages)
+const calls=path=>path.map(name=>({k:'call',name})),print=(...w)=>require('node:crypto').createHash('sha256').update(JSON.stringify(w.map(Q.levelsOf))).digest('hex').slice(0,16),langs=Object.keys(L.languages)
 // ---- the languages
 const run=(code,lang,place={rows:['#####','#...#','#####'],x:1,y:1,d:1})=>{const r=C.record(place,L.parse(code,lang),lang);return {...r,said:r.events.filter(e=>e.k==='print').map(e=>e.text).join()}}
 const bad=(code,lang,line,word)=>{try{L.parse(code,lang)}catch(e){assert.equal(e.line,line,code+' → '+e.message);assert(e.text.includes('|')&&(!word||e.text.includes(word)),code+' → '+e.text);return}assert.fail('accepted '+code)}
@@ -16,13 +16,28 @@ assert.equal(run('println(2147483647 + 1)','kotlin').said,'-2147483648');assert.
 assert.equal(run('println(1 / 0)','kotlin').problem.why,'math')
 bad('cat.moveforward()','kotlin',1,'moveForward');bad('cat.moveForward();','rust',1,'move_forward');bad('cat.moveForward()\ncat.jump();','java',1,'semicolon');bad('moveForward()','kotlin',1,'cat.moveForward')
 bad('if (cat.jump()) { }','kotlin',1,'nothing');bad('while (3) { }','java',1,'true or false');bad('val x = 1\nx = 2','kotlin',2,'var');bad('let x = 1;\nx += 1;','rust',2,'mut');bad('println(y)','kotlin',1,'exist')
-bad('if (cat.isPathClear()) {\n cat.jump()','kotlin',1,'closed');bad('cat.isPathClear()','kotlin',1,'question');bad('cat.moveForward(3)','kotlin',1,'loop');bad('fetch("x")','java',1);bad('cat.constructor()','kotlin',1);bad('int x = true;','java',1);bad('cat.jump() cat.jump()','kotlin',1,'one instruction')
+bad('if (cat.isPathClear()) {\n cat.jump()','kotlin',1,'closed');bad('cat.isPathClear()','kotlin',1,'question');// functions, their own variables and the numbers of the world
+const post={rows:['#######','#n..QW#','#######'],x:1,y:1,d:1,signs:{'1,1':3},say:[6]}
+for(const [g,code] of Object.entries({
+ kotlin:'fun twice(n: Int) = n * 2\nfun go(n: Int): Int {\n  var c = 0\n  while (true) {\n    if (c == n) return c\n    cat.moveForward()\n    c += 1\n  }\n}\nval a = cat.readSign()\nval c = twice(go(a))\ncat.say(c)\ncat.moveForward()\ncat.drink()\nprintln("$a $c")',
+ java:'static int twice(int n) { return n * 2; }\nint go(int n) {\n  for (int i = 0; i < n; i++) cat.moveForward();\n  return n;\n}\nint a = cat.readSign();\nint c = twice(go(a));\ncat.say(c);\ncat.moveForward();\ncat.drink();\nSystem.out.println(a + " " + c);',
+ rust:'fn twice(n: i32) -> i32 { n * 2 }\nfn go(cat: &mut Cat, n: i32) -> i32 {\n  for _ in 0..n { cat.move_forward(); }\n  if n > 0 { n } else { 0 }\n}\nlet a = cat.read_sign();\nlet c = twice(go(cat, a));\ncat.say(c);\ncat.move_forward();\ncat.drink();\nprintln!("{} {c}", a);'})){const r=run(code,g,post);assert(r.ok,g+JSON.stringify(r.problem));assert.equal(r.said,'3 6');const fnEvent=r.events.find(e=>e.k==='fn');assert.deepEqual({...fnEvent.vars},{n:3},'a function sees only what it receives')}
+assert.equal(run('cat.say(5)','kotlin',{...post,x:4}).problem.why,'wrongsay');assert.equal(run('cat.say(6)','kotlin',post).problem.why,'noguard');assert.equal(run('cat.moveForward()\nval n = cat.readSign()','kotlin',post).problem.why,'nosign')
+assert.equal(run('fun f(n: Int): Int = f(n + 1)\nprintln(f(1))','kotlin').problem.why,'deep')
+assert.equal(run('fun main() {\n  println(f())\n}\nfun f(): Boolean { return !false }','kotlin').said,'true')
+bad('val a = 1\nfun f() { println(a) }','kotlin',2,'outside');bad('fun f(n: Int): Int {\n if (n > 1) return 2\n}','kotlin',1,'without returning');bad('fun f(n: Int) = f(n)\nf(1)','kotlin',1,'returns');bad('fun f(n: Int) { }\nf()','kotlin',2,'1 value');bad('fun f(n: Int) { }\nf(true)','kotlin',2,'number');bad('go()','kotlin',1,'no function')
+bad('fn f() { cat.jump(); }','rust',1,'&mut Cat');bad('fn f(cat: &mut Cat, n: i32) { cat.jump(); }\nf(cat, cat.read_sign());','rust',2,'lend');bad('fn f(cat: &mut Cat) { cat.jump(); }\nf();','rust',2,'hand it over');bad('return 3','kotlin',1,'inside a function');bad('if (true) {\n fun f() { }\n}','kotlin',2,'outside')
+bad('int f(int n) { return true; }','java',1,'number');bad('cat.say()','kotlin',1,'needs a value');bad('cat.say(true)','kotlin',1,'number');bad('cat.readSign()','kotlin',1,'gives a number');bad('fun jump() { }','kotlin',1,'already');bad('fun f() { }\nfun f() { }','kotlin',2,'two functions');bad('println(1 & 2)','kotlin',1,'&')
+// A program with variables written in one language can be read in another, and does the same.
+{const code='fun half(n: Int): Int {\n    return n / 2\n}\nvar t = 0\nfor (i in 1..4) {\n    t += half(i)\n    if (t > 3) break\n}\nprintln("t $t")',said=run(code,'kotlin').said;for(const g of langs)assert.equal(run(L.print(L.parse(code,'kotlin'),g).text,g).said,said,g)}
+assert.throws(()=>L.print(L.parse('var n = 3\nrepeat(n) {\n  n += 1\n}','kotlin'),'java'),'a Java loop would read the new limit')
+bad('cat.moveForward(3)','kotlin',1,'loop');bad('fetch("x")','java',1);bad('cat.constructor()','kotlin',1);bad('int x = true;','java',1);bad('cat.jump() cat.jump()','kotlin',1,'one instruction')
 assert.equal(run('while (true) { }','java').problem.why,'loop');assert.equal(run('while (true) {\n cat.turnLeft()\n}','kotlin').problem.why,'loop')
 for(const junk of ['','{','}}','((((','cat.','"','for (','let','if','@','cat.jump(','val x: = 3','\\','while(','fn main() {','😀']) for(const l of langs){try{L.parse(junk,l)}catch(e){assert(e.text?.includes('|'),`${l} ${junk}: ${e.stack}`)}}
 assert.throws(()=>L.parse('('.repeat(3000),'kotlin'));assert.throws(()=>L.parse('if (true) {'.repeat(300),'kotlin'),e=>!!e.text)
 // ---- the levels
 // Saved progress points at level numbers. If this changes on purpose, raise the version and run scripts/quest-report.mjs.
-assert.equal(require('node:crypto').createHash('sha256').update(JSON.stringify(Array.from({length:Q.playable},(_,i)=>Q.levelsOf(i+1)))).digest('hex').slice(0,16),'a2cc2526ee4adc8d')
+assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35')
 assert.equal(all.length,Q.playable*100);assert.equal(new Set(all.map(l=>l.id)).size,all.length);assert.equal(new Set(all.map(l=>l.world+l.shape)).size,all.length)
 const text=(s,at)=>{const p=X.both(s);assert(p.length===2&&p.every(x=>x.trim()),at+': '+s)}
 let places=0
@@ -32,22 +47,28 @@ for(const l of all){
  for(const p of l.places)assert(W.solve(p,moves),at+'has a place without solution')
  // The same program, written in each language and read again, must do the same.
  for(const g of langs){const t=L.print(l.ref,g);const again=L.parse(t.text,g),r=C.trial(l,again,g);assert(r.ok&&r.actions===good.actions&&r.blocks===good.blocks,at+g);assert.equal(t.text.split('\n').length,t.at.length)
+  if(l.world>3)assert.equal(L.print(again,g).text,t.text)
+  if(l.code)continue
   assert.deepEqual(L.toBlocks(again),JSON.parse(JSON.stringify(l.ref)).map(function clean(s){for(const k of ['then','else','body'])if(s[k])s[k]=s[k].map(clean);return s}),at+g+' blocks')}
  assert(!C.trial(l,[]).ok,at+'empty program');assert(!C.trial(l,l.ref.slice(0,-1)).ok,at+'unfinished program')
  assert(!C.trial(l,[{k:'while',c:{k:'bool',v:true},body:calls(['turnLeft'])}]).ok,at+'endless program')
- if(l.world>1)for(const p of l.places)assert(!C.trial(l,calls(W.solve(p,moves))).ok,at+'a copied route passes')
+ if(l.world>1)for(const p of l.places)assert(!C.trial(l,C.route(p,W.solve(p,moves))).ok,at+'a copied route passes')
+ // The idea of the level cannot be skipped: without the inner loop or the function the program does not fit.
+ if(l.family==='nest')assert(M.unrolled(l.ref)>l.most,at+'inner loop');if(l.fn==='any')assert(M.inlined(l.ref)>l.most,at+'function')
+ if(l.fn)assert.equal(C.trial(l,l.ref.filter(s=>s.k!=='fn').concat({k:'fn',name:'idle',params:[],ret:'nothing',body:[]}).filter(s=>!JSON.stringify(s).includes('"k":"run"'))).problem.why,'nofn',at)
+ if(l.world===5)assert(/"k":"(let|set)"/.test(JSON.stringify(l.ref)),at+'variable')
  if(l.repair)assert(l.start&&!C.trial({...l,most:0},l.start).ok,at+'broken start');if(l.budget)assert.equal(W.solve(l.places[0],moves).length,l.budget,at+'budget')
- assert(X.families[l.family]&&l.parts.every(p=>X.parts[p]),at+'text');assert(l.concepts.length&&l.concepts.every(c=>X.concepts[c]),at+l.concepts);assert(!l.concept||X.concepts[l.concept])
+ assert((l.notes||[]).every(([k,x])=>X.notes[k]&&(X.amounts[k+':'+x]||/^[\dnabc ()+*\/%-]*$/.test(x))),at+JSON.stringify(l.notes));assert(X.families[l.family]&&l.parts.every(p=>X.parts[p]),at+'text');assert(l.concepts.length&&l.concepts.every(c=>X.concepts[c]),at+l.concepts);assert(!l.concept||X.concepts[l.concept])
  for(const p of l.places)assert(p.rows.length<=10&&p.rows[0].length<=11&&p.rows.every(r=>r.length===p.rows[0].length),at+'size')
 }
 for(const [id,f] of Object.entries(X.families)){f[0].forEach(t=>text(t,id));f.slice(1).forEach(t=>text(t,id))}
-for(const [id,c] of Object.entries(X.concepts)){text(c[0],id);text(c[1],id);text(c[2],id);const r=C.record(Q.demo(c[3]),L.parse(c[4],'kotlin'));assert(!r.problem||r.problem.why.startsWith('left'),id+' demo '+JSON.stringify(r.problem))}
-for(const x of [X.parts,X.extra,X.problems])for(const [k,v] of Object.entries(x))text(v,k)
+for(const [id,c] of Object.entries(X.concepts)){text(c[0],id);text(c[1],id);text(c[2],id);const r=C.record(Q.demo(c[3],c[5]),L.parse(c[4],'kotlin'));assert(!r.problem||r.problem.why.startsWith('left'),id+' demo '+JSON.stringify(r.problem))}
+for(const x of [X.parts,X.extra,X.problems,X.notes,X.amounts])for(const [k,v] of Object.entries(x))text(v,k)
 for(const x of X.worlds){text(x.name,'world');text(x.learn,'world');for(const h of [4,5])x.say?.[h].forEach(t=>text(t,'say'))}
 assert(X.proofs.every(w=>w.length===5&&w.every(q=>q.length===4)))
 // ---- opening worlds, groups and review
 const R=await load('quest-state.js'),yes=()=>true,s=R.blank(),win=(w,from,to)=>{for(let n=from;n<=to;n++)s.levels[R.id(w,n)]={s:1,t:1,h:0}}
-assert.deepEqual(R.world(s,1,()=>false),{open:false,built:true,need:['truth','flow'],before:0});assert.deepEqual(R.world(s,1,x=>x==='truth').need,['flow']);assert(R.world(s,1,yes).open);assert(!R.world(s,2,yes).open);assert(!R.world(s,Q.playable+1,yes).built)
+assert.deepEqual(R.world(s,1,()=>false),{open:false,built:true,need:['n:truth','n:flow'],before:0});assert.deepEqual(R.world(s,1,x=>x==='n:truth').need,['n:flow']);assert.deepEqual(R.world(s,5,x=>x[0]==='n').need,['l:0']);assert.deepEqual(R.world(s,6,()=>false).need,['n:truth','n:flow','n:state','l:1']);assert(R.world(s,1,yes).open);assert(!R.world(s,2,yes).open);assert(!R.world(s,Q.playable+1,yes).built)
 assert(R.open(s,all[0],yes));assert(!R.open(s,all[20],yes));win(1,1,15);assert(!R.open(s,all[20],yes));win(1,16,16);assert(R.open(s,all[20],yes));assert(!R.open(s,all[40],yes));win(1,17,40);assert(R.open(s,all[40],yes));assert(R.world(s,2,yes).open);assert(!R.open(s,all[100],()=>false))
 const l0=all[100],ok={ok:true,actions:l0.par.actions,blocks:l0.par.blocks},no={ok:false,problem:{why:'wall'}},t=R.blank()
 for(let i=0;i<3;i++)assert(!R.attempt(t,l0,no,C.stars(l0,no),0,1));assert(t.concepts.if.review);assert.equal(t.levels[l0.id].t,3);assert(!t.levels[l0.id].s)

@@ -17,7 +17,7 @@ copyFileSync(compiled,join(root,'hosted','public','dashboard.css'))
 const files=readdirSync(source).sort()
 const read=name=>readFileSync(join(source,name),'utf8')
 // Loaded on demand, so index.html does not mention them.
-const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','pal3d.js','guides-data.js','quest.js','quest-state.js','quest-levels.js','quest-text.js','quest-lang.js','quest-world.js','quest-check.js','quest-board.js','quest-blocks.js','detective.js','detective-cases.js','detective-levels.js','detective-scenes.js','detective-db.js','detective-oracle.js','pglite.js',...files.filter(f=>/^pet-[-\w]+\.(glb|webp)$|^pglite-\w+\.bin$/.test(f))]
+const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','pal3d.js','guides-data.js','quest.js','quest-state.js','quest-levels.js','quest-later.js','quest-draw.js','quest-text.js','quest-lang.js','quest-world.js','quest-check.js','quest-board.js','quest-blocks.js','detective.js','detective-cases.js','detective-levels.js','detective-scenes.js','detective-db.js','detective-oracle.js','pglite.js',...files.filter(f=>/^pet-[-\w]+\.(glb|webp)$|^pglite-\w+\.bin$/.test(f))]
 const raw=name=>readFileSync(join(source,name))
 const refs=Array.from(read('index.html').matchAll(/(?:src|href)=["']?([^"' >]+)/g),m=>m[1])
 if(JSON.stringify([...refs,...lazy,'index.html','learn.html','favicon.svg'].sort())!==JSON.stringify(files))

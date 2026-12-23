@@ -23,7 +23,9 @@
 | `quest-world.js` | Grid, rules, commands and questions, and an independent solver |
 | `quest-lang.js` | Kotlin, Java and Rust to one tree, the step-by-step runner, and tree to code |
 | `quest-check.js` | Runs a program on every map of a level and gives the three stars |
-| `quest-levels.js` | Level plan and deterministic generator |
+| `quest-levels.js` | Level plan and deterministic generator, families of worlds 1 to 3 |
+| `quest-later.js` | Families and plan of worlds 4 to 6 |
+| `quest-draw.js` | Shared helpers: route to map, repeatable dice, small program trees |
 | `quest-text.js` | Every sentence, `English\|Español` |
 | `quest-state.js` | Opening of worlds and groups, attempts, mastery and review |
 | `quest-board.js`, `quest-blocks.js`, `quest.js`, `quest.css` | Drawing, block editor and pages |
@@ -35,13 +37,16 @@ Progress is saved under `codepath-quest-v1` with the rest of the learner's accou
 - A level is judged by what the program does on every map, never by its text.
 - Three stars: it works, no wasted actions, nothing said twice. Attempts and hints never remove stars.
 - A group opens with four of every five levels of the previous one. A world opens with 40 solved in the previous world.
-- A program stops after 3,000 steps. Programs are limited to 8,000 characters and 30 nested blocks.
+- Worlds 1 to 4 need the lessons on logic and control flow. World 5 also needs the lessons on state and on variables and types. World 6 needs state and functions. A module shown by assessment counts.
+- World 5 allows only the questions the exercise uses, so looking at the road cannot replace the variable. World 6 accepts only programs with a function that is called.
+- A function sees only its parameters. In Rust a function that moves the cat receives `cat: &mut Cat`.
+- A program stops after 3,000 steps or 60 calls inside each other. Programs are limited to 8,000 characters and 30 nested blocks.
 - Level IDs and definitions are pinned by a fingerprint in the test, because saved progress refers to them.
 
 ## Milestones
 
 1. **Done:** engine, three languages, blocks, unlocking, saving, worlds 1 to 3 (300 levels). See [the level report](../../quest-levels.md).
-2. Worlds 4 to 6: nested logic, variables, functions. The runner already has variables and arithmetic. It needs user functions.
+2. **Done:** worlds 4 to 6 (300 levels): nested logic and mazes, variables with numbered signs and a guard who asks for the answer, and the learner's own functions with parameters, return values and scope. From world 5 on the learner writes code, without blocks.
 3. Worlds 7 to 9: collections, objects, lambdas.
 4. Worlds 10 and 11: algorithms and design patterns, with several characters on the board.
 5. Worlds 12 and 13: concurrency and the final trials with written reasoning.
