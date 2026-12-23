@@ -222,7 +222,8 @@ const interview=[
  ['Where are you starting from?|¿Desde dónde empiezas?', 'I’ve never written code|Nunca he programado','I can follow an example|Puedo seguir un ejemplo','I build things independently|Construyo proyectos por mi cuenta'],
  ['What would you like to do first?|¿Qué te gustaría hacer primero?', 'Understand how programs work|Entender cómo funcionan los programas','Build an app or a backend|Crear una aplicación o un servicio','Work with data and collections|Trabajar con datos y colecciones','Prevent bugs and understand memory|Evitar errores y entender la memoria'],
  ['Do you have a language in mind?|¿Tienes algún lenguaje en mente?', 'Choose for me|Elige por mí','Kotlin','Java','Rust'],
- ['What usually helps an idea click?|¿Qué suele ayudarte a entender una idea?', 'A story from everyday life|Una historia cotidiana','A diagram I can follow|Un diagrama paso a paso','An example I can change|Un ejemplo que pueda cambiar']
+ ['What usually helps an idea click?|¿Qué suele ayudarte a entender una idea?', 'A story from everyday life|Una historia cotidiana','A diagram I can follow|Un diagrama paso a paso','An example I can change|Un ejemplo que pueda cambiar'],
+ ['How much time can you give this?|¿Cuánto tiempo le puedes dar?', '15 minutes, five days a week|15 minutos, cinco días a la semana','30 minutes, five days a week|30 minutos, cinco días a la semana','Two hours on two days|Dos horas, dos días a la semana','An hour, five days a week|Una hora, cinco días a la semana']
 ]
 const rationale=[
  'We’ll calculate a small total so you can see how names become values.|Calcularemos un total para ver cómo los nombres representan valores.',
@@ -245,14 +246,14 @@ function chooseStart(profile,answers){
 }
 const fullHero=id=>globalThis.companionBody?.(id,ranked.avatar(id))??ranked.avatar(id)
 function chooseHero(s){
- main.innerHTML='<section id="mt" translate="no"><div class="mtChoose"><small>MOTIFF</small><h1>'+tr('Choose your companion|Elige a tu compañero')+'</h1><div class="mtCast">'+cast.map((n,i)=>'<button data-hero="'+i+'">'+fullHero(i)+'<strong>'+n+'</strong><small>'+tr(roles[i])+'</small><span class="mtTrait">'+voice(i,'trait')+'</span></button>').join('')+'</div></div></section>'
+ main.innerHTML='<section id="mt" translate="no"><div class="mtChoose"><small>MOTIFF</small>'+(p.guideChosen?'':'<p class="mtHello">'+tr('Welcome. In this kingdom, King Mango rules with music and Grandmaster Limón keeps the lamp of learning lit. Nobody here learns alone.|Te damos la bienvenida. En este reino, el rey Mango gobierna con música y el gran maestro Limón mantiene encendida la lámpara del saber. Aquí nadie aprende solo.')+'</p>')+'<h1>'+tr('Choose your companion|Elige a tu compañero')+'</h1><p>'+tr('They explain in their own way. You can change companion later and keep all your progress.|Cada uno explica a su manera. Puedes cambiar después sin perder tu progreso.')+'</p><div class="mtCast">'+cast.map((n,i)=>'<button data-hero="'+i+'">'+fullHero(i)+'<strong>'+n+'</strong><small>'+tr(roles[i])+'</small><span class="mtTrait">'+voice(i,'trait')+'</span></button>').join('')+'</div></div></section>'
  document.querySelector('#mt').onclick=e=>{
  const id=e.target.closest('[data-hero]')?.dataset.hero
  if(id==null||!cast[id])return
  ranked.select(+id,true,true)
  globalThis.saga?.refreshCompanion?.()
  p.guideChosen=true;save()
- s.phase=s.resume||(s.step===4?'open':'profile');delete s.resume;draw()
+ s.phase=s.resume||(s.step===interview.length?'open':'profile');delete s.resume;draw()
  }
 }
 function start(){
@@ -261,7 +262,7 @@ function start(){
  session={phase:p.guideChosen&&ranked.player().hero!=null?(profile?'open':'profile'):'choose',
  draft:profile?[...profile]:[...(p.draft||[])],step:profile?0:(p.draft||[]).length,
  beginner:profile?.[0]===0,i:p.next??(profile?chooseStart(p,profile):0),miss:0,mode:Adapter.mode(p)}
- if(session.step===4&&session.phase!=='choose'){session.phase='open';session.i=chooseStart(p,session.draft)}
+ if(session.step===interview.length&&session.phase!=='choose'){session.phase='open';session.i=chooseStart(p,session.draft)}
  draw()
 }
 function languageFor(i,answers){
@@ -377,7 +378,7 @@ function draw(){
  let content='',tag='',mood=s.pause||s.hints?'support':phase==='transfer'?'challenge':end||phase==='done'?'joy':'curious'
  if(phase==='profile'){
  const q=interview[s.step]
- tag=tr('Getting to know you|Para conocerte')+' · '+(s.step+1)+'/4'
+ tag=tr('Getting to know you|Para conocerte')+' · '+(s.step+1)+'/'+interview.length
  content=(s.step===0?'<p class="mtHello">'+say('hello')+'</p>':'')+'<h1>'+tr(q[0])+'</h1><div class="mtAnswers">'+q.slice(1).map((label,j)=>button(label,'pick'+j)).join('')+'</div>'+button('Back|Volver','back')
  }else if(first){
  const [level,goal,lang,format]=s.draft
@@ -385,7 +386,8 @@ function draw(){
  const path=routeFor(s.draft)
  const bridge=level===0&&i===0
  const next=path.find(k=>k!==i&&!p.skills[k].transfer)
- content='<p class="mtHello">'+say('plan')+'</p><h1>'+languageFor(i,s.draft)+' · '+tr(c[1])+'</h1><ul>'+s.draft.slice(0,3).map((x,j)=>'<li>'+tr(interview[j][x+1])+'</li>').join('')+'</ul><p class="mtNote">'+(bridge?tr('We’ll use a shopping total to learn how a program runs, one line at a time.|Usaremos el total de una compra para aprender cómo se ejecuta un programa, línea por línea.'):tr(rationale[i]))+' '+tr(approach[format])+'</p>'+(next!=null?'<small>'+tr('Next|Después')+' · '+topics[next][0]+' · '+tr(topics[next][1])+'</small>':'')+'<p>'+tr('Does this match where you are, or should I adjust?|¿Coincide con tu nivel o lo ajustamos?')+'</p>'+button('Start my lesson|Empezar mi lección','start',true)+button('Adjust my plan|Ajustar mi plan','adjust')+button('Change companion|Cambiar de compañero','switch')
+ const road=globalThis.roadmap?.preview(s.draft)
+ content='<p class="mtHello">'+say('plan')+'</p>'+(road?'<h1>'+tr('Your road starts here: |Tu camino empieza aquí: ')+tr(road.title)+'</h1><p>'+tr(road.why)+'</p>'+button('See my roadmap|Ver mi mapa','roadmap',true)+'<h2>'+tr('Or warm up with me|O calienta conmigo')+'</h2>':'')+'<h1>'+languageFor(i,s.draft)+' · '+tr(c[1])+'</h1><ul>'+s.draft.slice(0,3).map((x,j)=>'<li>'+tr(interview[j][x+1])+'</li>').join('')+'</ul><p class="mtNote">'+(bridge?tr('We’ll use a shopping total to learn how a program runs, one line at a time.|Usaremos el total de una compra para aprender cómo se ejecuta un programa, línea por línea.'):tr(rationale[i]))+' '+tr(approach[format])+'</p>'+(next!=null?'<small>'+tr('Next|Después')+' · '+topics[next][0]+' · '+tr(topics[next][1])+'</small>':'')+'<p>'+tr('Does this match where you are, or should I adjust?|¿Coincide con tu nivel o lo ajustamos?')+'</p>'+button('Start my lesson|Empezar mi lección','start',!road)+button('Adjust my plan|Ajustar mi plan','adjust')+button('Change companion|Cambiar de compañero','switch')
  }else if(phase==='done'){
  tag=tr('Session complete|Sesión completa')
  content='<h1>'+tr('Your own words|En tus palabras')+'</h1><p>'+esc(p.note)+'</p>'+button('Next session|Siguiente sesión','new',true)
@@ -441,16 +443,17 @@ function draw(){
  s.draft=s.draft.slice(0,s.step)
  s.draft.push(+a.slice(4));s.step++
  if(!p.profile){p.draft=[...s.draft];save()}
- if(s.step===4){s.phase='open';s.i=chooseStart(p,s.draft);s.edited=true}
+ if(s.step===interview.length){s.phase='open';s.i=chooseStart(p,s.draft);s.edited=true}
  return draw()
  }
  if(a==='new'){session=null;return start()}
- if(a==='start'){
+ if(a==='start'||a==='roadmap'){
  const changed=!p.profile||s.edited
  s.edited=false
  p.profile=[...s.draft];delete p.draft
  p.beginner=s.beginner=s.draft[0]===0
  if(changed){p.formats=[0,0,0];p.formats[s.draft[3]]=4}
+ if(a==='roadmap'){save();return go(11)}
  p.next=s.i
  const idle=p.last&&Date.now()-p.last>3*86400000
  lesson();if(idle){s.pause=true;draw()}return
@@ -471,6 +474,7 @@ function draw(){
  if(form)form.onsubmit=e=>{e.preventDefault();answer(form.querySelector('input').value)}
 }
 function show(){if(!session||p!==undefined&&p.last&&Date.now()-p.last>86400000&&session.phase==='done')start();else draw()}
-return {show,evidence,voice,topics,Profiler,Diagnoser,Evaluator,Adapter,Planner,fresh}
+const adjust=()=>{go(10);session.step=0;session.phase='profile';draw()}
+return {show,evidence,profile:()=>load().profile,adjust,voice,topics,Profiler,Diagnoser,Evaluator,Adapter,Planner,fresh}
 })()
 globalThis.mentor=mentor

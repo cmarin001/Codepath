@@ -8,7 +8,7 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "sync:site": "node scripts/site-parity.mjs --write && npm run build",
-    "check": "node scripts/site-parity.mjs && node scripts/build.mjs --check",
+    "check": "node scripts/site-parity.mjs && node scripts/build.mjs --check && node scripts/traceability.mjs --check",
     "verify": "npm run check && npm test && cd hosted && node --test --test-concurrency=2 tests/*.cjs tests/progress.mjs",
     "test": "npm run build && node --test --test-concurrency=2 tests/*.cjs",
     "start": "npm run build && node --env-file-if-exists=.env server.cjs",

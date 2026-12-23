@@ -67,3 +67,5 @@ body:has(#mt) .cp-top{background:transparent}
 @keyframes limonLight{50%{filter:drop-shadow(0 0 9px #ffbd4b99)}}
 
 body:has(.studyPal:not([data-mode=hidden])) #mt[data-session=lesson] .mtFace{display:none}
+#mt :is(p,li),#mt .mtHello{color:inherit}
+#mt h2{color:inherit;font-size:17px;margin:26px 0 0}

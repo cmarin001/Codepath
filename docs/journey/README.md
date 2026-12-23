@@ -1,0 +1,53 @@
+# From zero to backend engineer: audit and status
+
+Status on 2026-12-23. The topic-by-topic list is in [traceability.md](traceability.md), which is generated from the curriculum the site uses.
+
+## What the audit found
+
+| Area | Finding |
+|---|---|
+| Curriculum | 34 original lessons in 12 modules. No stage before code, no prerequisites between modules, nothing on how the internet works. |
+| Original lessons | The live editor opens with an answer that already passes. Running it proves nothing, and learners tick the test boxes themselves. The placement check uses module challenges instead, because their starters fail. |
+| Challenges | 1,200 entries cover 132 topics. They come from 319 distinct solution programs. The rest are variants with other wording or inputs. |
+| Drills | 2,000 generated drills combine 50 calculations, 5 filters and 8 reports. They are parameterised practice, not 2,000 separate objectives. |
+| Execution | The browser runs a small subset of Kotlin. It does not compile Java or Rust, and it is not the JVM. The site says so. |
+| Accounts | Self-hosted: Google sign-in and SQLite. Hosted: ChatGPT sign-in and D1. Both use the same progress endpoint with revision checks. |
+| Books | Six commercial PDFs are tracked in `hosted/`. Publishing the repository redistributes them. The owner has to decide what happens to them. |
+
+## What works now
+
+- The first visit goes in this order: welcome, companion, five questions, explained roadmap, optional tour, first mission.
+- The map has 16 stages and 41 modules with prerequisites, seven states, estimated hours, reasons and links.
+- All 155 roadmap.sh/backend topics are placed on it. A topic without an exercise says so on the page.
+- Experienced learners can show what they know, module by module. That counts as "shown", never as "mastered".
+- Stage Zero has nine lessons without code. Two more explain names, hosting, DNS, browsers and HTTP. Each has 13 steps, a model to step through and both languages.
+- Passing a lesson needs every check, a written reflection and one new case solved at the first try without hints. Recall follows after 1, 3, 7, 14 and 30 days.
+- Repeated misses bring hints, then the model and an everyday example, then the earlier lesson and the reasoning.
+- The Driver.js tour can go forward and back, pause, resume after a reload, be skipped and be replayed.
+
+## What is missing
+
+- 13-step lessons for stages 1 to 4 and 6 to 15. Existing lessons and labs are linked, but not rewritten.
+- Any exercise for the topics marked **Gap**. The largest groups are Git, authentication, web security, indexes and ORMs, CI/CD, and AI tools.
+- Animated models for memory, call stacks, map/filter/reduce, SQL joins, and threads.
+- 50 to 100 different exercises per module.
+- Java and Rust versions of exercises, and real compilers for any language.
+- Chapter references. The map links documentation by page. The older reading routes keep their chapter names, which were not checked again.
+- The published site. See below.
+
+## Files
+
+| File | Job |
+|---|---|
+| `hosted/public/curriculum.js` | Modules, prerequisites, states and routing. No page, storage or characters. |
+| `hosted/public/mindset.js` | Lesson content and models |
+| `hosted/public/journey.js` | Lesson player, checks, mastery and recall |
+| `hosted/public/roadmap.js` | Map, evidence from the other labs, and placement |
+| `hosted/public/tour.js` | Tour stops. `driver.js` and `driver.css` are Driver.js 1.14.0, unmodified, MIT. |
+| `hosted/public/resources.js` | Generated catalogue of links that answered |
+
+Run `node scripts/roadmap-refresh.mjs` to read roadmap.sh again and check every link. Then run `npm run sync:site` and `node scripts/traceability.mjs`. `npm run check` fails when the matrix is out of date.
+
+## Publishing
+
+`hosted/` is published through ChatGPT Sites, and a push to GitHub does not publish it. Publish `hosted/public` and `hosted/worker` together. The new page saves under `codepath-journey-v1`, and an older worker rejects the whole save when it sees that key.

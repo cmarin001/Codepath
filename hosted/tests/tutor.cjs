@@ -3,7 +3,7 @@ const source=fs.readFileSync(__dirname+'/../public/tutor.js','utf8')
 for(const language of ['en','es']){
 const seen={}
 for(let selected=0;selected<6;selected++){
-for(const [answers,expected] of [[[0,0,0,0],0],[[0,0,2,0],0],[[0,0,3,0],0],[[1,2,0,1],4],[[2,3,0,2],5],[[2,2,1,1],2],[[1,1,2,0],3],[[1,1,1,2],1]]){
+for(const [answers,expected] of [[[0,0,0,0,0],0],[[0,0,2,0,1],0],[[0,0,3,0,2],0],[[1,2,0,1,3],4],[[2,3,0,2,0],5],[[2,2,1,1,1],2],[[1,1,2,0,2],3],[[1,1,1,2,3],1]]){
  let hero=null
  const storage=new Map(),root={querySelector:()=>null},main={}
  let pending

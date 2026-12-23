@@ -54,7 +54,7 @@ async function check() {
     assert.equal(first.length,43)
     const progress=async()=> (await get('/auth/progress')).json()
     const put=(id,revision,values,source=origin)=>fetch(base+'/auth/progress',{method:'PUT',headers:{cookie,origin:source,'content-type':'application/json','x-learner':id},body:JSON.stringify({revision,values})})
-    const saved={'codepath-saga-v1':'{"coins":50}', 'codepath-ranked-v1':'{"hero":4}', 'codepath-draft-course-0-0':'{"code":"println(8)"}'}
+    const saved={'codepath-journey-v1':'{"proven":{"think":{"t":1}}}','codepath-saga-v1':'{"coins":50}', 'codepath-ranked-v1':'{"hero":4}', 'codepath-draft-course-0-0':'{"code":"println(8)"}'}
     assert.equal((await progress()).beginner,false)
     assert.equal((await put(first,0,saved,'https://wrong.example')).status,403)
     assert.equal((await put(first,0,{bad:'thing'})).status,400)
