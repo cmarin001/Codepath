@@ -4,15 +4,15 @@ const read=f=>fs.readFileSync(root+f,'utf8')
 const store=new Map(),preferences={values:{language:'en'}}
 const context=vm.createContext({preferences,console,setTimeout,clearTimeout,setInterval,clearInterval,document:{querySelector:()=>null,addEventListener(){}},
  localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}})
-vm.runInContext('const $=()=>null,main={},d={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','curriculum.js','mindset.js','journey.js'].map(read).join('\n;')+
- '\n;globalThis.X={curriculum,journey,journeyLessons,roadmapSource,liveIDE,lessons,course}',context)
-const {curriculum:C,journey:J,journeyLessons:L,roadmapSource:R,liveIDE,lessons,course}=context.X
+vm.runInContext('const $=()=>null,main={},d={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','curriculum.js','mindset.js','journey.js','guides.js'].map(read).join('\n;')+
+ '\n;globalThis.X={curriculum,journey,journeyLessons,roadmapSource,liveIDE,lessons,course,guides}',context)
+const {curriculum:C,journey:J,journeyLessons:L,roadmapSource:R,liveIDE,lessons,course,guides:G}=context.X
 
 // ---- every roadmap topic has a home, and every reference points to something real
 const labels=new Set(R.topics.map(t=>t[1])),mapped=new Set(C.modules.flatMap(m=>Object.keys(m.topics)))
 assert.equal(R.topics.length,labels.size,'a topic appears once however many roadmaps list it')
-assert.deepEqual([...R.roads.map(x=>x[1])],['backend','system-design','java'])
-for(const [key] of R.roads)assert(R.topics.filter(t=>t[3].includes(key)).length>80,key)
+assert.deepEqual([...R.roads.map(x=>x[1])],['backend','system-design','java','kotlin','backend-performance-best-practices'])
+for(const [key] of R.roads)assert(R.topics.filter(t=>t[3].includes(key)).length>(key==='p'?40:80),key)
 assert.equal(R.topics.find(t=>t[1]==='Circuit Breaker')[3],'bs')
 for(const [,label,links] of R.topics)assert(links.length,label+' needs a verified link')
 assert.deepEqual([...labels].filter(x=>!mapped.has(x)),[]);assert.deepEqual([...mapped].filter(x=>!labels.has(x)),[])
@@ -21,7 +21,8 @@ for(const m of C.modules){
  for(const n of m.needs)assert(C.byId[n]&&C.byId[n].stage<=m.stage&&n!==m.id,m.id+' needs '+n)
  for(const u of [...C.units(m),...Object.values(m.topics).flat()]){
   const [k,id]=u.split(':')
-  if(k==='n')assert(J.byId[id],u)
+  if(k==='g')assert(labels.has(u.slice(2)),u)
+  else if(k==='n')assert(J.byId[id],u)
   else if(k==='l')assert(lessons[id],u)
   else if(k==='c'){const [a,b]=id.split('.');assert(course.catalog[a]?.[b],u)}
   else if(k==='m')assert(+id>=0&&+id<10,u)
@@ -41,8 +42,8 @@ assert.equal(C.route([2,1,1,2,3],ev([],[...builder.prove])).start,'sql','an expe
 assert.notEqual(C.route([2,2,1,2,3],ev([],['think','logic','shape','kotlin'])).start,C.route([2,1,1,2,3],ev([],['think','logic','shape','kotlin'])).start)
 assert(beginner.weeks>builder.weeks);assert(beginner.required.includes('java'),'Java is part of the combined road');assert(C.route([0,0,3,0,1],ev()).required.includes('rust'));assert(!beginner.required.includes('rust'))
 // Following the advice must always end: finish what is recommended until nothing with work is left.
-for(const language of [0,2,3]){const proven=[];for(;;){const s=C.route([0,0,language,0,1],ev([],proven)).start;if(proven.includes(s)||!C.units(C.byId[s]).length)break;proven.push(s)}
- assert.deepEqual([...C.route([0,0,language,0,1],ev()).required].filter(id=>C.units(C.byId[id]).length&&!proven.includes(id)),[])}
+for(const language of [0,2,3]){const proven=[];for(;;){const s=C.route([0,0,language,0,1],ev([],proven)).start;if(proven.includes(s))break;proven.push(s)}
+ assert.deepEqual([...C.route([0,0,language,0,1],ev()).required].filter(id=>!proven.includes(id)),[])}
 assert.equal(C.route([2,1,1,2],ev()).minutes,150,'profiles saved before the time question still work')
 // states
 const think=C.byId.think,units=[...C.units(think)]
@@ -51,8 +52,11 @@ assert.equal(C.status(think,ev(units)),'done');assert.equal(C.status(C.byId.logi
 assert.equal(C.status(think,ev(units,[],{[units[0]]:{passed:true,due:true}})),'review')
 assert.equal(C.status(think,ev(units,[],Object.fromEntries(units.map(u=>[u,{passed:true,recalled:true}])))),'mastered')
 assert.equal(C.status(C.byId.kotlin,ev([],['think','logic','shape'])),'open')
-// Reading-only modules never block the road and never claim progress.
-assert.equal(C.kind(C.byId.git),'reading');assert.equal(C.progress(C.byId.git,ev()).percent,0);assert(C.cleared(C.byId.git,ev()))
+// Modules with guides only can be recommended and finished, but they never block the road and never become mastered.
+const git=C.byId.git,pages=[...C.units(git)]
+assert.equal(C.kind(git),'guide');assert.equal(C.progress(git,ev()).percent,0);assert(C.cleared(git,ev()));assert.equal(pages[0].slice(0,2),'g:')
+assert.equal(C.status(git,ev(pages,[],Object.fromEntries(pages.map(u=>[u,{passed:true,recalled:true}])))),'done')
+for(const m of C.modules)assert(C.units(m).length,m.id+' has nothing to do')
 // proof
 assert(C.provenBy([true,true,false],[true]));assert(!C.provenBy([true,false,false],[true]));assert(!C.provenBy([true,true,true],[false]));assert(!C.provenBy([true],[]))
 for(const m of C.modules.filter(m=>m.course!=null)){const x=course.catalog[m.course][43];assert(!liveIDE.check(course.code(x),course.fixtures(x)).every(c=>c.pass),m.id+' placement starter must not pass');assert(liveIDE.check(course.code(x,true),course.fixtures(x)).every(c=>c.pass))}
@@ -101,6 +105,12 @@ J.recall(r,true,5000);assert.equal(r.due,5000+3*day);assert.equal(r.level,2);J.r
 // ---- help grows with repeated misses
 const s=J.byId.split
 assert.equal(J.support(s,{tries:0}),null);assert.equal(J.support(s,{tries:1}).hint,1);assert(!J.support(s,{tries:1}).model);assert(J.support(s,{tries:2}).model);assert.equal(J.support(s,{tries:3}).back,'need');assert.equal(J.support(s,{tries:4,ok:true}),null)
+// ---- topic guides: one per topic, and only the first answer of a visit is evidence
+const guides=vm.runInNewContext(read('guides-data.js').replace('export default','(')+')')
+assert.deepEqual(Object.keys(guides).sort(),[...labels].sort());assert.equal(G.all.length,labels.size)
+for(const [name,g] of Object.entries(guides)){assert(!name.includes('"'),name);assert([8,10].includes(g.length),name);for(const i of [0,1,2,3,7])both(g[i],name);assert.equal(new Set(g.slice(4,7)).size,3,name)}
+G.answer('TCP',false,true,1000);assert(!G.evidence('TCP').passed);G.answer('TCP',true,false,1000);assert(G.evidence('TCP').passed&&G.evidence('TCP').weak,'a second try stays on the review list')
+let t=G.answer('TCP',true,true,2000);assert(!t.weak&&t.level===1&&t.due===2000+day);t=G.answer('TCP',true,true,3000);assert.equal(t.level,2);t=G.answer('UDP',true,true,1000);assert.equal(t.due,1000+day)
 // ---- saved under one key that the server accepts, and only there
 J.prove('think',{t:1,right:3,of:3});assert(J.proven('think'));assert.deepEqual([...store.keys()].filter(k=>k.includes('journey')),['codepath-journey-v1'])
 console.log(L.length+' lessons, '+C.modules.length+' modules and '+R.topics.length+' roadmap topics verified.')

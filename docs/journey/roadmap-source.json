@@ -17,6 +17,18 @@
    "url": "https://roadmap.sh/java",
    "updated": "2026-11-20T17:21:58.422Z",
    "topics": 88
+  },
+  {
+   "key": "k",
+   "url": "https://roadmap.sh/kotlin",
+   "updated": "2026-11-20T17:31:13.391Z",
+   "topics": 153
+  },
+  {
+   "key": "p",
+   "url": "https://roadmap.sh/backend-performance-best-practices",
+   "updated": "2025-11-14T22:08:05.149Z",
+   "topics": 45
   }
  ],
  "checked": "2026-12-23",
@@ -822,9 +834,10 @@
   {
    "id": "Z7jp_Juj5PffSxV7UZcBb",
    "label": "ORMs",
-   "roads": "b",
+   "roads": "bp",
    "from": [
-    "backend/ORMs"
+    "backend/ORMs",
+    "backend-performance-best-practices/Keep an eye on and fine-tune ORM queries"
    ],
    "links": [
     {
@@ -956,9 +969,10 @@
   {
    "id": "SYXJhanu0lFmGj2m2XXhS",
    "label": "Profiling Performance",
-   "roads": "b",
+   "roads": "bp",
    "from": [
-    "backend/Profiling Performance"
+    "backend/Profiling Performance",
+    "backend-performance-best-practices/Use profiling tools offered by your database"
    ],
    "links": [
     {
@@ -1041,9 +1055,10 @@
   {
    "id": "y-xkHFE9YzhNIX3EiWspL",
    "label": "Database Indexes",
-   "roads": "b",
+   "roads": "bp",
    "from": [
-    "backend/Database Indexes"
+    "backend/Database Indexes",
+    "backend-performance-best-practices/Create efficient database indexes"
    ],
    "links": [
     {
@@ -1075,11 +1090,12 @@
   {
    "id": "zWstl08R4uzqve4BdYurp",
    "label": "Sharding Strategies",
-   "roads": "bs",
+   "roads": "bsp",
    "from": [
     "backend/Sharding Strategies",
     "system-design/Sharding",
-    "system-design/Sharding"
+    "system-design/Sharding",
+    "backend-performance-best-practices/Use DB sharding for data distribution if required"
    ],
    "links": [
     {
@@ -1129,11 +1145,12 @@
   {
    "id": "wrl7HHWXOaxoKVlNZxZ6d",
    "label": "Data Replication",
-   "roads": "bs",
+   "roads": "bsp",
    "from": [
     "backend/Data Replication",
     "system-design/Replication",
-    "system-design/Replication"
+    "system-design/Replication",
+    "backend-performance-best-practices/Set up database replication for redundancy and improved read performance"
    ],
    "links": [
     {
@@ -1257,7 +1274,7 @@
      "kind": "article",
      "title": "Strategies for Scaling Databases: A Comprehensive Guide",
      "url": "https://medium.com/@anil.goyal0057/strategies-for-scaling-databases-a-comprehensive-guide-b69cda7df1d3",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "article",
@@ -1513,10 +1530,11 @@
   {
    "id": "uPjCrDGA2MHylWXbZvMBM",
    "label": "Caching",
-   "roads": "bs",
+   "roads": "bsp",
    "from": [
     "backend/Caching",
-    "system-design/Caching"
+    "system-design/Caching",
+    "backend-performance-best-practices/Utilize caching mechanisms (HTTP, Server/Client, CDN)"
    ],
    "links": [
     {
@@ -1726,9 +1744,10 @@
   {
    "id": "mGfD7HfuP184lFkXZzGjG",
    "label": "CI / CD",
-   "roads": "b",
+   "roads": "bk",
    "from": [
-    "backend/CI / CD"
+    "backend/CI / CD",
+    "kotlin/CI/CD Tools"
    ],
    "links": [
     {
@@ -1968,10 +1987,11 @@
   {
    "id": "nJ5FpFgGCRaALcWmAKBKT",
    "label": "Message Brokers",
-   "roads": "bs",
+   "roads": "bsp",
    "from": [
     "backend/Message Brokers",
-    "system-design/Message Queues"
+    "system-design/Message Queues",
+    "backend-performance-best-practices/Utilize message brokers for asynchrnous communication between services."
    ],
    "links": [
     {
@@ -2244,7 +2264,7 @@
      "kind": "article",
      "title": "What is a Web Server?",
      "url": "https://www.hostinger.co.uk/tutorials/what-is-a-web-server",
-     "status": 200
+     "status": "failed"
     },
     {
      "kind": "video",
@@ -2454,10 +2474,11 @@
   {
    "id": "qAu-Y4KI2Z_y-EqiG86cR",
    "label": "Throttling",
-   "roads": "bs",
+   "roads": "bsp",
    "from": [
     "backend/Throttling",
-    "system-design/Throttling"
+    "system-design/Throttling",
+    "backend-performance-best-practices/Implement request throttling and rate limiting"
    ],
    "links": [
     {
@@ -2659,10 +2680,11 @@
   {
    "id": "QvMEEsXh0-rzn5hDGcmEv",
    "label": "Monitoring",
-   "roads": "bs",
+   "roads": "bsp",
    "from": [
     "backend/Monitoring",
-    "system-design/Monitoring"
+    "system-design/Monitoring",
+    "backend-performance-best-practices/Implement comprehensive monitoring and logging to track performance metrics and troubleshoot issues"
    ],
    "links": [
     {
@@ -2923,7 +2945,7 @@
      "kind": "article",
      "title": "Cloudflare - What is SSL?",
      "url": "https://www.cloudflare.com/learning/ssl/what-is-ssl/",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "video",
@@ -3964,10 +3986,11 @@
   {
    "id": "K55h3aqOGe6-hgVhiFisT",
    "label": "Microservices",
-   "roads": "bs",
+   "roads": "bsp",
    "from": [
     "backend/Microservices",
-    "system-design/Microservices"
+    "system-design/Microservices",
+    "backend-performance-best-practices/Look into different architectural styles (SOA, Micro services) and decompose services if required."
    ],
    "links": [
     {
@@ -4772,7 +4795,7 @@
      "kind": "article",
      "title": "Function Calling with Open-Source LLMs",
      "url": "https://medium.com/@rushing_andrei/function-calling-with-open-source-llms-594aa5b3a304",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "video",
@@ -5385,9 +5408,10 @@
   {
    "id": "DOESIlBThd_wp2uOSd_CS",
    "label": "Background Jobs",
-   "roads": "s",
+   "roads": "sp",
    "from": [
-    "system-design/Background Jobs"
+    "system-design/Background Jobs",
+    "backend-performance-best-practices/Offload heavy tasks to background jobs or queues"
    ],
    "links": [
     {
@@ -5473,9 +5497,10 @@
   {
    "id": "O730v5Ww3ByAiBSs6fwyM",
    "label": "Content Delivery Networks",
-   "roads": "s",
+   "roads": "sp",
    "from": [
-    "system-design/Content Delivery Networks"
+    "system-design/Content Delivery Networks",
+    "backend-performance-best-practices/Use CDNs for static and frequently accessed assets"
    ],
    "links": [
     {
@@ -5557,16 +5582,17 @@
   {
    "id": "14KqLKgh090Rb3MDwelWY",
    "label": "Load Balancers",
-   "roads": "s",
+   "roads": "sp",
    "from": [
-    "system-design/Load Balancers"
+    "system-design/Load Balancers",
+    "backend-performance-best-practices/Use load balancing to distribute traffic across servers"
    ],
    "links": [
     {
      "kind": "article",
      "title": "Understanding Load Balancers in Depth",
      "url": "https://medium.com/thebackendtech/understanding-load-balancers-a-technical-deep-dive-ff8d73f6d8df",
-     "status": 403
+     "status": 200
     },
     {
      "kind": "article",
@@ -5715,9 +5741,10 @@
   {
    "id": "IkUCfSWNY-02wg2WCo1c6",
    "label": "Horizontal Scaling",
-   "roads": "s",
+   "roads": "sp",
    "from": [
-    "system-design/Horizontal Scaling"
+    "system-design/Horizontal Scaling",
+    "backend-performance-best-practices/Use Horizontal or Vertical scaling whatever appropriate"
    ],
    "links": [
     {
@@ -5849,9 +5876,10 @@
   {
    "id": "Zp9D4--DgtlAjE2nIfaO_",
    "label": "Denormalization",
-   "roads": "s",
+   "roads": "sp",
    "from": [
-    "system-design/Denormalization"
+    "system-design/Denormalization",
+    "backend-performance-best-practices/Consider denormalizing schema for read-heavy workloads and reducing JOIN operations"
    ],
    "links": [
     {
@@ -6077,10 +6105,11 @@
   {
    "id": "bffJlvoLHFldS0CluWifP",
    "label": "Cache Aside",
-   "roads": "s",
+   "roads": "sp",
    "from": [
     "system-design/Cache Aside",
-    "system-design/Cache-Aside"
+    "system-design/Cache-Aside",
+    "backend-performance-best-practices/Use cache-aside, write-through, or read-through caching patterns based on your application requirements"
    ],
    "links": [
     {
@@ -6249,7 +6278,7 @@
      "kind": "article",
      "title": "Patterns for microservices - Sync vs Async",
      "url": "https://medium.com/inspiredbrilliance/patterns-for-microservices-e57a2d71ff9e",
-     "status": 200
+     "status": 403
     },
     {
      "kind": "article",
@@ -6495,9 +6524,10 @@
   {
    "id": "6u3XmtJFWyJnyZUnJcGYb",
    "label": "Extraneous Fetching",
-   "roads": "s",
+   "roads": "sp",
    "from": [
-    "system-design/Extraneous Fetching"
+    "system-design/Extraneous Fetching",
+    "backend-performance-best-practices/Avoid SELECT * queries and fetch only required columns"
    ],
    "links": [
     {
@@ -8847,9 +8877,11 @@
   {
    "id": "xoryfi4SpJlkz-PV05ql6",
    "label": "Spring (Spring Boot)",
-   "roads": "j",
+   "roads": "jk",
    "from": [
-    "java/Spring (Spring Boot)"
+    "java/Spring (Spring Boot)",
+    "kotlin/Spring Boot",
+    "kotlin/Spring"
    ],
    "links": [
     {
@@ -8874,6 +8906,42 @@
      "kind": "article",
      "title": "Spring Boot Tutorial",
      "url": "https://www.javaguides.net/2021/07/spring-boot-tutorial-for-beginners.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Get started with Spring Boot and Kotlin",
+     "url": "https://kotlinlang.org/docs/jvm-get-started-spring-boot.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Building web applications with Spring Boot and Kotlin",
+     "url": "https://spring.io/guides/tutorials/spring-boot-kotlin",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Full 2025 Backend Dev Crash Course for Beginners With Spring Boot (Kotlin, JWT Auth, MongoDB)",
+     "url": "https://www.youtube.com/watch?v=tXC9DQRWHUQ",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Spring Docs",
+     "url": "https://docs.spring.io/spring-framework/reference/index.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Introducing Kotlin support in Spring Framework",
+     "url": "https://spring.io/blog/2017/01/04/introducing-kotlin-support-in-spring-framework-5-0",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin and Spring: The modern server side stack | Rod Johnson",
+     "url": "https://www.youtube.com/watch?v=NcAW-FZtpzk",
      "status": 200
     }
    ]
@@ -8915,9 +8983,10 @@
   {
    "id": "w-kcKPh8U0P_jtT90_1Xy",
    "label": "Quarkus",
-   "roads": "j",
+   "roads": "jk",
    "from": [
-    "java/Quarkus"
+    "java/Quarkus",
+    "kotlin/Quarkus"
    ],
    "links": [
     {
@@ -8925,17 +8994,42 @@
      "title": "Official Website",
      "url": "https://quarkus.io/",
      "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Using Kotlin with Quarkus",
+     "url": "https://quarkus.io/guides/kotlin",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Quarkus Docs",
+     "url": "https://quarkus.io/guides/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Quarkus for Kotlin Developers",
+     "url": "https://www.youtube.com/watch?v=faVGvVLWMmk",
+     "status": 200
     }
    ]
   },
   {
    "id": "81N1cZLue_Ii0uD5CV6kZ",
    "label": "Build Tools",
-   "roads": "j",
+   "roads": "jk",
    "from": [
-    "java/Build Tools"
+    "java/Build Tools",
+    "kotlin/Build Tools"
    ],
    "links": [
+    {
+     "kind": "article",
+     "title": "Understanding Kotlin Build Tools Made Simple",
+     "url": "https://www.dhiwise.com/post/understanding-kotlin-build-tools-made-simple",
+     "status": 200
+    },
     {
      "kind": "official",
      "title": "Gradle User Manual",
@@ -8948,9 +9042,10 @@
   {
    "id": "VdL_fAHxmRbuF0J627beA",
    "label": "Maven",
-   "roads": "j",
+   "roads": "jk",
    "from": [
-    "java/Maven"
+    "java/Maven",
+    "kotlin/Maven"
    ],
    "links": [
     {
@@ -8964,15 +9059,34 @@
      "title": "Building Spring Projects with Maven",
      "url": "https://www.baeldung.com/spring-with-maven",
      "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Maven",
+     "url": "https://kotlinlang.org/docs/maven.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Apache Maven",
+     "url": "https://maven.apache.org/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "How to Add Kotlin to a Java Project with Maven",
+     "url": "https://www.youtube.com/watch?v=4-qOxvjjF8g",
+     "status": 200
     }
    ]
   },
   {
    "id": "rmDIm5dqtdlNfPhvpqS7-",
    "label": "Gradle",
-   "roads": "j",
+   "roads": "jk",
    "from": [
-    "java/Gradle"
+    "java/Gradle",
+    "kotlin/Gradle"
    ],
    "links": [
     {
@@ -8997,6 +9111,30 @@
      "kind": "video",
      "title": "Working with Gradle",
      "url": "https://youtu.be/6V6G3RyxEMk",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Gradle",
+     "url": "https://kotlinlang.org/docs/gradle.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Gradle user manual",
+     "url": "https://docs.gradle.org/current/userguide/userguide.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Get started with Gradle and Kotlin/JVM",
+     "url": "https://kotlinlang.org/docs/get-started-with-jvm-gradle-project.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "The Ultimate Gradle Kotlin Beginner's Crash Course For 2025",
+     "url": "https://www.youtube.com/watch?v=RCRQlz78wCg",
      "status": 200
     }
    ]
@@ -9822,9 +9960,10 @@
   {
    "id": "vRZAtylN3zfHIv3SidYkA",
    "label": "Documentation",
-   "roads": "j",
+   "roads": "jk",
    "from": [
-    "java/Documentation"
+    "java/Documentation",
+    "kotlin/Documentation"
    ],
    "links": [
     {
@@ -9866,6 +10005,3809 @@
      "kind": "article",
      "title": "How to Write Doc Comments for the Javadoc Tool",
      "url": "https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Lod4cyZLuaCMmQ3-GkH8Z",
+   "label": "Introduction to Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Introduction to Kotlin"
+   ],
+   "links": [
+    {
+     "kind": "course",
+     "title": "Android Basics with Compose",
+     "url": "https://developer.android.com/courses/android-basics-compose/course",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Kotlin Docs",
+     "url": "https://kotlinlang.org/docs/home.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Teach Computer Science with Kotlin",
+     "url": "https://kotlinlang.org/education/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin overview",
+     "url": "https://developer.android.com/kotlin/overview",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Full 2025 Kotlin Crash Course For Beginners",
+     "url": "https://www.youtube.com/watch?v=dzUc9vrsldM",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "4PrkkoZ5fY-oow0O-bVhu",
+   "label": "Why use Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Why use Kotlin"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin FAQs",
+     "url": "https://kotlinlang.org/docs/faq.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin in 100 Seconds",
+     "url": "https://www.youtube.com/watch?v=xT8oP0wy-A0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "SLF_-a7Uwsl-fEqYiCIvF",
+   "label": "History of Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/History of Kotlin"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "10 Years of Kotlin",
+     "url": "https://kotlinlang.org/lp/10yearsofkotlin/past/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin | Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Kotlin_%28programming_language%29",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "id1ai__oCcB32i2hsiesC",
+   "label": "Java Interoperability",
+   "roads": "k",
+   "from": [
+    "kotlin/Java Interoperability"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin Comparison to Java",
+     "url": "https://kotlinlang.org/docs/comparison-to-java.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Calling Java from Kotlin",
+     "url": "https://kotlinlang.org/docs/java-interop.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Calling Kotlin from Java",
+     "url": "https://kotlinlang.org/docs/java-to-kotlin-interop.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "vDWwBv0KF_S88cQFtnDVB",
+   "label": "val vs var",
+   "roads": "k",
+   "from": [
+    "kotlin/val vs var"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Variables",
+     "url": "https://kotlinlang.org/docs/basic-syntax.html#variables",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Variable declaration",
+     "url": "https://developer.android.com/kotlin/learn#:~:text=Kotlin%20uses%20two%20different%20keywords,variable%20whose%20value%20can%20change.",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Learn Kotlin 02 Var vs Val Variables",
+     "url": "https://www.youtube.com/watch?v=Klus0Uh40Lw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "s7hNf7C-IO-EoEtzbg3qb",
+   "label": "Variables",
+   "roads": "k",
+   "from": [
+    "kotlin/Variables"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Variables",
+     "url": "https://kotlinlang.org/docs/basic-syntax.html#variables",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uMTIONS6pAxrdh7zoDHIz",
+   "label": "Integers",
+   "roads": "k",
+   "from": [
+    "kotlin/Integers"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Integer types",
+     "url": "https://kotlinlang.org/docs/numbers.html#integer-types",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "mY6B8kIe6dGjHes-qm0jp",
+   "label": "Strings",
+   "roads": "k",
+   "from": [
+    "kotlin/Strings"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Strings",
+     "url": "https://kotlinlang.org/docs/strings.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "liEMxRi675sNpqf950GXS",
+   "label": "Floats",
+   "roads": "k",
+   "from": [
+    "kotlin/Floats"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Floating-point types",
+     "url": "https://kotlinlang.org/docs/numbers.html#floating-point-types",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "eoV8P756JUNC87FhsA2DG",
+   "label": "Arrays in Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Arrays"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Arrays",
+     "url": "https://kotlinlang.org/docs/arrays.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "g0bGnHk9WoSF6GsHLSicv",
+   "label": "Unsigned Integers",
+   "roads": "k",
+   "from": [
+    "kotlin/Unsigned Integers"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Unsigned integer types",
+     "url": "https://kotlinlang.org/docs/unsigned-integer-types.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Unsigned Integers Explained | UByte, UInt, UShort, ULong Tutorial",
+     "url": "https://www.youtube.com/watch?v=L94nxNlI96s",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "YX5BhDgJ5NjASPc7kYySG",
+   "label": "Type Inference",
+   "roads": "k",
+   "from": [
+    "kotlin/Type Inference"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Type inference",
+     "url": "https://kotlinlang.org/spec/type-inference.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Understanding Kotlin Type Inference: What You Need to Know",
+     "url": "https://www.dhiwise.com/post/understanding-kotlin-type-inference-what-you-need-to-know",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "How Type Inference Works in Kotlin",
+     "url": "https://www.youtube.com/watch?v=Hyq_yho2JD8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Z0NaGuewAo9QO-T4BGBr4",
+   "label": "Booleans",
+   "roads": "k",
+   "from": [
+    "kotlin/Booleans"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Booleans",
+     "url": "https://kotlinlang.org/docs/booleans.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "3ihCc-dNSKb_32qj0EF5j",
+   "label": "Type Checks & Casts",
+   "roads": "k",
+   "from": [
+    "kotlin/Type Checks & Casts"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Type checks and casts",
+     "url": "https://kotlinlang.org/docs/typecasts.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Navigating Kotlin’s Type System: A Guide to Type Checks and Casts with ‘is’ and ‘as’",
+     "url": "https://medium.com/learn-to-earn/navigating-kotlins-type-system-a-guide-to-type-checks-and-casts-with-is-and-as-0368ae9e4337",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "vTAV9gzVDTJdnQ-BNktT_",
+   "label": "Characters",
+   "roads": "k",
+   "from": [
+    "kotlin/Characters"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Characters",
+     "url": "https://kotlinlang.org/docs/characters.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "0K0aFQPi3CnB8BAAA2pIs",
+   "label": "Data Types in Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Data types"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Basic Types",
+     "url": "https://kotlinlang.org/docs/basic-types.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Data types in Kotlin",
+     "url": "https://www.w3schools.com/kotlin/kotlin_data_types.php",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "vk146kvcjWYdweOeJIM9h",
+   "label": "print & println",
+   "roads": "k",
+   "from": [
+    "kotlin/print & println"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Print to the standard output",
+     "url": "https://kotlinlang.org/docs/basic-syntax.html#print-to-the-standard-output",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "oQe1JVwYnLDNfvi-s7BQX",
+   "label": "String Templates",
+   "roads": "k",
+   "from": [
+    "kotlin/String Templates"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "String Templates",
+     "url": "https://kotlinlang.org/docs/strings.html#string-templates",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Yr7DSqmOAOe15574qBrIT",
+   "label": "Printing data",
+   "roads": "k",
+   "from": [
+    "kotlin/Printing data"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Print to the standard output",
+     "url": "https://kotlinlang.org/docs/basic-syntax.html#print-to-the-standard-output",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "0iZ9qfst8yw08cTW8d-Nx",
+   "label": "Lists",
+   "roads": "k",
+   "from": [
+    "kotlin/Lists",
+    "kotlin/Lists"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Lists",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-list/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Lists | Android",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-collections#2",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "List-specific operations",
+     "url": "https://kotlinlang.org/docs/list-operations.html#retrieve-list-parts",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How To Use List In Kotlin",
+     "url": "https://medium.com/@ajay_00/how-to-use-list-in-kotlin-ca9544df54c4",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "KeZhyjPFuuBwWPLXgyGs2",
+   "label": "Maps",
+   "roads": "k",
+   "from": [
+    "kotlin/Maps",
+    "kotlin/Maps"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Map",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-map/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Map Collection | Android",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-collections#4",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Map-specific operations",
+     "url": "https://kotlinlang.org/docs/map-operations.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Map Explained - Kotlin Collections",
+     "url": "https://www.youtube.com/watch?v=ff8uuCHtiZ8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "GKRPXFLWsnLIXw8OS_DlK",
+   "label": "Sets",
+   "roads": "k",
+   "from": [
+    "kotlin/Sets",
+    "kotlin/Sets"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Set",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-set/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Sets | Android",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-collections#3",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Set-specific operations",
+     "url": "https://kotlinlang.org/docs/set-operations.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Set Collection Tutorial - Unleash the Power of Sets",
+     "url": "https://www.youtube.com/watch?v=qtoJLkv4Zd0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "x7Ok7RObQOQPTS3fBTHaF",
+   "label": "Collections",
+   "roads": "k",
+   "from": [
+    "kotlin/Collections"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Collections",
+     "url": "https://kotlinlang.org/docs/basic-syntax.html#collections",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Collections Overview",
+     "url": "https://kotlinlang.org/docs/collections-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Collections",
+     "url": "https://www.youtube.com/watch?v=NuuMC4mmzzQ",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "LZlkx9YYylodmjUXxnj7a",
+   "label": "Ranges",
+   "roads": "k",
+   "from": [
+    "kotlin/Ranges"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Ranges",
+     "url": "https://kotlinlang.org/docs/ranges.html#range",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Essential Insights into Kotlin Range: Syntax, Types, and Functions",
+     "url": "https://www.dhiwise.com/post/essential-insights-into-kotlin-range-syntax-and-functions",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "o-iGCtrwA3AVbrBJW_7u3",
+   "label": "Progressions",
+   "roads": "k",
+   "from": [
+    "kotlin/Progressions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Progression",
+     "url": "https://kotlinlang.org/docs/ranges.html#progression",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2oS2FhszadxPm9eg2VTUV",
+   "label": "if as an expression",
+   "roads": "k",
+   "from": [
+    "kotlin/if"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Use if/else statements to express conditions",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-conditionals#1",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Use if/else and when as expressions",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-conditionals#3",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Control Flows | if else | when - the cooler switch",
+     "url": "https://www.youtube.com/watch?v=Wp2UU4yKjqM",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "zJT9KVWYIbDTsGp5tTJEh",
+   "label": "when",
+   "roads": "k",
+   "from": [
+    "kotlin/when"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "When expressions and statements",
+     "url": "https://kotlinlang.org/docs/control-flow.html#when-expressions-and-statements",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Use a when statement for multiple branches",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-conditionals#2",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Control Flows | if else | when - the cooler switch",
+     "url": "https://www.youtube.com/watch?v=Wp2UU4yKjqM",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "-fp4xlFS4iAzRxXKIaiIO",
+   "label": "Conditional Expressions",
+   "roads": "k",
+   "from": [
+    "kotlin/Conditional Expressions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "If expression",
+     "url": "https://kotlinlang.org/docs/control-flow.html#if-expression",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "-JmIDPedgVOw2RpIhYNv2",
+   "label": "for",
+   "roads": "k",
+   "from": [
+    "kotlin/for"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "For Loops",
+     "url": "https://kotlinlang.org/docs/control-flow.html#for-loops",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Control Flow | for loop | in, rangeTo, downTo, step, until",
+     "url": "https://www.youtube.com/watch?v=ghOI_etcjSk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Lfdvpef2gXVdqr4e1dCHw",
+   "label": "Label Loops",
+   "roads": "k",
+   "from": [
+    "kotlin/Label Loops"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Returns and jumps",
+     "url": "https://kotlinlang.org/docs/returns.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "qNupY4DnTFYZrGEQJPXcw",
+   "label": "while",
+   "roads": "k",
+   "from": [
+    "kotlin/while"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "While Loops",
+     "url": "https://kotlinlang.org/docs/control-flow.html#while-loops",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "hRcMw3NHSOy2TVympIYaf",
+   "label": "Loops in Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Loops"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "For Loops",
+     "url": "https://kotlinlang.org/docs/control-flow.html#for-loops",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "While Loops",
+     "url": "https://kotlinlang.org/docs/control-flow.html#while-loops",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Loops",
+     "url": "https://www.codecademy.com/resources/docs/kotlin/loops",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "How to Improve Loops in Kotlin",
+     "url": "https://www.youtube.com/watch?v=i-kyPp1qFBA",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "8_u8eKhWHESek7pfpaOln",
+   "label": "Throwing Exceptions",
+   "roads": "k",
+   "from": [
+    "kotlin/Throwing Exceptions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Throw exceptions",
+     "url": "https://kotlinlang.org/docs/exceptions.html#throw-exceptions",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "VKDnV_Xlmj3lurkN_ZirD",
+   "label": "Catching Exceptions",
+   "roads": "k",
+   "from": [
+    "kotlin/Catching Exceptions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Handle exceptions using try-catch blocks",
+     "url": "https://kotlinlang.org/docs/exceptions.html#handle-exceptions-using-try-catch-blocks",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "zYmuAlJVJbDEU9qJo-n8p",
+   "label": "Exceptions",
+   "roads": "k",
+   "from": [
+    "kotlin/Exceptions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Exceptions",
+     "url": "https://kotlinlang.org/docs/exceptions.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin: Beyond the Try/Catch (Exception Handling)",
+     "url": "https://www.youtube.com/watch?v=ThlFnnaxsuE",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "cFExAjlc_ATE8V9EWE5on",
+   "label": "Lambda Functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Lambda Functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Lambda expressions and anonymous functions",
+     "url": "https://kotlinlang.org/docs/lambdas.html#lambda-expressions-and-anonymous-functions",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Lambda Functions",
+     "url": "https://medium.com/@guruprasadhegde4/kotlin-lambda-expressions-bb9d4e15b6fc",
+     "status": 403
+    },
+    {
+     "kind": "video",
+     "title": "How to Use Simple Lambda Expressions in Kotlin",
+     "url": "https://www.youtube.com/watch?v=unCjOegBSMI",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Introduction to Lambdas",
+     "url": "https://www.youtube.com/watch?v=S6oJgF_J9m4",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "9IIvovotEnTiNzVovWOiW",
+   "label": "parameters",
+   "roads": "k",
+   "from": [
+    "kotlin/parameters"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Parameters",
+     "url": "https://kotlinlang.org/docs/functions.html#parameters",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "HrjELmsiLAyxK6ru3ifgb",
+   "label": "Local Functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Local Functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Function scope",
+     "url": "https://kotlinlang.org/docs/functions.html#function-scope",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "EXFJKm3FLX3OehSX8mBFO",
+   "label": "Member Functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Member Functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Member functions",
+     "url": "https://kotlinlang.org/docs/functions.html#member-functions",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "B2cxzgsEpeSzGATX4WNeO",
+   "label": "varargs",
+   "roads": "k",
+   "from": [
+    "kotlin/varargs"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Variable number of arguments (varargs)",
+     "url": "https://kotlinlang.org/docs/functions.html#variable-number-of-arguments-varargs",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Function expression & vararg",
+     "url": "https://www.youtube.com/watch?v=lQhTdcT650I",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Q9MQRfJuvXL3YluwJ1CfF",
+   "label": "Higher-order Functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Higher-order Functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Higher-order functions",
+     "url": "https://kotlinlang.org/docs/lambdas.html#higher-order-functions",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Higher-order functions with collections",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-higher-order-functions#0",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Higher-Order Functions in Kotlin",
+     "url": "https://medium.com/@anandgaur2207/higher-order-functions-in-kotlin-b35fc6b23f8e",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "0lUpMxlIXOuze0-cOgyHp",
+   "label": "Standard functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Standard functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Functions",
+     "url": "https://kotlinlang.org/docs/functions.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Functions",
+     "url": "https://www.w3schools.com/kotlin/kotlin_functions.php",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Functions in 20 minutes",
+     "url": "https://www.youtube.com/watch?v=GlUnpf7MaO8",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Basics of Functions",
+     "url": "https://www.youtube.com/watch?v=0Lo3DIAL2y8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "gVXXMYVlZZ5CHPBwGlGmZ",
+   "label": "return",
+   "roads": "k",
+   "from": [
+    "kotlin/return"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Explicit return types",
+     "url": "https://kotlinlang.org/docs/functions.html#explicit-return-types",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Unit-returning functions",
+     "url": "https://kotlinlang.org/docs/functions.html#unit-returning-functions",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Ikv5K8lKG0vlA7WheGQHY",
+   "label": "Tail-recursive Functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Tail-recursive Functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Tail-recursive Functions",
+     "url": "https://kotlinlang.org/docs/functions.html#tail-recursive-functions",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Recursion (Recursive Function) and Tail Recursion",
+     "url": "https://www.programiz.com/kotlin-programming/recursion",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "7BYTt5_wILzkbYmQW1Xny",
+   "label": "Anonymous Functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Anonymous Functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Anonymous Functions",
+     "url": "https://kotlinlang.org/docs/lambdas.html#anonymous-functions",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Lambda Expressions + Kotlin Anonymous Functions",
+     "url": "https://medium.com/huawei-developers/kotlin-lambda-expressions-kotlin-anonymous-functions-example-tutorial-88a4b622f8b9",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "jpijY-Wbe6yNXZeNodpNt",
+   "label": "Extension Functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Extension Functions",
+    "kotlin/Extension Functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Extension functions",
+     "url": "https://kotlinlang.org/docs/extensions.html#extension-functions",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Extension Functions",
+     "url": "https://kotlinlang.org/docs/extensions.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "5 Fun Ways to Use Extension Functions in Kotlin",
+     "url": "https://www.youtube.com/watch?v=Q0RYVV9rZBI",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "WoPaR-IylckAixqAAwkeg",
+   "label": "Function Types",
+   "roads": "k",
+   "from": [
+    "kotlin/Function Types"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Function types",
+     "url": "https://kotlinlang.org/docs/lambdas.html#function-types",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Use functions as a data type",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-function-types-and-lambda#3",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Function types",
+     "url": "https://kt.academy/article/fk-function-types",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "D4G8DOX5b39Rxw2FtgnjQ",
+   "label": "read-only vs mutable",
+   "roads": "k",
+   "from": [
+    "kotlin/read-only vs mutable"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Collection Types",
+     "url": "https://kotlinlang.org/docs/collections-overview.html#collection-types",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Collection",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-collection/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "MutableCollection",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-mutable-collection/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Mutable vs Immutable - What You Need to Know",
+     "url": "https://www.youtube.com/watch?v=RogMd01DlLw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "LLC--5n2K19hVvMuQ5nIO",
+   "label": "Sequences",
+   "roads": "k",
+   "from": [
+    "kotlin/Sequences"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Sequences",
+     "url": "https://kotlinlang.org/docs/sequences.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Classification of Sequences",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.sequences/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Sequence Explained - Kotlin Collections",
+     "url": "https://www.youtube.com/watch?v=_F4ZzK2Iquc",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "H1794CAM_XqNJVT1LkXRG",
+   "label": "Iterators",
+   "roads": "k",
+   "from": [
+    "kotlin/Iterators"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Iterators",
+     "url": "https://kotlinlang.org/docs/iterators.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Iterator",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.collections/-iterator/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Mastering Kotlin Iterators: A Complete Guide For Developers",
+     "url": "https://www.dhiwise.com/post/mastering-kotlin-iterators-a-complete-guide-for-developers",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Iterating Collections | for | forEach | Iterator",
+     "url": "https://www.youtube.com/watch?v=MXRNAw6Uem0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "gR2pyEoMFPg6ha3YULRAR",
+   "label": "Transformations",
+   "roads": "k",
+   "from": [
+    "kotlin/Transformations"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Collection transformation operations",
+     "url": "https://kotlinlang.org/docs/collection-transformations.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Collection Operations | Transformation | map | zip",
+     "url": "https://www.youtube.com/watch?v=eN4CS--hE1Q",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "l4-AiY4mfwstDzxIASESe",
+   "label": "Retrieving Collection Parts",
+   "roads": "k",
+   "from": [
+    "kotlin/Retrieving Collection Parts"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Retrieve collection parts",
+     "url": "https://kotlinlang.org/docs/collection-parts.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Retrieving parts of Collection | slice | drop | chunked | windowed",
+     "url": "https://www.youtube.com/watch?v=mALsyqRUfMI",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "kHebnqaFOWOPgycYJCdyL",
+   "label": "Filtering",
+   "roads": "k",
+   "from": [
+    "kotlin/Filtering"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Collection Filtering",
+     "url": "https://kotlinlang.org/docs/collection-filtering.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin For Beginners - Collection Filtering",
+     "url": "https://www.youtube.com/watch?v=ZK9_qMxpqvk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "_L6O23eo-oYsxA3pNXhC-",
+   "label": "Retrieving single elements",
+   "roads": "k",
+   "from": [
+    "kotlin/Retrieving single elements"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Retrieve single elements",
+     "url": "https://kotlinlang.org/docs/collection-elements.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Collections | Retrieving Single element from Collection",
+     "url": "https://www.youtube.com/watch?v=4BncuTvd3hc",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "A0wxD3ih-r8w2NAd2dOgS",
+   "label": "plus & minus Operators",
+   "roads": "k",
+   "from": [
+    "kotlin/plus & minus Operators"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "plus & minus Operators",
+     "url": "https://kotlinlang.org/docs/collection-plus-minus.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Collections | Operations | filter | plus/minus",
+     "url": "https://www.youtube.com/watch?v=59DUAaZnU54",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "95fcqMEswDxcIcdFjr81M",
+   "label": "Ordering",
+   "roads": "k",
+   "from": [
+    "kotlin/Ordering"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Ordering",
+     "url": "https://kotlinlang.org/docs/collection-ordering.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Collection Operations Finale | Ordering | sorted | sortedDescenting",
+     "url": "https://www.youtube.com/watch?v=EDxJvHMtSJU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "oVq4WYOC5U-uHMDeufN2L",
+   "label": "Grouping",
+   "roads": "k",
+   "from": [
+    "kotlin/Grouping"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Grouping",
+     "url": "https://kotlinlang.org/docs/collection-grouping.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "A Comprehensive Guide to Kotlin GroupBy: Mastering Grouping Operations",
+     "url": "https://www.dhiwise.com/post/comprehensive-guide-to-kotlin-groupby-mastering-grouping",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Collections Grouping | groupBy | groupingBy",
+     "url": "https://www.youtube.com/watch?v=iYb_Yu8D4HQ",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "nRpmP5Nd2r4YKRNsmoscJ",
+   "label": "Aggregate Operations",
+   "roads": "k",
+   "from": [
+    "kotlin/Aggregate Operations"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Aggregate operations",
+     "url": "https://kotlinlang.org/docs/collection-aggregate.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Collections | fold | reduce | aggregate functions",
+     "url": "https://www.youtube.com/watch?v=2dteZg_1TZ0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "oQaxtbqUb1jub9yfuyKTc",
+   "label": "main Function",
+   "roads": "k",
+   "from": [
+    "kotlin/main Function"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Program Entry point",
+     "url": "https://kotlinlang.org/docs/basic-syntax.html#program-entry-point",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Syntax",
+     "url": "https://www.w3schools.com/kotlin/kotlin_syntax.php",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "G3SKq-A6CBSzY7kMJIkHk",
+   "label": "Comments",
+   "roads": "k",
+   "from": [
+    "kotlin/Comments"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Comments",
+     "url": "https://kotlinlang.org/docs/basic-syntax.html#comments",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "AW03C8g40fm5RUdVmAaZe",
+   "label": "Creating Instances",
+   "roads": "k",
+   "from": [
+    "kotlin/Creating Instances"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Creating instances of classes",
+     "url": "https://kotlinlang.org/docs/classes.html#creating-instances-of-classes",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Create an instance of a class",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects#2",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Classes & Objects Explained 🚀 | OOP in Kotlin | Kotlin Crash Course",
+     "url": "https://www.youtube.com/watch?v=1WF2Q_UJgps",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2DNh4oQet17AUQWvJ64fb",
+   "label": "Class Members",
+   "roads": "k",
+   "from": [
+    "kotlin/Class Members"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Class members",
+     "url": "https://kotlinlang.org/docs/classes.html#class-members",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Classes & Objects Explained 🚀 | OOP in Kotlin | Kotlin Crash Course",
+     "url": "https://www.youtube.com/watch?v=1WF2Q_UJgps",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uiK2GDDnLzVbhq5erNxFL",
+   "label": "Defining Classes",
+   "roads": "k",
+   "from": [
+    "kotlin/Defining Classess"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Classes",
+     "url": "https://kotlinlang.org/docs/classes.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Define a class",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects#1",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Classes & Objects Explained 🚀 | OOP in Kotlin | Kotlin Crash Course",
+     "url": "https://www.youtube.com/watch?v=1WF2Q_UJgps",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "8jkUleKbxXSxPHbeFUTGK",
+   "label": "Abstract Class",
+   "roads": "k",
+   "from": [
+    "kotlin/Abstract Class"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Abstract classes",
+     "url": "https://kotlinlang.org/docs/classes.html#abstract-classes",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Abstract Class",
+     "url": "https://www.programiz.com/kotlin-programming/abstract-class",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Newbie to Pro - ABSTRACT CLASSES",
+     "url": "https://www.youtube.com/watch?v=ju-LDSDwGC8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "UYOkP-AYKf8aw92pGSXl_",
+   "label": "Interfaces in Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Interfaces"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Interfaces",
+     "url": "https://kotlinlang.org/docs/interfaces.html#interfaces.md",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What are Kotlin Interfaces Used For and Why?",
+     "url": "https://www.youtube.com/watch?v=x_VBFdit6Iw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "xkT2UmeP9c37giF169aWD",
+   "label": "Constructors",
+   "roads": "k",
+   "from": [
+    "kotlin/Constructors"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Constructors",
+     "url": "https://kotlinlang.org/docs/classes.html#constructors",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Define a constructor",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects#5",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Classes and Constructors - Primary vs Secondary",
+     "url": "https://www.youtube.com/watch?v=Ly_onmXpDiw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "9tLiTYbNf9WnisvwBhObC",
+   "label": "Methods",
+   "roads": "k",
+   "from": [
+    "kotlin/Methods"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Member functions",
+     "url": "https://kotlinlang.org/docs/functions.html#member-functions",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Define class methods",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects#3",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2wbXYUOx1f4rmD5EHuzOw",
+   "label": "Properties",
+   "roads": "k",
+   "from": [
+    "kotlin/Properties"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Properties",
+     "url": "https://kotlinlang.org/docs/properties.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Define class properties",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects#4",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "How to Use Class Properties in Kotlin",
+     "url": "https://www.youtube.com/watch?v=xD830WM4iIQ",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "tjCG72uQt87-fIoBBzy0s",
+   "label": "Nested & Inner Classes",
+   "roads": "k",
+   "from": [
+    "kotlin/Nested & Inner Classes"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Nested and inner classes",
+     "url": "https://kotlinlang.org/docs/nested-classes.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Understanding Nested and Inner Classes in Kotlin",
+     "url": "https://medium.com/@sandeepkella23/understanding-nested-and-inner-classes-in-kotlin-ae1c4d699053",
+     "status": 403
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Nested Classes",
+     "url": "https://www.youtube.com/watch?v=duTShX-EL5w",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Inner Classes",
+     "url": "https://www.youtube.com/watch?v=L3pAmeYjrp8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "migCYrzhAQ4keUk1MHPpZ",
+   "label": "Object Declarations",
+   "roads": "k",
+   "from": [
+    "kotlin/Object Declarations"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Object declarations and expressions",
+     "url": "https://kotlinlang.org/docs/object-declarations.html#object-declarations.md",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Object Declarations and Expressions",
+     "url": "https://www.programiz.com/kotlin-programming/object-singleton",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "rOpgM--1Q1mBYmK5AlYAY",
+   "label": "Property Delegates",
+   "roads": "k",
+   "from": [
+    "kotlin/Property Delegates"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Delegated properties",
+     "url": "https://kotlinlang.org/docs/delegated-properties.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Define property delegates",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects#8",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Full Guide to Delegation in Kotlin - Android Studio Tutorial",
+     "url": "https://www.youtube.com/watch?v=MfJB-JhRAoQ&t=185s",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "aDgV966VKxzN0_vZ_oxRW",
+   "label": "Inheritance in Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Inheritance"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Inheritance",
+     "url": "https://kotlinlang.org/docs/inheritance.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Implement a relationship between classes",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects#6",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Newbie to Pro - INHERITANCE",
+     "url": "https://www.youtube.com/watch?v=Xk3IPNHbLVk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "yAT8zsAb-iJLFzTTYVJ4v",
+   "label": "Visibility Modifiers",
+   "roads": "k",
+   "from": [
+    "kotlin/Visibility Modifiers"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Visibility modifiers",
+     "url": "https://kotlinlang.org/docs/visibility-modifiers.html#visibility-modifiers.md",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Visibility modifiers",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-classes-and-objects#7",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Newbie to Pro - VISIBILITY MODIFIERS",
+     "url": "https://www.youtube.com/watch?v=Xk3IPNHbLVk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "aCOWSt8oeJD7jxnmHggiN",
+   "label": "Data Classes",
+   "roads": "k",
+   "from": [
+    "kotlin/Data Classes"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Data classes",
+     "url": "https://kotlinlang.org/docs/data-classes.html#data-classes.md",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Data classes - Kotlin Vocabulary",
+     "url": "https://www.youtube.com/watch?v=PlywDf1dAnA",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "HIy-sN0veS5atkJI2ffSu",
+   "label": "Sealed Class",
+   "roads": "k",
+   "from": [
+    "kotlin/Sealed Class"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Sealed classes and interfaces",
+     "url": "https://kotlinlang.org/docs/sealed-classes.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Sealed classes - Kotlin Vocabulary",
+     "url": "https://www.youtube.com/watch?v=OyIRuxjBORY",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Sealed Classes VS. Enum Classes VS. Sealed Interfaces - When to Use Which?",
+     "url": "https://www.youtube.com/watch?v=kLJRZpRhX1o",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "yQx5zVNvsit5AnRlDJsZu",
+   "label": "Class Generics",
+   "roads": "k",
+   "from": [
+    "kotlin/Class Generics"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Generics: in, out, where",
+     "url": "https://kotlinlang.org/docs/generics.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Generics - How to create generic classes",
+     "url": "https://www.youtube.com/watch?v=tddbTT_v1BE",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "qsDphbFvDu7PEDKt7k0JC",
+   "label": "Enum Class",
+   "roads": "k",
+   "from": [
+    "kotlin/Enum Class"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Enum classes",
+     "url": "https://kotlinlang.org/docs/enum-classes.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Sealed Classes VS. Enum Classes VS. Sealed Interfaces - When to Use Which?",
+     "url": "https://www.youtube.com/watch?v=kLJRZpRhX1o",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "rCNP0MYQhLgYRMzu3JTxP",
+   "label": "Inline Class",
+   "roads": "k",
+   "from": [
+    "kotlin/Inline Class"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Inline value classes",
+     "url": "https://kotlinlang.org/docs/inline-classes.html#inline-classes.md",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Inline functions - Kotlin Vocabulary",
+     "url": "https://www.youtube.com/watch?v=wAQCs8-a6mg&list=PLWz5rJ2EKKc_T0fSZc9obnmnWcjvmJdw_",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "d2KZMmwOG29uLnTP3tU_o",
+   "label": "Type Aliases",
+   "roads": "k",
+   "from": [
+    "kotlin/Type Aliases"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Type aliases",
+     "url": "https://kotlinlang.org/docs/type-aliases.html#type-aliases.md",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin For Beginners - Type Alias",
+     "url": "https://www.youtube.com/watch?v=4BLSDkXMIm0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "7xmKy-sipKYv8k-WYTulA",
+   "label": "Nullable vs Non-nullable",
+   "roads": "k",
+   "from": [
+    "kotlin/Nullable vs Non-nullable"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Nullable types and non-nullable types",
+     "url": "https://kotlinlang.org/docs/null-safety.html#nullable-types-and-non-nullable-types",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Use nullable variables",
+     "url": "https://developer.android.com/codelabs/basic-android-kotlin-compose-nullability#1",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Nullable & Non Nullable Types - Kotlin Programming",
+     "url": "https://www.youtube.com/watch?v=0qWPmaOt3VU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "xId8W3jQNhGJJvXFCcXir",
+   "label": "Nullability Check Operators",
+   "roads": "k",
+   "from": [
+    "kotlin/Nullability Check Operators"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Null safety",
+     "url": "https://kotlinlang.org/docs/null-safety.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin NULL Safe Operators | Best Explanation Ever | Elvis Operator and Non Null Assertion Operators",
+     "url": "https://www.youtube.com/watch?v=fxQbpy-s3Bw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Vh_rxz7BsX6ZB777fTkXz",
+   "label": "What is Null Safety?",
+   "roads": "k",
+   "from": [
+    "kotlin/What is Null Safety?"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Null safety",
+     "url": "https://kotlinlang.org/docs/null-safety.html#null-safety.md",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Nullability in Java and Kotlin",
+     "url": "https://kotlinlang.org/docs/java-to-kotlin-nullability-guide.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin NULL Safe Operators | Best Explanation Ever | Elvis Operator and Non Null Assertion Operators",
+     "url": "https://www.youtube.com/watch?v=fxQbpy-s3Bw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "QmfR2rJMP7o_meBR8wIpK",
+   "label": "Safe Casts",
+   "roads": "k",
+   "from": [
+    "kotlin/Safe Casts"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Safe casts",
+     "url": "https://kotlinlang.org/docs/null-safety.html#safe-casts",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Safe Casting with 'as?'",
+     "url": "https://www.youtube.com/watch?v=3ZvJb_f9jrU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "lV108QhOIYF_6CW-UKybx",
+   "label": "Coroutines",
+   "roads": "k",
+   "from": [
+    "kotlin/Coroutines",
+    "kotlin/Coroutines"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Coroutines",
+     "url": "https://kotlinlang.org/docs/coroutines-overview.html#coroutines-overview.md",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "kotlinx.coroutines",
+     "url": "https://github.com/Kotlin/kotlinx.coroutines",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "WHAT IS A COROUTINE? - Kotlin Coroutines",
+     "url": "https://www.youtube.com/watch?v=ShNhJ3wMpvQ",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Coroutines",
+     "url": "https://kotlinlang.org/docs/coroutines-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin coroutines on Android",
+     "url": "https://developer.android.com/kotlin/coroutines",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Coroutine (High-quality Course)",
+     "url": "https://www.youtube.com/watch?v=lmRzRKIsn1g",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "kVHtQQGhgIdJcQO0yynqG",
+   "label": "Suspending Functions",
+   "roads": "k",
+   "from": [
+    "kotlin/Suspending Functions"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Coroutines basics",
+     "url": "https://kotlinlang.org/docs/coroutines-basics.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Composing suspending functions",
+     "url": "https://kotlinlang.org/docs/composing-suspending-functions.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Suspend Functions - Kotlin Coroutines",
+     "url": "https://www.youtube.com/watch?v=yc_WfBp-PdE",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "hvApxzNV0ly2Ck7_UuX3J",
+   "label": "Coroutines Builders",
+   "roads": "k",
+   "from": [
+    "kotlin/Coroutines Builders"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Coroutines basics",
+     "url": "https://kotlinlang.org/docs/coroutines-basics.html#your-first-coroutine",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Coroutine builders",
+     "url": "https://medium.com/@appdevinsights/kotlin-coroutine-builders-6a6639cc478d",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "x5KaFoEEYNjR1a-4KlIcd",
+   "label": "Coroutines Behavior",
+   "roads": "k",
+   "from": [
+    "kotlin/Coroutines Behavior"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Coroutine concepts",
+     "url": "https://kotlinlang.org/docs/coroutines-basics.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Coroutine Contexts - Kotlin Coroutines",
+     "url": "https://www.youtube.com/watch?v=71NrkkRNXG4",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "e6h0Xi4ReqLa6VJc1VJYG",
+   "label": "Asynchronous Flow",
+   "roads": "k",
+   "from": [
+    "kotlin/Asynchronous Flow"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Asynchronous Flow",
+     "url": "https://kotlinlang.org/docs/flow.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin flows on Android",
+     "url": "https://developer.android.com/kotlin/flow",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Flows in practice",
+     "url": "https://www.youtube.com/watch?v=fSB6_KE95bU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ftCSs-gbgOdzZ2QFbEpEF",
+   "label": "Coroutines Best practices",
+   "roads": "k",
+   "from": [
+    "kotlin/Coroutines Best practices"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Coroutine: Best Practices",
+     "url": "https://medium.com/@vivekbansal19/coroutine-best-practices-affddb50ae1b",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Best practices for coroutines in Android",
+     "url": "https://developer.android.com/kotlin/coroutines/coroutines-best-practices",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "jcXt2Op2VDy6BbHzrqVyr",
+   "label": "Understanding Packages",
+   "roads": "k",
+   "from": [
+    "kotlin/Understanding Packages"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Packages and imports",
+     "url": "https://kotlinlang.org/docs/packages.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Packages and Imports: Kotlin for Complete Beginners 045",
+     "url": "https://www.youtube.com/watch?v=VGg3g2ZT9jQ",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "sCmAS0uEg2rZbNITYII5i",
+   "label": "Importing Packages",
+   "roads": "k",
+   "from": [
+    "kotlin/Importing Packages"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Imports",
+     "url": "https://kotlinlang.org/docs/packages.html#imports",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Exploring Kotlin -Package",
+     "url": "https://arunpandianm.medium.com/5-exploring-kotlin-package-2cb8c3e4438a",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "FhBQsozNCYTaWwCsDDVyq",
+   "label": "Standard Library",
+   "roads": "k",
+   "from": [
+    "kotlin/Standard Library"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "kotlin-stdlib",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "The standard library",
+     "url": "https://kotlinlang.org/docs/kotlin-tour-intermediate-libraries-and-apis.html#the-standard-library",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "cPiTsuFCkMZciOr9Wp9ID",
+   "label": "Default Imports",
+   "roads": "k",
+   "from": [
+    "kotlin/Default Imports"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Default Imports",
+     "url": "https://kotlinlang.org/docs/packages.html#default-imports",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "s900IAqx50Pg7ngDmGLLG",
+   "label": "Opt-in Requirements",
+   "roads": "k",
+   "from": [
+    "kotlin/Opt-in Requirements"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Opt in to APIs",
+     "url": "https://kotlinlang.org/docs/kotlin-tour-intermediate-libraries-and-apis.html#opt-in-to-apis",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "fln83FunYP4v_0jNfNtXx",
+   "label": "Kotlin Libraries",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin Libraries"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin libraries",
+     "url": "https://kotlinlang.org/docs/kotlin-tour-intermediate-libraries-and-apis.html#kotlin-libraries",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Klibs",
+     "url": "https://klibs.io/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Calling Java from Kotlin",
+     "url": "https://kotlinlang.org/docs/java-interop.html#how-to-enable-java-synthetic-property-references",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2_jmtc-zIQ7SuPNccHyXw",
+   "label": "Test Library",
+   "roads": "k",
+   "from": [
+    "kotlin/Test Library"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "kotlin.test",
+     "url": "https://kotlinlang.org/api/core/kotlin-test/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Test code using JUnit in JVM – tutorial",
+     "url": "https://kotlinlang.org/docs/jvm-test-using-junit.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "TyuUD4479UXsbRY9nOGno",
+   "label": "Serialization",
+   "roads": "k",
+   "from": [
+    "kotlin/Serialization"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Serialization",
+     "url": "https://kotlinlang.org/docs/serialization.html",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "kotlinx.serialization",
+     "url": "https://github.com/Kotlin/kotlinx.serialization",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "How to Deserialize Inconsistent JSON Data With a Custom Kotlinx Serializer",
+     "url": "https://www.youtube.com/watch?v=_KQBp5pwUO0&t=28s",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "oTHsTW8zVcamI1DcqH2o9",
+   "label": "I/O Library",
+   "roads": "k",
+   "from": [
+    "kotlin/I/O Library"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "kotlin.io",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "java.io",
+     "url": "https://docs.oracle.com/javase/tutorial/essential/io/",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "kotlinx.io",
+     "url": "https://github.com/Kotlin/kotlinx-io",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Working With Files In Kotlin - IO Essentials",
+     "url": "https://www.youtube.com/watch?v=MSeI7XVzrvo",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "bohaQpYQH9kMssn4kVDxA",
+   "label": "Date & Time in Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Date & Time"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Time measurement",
+     "url": "https://kotlinlang.org/docs/time-measurement.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "java.time",
+     "url": "https://docs.oracle.com/javase/8/docs/api/java/time/package-summary.html",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "kotlinx.datetime",
+     "url": "https://github.com/Kotlin/kotlinx-datetime",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "The Full Guide About the DateTime API in Kotlin",
+     "url": "https://www.youtube.com/watch?v=gzHy6wKAJh8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "rvPHK5Je3y4hPUKeaO00Q",
+   "label": "JVM Metadata",
+   "roads": "k",
+   "from": [
+    "kotlin/JVM Metadata"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin Metadata JVM library",
+     "url": "https://kotlinlang.org/docs/metadata-jvm.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "kotlin-metadata-jvm",
+     "url": "https://kotlinlang.org/api/kotlinx-metadata-jvm/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "mkGY2gTa5_ykZnoRMEvnm",
+   "label": "Gradle Plugins",
+   "roads": "k",
+   "from": [
+    "kotlin/Gradle Pluggins"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Configure a Gradle project",
+     "url": "https://kotlinlang.org/docs/gradle-configure-project.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Using Plugins",
+     "url": "https://docs.gradle.org/current/userguide/plugins.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "JP4S5PgiWS7_WF_JFWvas",
+   "label": "Build Tool API",
+   "roads": "k",
+   "from": [
+    "kotlin/Build Tool API"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Build tools API",
+     "url": "https://kotlinlang.org/docs/build-tools-api.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "vlMxe68Xp-YrC3gUXfzwr",
+   "label": "Dokka",
+   "roads": "k",
+   "from": [
+    "kotlin/Dokka"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Dokka",
+     "url": "https://kotlinlang.org/docs/dokka-introduction.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Get started with Dokka",
+     "url": "https://kotlinlang.org/docs/dokka-get-started.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "From Code to Clarity: How Dokka Transforms Kotlin and Java Documentation",
+     "url": "https://thekaailashsharma.medium.com/dokka-docuemntation-ed08d5e37935",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "ipV1RoEkn9-yKD98nB4dC",
+   "label": "KDoc",
+   "roads": "k",
+   "from": [
+    "kotlin/KDoc"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Document Kotlin code: KDoc",
+     "url": "https://kotlinlang.org/docs/kotlin-doc.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "KDoc for Kotlin Documentation — Clean Code Comments",
+     "url": "https://nameisjayant.medium.com/kdoc-for-kotlin-documentation-clean-code-comments-bfcec73ad237",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "aIG_7-igm_LSR3ybAPz0j",
+   "label": "TeamCity",
+   "roads": "k",
+   "from": [
+    "kotlin/TeamCity"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "TeamCity",
+     "url": "https://www.jetbrains.com/teamcity/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Kotlin and continuous integration with TeamCity",
+     "url": "https://kotlinlang.org/docs/kotlin-and-ci.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "TeamCity Kotlin DSL tutorials",
+     "url": "https://www.youtube.com/playlist?list=PLQ176FUIyIUaW-RqAJLbSZe59l6r7t8wp",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "aj_yIDgFpBOfoSs2kYBBT",
+   "label": "Server-side Apps",
+   "roads": "k",
+   "from": [
+    "kotlin/Server-side Apps"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin for server side",
+     "url": "https://kotlinlang.org/docs/server-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Google's Journey from Java to Kotlin for Server Side Programming",
+     "url": "https://www.youtube.com/watch?v=o14wGByBRAQ&t=1s",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "IiWY4HhtDRj3N9D-o4fAd",
+   "label": "Kotlin/JavaScript",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin/JavaScript"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin/JavaScript",
+     "url": "https://kotlinlang.org/docs/js-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Let's Learn Kotlin/JS! (with Sebastian Aigner)",
+     "url": "https://www.youtube.com/watch?v=_kM9Y6C0iRI",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "naVzP9xVnnVu47DieEfBU",
+   "label": "Kotlin/WASM",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin/WASM"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin/Wasm",
+     "url": "https://kotlinlang.org/docs/wasm-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Get started with Kotlin/Wasm and Compose Multiplatform",
+     "url": "https://kotlinlang.org/docs/wasm-get-started.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin and WebAssembly: Unleashing Cross-Platform Power",
+     "url": "https://www.youtube.com/watch?v=t3FUWfJWrjU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "e24E1zTPdr6tNnlKitCys",
+   "label": "Kotlin Multiplatform",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin Multiplatform"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin Multiplatform",
+     "url": "https://kotlinlang.org/docs/multiplatform.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin Multiplatform Overview",
+     "url": "https://developer.android.com/kotlin/multiplatform",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What Is Kotlin Multiplatform And How Does It Work?",
+     "url": "https://www.youtube.com/watch?v=RSBO1C_Du2U",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "RSufL2bzKXZhz9M98oGTA",
+   "label": "AI Development",
+   "roads": "k",
+   "from": [
+    "kotlin/AI Development"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin for AI-powered app development",
+     "url": "https://kotlinlang.org/docs/kotlin-ai-apps-development-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "Kotlin AI Examples",
+     "url": "https://github.com/Kotlin/Kotlin-AI-Examples",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2z9t6nLOZuiyGi6DAhNmI",
+   "label": "IntelliJ IDEA",
+   "roads": "k",
+   "from": [
+    "kotlin/IntelliJ IDEA"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "IntelliJ IDEA",
+     "url": "https://www.jetbrains.com/idea/",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "IntelliJ IDEA",
+     "url": "https://github.com/JetBrains/intellij-community",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "IntelliJ IDEA Tutorial",
+     "url": "https://www.youtube.com/watch?v=XCqVCq249Iw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "dBn3sAg2sey3zQNRwdMq2",
+   "label": "Android Studio",
+   "roads": "k",
+   "from": [
+    "kotlin/Android Studio",
+    "kotlin/Android Studio"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Android Studio",
+     "url": "https://developer.android.com/studio",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Develop Android apps with Kotlin",
+     "url": "https://developer.android.com/kotlin",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Android & Kotlin Development Masterclass – Full Course",
+     "url": "https://www.youtube.com/watch?v=blKkRoZPxLc",
+     "status": 200
+    },
+    {
+     "kind": "course",
+     "title": "Introduction to programming in Kotlin",
+     "url": "https://developer.android.com/courses/pathways/android-basics-compose-unit-1-pathway-1",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Kotlin for Android",
+     "url": "https://kotlinlang.org/docs/android-overview.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Ee6XleWvK-v9fCxbz9a1n",
+   "label": "IDEs",
+   "roads": "k",
+   "from": [
+    "kotlin/IDEs"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "IDEs for Kotlin development",
+     "url": "https://kotlinlang.org/docs/kotlin-ide.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is an IDE (Integrated Development Environment)?",
+     "url": "https://.amazon.com/what-is/ide/",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "id": "PHHviBSqhYDSNuHBFbw3l",
+   "label": "Kotlin Notebooks",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotline Notebook",
+    "kotlin/Kotlin Notebooks"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin Notebook",
+     "url": "https://kotlinlang.org/docs/kotlin-notebook-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Create your first Kotlin Notebook",
+     "url": "https://kotlinlang.org/docs/kotlin-notebook-create.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin Notebook: Visual, Interactive, Fun | Kotlin Notebook Tutorial",
+     "url": "https://www.youtube.com/watch?v=m4Cqz2_P9rI",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Get started with Kotlin Notebook",
+     "url": "https://kotlinlang.org/docs/get-started-with-kotlin-notebooks.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "KbmJGmWEr_kxFYoFb-JC9",
+   "label": "Setting up the Environment",
+   "roads": "k",
+   "from": [
+    "kotlin/Setting up the Environment"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Get started with Kotlin",
+     "url": "https://kotlinlang.org/docs/getting-started.html#install-kotlin",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Writing, Compiling, and Running Your First Kotlin Program",
+     "url": "https://www.youtube.com/watch?v=bUm51_whyL8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Obf1lA3vl0F6HVMMQDeNz",
+   "label": "Code Organization",
+   "roads": "k",
+   "from": [
+    "kotlin/Code Organization"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Source code organization",
+     "url": "https://kotlinlang.org/docs/coding-conventions.html#source-code-organization",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Full 2025 Kotlin Crash Course For Beginners",
+     "url": "https://www.youtube.com/watch?v=dzUc9vrsldM",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "yi0SCKL2sgqKlDGwT7Fmo",
+   "label": "break & continue",
+   "roads": "k",
+   "from": [
+    "kotlin/break & continue"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Break and continue labels",
+     "url": "https://kotlinlang.org/docs/returns.html#break-and-continue-labels",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Break | Continue | Return - A fresh look",
+     "url": "https://www.youtube.com/watch?v=qMyJd0ihUTg",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "jzJNHdc4tamjjdRpj-tsH",
+   "label": "Competitive Programming",
+   "roads": "k",
+   "from": [
+    "kotlin/Competitive Programming"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin for competitive programming",
+     "url": "https://kotlinlang.org/docs/competitive-programming.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Start Competitive Programming with Kotlin",
+     "url": "https://medium.com/codex/start-competitive-programming-with-kotlin-ab704fb5bcda",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "If4Lv0M03ALLpQ88Vwp6i",
+   "label": "I/O",
+   "roads": "k",
+   "from": [
+    "kotlin/I/O"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "kotlin.io",
+     "url": "https://kotlinlang.org/api/core/kotlin-stdlib/kotlin.io/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Working With Files In Kotlin - IO Essentials",
+     "url": "https://www.youtube.com/watch?v=MSeI7XVzrvo",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "D56NrdWDFS-vQdALQOKXV",
+   "label": "Writing & Reading Files",
+   "roads": "k",
+   "from": [
+    "kotlin/Writing & Reading Files"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "File Handling in Kotlin: Reading & Writing Files Made Simple!",
+     "url": "https://medium.com/@YodgorbekKomilo/day-18-file-handling-in-kotlin-reading-writing-files-made-simple-da774d449459",
+     "status": 403
+    },
+    {
+     "kind": "video",
+     "title": "Working With Files In Kotlin - IO Essentials",
+     "url": "https://www.youtube.com/watch?v=MSeI7XVzrvo",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "xCfSwvrdrSOYdEIdsxEuw",
+   "label": "Buffered Streams",
+   "roads": "k",
+   "from": [
+    "kotlin/Buffered Streams"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "BufferedInputStream - Android Developers",
+     "url": "https://developer.android.com/reference/kotlin/java/io/BufferedInputStream",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "BufferedOutputStream",
+     "url": "https://developer.android.com/reference/kotlin/java/io/BufferedOutputStream",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Efficient IO With Buffered Reading & Writing In Kotlin - IO Essentials",
+     "url": "https://www.youtube.com/watch?v=GFo5KPaY-zU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "4xn_kz-HcOoXTFGNLTPgv",
+   "label": "Creating Files",
+   "roads": "k",
+   "from": [
+    "kotlin/Creating Files"
+   ],
+   "links": [
+    {
+     "kind": "video",
+     "title": "Working With Files In Kotlin - IO Essentials",
+     "url": "https://www.youtube.com/watch?v=MSeI7XVzrvo",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "E0ooAe-E-RQ6WRjFLuYK7",
+   "label": "Kotlin/Java",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin/Java"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Get started with Kotlin/JVM",
+     "url": "https://kotlinlang.org/docs/jvm-get-started.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Mixing Java and Kotlin in one project – tutorial",
+     "url": "https://kotlinlang.org/docs/mixing-java-kotlin-intellij.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin For Java Developers Complete Course",
+     "url": "https://www.youtube.com/watch?v=dMyRywABp_c",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "I_Ecet4Q1QQXHoIvt2OqK",
+   "label": "Java from Kotlin",
+   "roads": "k",
+   "from": [
+    "kotlin/Java from Kotlin"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Calling Java from Kotlin",
+     "url": "https://kotlinlang.org/docs/java-interop.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "qBuo_kgC-0ugiRCvR5JwQ",
+   "label": "Kotlin from Java",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin from Java"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Calling Kotlin from Java",
+     "url": "https://kotlinlang.org/docs/java-to-kotlin-interop.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "gwD16v8OnLvgfsn2zx780",
+   "label": "Compose Multiplatform",
+   "roads": "k",
+   "from": [
+    "kotlin/Compose Multiplatform"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Compose Multiplatform",
+     "url": "https://www.jetbrains.com/compose-multiplatform/",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "Compose Multiplatform",
+     "url": "https://github.com/JetBrains/compose-multiplatform",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "The Compose Multiplatform Crash Course for 2025",
+     "url": "https://www.youtube.com/watch?v=WT9-4DXUqsM",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "nCaPm0PSeS5rztRWiBL2s",
+   "label": "Kotlin/Native",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin/Native"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin/Native",
+     "url": "https://kotlinlang.org/docs/native-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Get started with Kotlin/Native",
+     "url": "https://kotlinlang.org/docs/native-get-started.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "_88wF-lAkqW41C6FRmCHO",
+   "label": "Kotlin Scripting",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin Scripting"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Get started with Kotlin custom scripting – tutorial",
+     "url": "https://kotlinlang.org/docs/custom-script-deps-tutorial.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "State of Kotlin Scripting 2024",
+     "url": "https://blog.jetbrains.com/kotlin/2024/11/state-of-kotlin-scripting-2024/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "7ybzwy7g4HSQYPUGFTD4q",
+   "label": "C Interoperability",
+   "roads": "k",
+   "from": [
+    "kotlin/C Interoperability"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Interoperability with C",
+     "url": "https://kotlinlang.org/docs/native-c-interop.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "aEvbW7AtLvvtol4qEQofe",
+   "label": "Swift/Objective-C Interop.",
+   "roads": "k",
+   "from": [
+    "kotlin/Swift/Objective-C Interop."
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Interoperability with Swift/Objective-C",
+     "url": "https://kotlinlang.org/docs/native-objc-interop.html#importing-swift-objective-c-libraries-to-kotlin",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "xpALRb8KUT-i4Lj0EjI7o",
+   "label": "Android SDK",
+   "roads": "k",
+   "from": [
+    "kotlin/Android SDK"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin for Android",
+     "url": "https://kotlinlang.org/docs/android-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Android & Kotlin Development Masterclass – Full Course",
+     "url": "https://www.youtube.com/watch?v=blKkRoZPxLc&ab_channel=freeCodeCamp.org",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Develop Android apps with Kotlin",
+     "url": "https://developer.android.com/kotlin",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "3bzq_ZWCVoe3KiKJPTLGR",
+   "label": "Android Jetpack",
+   "roads": "k",
+   "from": [
+    "kotlin/Android Jetpack"
+   ],
+   "links": [
+    {
+     "kind": "course",
+     "title": "Android Basics with Compose",
+     "url": "https://developer.android.com/courses/android-basics-compose/course",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Kotlin for Jetpack",
+     "url": "https://developer.android.com/develop/ui/compose/kotlin",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "q546Dq42Z3-WN-FOll4K1",
+   "label": "Ktor",
+   "roads": "k",
+   "from": [
+    "kotlin/Ktor"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "ktor Docs",
+     "url": "https://ktor.io/docs/welcome.html",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "ktor",
+     "url": "https://github.com/ktorio/ktor",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Managing Complexity With Ktor | Garth Gilmour",
+     "url": "https://www.youtube.com/watch?v=RiNRQNLcpj8",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Ktor Server Fundamentals",
+     "url": "https://www.youtube.com/playlist?list=PL3_Xm4wcQKw1DCU1lPSVhuCMYHg-pLVKI",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "MCZaiTrPBrIMouBdyBD0y",
+   "label": "Vert.x",
+   "roads": "k",
+   "from": [
+    "kotlin/Vert.x"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Vert.x Docs",
+     "url": "https://vertx.io/docs/4.1.8/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Vert.x for Kotlin",
+     "url": "https://vertx.io/docs/4.1.8/vertx-core/kotlin/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Using Vertx with Kotlin | Simon Billingsley",
+     "url": "https://www.youtube.com/watch?v=S8nW4RzUQLs",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "nNGeY4qnJfuK5xmmiY6La",
+   "label": "Data Analysis",
+   "roads": "k",
+   "from": [
+    "kotlin/Data Analysis"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin for data analysis",
+     "url": "https://kotlinlang.org/docs/data-analysis-overview.html",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Kotlin and Java libraries for data analysis",
+     "url": "https://kotlinlang.org/docs/data-analysis-libraries.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "A Step-by-Step Guide to Performing Data Analysis With Kotlin DataFrame",
+     "url": "https://blog.jetbrains.com/kotlin/2024/04/a-step-by-step-guide-to-performing-data-analysis-with-kotlin-dataframe/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Data Analytics With Kotlin Notebooks",
+     "url": "https://www.youtube.com/watch?v=_RYV7ZvMKpE",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "AarV0h4U6Ol3auLGOW3iZ",
+   "label": "Kotlin DataFrame",
+   "roads": "k",
+   "from": [
+    "kotlin/Kotlin DataFrame"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kotlin DataFrame",
+     "url": "https://kotlin.github.io/dataframe/home.html",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "DataFrame",
+     "url": "https://github.com/Kotlin/dataframe",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin DataFrame Overview | Data Science with Kotlin",
+     "url": "https://www.youtube.com/watch?v=qGou8F2asNw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "JIivSHQvSotmFIpqUc5rJ",
+   "label": "Kandy",
+   "roads": "k",
+   "from": [
+    "kotlin/Kandy"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Kandy Overview",
+     "url": "https://kotlin.github.io/kandy/overview.html",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "Kandy",
+     "url": "https://github.com/Kotlin/kandy",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kotlin for Data Analysis: Exploring Dataframes and Visualizations in Notebooks",
+     "url": "https://www.youtube.com/watch?v=PIxGmHjTdu8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "a5IDGzg8-FppJWCmhcq9q",
+   "label": "Koog",
+   "roads": "k",
+   "from": [
+    "kotlin/Koog"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Koog Overview",
+     "url": "https://docs.koog.ai/",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "Koog",
+     "url": "https://github.com/JetBrains/koog",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Kickstarting AI Agent Development in Kotlin With Koog",
+     "url": "https://www.youtube.com/watch?v=vysVNg4IuUo",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Building AI Agents in Kotlin with Koog | Vadim Briliantov",
+     "url": "https://www.youtube.com/watch?v=O8WQCrdza8E",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "tTZjy_KznzXUqCJNBKJYh",
+   "label": "Cache Invalidation",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Use proper cache-invalidation strategies to ensure data consistency and prevent stale content"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Using HTTP cache: revalidation and invalidation",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "o_yM-il5MO7n_k9j-mKWx",
+   "label": "Connection Pooling",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Use connection pooling to reduce connection overhead"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "HikariCP: a JDBC connection pool",
+     "url": "https://github.com/brettwooldridge/HikariCP",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "u5nkMzhx9wRSj3IQgU0AL",
+   "label": "Pool Size and Timeouts",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Fine-tune connection pool settings (e.g., max connections, idle timeout, connection reuse params) to optimize resource utilization and prevent connection exhaustion"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "About Pool Sizing (HikariCP)",
+     "url": "https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "93-4NKYCb3yr_xPRP_1zC",
+   "label": "Lazy, Eager and Batch Loading",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Utilize lazy loading, eager loading, and batch processing to optimize data retrieval"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Hibernate ORM user guide: fetching",
+     "url": "https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "-O_XHp98vnGG2wx6l2C2_",
+   "label": "Pagination",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Implement efficient pagination for large datasets",
+    "backend-performance-best-practices/Implement efficient pagination for large datasets"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Paging Through Results (Use The Index, Luke)",
+     "url": "https://use-the-index-luke.com/no-offset",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "IU_YDe8sYyMdqbAdFapEz",
+   "label": "Join Optimization",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Optimize JOIN operations and avoid unnecessary joins"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Controlling the Planner with Explicit JOIN Clauses",
+     "url": "https://www.postgresql.org/docs/current/explicit-joins.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "7BoKMZiArN9lIYpDCZBu_",
+   "label": "Database Maintenance",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Regularly clean up unused data and perform maintenance tasks like vacuuming, indexing, and optimizing queries"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Routine Database Maintenance Tasks",
+     "url": "https://www.postgresql.org/docs/current/maintenance.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DMxySmdTq9TJalEIqMZf1",
+   "label": "Slow Query Log",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Enable slow-query logging and monitor it"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Error Reporting and Logging: log_min_duration_statement",
+     "url": "https://www.postgresql.org/docs/current/runtime-config-logging.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "hN6qL8GY7ShptLoc0xi0p",
+   "label": "Dependency Updates",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Keep your dependencies up to date"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Vulnerable and outdated components (OWASP)",
+     "url": "https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "QAHiyjLYP_DD3GtlZ7zfX",
+   "label": "Authorization",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Implement proper authentication and authorization to prevent unauthorized access"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Authorization Cheat Sheet (OWASP)",
+     "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "cdJ0cHIWcVzvG-hxdBFTH",
+   "label": "Security Audits",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Regularly audit and update security measures"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Application Security Verification Standard (OWASP)",
+     "url": "https://owasp.org/www-project-application-security-verification-standard/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Y3FWqBSKTcOKpD3bMrM1d",
+   "label": "Hosting Close to Users",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Minimize network latency by hosting your backend close to your users"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Understanding latency",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Understanding_latency",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "HvgCoSpAO9Jqc4c9CSz-r",
+   "label": "HTTP Keep-Alive",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Utilize HTTP keep-alive to reduce connection overhead"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Connection management in HTTP/1.x",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Connection_management_in_HTTP_1.x",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "bUVBdgXDSwFdtYOZ8VCpR",
+   "label": "Prefetch and Preload",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Prefetch or preload resources, data, or dependencies needed for subsequent requests to minimize latency"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Speculative loading",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Speculative_loading",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "8k1bqLu-aJXfYfEXK1-Ef",
+   "label": "Payload Size Limits",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Enforce reasonable payload size limits"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "413 Content Too Large",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/413",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uhEobuJbm1Y0XIwjQyxqz",
+   "label": "Response Compression",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Enable compression for responses"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Compression in HTTP",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "I1NlQf6FpwLfZoMgwrhSn",
+   "label": "Avoid Expensive Work per Request",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Minimise unnecessary processing or expensive computation on the server."
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Handling Overload (Site Reliability Engineering)",
+     "url": "https://sre.google/sre-book/handling-overload/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Tui1_AzUeZiLCD4cCHO8L",
+   "label": "Streaming Large Payloads",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Implement streaming of large requests/responses"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Transfer-Encoding",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Transfer-Encoding",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "YBTvZiA3mDF7Xcq-M5xp6",
+   "label": "Code Profiling",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Profile your code to identify performance bottlenecks"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Java Flight Recorder",
+     "url": "https://dev.java/learn/jvm/jfr/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "L-_M_pfpjNqChlawdQyFw",
+   "label": "Algorithm Choice",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Optimize algorithms and data structures used"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "VisuAlgo",
+     "url": "https://visualgo.net/en",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uGB4sxzblsgc-uP6pvoW0",
+   "label": "Critical Paths",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Identify and optimize critical paths or frequently accessed endpoints for overall system health."
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Monitoring Distributed Systems (Site Reliability Engineering)",
+     "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "74GQ3bCwJzxOzMjgcpKMZ",
+   "label": "Compiled Languages for Hot Paths",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Consider using compiled languages like Go or Rust for performance-critical parts of your backend."
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "The Rust Programming Language",
+     "url": "https://doc.rust-lang.org/book/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "_ceo4yRUXi1RdrXpLXT_H",
+   "label": "Timeouts and Retries",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Set appropriate connection timeouts and implement efficient retry mechanism to handle network issues"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Timeouts, retries and backoff with jitter (AWS)",
+     "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "kvL7deLtqoqycqU10S0xV",
+   "label": "Request Batching",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Batch similar requests together to minimize overhead and reduce the number of round trips."
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "JDBC batch processing with PostgreSQL",
+     "url": "https://jdbc.postgresql.org/documentation/query/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ijhZfnwa8dP-XI7Tz-AF7",
+   "label": "Prometheus, Grafana and ELK",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Use tools like Prometheus, Grafana, ELK stack."
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Prometheus overview",
+     "url": "https://prometheus.io/docs/introduction/overview/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "PT-WM1d2TpTvjxe97R0uA",
+   "label": "Asynchronous Logging",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Use asynchronous logging mechanisms to minimise the logging overhead."
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Asynchronous loggers (Log4j)",
+     "url": "https://logging.apache.org/log4j/2.x/manual/async.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "PscZM6j7pTT4a1ruJ-zrw",
+   "label": "Performance Testing and Benchmarks",
+   "roads": "p",
+   "from": [
+    "backend-performance-best-practices/Conduct regular performance testing and benchmarking to identify performance regressions, track improvements, and fine-tune optimization efforts over time"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "k6 documentation",
+     "url": "https://grafana.com/docs/k6/latest/",
+     "addedByCodepath": true,
      "status": 200
     }
    ]

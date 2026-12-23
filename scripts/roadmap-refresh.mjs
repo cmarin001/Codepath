@@ -1,4 +1,4 @@
-// Reads three live roadmap.sh maps, merges topics that mean the same, checks every linked resource and rewrites the catalogue.
+// Reads five live roadmap.sh maps, merges topics that mean the same, checks every linked resource and rewrites the catalogue.
 // Run by hand: node scripts/roadmap-refresh.mjs. Topic descriptions are deliberately not copied.
 import {writeFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
@@ -8,21 +8,46 @@ const pool=async(items,size,work)=>{let i=0;await Promise.all(Array.from({length
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')
 
 // [letter used in the catalogue, roadmap.sh name, title]
-const roads=[['b','backend','Backend'],['s','system-design','System Design'],['j','java','Java']]
+const roads=[['b','backend','Backend'],['s','system-design','System Design'],['j','java','Java'],['k','kotlin','Kotlin'],['p','backend-performance-best-practices','Backend Performance']]
 // The same idea under another name, or a name too vague outside its own map. Everything else merges by equal label.
 const same={
  s:{'Domain Name System':'DNS and how it works?','HTTP':'What is HTTP?','Replication':'Data Replication','Sharding':'Sharding Strategies','Back Pressure':'Backpressure',
   'Message Queues':'Message Brokers','Databases':'More about Databases','Security':'Web Security','Cache-Aside':'Cache Aside','Pipes & Filters':'Pipes and Filters',
   'Scheduler Agent Supervisor':'Scheduling Agent Supervisor','Availability':'Availability Patterns','High Availability':'Availability Patterns','Resiliency':'Reliability Patterns'},
- j:{'Learn the Basics':'Java Basics'}
+ j:{'Learn the Basics':'Java Basics'},
+ k:{'Arrays':'Arrays in Kotlin','Inheritance':'Inheritance in Kotlin','Interfaces':'Interfaces in Kotlin','Loops':'Loops in Kotlin','Data types':'Data Types in Kotlin','Date & Time':'Date & Time in Kotlin',
+  'Spring Boot':'Spring (Spring Boot)','Spring':'Spring (Spring Boot)','Kotline Notebook':'Kotlin Notebooks','Defining Classess':'Defining Classes','Gradle Pluggins':'Gradle Plugins','if':'if as an expression','CI/CD Tools':'CI / CD'},
+ // This map is a checklist: each line becomes a topic with a short name.
+ p:{'Utilize caching mechanisms (HTTP, Server/Client, CDN)':'Caching','Use cache-aside, write-through, or read-through caching patterns based on your application requirements':'Cache Aside',
+  'Use proper cache-invalidation strategies to ensure data consistency and prevent stale content':'Cache Invalidation',
+  'Use connection pooling to reduce connection overhead':'Connection Pooling','Fine-tune connection pool settings (e.g., max connections, idle timeout, connection reuse params) to optimize resource utilization and prevent connection exhaustion':'Pool Size and Timeouts',
+  'Create efficient database indexes':'Database Indexes','Keep an eye on and fine-tune ORM queries':'ORMs','Utilize lazy loading, eager loading, and batch processing to optimize data retrieval':'Lazy, Eager and Batch Loading',
+  'Implement efficient pagination for large datasets':'Pagination','Avoid SELECT * queries and fetch only required columns':'Extraneous Fetching','Consider denormalizing schema for read-heavy workloads and reducing JOIN operations':'Denormalization',
+  'Optimize JOIN operations and avoid unnecessary joins':'Join Optimization','Regularly clean up unused data and perform maintenance tasks like vacuuming, indexing, and optimizing queries':'Database Maintenance',
+  'Enable slow-query logging and monitor it':'Slow Query Log','Set up database replication for redundancy and improved read performance':'Data Replication','Use DB sharding for data distribution if required':'Sharding Strategies',
+  'Use profiling tools offered by your database':'Profiling Performance','Keep your dependencies up to date':'Dependency Updates','Implement proper authentication and authorization to prevent unauthorized access':'Authorization',
+  'Implement request throttling and rate limiting':'Throttling','Regularly audit and update security measures':'Security Audits','Minimize network latency by hosting your backend close to your users':'Hosting Close to Users',
+  'Utilize HTTP keep-alive to reduce connection overhead':'HTTP Keep-Alive','Use CDNs for static and frequently accessed assets':'Content Delivery Networks',
+  'Prefetch or preload resources, data, or dependencies needed for subsequent requests to minimize latency':'Prefetch and Preload','Enforce reasonable payload size limits':'Payload Size Limits','Enable compression for responses':'Response Compression',
+  'Minimise unnecessary processing or expensive computation on the server.':'Avoid Expensive Work per Request','Offload heavy tasks to background jobs or queues':'Background Jobs',
+  'Utilize message brokers for asynchrnous communication between services.':'Message Brokers','Use Horizontal or Vertical scaling whatever appropriate':'Horizontal Scaling','Use load balancing to distribute traffic across servers':'Load Balancers',
+  'Implement streaming of large requests/responses':'Streaming Large Payloads','Profile your code to identify performance bottlenecks':'Code Profiling','Optimize algorithms and data structures used':'Algorithm Choice',
+  'Identify and optimize critical paths or frequently accessed endpoints for overall system health.':'Critical Paths','Consider using compiled languages like Go or Rust for performance-critical parts of your backend.':'Compiled Languages for Hot Paths',
+  'Look into different architectural styles (SOA, Micro services) and decompose services if required.':'Microservices','Set appropriate connection timeouts and implement efficient retry mechanism to handle network issues':'Timeouts and Retries',
+  'Batch similar requests together to minimize overhead and reduce the number of round trips.':'Request Batching','Implement comprehensive monitoring and logging to track performance metrics and troubleshoot issues':'Monitoring',
+  'Use tools like Prometheus, Grafana, ELK stack.':'Prometheus, Grafana and ELK','Use asynchronous logging mechanisms to minimise the logging overhead.':'Asynchronous Logging',
+  'Conduct regular performance testing and benchmarking to identify performance regressions, track improvements, and fine-tune optimization efforts over time':'Performance Testing and Benchmarks'}
 }
 const tree=(await(await get('https://api.github.com/repos/kamranahmedse/developer-roadmap/git/trees/master?recursive=1')).json()).tree.map(x=>x.path)
 const maps=await Promise.all(roads.map(async([,name])=>(await get('https://roadmap.sh/'+name+'.json')).json()))
-const nodes=roads.flatMap(([key,road],i)=>maps[i].nodes.filter(n=>['topic','subtopic'].includes(n.type)).map(n=>{
-  const own=n.data.label.trim().replace(/\s+/g,' ');return {id:n.id,road,key,own,label:same[key]?.[own]||own}
+const nodes=roads.flatMap(([key,road],i)=>maps[i].nodes.flatMap(n=>n.type==='checklist'?n.data.checklists.map(c=>({id:c.id,data:c,list:true})):['topic','subtopic'].includes(n.type)?[n]:[]).map(n=>{
+  const own=n.data.label.replace(/\uFEFF/g,'').trim().replace(/\s+/g,' ')
+  if(n.list&&!same[key][own])throw Error('Give this checklist line a short name: '+own)
+  return {id:n.id,list:n.list,road,key,own,label:same[key]?.[own]||own}
 }))
 for(const [key,names] of Object.entries(same))for(const own of Object.keys(names))if(!nodes.some(n=>n.key===key&&n.own===own))throw Error('roadmap.sh no longer has '+own)
 await pool(nodes,12,async t=>{
+  if(t.list){t.links=[];return}
   const file=tree.find(p=>p.startsWith('roadmaps/'+t.road+'/content/')&&p.endsWith('@'+t.id+'.md'))
   const name=file?file.split('/').pop().slice(0,-3):slug(t.own)+'@'+t.id
   const page=await get('https://roadmap.sh/'+t.road+'/'+name+'.json')
@@ -39,6 +64,33 @@ for(const n of nodes){
 const topics=[...merged.values()]
 // Official pages for topics whose own links are missing, blocked or dead. Checked like every other link.
 const extra={
+ 'Cache Invalidation':['Using HTTP cache: revalidation and invalidation','https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching'],
+ 'Connection Pooling':['HikariCP: a JDBC connection pool','https://github.com/brettwooldridge/HikariCP'],
+ 'Pool Size and Timeouts':['About Pool Sizing (HikariCP)','https://github.com/brettwooldridge/HikariCP/wiki/About-Pool-Sizing'],
+ 'Lazy, Eager and Batch Loading':['Hibernate ORM user guide: fetching','https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html'],
+ 'Pagination':['Paging Through Results (Use The Index, Luke)','https://use-the-index-luke.com/no-offset'],
+ 'Join Optimization':['Controlling the Planner with Explicit JOIN Clauses','https://www.postgresql.org/docs/current/explicit-joins.html'],
+ 'Database Maintenance':['Routine Database Maintenance Tasks','https://www.postgresql.org/docs/current/maintenance.html'],
+ 'Slow Query Log':['Error Reporting and Logging: log_min_duration_statement','https://www.postgresql.org/docs/current/runtime-config-logging.html'],
+ 'Dependency Updates':['Vulnerable and outdated components (OWASP)','https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/'],
+ 'Authorization':['Authorization Cheat Sheet (OWASP)','https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html'],
+ 'Security Audits':['Application Security Verification Standard (OWASP)','https://owasp.org/www-project-application-security-verification-standard/'],
+ 'Hosting Close to Users':['Understanding latency','https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Understanding_latency'],
+ 'HTTP Keep-Alive':['Connection management in HTTP/1.x','https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Connection_management_in_HTTP_1.x'],
+ 'Prefetch and Preload':['Speculative loading','https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Speculative_loading'],
+ 'Payload Size Limits':['413 Content Too Large','https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status/413'],
+ 'Response Compression':['Compression in HTTP','https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Compression'],
+ 'Avoid Expensive Work per Request':['Handling Overload (Site Reliability Engineering)','https://sre.google/sre-book/handling-overload/'],
+ 'Streaming Large Payloads':['Transfer-Encoding','https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Transfer-Encoding'],
+ 'Code Profiling':['Java Flight Recorder','https://dev.java/learn/jvm/jfr/'],
+ 'Algorithm Choice':['VisuAlgo','https://visualgo.net/en'],
+ 'Critical Paths':['Monitoring Distributed Systems (Site Reliability Engineering)','https://sre.google/sre-book/monitoring-distributed-systems/'],
+ 'Compiled Languages for Hot Paths':['The Rust Programming Language','https://doc.rust-lang.org/book/'],
+ 'Timeouts and Retries':['Timeouts, retries and backoff with jitter (AWS)','https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/'],
+ 'Request Batching':['JDBC batch processing with PostgreSQL','https://jdbc.postgresql.org/documentation/query/'],
+ 'Prometheus, Grafana and ELK':['Prometheus overview','https://prometheus.io/docs/introduction/overview/'],
+ 'Asynchronous Logging':['Asynchronous loggers (Log4j)','https://logging.apache.org/log4j/2.x/manual/async.html'],
+ 'Performance Testing and Benchmarks':['k6 documentation','https://grafana.com/docs/k6/latest/'],
  'Pick a Backend Language':['Comparison to Java','https://kotlinlang.org/docs/comparison-to-java.html'],
  'Idempotent Operations':['Idempotent requests (Stripe API)','https://docs.stripe.com/api/idempotent_requests'],
  'Data Types':['Creating Primitive Type Variables in Your Programs','https://dev.java/learn/language/constructs/basics/primitive-types/'],

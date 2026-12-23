@@ -2,6 +2,7 @@
 import {readFileSync,writeFileSync} from 'node:fs'
 import {runInNewContext} from 'node:vm'
 import {fileURLToPath} from 'node:url'
+import {parse} from './guides.mjs'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const read=f=>readFileSync('hosted/public/'+f,'utf8')
 const {C,R,L,lessons,missions,topics,terminal}=runInNewContext('const $=()=>null;'+['resources.js','curriculum.js','mindset.js','data.js','missions.js','topics.js','patterns.js','terminal.js'].map(read).join('\n;')+
@@ -16,10 +17,11 @@ function name(x){
  if(k==='t')return 'Terminal: '+terminal[id].name
  const [m,t]=id.split('.');return 'Challenges: '+topics[m][t].name
 }
-const level=refs=>refs.some(x=>x.startsWith('n:'))?'Full lesson':refs.length?'Practice':'Gap'
+const guides=new Set(parse().map(g=>g.name))
+const level=(refs,label)=>refs.some(x=>x.startsWith('n:'))?'Full lesson':refs.length?'Practice':guides.has(label)?'Guide':'Gap'
 const rows=R.topics.map(([,label,links,roads])=>{
  const homes=C.modules.filter(m=>m.topics[label]),refs=[...new Set(homes.flatMap(m=>m.topics[label]))]
- return {label,roads,homes,refs,level:level(refs),stage:homes[0].stage,opt:homes.every(m=>m.opt),link:links[0]||(homes[0].src[0]&&['official',R.core[homes[0].src[0]][0],R.core[homes[0].src[0]][2]])}
+ return {label,roads,homes,refs,level:level(refs,label),stage:homes[0].stage,opt:homes.every(m=>m.opt),link:links[0]||(homes[0].src[0]&&['official',R.core[homes[0].src[0]][0],R.core[homes[0].src[0]][2]])}
 }).sort((a,b)=>a.stage-b.stage||a.homes[0].id.localeCompare(b.homes[0].id)||a.label.localeCompare(b.label))
 const n=(l,o)=>rows.filter(r=>r.level===l&&(o==null||r.opt===o)).length
 const out=`# Roadmap traceability
@@ -32,15 +34,16 @@ Topics that mean the same are merged into one row.
 | Coverage | Required topics | Optional topics | Total |
 |---|---:|---:|---:|
 | Full lesson, all 13 steps | ${n('Full lesson',false)} | ${n('Full lesson',true)} | ${n('Full lesson')} |
-| Practice: exercise or lab, no 13-step lesson | ${n('Practice',false)} | ${n('Practice',true)} | ${n('Practice')} |
+| Practice: guide plus an exercise or lab, no 13-step lesson | ${n('Practice',false)} | ${n('Practice',true)} | ${n('Practice')} |
+| Guide: short explanation, example or mistake, and one question | ${n('Guide',false)} | ${n('Guide',true)} | ${n('Guide')} |
 | Gap: verified reading only | ${n('Gap',false)} | ${n('Gap',true)} | ${n('Gap')} |
 | **All** | ${rows.filter(r=>!r.opt).length} | ${rows.filter(r=>r.opt).length} | ${rows.length} |
 
-| Roadmap | Topics | Full lesson | Practice | Gap |
-|---|---:|---:|---:|---:|
-${R.roads.map(([key,,title])=>{const x=rows.filter(r=>r.roads.includes(key)),c=l=>x.filter(r=>r.level===l).length;return `| ${title} | ${x.length} | ${c('Full lesson')} | ${c('Practice')} | ${c('Gap')} |`}).join('\n')}
+| Roadmap | Topics | Full lesson | Practice | Guide | Gap |
+|---|---:|---:|---:|---:|---:|
+${R.roads.map(([key,,title])=>{const x=rows.filter(r=>r.roads.includes(key)),c=l=>x.filter(r=>r.level===l).length;return `| ${title} | ${x.length} | ${c('Full lesson')} | ${c('Practice')} | ${c('Guide')} | ${c('Gap')} |`}).join('\n')}
 
-"Practice" means related Codepath work exists. It does not mean the topic is taught completely.
+"Practice" means related Codepath work exists. It does not mean the topic is taught completely. "Guide" means the topic has a page to read and one question, but nothing to build.
 
 | Stage | Module | Topic | Roadmap | Coverage | Lesson or exercise | Verified resource |
 |---:|---|---|---|---|---|---|
@@ -55,4 +58,4 @@ ${C.modules.filter(m=>!Object.keys(m.topics).length).map(m=>`| ${m.stage} | ${en
 const file='docs/journey/traceability.md'
 if(process.argv.includes('--check')){if(readFileSync(file,'utf8').replaceAll('\r\n','\n')!==out)throw Error('Run node scripts/traceability.mjs to refresh '+file)}
 else writeFileSync(file,out)
-console.log(`Traceability: ${n('Full lesson')} full, ${n('Practice')} practice, ${n('Gap')} gaps of ${rows.length}`)
+console.log(`Traceability: ${n('Full lesson')} full, ${n('Practice')} practice, ${n('Guide')} guides, ${n('Gap')} gaps of ${rows.length}`)

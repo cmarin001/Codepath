@@ -88,7 +88,7 @@ async function check() {
     assert.equal(await (await get('/learn.html?v=1')).text(),html)
     assert.match(html,/name="learner"/)
     assert.equal((await get('/favicon.svg')).headers.get('content-type'),'image/svg+xml; charset=utf-8')
-    const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','pal3d.js',...['ember','moss','vesper','nova','mango','limon'].flatMap(w=>['pet-'+w+'.glb','pet-'+w+'.webp','pet-'+w+'-sad.webp'])]
+    const lazy=['pdf-engine.js','pdf-worker.js','three-engine.js','guides-data.js','pal3d.js',...['ember','moss','vesper','nova','mango','limon'].flatMap(w=>['pet-'+w+'.glb','pet-'+w+'.webp','pet-'+w+'-sad.webp'])]
     for(const name of lazy){
       const res=await get('/'+name)
       assert.equal(res.status,200)

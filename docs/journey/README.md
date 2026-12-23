@@ -17,9 +17,11 @@ Status on 2026-12-23. The topic-by-topic list is in [traceability.md](traceabili
 ## What works now
 
 - The first visit goes in this order: welcome, companion, five questions, explained roadmap, optional tour, first mission.
-- The map has 16 stages and 58 modules (47 required, 11 optional) with prerequisites, seven states, estimated hours, reasons and links.
-- It combines three roadmap.sh maps: Backend, System Design and Java. Their 390 entries become 349 different topics, because names with the same meaning are merged. The merge list is at the top of `scripts/roadmap-refresh.mjs`.
-- Every topic shows which maps it comes from and one to four links that answered. The page can show one map at a time and find a topic by name. A topic without an exercise says so.
+- The map has 16 stages and 68 modules (56 required, 12 optional) with prerequisites, seven states, estimated hours, reasons and links.
+- It combines five roadmap.sh maps: Backend, System Design, Java, Kotlin and Backend Performance. Their 588 entries become 514 different topics, because names with the same meaning are merged. The merge list is at the top of `scripts/roadmap-refresh.mjs`.
+- Every topic shows which maps it comes from and one to four links that answered. The page can show one map at a time and find a topic by name.
+- Every topic has a guide in both languages: what it is, why a backend needs it, a common mistake and one question. Most have an example. The 208 Kotlin and Java examples that need no library are compiled and run, and their output is compared. The page marks the others as illustrations.
+- 39 modules have guides and no lesson or lab of their own. Answering the guides moves the route forward. They never block another module and never count as mastered. A missed question comes back for review.
 - The Java modules are part of the required road for everybody. Rust stays optional unless the learner chooses it.
 - Experienced learners can show what they know, module by module. That counts as "shown", never as "mastered".
 - Stage Zero has nine lessons without code. Two more explain names, hosting, DNS, browsers and HTTP. Each has 13 steps, a model to step through and both languages.
@@ -30,7 +32,7 @@ Status on 2026-12-23. The topic-by-topic list is in [traceability.md](traceabili
 ## What is missing
 
 - 13-step lessons for stages 1 to 4 and 6 to 15. Existing lessons and labs are linked, but not rewritten.
-- Any exercise for the topics marked **Gap**. The largest groups are Git, authentication, web security, indexes and ORMs, CI/CD, AI tools, load balancers and CDNs, cloud and messaging patterns, and the Java tools.
+- Exercises for the 349 topics marked **Guide**. One question is not practice. The largest groups are Git, authentication, web security, indexes and ORMs, CI/CD, AI tools, load balancers and CDNs, cloud and messaging patterns, and the Java tools.
 - Animated models for memory, call stacks, map/filter/reduce, SQL joins, and threads.
 - 50 to 100 different exercises per module.
 - Java and Rust versions of exercises, and real compilers for any language.
@@ -46,9 +48,14 @@ Status on 2026-12-23. The topic-by-topic list is in [traceability.md](traceabili
 | `hosted/public/journey.js` | Lesson player, checks, mastery and recall |
 | `hosted/public/roadmap.js` | Map, evidence from the other labs, and placement |
 | `hosted/public/tour.js` | Tour stops. `driver.js` and `driver.css` are Driver.js 1.14.0, unmodified, MIT. |
+| `content/guides/*.md` | Source of the topic guides. The format is explained in `scripts/guides.mjs`. |
+| `hosted/public/guides.js` | Guide page and its review record |
+| `hosted/public/guides-data.js` | Generated from `content/guides`, loaded when a guide is opened |
 | `hosted/public/resources.js` | Generated catalogue of links that answered |
 
-Run `node scripts/roadmap-refresh.mjs` to read the three maps again and check every link. Then run `npm run sync:site` and `node scripts/traceability.mjs`. `npm run check` fails when the matrix is out of date.
+After changing a Kotlin or Java example, run `node scripts/verify-snippets.mjs`. It needs a JDK and the Kotlin compiler, so `npm run check` does not include it.
+
+Run `node scripts/roadmap-refresh.mjs` to read the five maps again and check every link. Then run `npm run sync:site` and `node scripts/traceability.mjs`. `npm run check` fails when the matrix is out of date.
 
 ## Publishing
 

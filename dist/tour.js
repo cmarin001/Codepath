@@ -29,7 +29,7 @@ function open(i){
  const [,el,title,text]=list[i]
  const element=()=>document.querySelector(el)||document.querySelector('main')
  drv=globalThis.driver.js.driver({animate:!calm(),smoothScroll:false,allowClose:true,overlayClickBehavior:'none',stagePadding:6,stageRadius:14,popoverClass:'cpTour',
-  onDestroyed:()=>{if(!quiet){keep(i,'paused');if(page===11&&!journey.active())roadmap.show()}},
+  onDestroyed:()=>{if(!quiet){keep(i,'paused');if(page===11&&!journey.active()&&!guides.active())roadmap.show()}},
   steps:[{element,popover:{title,description:text,showButtons:['next','previous','close'],disableButtons:i?[]:['previous'],showProgress:true,progressText:(i+1)+' / '+list.length,
    nextBtnText:i===last?T('Begin your journey','Comienza tu viaje'):T('Next','Siguiente'),doneBtnText:i===last?T('Begin your journey','Comienza tu viaje'):T('Next','Siguiente'),prevBtnText:T('Back','Atrás'),closeBtnLabel:T('Pause the tour','Pausar la visita'),
    onNextClick:()=>{if(i<last)return open(i+1);end('done',0);roadmap.begin()},

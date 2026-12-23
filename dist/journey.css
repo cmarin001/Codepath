@@ -95,6 +95,7 @@
 .rmUnits button{width:100%}.rmUnits small,.rmTopics small{color:var(--soft);font-weight:500}
 .rmTopics{padding-left:18px}.rmTopics li{margin:9px 0}.rmTopics small{display:block}
 #rm .rmRef{font-size:13px;min-height:32px;padding:3px 10px}.rmGap{font-size:13px;font-weight:600;color:var(--need)}
+.rmTopics .rmRef{margin:3px 0}#jy.jyTopic h2:not(:first-child){margin-top:24px}#jy.jyTopic .jyFoot button{max-width:48%}
 .rmDetail summary{font-weight:650;cursor:pointer;padding:6px 0}.rmAct{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .rmNone{color:var(--soft)}
 .rmRoad{display:inline-block;font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--edge);border-radius:6px;padding:0 6px}.rmTopics .found{background:var(--wash);outline:2px solid var(--go);outline-offset:4px;border-radius:8px}
