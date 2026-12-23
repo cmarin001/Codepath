@@ -17,7 +17,9 @@ function evidence(){
 const states={open:['Available|Disponible','●'],started:['In progress|En curso','◐'],done:['Passed, recall pending|Superado, falta recordar','✓'],mastered:['Mastered|Dominado','★'],proven:['Shown by assessment|Demostrado en prueba','✓'],review:['Review now|Repasar ahora','↻'],locked:['Locked|Bloqueado','🔒']}
 const kinds={lesson:'Full lessons|Lecciones completas',exercise:'Lessons and exercises|Lecciones y ejercicios',lab:'Labs|Laboratorios',reading:'Verified reading only|Solo lecturas verificadas'}
 const build=['a program you can explain line by line|un programa que puedas explicar línea por línea','an HTTP service with a database, tests and safe retries|un servicio HTTP con base de datos, pruebas y reintentos seguros','reports that stay fast when the data grows|informes que siguen rápidos cuando crecen los datos','code that stays correct when many things happen at once|código que sigue correcto cuando pasan muchas cosas a la vez']
-let chosen,all=false,exam
+const topicOf=new Map(roadmapSource.topics.map(t=>[t[1],t])),roads=Object.fromEntries(roadmapSource.roads.map(([key,slug,title,updated])=>[key,{slug,title,updated}]))
+const onRoad=(m,key)=>Object.keys(m.topics).some(t=>topicOf.get(t)[3].includes(key))
+let chosen,all=false,road='',found,exam
 
 function unitName(u){
  const [kind,id]=u.split(':')
@@ -53,12 +55,12 @@ function detail(m,ev){
  (after.length?'<p><b>'+T('This opens: ','Esto abre: ')+'</b>'+after.map(x=>e(x.title)).join(' · ')+'</p>':'')+
  (units.length?'<ul class="rmUnits">'+units.map(u=>{const r=ev(u);return '<li><button data-unit="'+u+'" '+(missing.length?'disabled':'')+'><span>'+(r.due||r.weak?'↻':r.recalled?'★':r.passed?'✓':'○')+'</span>'+e(unitName(u))+' <small>'+e(labels[u[0]])+'</small></button></li>'}).join('')+'</ul>':'')+
  (m.course!=null?'<p><button class="outline" data-course="'+m.course+'" '+(missing.length?'disabled':'')+'>'+T('100 coding challenges','100 retos de código')+' · '+ev.challenges(m.course)+'/100</button></p>':'')+
- (topics.length?'<details open><summary>'+T('Topics from roadmap.sh','Temas de roadmap.sh')+' ('+topics.length+')</summary><ul class="rmTopics">'+topics.map(([name,refs])=>'<li><b>'+esc(name)+'</b> '+(refs.length?refs.map(x=>'<button class="rmRef" data-ref="'+x+'" '+(missing.length?'disabled':'')+'>'+e(work(x))+'</button>').join(' '):'<span class="rmGap">'+T('No Codepath exercise yet','Aún sin ejercicio en Codepath')+'</span>')+topicLinks(name)+'</li>').join('')+'</ul></details>':'')+
+ (topics.length?'<details open><summary>'+T('Topics from roadmap.sh','Temas de roadmap.sh')+' ('+topics.length+')</summary><ul class="rmTopics">'+topics.map(([name,refs])=>'<li data-topic="'+esc(name)+'"'+(name===found?' class="found"':'')+'><b>'+esc(name)+'</b> '+[...topicOf.get(name)[3]].map(k=>'<span class="rmRoad">'+esc(roads[k].title)+'</span>').join(' ')+' '+(refs.length?refs.map(x=>'<button class="rmRef" data-ref="'+x+'" '+(missing.length?'disabled':'')+'>'+e(work(x))+'</button>').join(' '):'<span class="rmGap">'+T('No Codepath exercise yet','Aún sin ejercicio en Codepath')+'</span>')+topicLinks(name)+'</li>').join('')+'</ul></details>':'')+
  (m.src.length?'<details><summary>'+T('Reference documentation','Documentación de referencia')+'</summary>'+journey.links(m.src)+'</details>':'')+
- '<p class="rmAct">'+(missing.length?'':curriculum.kind(m)==='reading'?'<span>'+T('There is no lesson here yet. The links above were checked, but reading is not counted as mastery.','Aquí aún no hay lección. Los enlaces fueron comprobados, pero leer no cuenta como dominio.')+'</span>':'<button class="primary" data-start="'+m.id+'">'+T('Open','Abrir')+' →</button>')+
+ '<p class="rmAct">'+(missing.length?'':!units.length&&m.course==null&&!m.labs?'<span>'+T('This module has no lesson of its own yet. The links above were checked, but reading is not counted as mastery.','Este módulo aún no tiene lección propia. Los enlaces fueron comprobados, pero leer no cuenta como dominio.')+'</span>':'<button class="primary" data-start="'+m.id+'">'+T('Open','Abrir')+' →</button>')+
  (curriculum.canProve(m)&&!curriculum.cleared(m,ev)?' <button class="outline" data-prove="'+m.id+'">'+T('Show that I know this','Demostrar que ya lo sé')+'</button>':'')+'</p></div>'
 }
-const topicLinks=name=>{const l=roadmapSource.topics.filter(t=>t[1]===name).flatMap(t=>t[2]).slice(0,2);return l.length?'<small>'+l.map(([k,t,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" hreflang="en">'+esc(t)+'</a>').join(' · ')+'</small>':''}
+const topicLinks=name=>{const l=topicOf.get(name)[2];return l.length?'<small>'+l.map(([k,t,url])=>'<a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer" hreflang="en">'+esc(t)+'</a>').join(' · ')+'</small>':''}
 
 function show(){
  if(exam)return drawExam()
@@ -77,11 +79,13 @@ function show(){
  '<button class="outline" id="rmTour">'+(tour.state==='paused'?T('Resume the tour','Seguir la visita'):tour.state==='new'?T('Take the tour','Ver la visita guiada'):T('Replay the tour','Repetir la visita'))+'</button><button class="outline" id="rmAdjust">'+T('Change my answers or companion','Cambiar mis respuestas o compañero')+'</button></p></div></div>'+
  '<dl class="rmTotals"><div><dt>'+T('Passed or shown','Superados o demostrados')+'</dt><dd>'+cleared+' / '+mine.length+'</dd></div><div><dt>'+T('Mastered','Dominados')+'</dt><dd>'+mastered+'</dd></div><div><dt>'+T('To review','Por repasar')+'</dt><dd>'+review+'</dd></div><div><dt>'+T('Work left (estimate)','Trabajo restante (estimado)')+'</dt><dd>'+r.hours+' h</dd></div><div><dt>'+T('At your pace','A tu ritmo')+'</dt><dd>'+r.sessions+' × '+Math.round(r.minutes/r.sessions)+' min · '+(r.weeks>8?'≈ '+Math.round(r.weeks/4.3)+' '+T('months','meses'):r.weeks+' '+T('weeks','semanas'))+'</dd></div></dl>'+
  '<div class="rmBar"><div class="rmLegend">'+Object.values(states).map(([t,i])=>'<span>'+i+' '+e(t)+'</span>').join('')+'</div><label><input type="checkbox" id="rmAll" '+(all?'checked':'')+'> '+T('Show optional modules','Mostrar módulos opcionales')+'</label></div>'+
+ '<div class="rmBar"><label>'+T('Roadmap','Ruta')+' <select id="rmRoad"><option value="">'+T('All three together','Las tres juntas')+' ('+topicOf.size+')</option>'+Object.entries(roads).map(([k,x])=>'<option value="'+k+'" '+(road===k?'selected':'')+'>'+esc(x.title)+' ('+roadmapSource.topics.filter(t=>t[3].includes(k)).length+')</option>').join('')+'</select></label><label>'+T('Find a topic','Buscar un tema')+' <input id="rmFind" type="search" list="rmNames" autocomplete="off" placeholder="CQRS, JUnit, TCP…"></label><datalist id="rmNames">'+[...topicOf.keys()].sort().map(t=>'<option value="'+esc(t)+'"></option>').join('')+'</datalist></div>'+
  '<div class="rmStages"><svg class="rmLines" aria-hidden="true"></svg>'+curriculum.stages.map((name,s)=>{
-  const list=curriculum.modules.filter(m=>m.stage===s&&(all||required.has(m.id)||m.id===chosen||['started','done','review','mastered'].includes(status[m.id])))
+  const list=curriculum.modules.filter(m=>m.stage===s&&(m.id===chosen||!road||onRoad(m,road))&&(all||road||required.has(m.id)||m.id===chosen||['started','done','review','mastered'].includes(status[m.id])))
+  if(road&&!list.length)return ''
   return '<section class="rmStage"><h2><span>'+s+'</span>'+e(name)+'</h2>'+(list.length?'<div class="rmCards">'+list.map(m=>{const st=status[m.id],q=curriculum.progress(m,ev),k=curriculum.kind(m)
    return '<button class="rmCard '+st+(chosen===m.id?' chosen':'')+(rel?.need.has(m.id)?' need':rel?.next.has(m.id)?' next':'')+'" data-pick="'+m.id+'" aria-expanded="'+(chosen===m.id)+'"><span class="rmState"><i aria-hidden="true">'+states[st][1]+'</i>'+e(states[st][0])+'</span><b>'+e(m.title)+'</b><small>'+e(kinds[k])+' · ≈'+m.hours+' h'+(required.has(m.id)?'':' · '+T('optional','opcional'))+'</small>'+(m.id===r.start?'<em>'+T('Recommended now','Recomendado ahora')+'</em>':'')+(q.total?'<progress max="100" value="'+q.percent+'" aria-label="'+T('Progress','Progreso')+'">'+q.percent+'%</progress>':'')+'</button>'}).join('')+'</div>'+(list.some(m=>m.id===chosen)?detail(chosenM,ev):''):'<p class="rmNone">'+T('Only optional modules here.','Aquí solo hay módulos opcionales.')+'</p>')+'</section>'}).join('')+'</div>'+
- '<p class="jySmall">'+T('Topics follow roadmap.sh/backend as published on ','Los temas siguen roadmap.sh/backend publicado el ')+roadmapSource.updated+'. <a href="https://roadmap.sh/backend" target="_blank" rel="noopener noreferrer">roadmap.sh/backend</a> · '+T('Hours are our own estimate.','Las horas son una estimación nuestra.')+'</p></section>'
+ '<p class="jySmall">'+T('Topics combine three maps: ','Los temas combinan tres mapas: ')+Object.values(roads).map(x=>'<a href="https://roadmap.sh/'+x.slug+'" target="_blank" rel="noopener noreferrer">roadmap.sh/'+x.slug+'</a> ('+x.updated+')').join(' · ')+'. '+T('Hours are our own estimate.','Las horas son una estimación nuestra.')+'</p></section>'
  const root=main.querySelector('#rm')
  root.onclick=ev2=>{
   const b=ev2.target.closest('button');if(!b)return
@@ -90,7 +94,7 @@ function show(){
   if(b.id==='rmProve')return prove(r.prove)
   if(b.id==='rmTour')return tourGuide.start()
   if(b.id==='rmAdjust'){mentor.adjust();return}
-  if(n.pick){const y=scrollY,far=!b.classList.contains('rmCard');chosen=chosen===n.pick&&!far?null:n.pick;show();scrollTo(0,y);const box=document.querySelector('#rmDetail');if(box){box.scrollIntoView({block:'nearest'});box.querySelector('h3').focus({preventScroll:true})}else document.querySelector('[data-pick="'+n.pick+'"]')?.focus({preventScroll:true});return}
+  if(n.pick){const y=scrollY,far=!b.classList.contains('rmCard');found=null;chosen=chosen===n.pick&&!far?null:n.pick;show();scrollTo(0,y);const box=document.querySelector('#rmDetail');if(box){box.scrollIntoView({block:'nearest'});box.querySelector('h3').focus({preventScroll:true})}else document.querySelector('[data-pick="'+n.pick+'"]')?.focus({preventScroll:true});return}
   if(n.start)return openModule(n.start)
   if(n.prove)return prove([n.prove])
   if(n.unit)return openUnit(n.unit)
@@ -98,6 +102,13 @@ function show(){
   if(n.ref){if(n.ref==='w'){go(5);return campaign.flow()}if(n.ref==='k'){go(5);return campaign.messages()}return openUnit(n.ref)}
  }
  root.querySelector('#rmAll').onchange=x=>{all=x.target.checked;show();document.querySelector('#rmAll').focus()}
+ root.querySelector('#rmRoad').onchange=x=>{road=x.target.value;chosen=found=null;show();document.querySelector('#rmRoad').focus()}
+ root.querySelector('#rmFind').oninput=x=>{
+  const typed=x.target.value.trim().toLowerCase(),name=[...topicOf.keys()].find(t=>t.toLowerCase()===typed);if(!name)return
+  found=name;chosen=curriculum.modules.find(m=>m.topics[name]).id;show()
+  const row=document.querySelector('.rmTopics .found');row.tabIndex=-1;row.focus({preventScroll:true});// Chrome scrolls back to the text box right after typing, so move once it has finished.
+  setTimeout(()=>row.scrollIntoView({block:'center',behavior:'instant'}))
+ }
  if(chosen)lines()
 }
 function lines(){

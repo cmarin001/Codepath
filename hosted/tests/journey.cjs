@@ -10,7 +10,11 @@ const {curriculum:C,journey:J,journeyLessons:L,roadmapSource:R,liveIDE,lessons,c
 
 // ---- every roadmap topic has a home, and every reference points to something real
 const labels=new Set(R.topics.map(t=>t[1])),mapped=new Set(C.modules.flatMap(m=>Object.keys(m.topics)))
-assert.equal(R.topics.length,155)
+assert.equal(R.topics.length,labels.size,'a topic appears once however many roadmaps list it')
+assert.deepEqual([...R.roads.map(x=>x[1])],['backend','system-design','java'])
+for(const [key] of R.roads)assert(R.topics.filter(t=>t[3].includes(key)).length>80,key)
+assert.equal(R.topics.find(t=>t[1]==='Circuit Breaker')[3],'bs')
+for(const [,label,links] of R.topics)assert(links.length,label+' needs a verified link')
 assert.deepEqual([...labels].filter(x=>!mapped.has(x)),[]);assert.deepEqual([...mapped].filter(x=>!labels.has(x)),[])
 for(const m of C.modules){
  assert(m.title.includes('|')&&m.why.includes('|')&&m.hours>0,m.id)
@@ -35,7 +39,10 @@ assert.equal(beginner.start,'think');assert.deepEqual([...beginner.prove],[])
 assert.deepEqual([...builder.prove],['think','logic','shape','kotlin','internet'])
 assert.equal(C.route([2,1,1,2,3],ev([],[...builder.prove])).start,'sql','an experienced developer who shows the basics starts further on')
 assert.notEqual(C.route([2,2,1,2,3],ev([],['think','logic','shape','kotlin'])).start,C.route([2,1,1,2,3],ev([],['think','logic','shape','kotlin'])).start)
-assert(beginner.weeks>builder.weeks);assert(C.route([0,0,2,0,1],ev()).required.includes('java'));assert(!beginner.required.includes('java'))
+assert(beginner.weeks>builder.weeks);assert(beginner.required.includes('java'),'Java is part of the combined road');assert(C.route([0,0,3,0,1],ev()).required.includes('rust'));assert(!beginner.required.includes('rust'))
+// Following the advice must always end: finish what is recommended until nothing with work is left.
+for(const language of [0,2,3]){const proven=[];for(;;){const s=C.route([0,0,language,0,1],ev([],proven)).start;if(proven.includes(s)||!C.units(C.byId[s]).length)break;proven.push(s)}
+ assert.deepEqual([...C.route([0,0,language,0,1],ev()).required].filter(id=>C.units(C.byId[id]).length&&!proven.includes(id)),[])}
 assert.equal(C.route([2,1,1,2],ev()).minutes,150,'profiles saved before the time question still work')
 // states
 const think=C.byId.think,units=[...C.units(think)]
@@ -96,4 +103,4 @@ const s=J.byId.split
 assert.equal(J.support(s,{tries:0}),null);assert.equal(J.support(s,{tries:1}).hint,1);assert(!J.support(s,{tries:1}).model);assert(J.support(s,{tries:2}).model);assert.equal(J.support(s,{tries:3}).back,'need');assert.equal(J.support(s,{tries:4,ok:true}),null)
 // ---- saved under one key that the server accepts, and only there
 J.prove('think',{t:1,right:3,of:3});assert(J.proven('think'));assert.deepEqual([...store.keys()].filter(k=>k.includes('journey')),['codepath-journey-v1'])
-console.log(L.length+' lessons, '+C.modules.length+' modules and 155 roadmap topics verified.')
+console.log(L.length+' lessons, '+C.modules.length+' modules and '+R.topics.length+' roadmap topics verified.')

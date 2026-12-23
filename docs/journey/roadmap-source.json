@@ -1,11 +1,33 @@
 {
- "source": "https://roadmap.sh/backend",
- "roadmapUpdated": "2026-12-09T10:19:50.297Z",
+ "sources": [
+  {
+   "key": "b",
+   "url": "https://roadmap.sh/backend",
+   "updated": "2026-12-09T10:19:50.297Z",
+   "topics": 155
+  },
+  {
+   "key": "s",
+   "url": "https://roadmap.sh/system-design",
+   "updated": "2026-12-17T10:07:37.676Z",
+   "topics": 147
+  },
+  {
+   "key": "j",
+   "url": "https://roadmap.sh/java",
+   "updated": "2026-11-20T17:21:58.422Z",
+   "topics": 88
+  }
+ ],
  "checked": "2026-12-23",
  "topics": [
   {
    "id": "9cD5ag1L0GqHx4_zxc5JX",
    "label": "Open API Specs",
+   "roads": "b",
+   "from": [
+    "backend/Open API Specs"
+   ],
    "links": [
     {
      "kind": "official",
@@ -36,6 +58,10 @@
   {
    "id": "gKTSe9yQFVbPVlLzWB0hC",
    "label": "Search Engines",
+   "roads": "b",
+   "from": [
+    "backend/Search Engines"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -60,6 +86,10 @@
   {
    "id": "EwvLPSI6AlZ4TnNIJTZA4",
    "label": "Learn about APIs",
+   "roads": "b",
+   "from": [
+    "backend/Learn about APIs"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -90,6 +120,10 @@
   {
    "id": "SiYUdtYMDImRPmV2_XPkH",
    "label": "Introduction",
+   "roads": "b",
+   "from": [
+    "backend/Introduction"
+   ],
    "links": [
     {
      "kind": "article",
@@ -120,6 +154,10 @@
   {
    "id": "CWwh2abwqx4hAxpAGvhIx",
    "label": "Rust",
+   "roads": "b",
+   "from": [
+    "backend/Rust"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -150,6 +188,10 @@
   {
    "id": "l9Wrq_Ad9-Ju4NIB0m5Ha",
    "label": "PHP",
+   "roads": "b",
+   "from": [
+    "backend/PHP"
+   ],
    "links": [
     {
      "kind": "official",
@@ -180,6 +222,10 @@
   {
    "id": "BdXbcz4-ar3XOX0wIKzBp",
    "label": "Go",
+   "roads": "b",
+   "from": [
+    "backend/Go"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -210,6 +256,11 @@
   {
    "id": "8-lO-v6jCYYoklEJXULxN",
    "label": "JavaScript",
+   "roads": "b",
+   "from": [
+    "backend/JavaScript",
+    "backend/JavaScript"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -234,12 +285,28 @@
      "title": "JavaScript Crash Course for Beginners",
      "url": "https://youtu.be/hdI2bqOjy3c?t=2",
      "status": 200
+    },
+    {
+     "kind": "book",
+     "title": "JavaScript from Beginner to Professional",
+     "url": "https://www.gurukultti.org/admin/notice/javascript.pdf",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "JavaScript Crash Course For Beginners",
+     "url": "https://www.youtube.com/watch?v=hdI2bqOjy3c&t=4s",
+     "status": 200
     }
    ]
   },
   {
    "id": "ANeSwxJDJyQ-49pO2-CCI",
    "label": "Java",
+   "roads": "b",
+   "from": [
+    "backend/Java"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -264,6 +331,10 @@
   {
    "id": "J_sVHsD72Yzyqb9KCIvAY",
    "label": "Python",
+   "roads": "b",
+   "from": [
+    "backend/Python"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -294,6 +365,10 @@
   {
    "id": "rImbMHLLfJwjf3l25vBkc",
    "label": "C#",
+   "roads": "b",
+   "from": [
+    "backend/C#"
+   ],
    "links": [
     {
      "kind": "course",
@@ -318,6 +393,10 @@
   {
    "id": "SlH0Rl07yURDko2nDPfFy",
    "label": "Ruby",
+   "roads": "b",
+   "from": [
+    "backend/Ruby"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -348,11 +427,27 @@
   {
    "id": "2f0ZO6GJElfZ2Eis28Hzg",
    "label": "Pick a Backend Language",
-   "links": []
+   "roads": "b",
+   "from": [
+    "backend/Pick a Backend Language"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Comparison to Java",
+     "url": "https://kotlinlang.org/docs/comparison-to-java.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
   },
   {
    "id": "_I1E__wCIVrhjMk6IMieE",
    "label": "Git",
+   "roads": "b",
+   "from": [
+    "backend/Git"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -383,6 +478,10 @@
   {
    "id": "ezdqQW9wTUw93F6kjOzku",
    "label": "Version Control Systems",
+   "roads": "b",
+   "from": [
+    "backend/Version Control Systems"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -413,6 +512,10 @@
   {
    "id": "ptD8EVqwFUYr4W5A_tABY",
    "label": "GitHub",
+   "roads": "b",
+   "from": [
+    "backend/GitHub"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -443,6 +546,10 @@
   {
    "id": "Wcp-VDdFHipwa7hNAp1z_",
    "label": "GitLab",
+   "roads": "b",
+   "from": [
+    "backend/GitLab"
+   ],
    "links": [
     {
      "kind": "official",
@@ -467,6 +574,10 @@
   {
    "id": "NvUcSDWBhzJZ31nzT4UlE",
    "label": "Repo Hosting Services",
+   "roads": "b",
+   "from": [
+    "backend/Repo Hosting Services"
+   ],
    "links": [
     {
      "kind": "official",
@@ -491,6 +602,10 @@
   {
    "id": "FihTrMO56kj9jT8O_pO2T",
    "label": "PostgreSQL",
+   "roads": "b",
+   "from": [
+    "backend/PostgreSQL"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -521,6 +636,10 @@
   {
    "id": "dEsTje8kfHwWjCI3zcgLC",
    "label": "MS SQL",
+   "roads": "b",
+   "from": [
+    "backend/MS SQL"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -551,6 +670,10 @@
   {
    "id": "VPxOdjJtKAqmM5V0LR5OC",
    "label": "MySQL",
+   "roads": "b",
+   "from": [
+    "backend/MySQL"
+   ],
    "links": [
     {
      "kind": "official",
@@ -581,6 +704,10 @@
   {
    "id": "h1SAjQltHtztSt8QmRgab",
    "label": "Oracle",
+   "roads": "b",
+   "from": [
+    "backend/Oracle"
+   ],
    "links": [
     {
      "kind": "official",
@@ -605,6 +732,10 @@
   {
    "id": "tD3i-8gBpMKCHB-ITyDiU",
    "label": "MariaDB",
+   "roads": "b",
+   "from": [
+    "backend/MariaDB"
+   ],
    "links": [
     {
      "kind": "official",
@@ -629,6 +760,10 @@
   {
    "id": "r45b461NxLN6wBODJ5CNP",
    "label": "Relational Databases",
+   "roads": "b",
+   "from": [
+    "backend/Relational Databases"
+   ],
    "links": [
     {
      "kind": "article",
@@ -653,6 +788,10 @@
   {
    "id": "F8frGuv1dunOdcVJ_IiGs",
    "label": "NoSQL Databases",
+   "roads": "b",
+   "from": [
+    "backend/NoSQL Databases"
+   ],
    "links": [
     {
      "kind": "article",
@@ -683,6 +822,10 @@
   {
    "id": "Z7jp_Juj5PffSxV7UZcBb",
    "label": "ORMs",
+   "roads": "b",
+   "from": [
+    "backend/ORMs"
+   ],
    "links": [
     {
      "kind": "article",
@@ -707,6 +850,10 @@
   {
    "id": "Ge2SnKBrQQrU-oGLz6TmT",
    "label": "Normalization",
+   "roads": "b",
+   "from": [
+    "backend/Normalization"
+   ],
    "links": [
     {
      "kind": "article",
@@ -725,6 +872,10 @@
   {
    "id": "qSAdfaGUfn8mtmDjHJi3z",
    "label": "ACID",
+   "roads": "b",
+   "from": [
+    "backend/ACID"
+   ],
    "links": [
     {
      "kind": "book",
@@ -761,6 +912,10 @@
   {
    "id": "GwApfL4Yx-b5Y8dB9Vy__",
    "label": "Failure Modes",
+   "roads": "b",
+   "from": [
+    "backend/Failure Modes"
+   ],
    "links": [
     {
      "kind": "course",
@@ -773,6 +928,10 @@
   {
    "id": "rq_y_OBMD9AH_4aoecvAi",
    "label": "Transactions",
+   "roads": "b",
+   "from": [
+    "backend/Transactions"
+   ],
    "links": [
     {
      "kind": "article",
@@ -797,6 +956,10 @@
   {
    "id": "SYXJhanu0lFmGj2m2XXhS",
    "label": "Profiling Performance",
+   "roads": "b",
+   "from": [
+    "backend/Profiling Performance"
+   ],
    "links": [
     {
      "kind": "article",
@@ -815,6 +978,10 @@
   {
    "id": "bQnOAu863hsHdyNMNyJop",
    "label": "N+1 Problem",
+   "roads": "b",
+   "from": [
+    "backend/N+1 Problem"
+   ],
    "links": [
     {
      "kind": "article",
@@ -839,6 +1006,11 @@
   {
    "id": "LJt27onEOeIBomiEMTyKd",
    "label": "More about Databases",
+   "roads": "bs",
+   "from": [
+    "backend/More about Databases",
+    "system-design/Databases"
+   ],
    "links": [
     {
      "kind": "article",
@@ -851,12 +1023,28 @@
      "title": "Prisma.io: What are Databases?",
      "url": "https://www.prisma.io/dataguide/intro/what-are-databases",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Comparing Database Types",
+     "url": "https://www.prisma.io/dataguide/intro/comparing-database-types",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Scaling up to your first 10 million users",
+     "url": "https://www.youtube.com/watch?v=kKjm4ehYiMs",
+     "status": 200
     }
    ]
   },
   {
    "id": "y-xkHFE9YzhNIX3EiWspL",
    "label": "Database Indexes",
+   "roads": "b",
+   "from": [
+    "backend/Database Indexes"
+   ],
    "links": [
     {
      "kind": "official",
@@ -887,6 +1075,12 @@
   {
    "id": "zWstl08R4uzqve4BdYurp",
    "label": "Sharding Strategies",
+   "roads": "bs",
+   "from": [
+    "backend/Sharding Strategies",
+    "system-design/Sharding",
+    "system-design/Sharding"
+   ],
    "links": [
     {
      "kind": "article",
@@ -905,12 +1099,42 @@
      "title": "What is Database Sharding?",
      "url": "https://www.youtube.com/watch?v=XP98YCr-iXQ",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The coming of the Shard",
+     "url": "http://highscalability.com/blog/2009/8/6/an-unorthodox-approach-to-database-design-the-coming-of-the.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Database Partitioning",
+     "url": "https://system-design.muthu.co/posts/data-management/database-partitioning/index.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Database Sharding Strategies",
+     "url": "https://system-design.muthu.co/posts/data-management/database-sharding-strategies/index.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Sharding pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sharding",
+     "status": 200
     }
    ]
   },
   {
    "id": "wrl7HHWXOaxoKVlNZxZ6d",
    "label": "Data Replication",
+   "roads": "bs",
+   "from": [
+    "backend/Data Replication",
+    "system-design/Replication",
+    "system-design/Replication"
+   ],
    "links": [
     {
      "kind": "article",
@@ -923,12 +1147,53 @@
      "title": "What is Data Replication?",
      "url": "https://www.youtube.com/watch?v=iO8a1nMbL1o",
      "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "Replication: Availability Pattern",
+     "url": "https://github.com/donnemartin/system-design-primer#replication",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Database Replication Introduction",
+     "url": "https://www.enjoyalgorithms.com/blog/introduction-to-database-replication-system-design",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Replication Strategies",
+     "url": "https://system-design.muthu.co/posts/data-management/replication-strategies/index.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Master-Slave Architecture",
+     "url": "https://system-design.muthu.co/posts/data-management/master-slave-architecture/index.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Multi-Master Architecture",
+     "url": "https://system-design.muthu.co/posts/data-management/multi-master-architecture/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Database Replication Explained in 5 Minutes",
+     "url": "https://www.youtube.com/watch?v=bI8Ry6GhMSE",
+     "status": 200
     }
    ]
   },
   {
    "id": "LAdKDJ4LcMaDWqslMvE8X",
    "label": "CAP Theorem",
+   "roads": "bs",
+   "from": [
+    "backend/CAP Theorem",
+    "system-design/CAP Theorem"
+   ],
    "links": [
     {
      "kind": "article",
@@ -953,12 +1218,40 @@
      "title": "What is CAP Theorem?",
      "url": "https://www.youtube.com/watch?v=_RbsFXWRZ10",
      "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "CAP FAQ",
+     "url": "https://github.com/henryr/cap-faq",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "A plain english introduction to CAP theorem",
+     "url": "http://ksat.me/a-plain-english-introduction-to-cap-theorem",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Interactive CAP Theorem Partition Simulator",
+     "url": "https://systemblocks.dev/learn/cap-theorem",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "The CAP theorem",
+     "url": "https://www.youtube.com/watch?v=k-Yaq8AHlFA",
+     "status": 200
     }
    ]
   },
   {
    "id": "95d9itpUZ4s9roZN8kG9x",
    "label": "Scaling Databases",
+   "roads": "b",
+   "from": [
+    "backend/Scaling Databases"
+   ],
    "links": [
     {
      "kind": "article",
@@ -983,6 +1276,10 @@
   {
    "id": "sNceS4MpSIjRkWhNDmrFg",
    "label": "JSON APIs",
+   "roads": "b",
+   "from": [
+    "backend/JSON APIs"
+   ],
    "links": [
     {
      "kind": "course",
@@ -1013,6 +1310,10 @@
   {
    "id": "sSNf93azjuyMzQqIHE0Rh",
    "label": "SOAP",
+   "roads": "b",
+   "from": [
+    "backend/SOAP"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1037,6 +1338,11 @@
   {
    "id": "J-TOE2lT4At1mSdNoxPS1",
    "label": "gRPC",
+   "roads": "bs",
+   "from": [
+    "backend/gRPC",
+    "system-design/gRPC"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1055,12 +1361,29 @@
      "title": "What Is GRPC?",
      "url": "https://www.youtube.com/watch?v=hVrwuMnCtok",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "gRPC Implementation",
+     "url": "https://system-design.muthu.co/posts/api-design/grpc-implementation/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "gRPC Crash Course",
+     "url": "https://www.youtube.com/watch?v=Yw4rkaTc0f8",
+     "status": 200
     }
    ]
   },
   {
    "id": "lfNFDZZNdrB0lbEaMtU71",
    "label": "REST",
+   "roads": "bs",
+   "from": [
+    "backend/REST",
+    "system-design/REST"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1085,12 +1408,41 @@
      "title": "REST API Best Practices – REST Endpoint Design",
      "url": "https://www.youtube.com/watch?v=1Wl-rtew1_E",
      "status": 200
+    },
+    {
+     "kind": "roadmap",
+     "title": "Visit the Dedicated API Design Roadmap Roadmap",
+     "url": "https://roadmap.sh/api-design",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "What Is REST?",
+     "url": "https://github.com/donnemartin/system-design-primer#representational-state-transfer-rest",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What are the drawbacks of using RESTful APIs?",
+     "url": "https://www.quora.com/What-are-the-drawbacks-of-using-RESTful-APIs",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "RESTful API Design",
+     "url": "https://system-design.muthu.co/posts/api-design/restful-api-design/index.html",
+     "status": 200
     }
    ]
   },
   {
    "id": "zp3bq38tMnutT2N0tktOW",
    "label": "GraphQL",
+   "roads": "bs",
+   "from": [
+    "backend/GraphQL",
+    "system-design/GraphQL"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -1115,12 +1467,34 @@
      "title": "Tutorial - GraphQL Explained in 100 Seconds",
      "url": "https://www.youtube.com/watch?v=eIQh02xuVw4",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "GraphQL Server",
+     "url": "https://www.howtographql.com/basics/3-big-picture/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is GraphQL?",
+     "url": "https://www.redhat.com/en/topics/api/what-is-graphql",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "GraphQL Architecture",
+     "url": "https://system-design.muthu.co/posts/api-design/graphql-architecture/index.html",
+     "status": 200
     }
    ]
   },
   {
    "id": "KWTbEVX_WxS8jmSaAX3Fe",
    "label": "HTTP Caching",
+   "roads": "b",
+   "from": [
+    "backend/HTTP Caching"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1139,6 +1513,11 @@
   {
    "id": "uPjCrDGA2MHylWXbZvMBM",
    "label": "Caching",
+   "roads": "bs",
+   "from": [
+    "backend/Caching",
+    "system-design/Caching"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1157,12 +1536,35 @@
      "title": "Caching Complete Tutorial for Beginners",
      "url": "https://www.youtube.com/watch?v=1XJG34mewts",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Caching Strategies",
+     "url": "https://medium.com/@mmoshikoo/cache-strategies-996e91c80303",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Caching Strategies",
+     "url": "https://system-design.muthu.co/posts/scalability/caching-strategies/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Caching for System Design: Redis, CDN, Patterns",
+     "url": "https://www.youtube.com/watch?v=ETvLl-8bPbo",
+     "status": 200
     }
    ]
   },
   {
    "id": "RBrIP5KbVQ2F0ly7kMfTo",
    "label": "Web Security",
+   "roads": "bs",
+   "from": [
+    "backend/Web Security",
+    "system-design/Security"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -1187,12 +1589,28 @@
      "title": "7 Security Risks and Hacking Stories for Web Developers",
      "url": "https://www.youtube.com/watch?v=4YOpILi9Oxs",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Security patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/framework/security/security-patterns",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Principles of Security",
+     "url": "https://devguide.owasp.org/en/02-foundations/03-security-principles/",
+     "status": 200
     }
    ]
   },
   {
    "id": "381Kw1IMRv7CJp-Uf--qd",
    "label": "Integration Testing",
+   "roads": "b",
+   "from": [
+    "backend/Integration Testing"
+   ],
    "links": [
     {
      "kind": "opensource",
@@ -1223,6 +1641,10 @@
   {
    "id": "NAGisfq2CgeK3SsuRjnMw",
    "label": "Functional Testing",
+   "roads": "b",
+   "from": [
+    "backend/Functional Testing"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1247,6 +1669,10 @@
   {
    "id": "3OYm6b9f6WOrKi4KTOZYK",
    "label": "Unit Testing",
+   "roads": "b",
+   "from": [
+    "backend/Unit Testing"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1277,6 +1703,11 @@
   {
    "id": "STQQbPa7PE3gbjMdL6P-t",
    "label": "Testing",
+   "roads": "bj",
+   "from": [
+    "backend/Testing",
+    "java/Testing"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1295,6 +1726,10 @@
   {
    "id": "mGfD7HfuP184lFkXZzGjG",
    "label": "CI / CD",
+   "roads": "b",
+   "from": [
+    "backend/CI / CD"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1325,6 +1760,10 @@
   {
    "id": "Ke522R-4k6TDeiDRyZbbU",
    "label": "Monolith",
+   "roads": "b",
+   "from": [
+    "backend/Monolith"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1349,6 +1788,10 @@
   {
    "id": "n14b7sfTOwsjKTpFC9EZ2",
    "label": "Service Mesh",
+   "roads": "b",
+   "from": [
+    "backend/Service Mesh"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1373,6 +1816,10 @@
   {
    "id": "tObmzWpjsJtK4GWhx6pwB",
    "label": "SOA",
+   "roads": "b",
+   "from": [
+    "backend/SOA"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1397,6 +1844,10 @@
   {
    "id": "8DmabQJXlrT__COZrDVTV",
    "label": "Twelve Factor Apps",
+   "roads": "b",
+   "from": [
+    "backend/Twelve Factor Apps"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1421,6 +1872,10 @@
   {
    "id": "tHiUpG9LN35E5RaHddMv5",
    "label": "Architectural Patterns",
+   "roads": "b",
+   "from": [
+    "backend/Architectural Patterns"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1451,6 +1906,10 @@
   {
    "id": "GPFRMcY1DEtRgnaZwJ3vW",
    "label": "RabbitMQ",
+   "roads": "b",
+   "from": [
+    "backend/RabbitMQ"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1475,6 +1934,10 @@
   {
    "id": "VoYSis1F1ZfTxMlQlXQKB",
    "label": "Kafka",
+   "roads": "b",
+   "from": [
+    "backend/Kafka"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1505,6 +1968,11 @@
   {
    "id": "nJ5FpFgGCRaALcWmAKBKT",
    "label": "Message Brokers",
+   "roads": "bs",
+   "from": [
+    "backend/Message Brokers",
+    "system-design/Message Queues"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1523,12 +1991,40 @@
      "title": "Kafka vs RabbitMQ",
      "url": "https://www.youtube.com/watch?v=_5mu7lZz5X4",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is Redis?",
+     "url": "https://redis.io/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "RabbitMQ in Message Queues",
+     "url": "https://www.rabbitmq.com/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Overview of Amazon SQS",
+     "url": "https://aws.amazon.com/sqs/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Apache Kafka",
+     "url": "https://kafka.apache.org/",
+     "status": 200
     }
    ]
   },
   {
    "id": "31ZlpfIPr9-5vYZqvjUeL",
    "label": "LXC",
+   "roads": "b",
+   "from": [
+    "backend/LXC"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1559,6 +2055,10 @@
   {
    "id": "sVuIdAe08IWJVqAt4z-ag",
    "label": "WebSockets",
+   "roads": "b",
+   "from": [
+    "backend/WebSockets"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1589,6 +2089,10 @@
   {
    "id": "RUSdlokJUcEYbCvq5FJBJ",
    "label": "Server Sent Events",
+   "roads": "b",
+   "from": [
+    "backend/Server Sent Events"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1607,6 +2111,10 @@
   {
    "id": "z5AdThp9ByulmM9uekgm-",
    "label": "Nginx",
+   "roads": "b",
+   "from": [
+    "backend/Nginx"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1631,6 +2139,10 @@
   {
    "id": "Op-PSPNoyj6Ss9CS09AXh",
    "label": "Caddy",
+   "roads": "b",
+   "from": [
+    "backend/Caddy"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1655,6 +2167,10 @@
   {
    "id": "jjjonHTHHo-NiAf6p9xPv",
    "label": "Apache",
+   "roads": "b",
+   "from": [
+    "backend/Apache"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1685,6 +2201,10 @@
   {
    "id": "0NJDgfe6eMa7qPUOI6Eya",
    "label": "MS IIS",
+   "roads": "b",
+   "from": [
+    "backend/MS IIS"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1709,6 +2229,10 @@
   {
    "id": "fekyMpEnaGqjh1Cu4Nyc4",
    "label": "Learn about Web Servers",
+   "roads": "b",
+   "from": [
+    "backend/Learn about Web Servers"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1733,6 +2257,10 @@
   {
    "id": "SHmbcMRsc3SygEDksJQBD",
    "label": "Building For Scale",
+   "roads": "b",
+   "from": [
+    "backend/Building For Scale"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1751,6 +2279,11 @@
   {
    "id": "g8GjkJAhvnSxXTZks0V1g",
    "label": "Redis",
+   "roads": "b",
+   "from": [
+    "backend/Redis",
+    "backend/Redis"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -1781,6 +2314,10 @@
   {
    "id": "xPvVwGQw28uMeLYIWn8yn",
    "label": "Memcached",
+   "roads": "b",
+   "from": [
+    "backend/Memcached"
+   ],
    "links": [
     {
      "kind": "opensource",
@@ -1805,6 +2342,10 @@
   {
    "id": "28U6q_X-NTYf7OSKHjoWH",
    "label": "MongoDB",
+   "roads": "b",
+   "from": [
+    "backend/MongoDB"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -1829,6 +2370,10 @@
   {
    "id": "qOlNzZ7U8LhIGukb67n7U",
    "label": "CouchDB",
+   "roads": "b",
+   "from": [
+    "backend/CouchDB"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1853,6 +2398,10 @@
   {
    "id": "BTNJfWemFKEeNeTyENXui",
    "label": "Neo4j",
+   "roads": "b",
+   "from": [
+    "backend/Neo4j"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1877,6 +2426,10 @@
   {
    "id": "G9AI_i3MkUE1BsO3_-PH7",
    "label": "Graceful Degradation",
+   "roads": "b",
+   "from": [
+    "backend/Graceful Degradation"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1901,6 +2454,11 @@
   {
    "id": "qAu-Y4KI2Z_y-EqiG86cR",
    "label": "Throttling",
+   "roads": "bs",
+   "from": [
+    "backend/Throttling",
+    "system-design/Throttling"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1913,12 +2471,35 @@
      "title": "Throttling vs Debouncing",
      "url": "https://www.youtube.com/watch?v=tJhA0DrH5co",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Throttling pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/throttling",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Rate Limiting",
+     "url": "https://system-design.muthu.co/posts/api-design/rate-limiting/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What is Rate Limiting / API Throttling?",
+     "url": "https://www.youtube.com/watch?v=9CIjoWPwAhU",
+     "status": 200
     }
    ]
   },
   {
    "id": "JansCqGDyXecQkD1K7E7e",
    "label": "Backpressure",
+   "roads": "bs",
+   "from": [
+    "backend/Backpressure",
+    "system-design/Back Pressure"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1937,12 +2518,28 @@
      "title": "What is Back Pressure",
      "url": "https://www.youtube.com/watch?v=viTGm_cV7lE",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Backpressure Is a Feature, Not a Bug",
+     "url": "https://hackernoon.com/backpressure-isnt-a-bug-its-a-feature-for-building-resilient-systems",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Backpressure Explained Simply",
+     "url": "https://www.youtube.com/watch?v=a9cNgR-HIkI",
+     "status": 200
     }
    ]
   },
   {
    "id": "HoQdX7a4SnkFRU4RPQ-D5",
    "label": "Loadshifting",
+   "roads": "b",
+   "from": [
+    "backend/Loadshifting"
+   ],
    "links": [
     {
      "kind": "article",
@@ -1961,6 +2558,12 @@
   {
    "id": "spkiQTPvXY4qrhhVUkoPV",
    "label": "Circuit Breaker",
+   "roads": "bs",
+   "from": [
+    "backend/Circuit Breaker",
+    "system-design/Circuit Breaker",
+    "system-design/Circuit Breaker"
+   ],
    "links": [
     {
      "kind": "official",
@@ -1985,12 +2588,35 @@
      "title": "What is the Circuit Breaker Pattern?",
      "url": "https://www.youtube.com/watch?v=ADHcBxEXvFA",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Circuit breaker design pattern",
+     "url": "https://en.wikipedia.org/wiki/Circuit_breaker_design_pattern",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Overview of Circuit Breaker",
+     "url": "https://medium.com/geekculture/design-patterns-for-microservices-circuit-breaker-pattern-276249ffab33",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Circuit Breaker Pattern",
+     "url": "https://system-design.muthu.co/posts/modern-architecture-patterns/circuit-breaker-pattern/index.html",
+     "status": 200
     }
    ]
   },
   {
    "id": "4X-sbqpP0NDhM99bKdqIa",
    "label": "Instrumentation",
+   "roads": "bs",
+   "from": [
+    "backend/Instrumentation",
+    "system-design/Instrumentation"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2015,12 +2641,29 @@
      "title": "Observability vs. APM vs. Monitoring",
      "url": "https://www.youtube.com/watch?v=CAQ_a2-9UOI",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Instrumenting an application",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring#instrumenting-an-application",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Instrumenting using Open Telemetry",
+     "url": "https://opentelemetry.io/docs/concepts/what-is-opentelemetry",
+     "status": 200
     }
    ]
   },
   {
    "id": "QvMEEsXh0-rzn5hDGcmEv",
    "label": "Monitoring",
+   "roads": "bs",
+   "from": [
+    "backend/Monitoring",
+    "system-design/Monitoring"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2045,12 +2688,34 @@
      "title": "Grafana Explained in 5 Minutes",
      "url": "https://www.youtube.com/watch?v=lILY8eSspEo",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Monitoring and Diagnostics Guidance",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Monitoring System Design",
+     "url": "https://system-design.muthu.co/posts/infrastructure/monitoring-system-design/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Observability Crash Course: Logs, Metrics, Traces",
+     "url": "https://www.youtube.com/watch?v=umm-MyCl3Q4",
+     "status": 200
     }
    ]
   },
   {
    "id": "neVRtPjIHP_VG7lHwfah0",
    "label": "Telemetry",
+   "roads": "b",
+   "from": [
+    "backend/Telemetry"
+   ],
    "links": [
     {
      "kind": "course",
@@ -2069,6 +2734,10 @@
   {
    "id": "jWwA6yX4Zjx-r_KpDaD3c",
    "label": "MD5",
+   "roads": "b",
+   "from": [
+    "backend/MD5"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2099,6 +2768,10 @@
   {
    "id": "JVN38r5jENoteia3YeIQ3",
    "label": "SHA",
+   "roads": "b",
+   "from": [
+    "backend/SHA"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2117,6 +2790,10 @@
   {
    "id": "kGTALrvCpxyVCXHRmkI7s",
    "label": "scrypt",
+   "roads": "b",
+   "from": [
+    "backend/scrypt"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2135,6 +2812,10 @@
   {
    "id": "dlG1bVkDmjI3PEGpkm1xH",
    "label": "bcrypt",
+   "roads": "b",
+   "from": [
+    "backend/bcrypt"
+   ],
    "links": [
     {
      "kind": "opensource",
@@ -2159,6 +2840,10 @@
   {
    "id": "x-WBJjBd8u93ym5gtxGsR",
    "label": "HTTPS",
+   "roads": "b",
+   "from": [
+    "backend/HTTPS"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2189,6 +2874,10 @@
   {
    "id": "AAgciyxuDvS2B_c6FRMvT",
    "label": "OWASP Risks",
+   "roads": "b",
+   "from": [
+    "backend/OWASP Risks"
+   ],
    "links": [
     {
      "kind": "course",
@@ -2219,6 +2908,10 @@
   {
    "id": "0v3OsaghJEGHeXX0c5kqn",
    "label": "SSL/TLS",
+   "roads": "b",
+   "from": [
+    "backend/SSL/TLS"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2243,6 +2936,10 @@
   {
    "id": "LU6WUbkWKbPM1rb2_gEqa",
    "label": "CORS",
+   "roads": "b",
+   "from": [
+    "backend/CORS"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2273,6 +2970,10 @@
   {
    "id": "TZ0BWOENPv6pQm8qYB8Ow",
    "label": "Server Security",
+   "roads": "b",
+   "from": [
+    "backend/Server Security"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2291,6 +2992,10 @@
   {
    "id": "HgQBde1zLUFtlwB66PR6_",
    "label": "CSP",
+   "roads": "b",
+   "from": [
+    "backend/CSP"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2315,6 +3020,10 @@
   {
    "id": "yCnn-NfSxIybUQ2iTuUGq",
    "label": "How does the internet work?",
+   "roads": "b",
+   "from": [
+    "backend/How does the internet work?"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2339,6 +3048,11 @@
   {
    "id": "R12sArWVpbIs_PHxBqVaR",
    "label": "What is HTTP?",
+   "roads": "bs",
+   "from": [
+    "backend/What is HTTP?",
+    "system-design/HTTP"
+   ],
    "links": [
     {
      "kind": "course",
@@ -2363,12 +3077,28 @@
      "title": "HTTP/1 to HTTP/2 to HTTP/3",
      "url": "https://www.youtube.com/watch?v=a-sBfyiXysI",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Everything you need to know about HTTP",
+     "url": "https://cs.fyi/guide/http-in-depth",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What Is HTTP?",
+     "url": "https://www.nginx.com/resources/glossary/http/",
+     "status": 200
     }
    ]
   },
   {
    "id": "ZhSuu2VArnzPDp6dPQQSC",
    "label": "What is Domain Name?",
+   "roads": "b",
+   "from": [
+    "backend/What is Domain Name?"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2380,7 +3110,7 @@
      "kind": "article",
      "title": "What is a Domain Name? | Domain name vs. URL",
      "url": "https://www.cloudflare.com/en-gb/learning/dns/glossary/what-is-a-domain-name/",
-     "status": 200
+     "status": 403
     },
     {
      "kind": "video",
@@ -2399,6 +3129,10 @@
   {
    "id": "aqMaEY8gkKMikiqleV5EP",
    "label": "What is hosting?",
+   "roads": "b",
+   "from": [
+    "backend/What is hosting?"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2429,6 +3163,11 @@
   {
    "id": "hkxw9jPGYphmjhTjw8766",
    "label": "DNS and how it works?",
+   "roads": "bs",
+   "from": [
+    "backend/DNS and how it works?",
+    "system-design/Domain Name System"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2453,12 +3192,40 @@
      "title": "DNS and How does it Work?",
      "url": "https://www.youtube.com/watch?v=Wj0od2ag5sk",
      "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "Getting started with Domain Name System",
+     "url": "https://github.com/donnemartin/system-design-primer#domain-name-system",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is DNS?",
+     "url": "https://www.cloudflare.com/learning/dns/what-is-dns/",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Latency Based",
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-latency.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Weighted Round Robin",
+     "url": "https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/routing-policy-weighted.html",
+     "status": 200
     }
    ]
   },
   {
    "id": "P82WFaTPgQEPNp5IIuZ1Y",
    "label": "Browsers and how they work?",
+   "roads": "b",
+   "from": [
+    "backend/Browsers and how they work?"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2483,6 +3250,10 @@
   {
    "id": "PY9G7KQy8bF6eIdr1ydHf",
    "label": "Authentication",
+   "roads": "b",
+   "from": [
+    "backend/Authentication"
+   ],
    "links": [
     {
      "kind": "course",
@@ -2531,6 +3302,10 @@
   {
    "id": "UxS_mzVUjLigEwKrXnEeB",
    "label": "JWT",
+   "roads": "b",
+   "from": [
+    "backend/JWT"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2561,6 +3336,10 @@
   {
    "id": "yRiJgjjv2s1uV9vgo3n8m",
    "label": "Basic Authentication",
+   "roads": "b",
+   "from": [
+    "backend/Basic Authentication"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2585,6 +3364,10 @@
   {
    "id": "0rGj7FThLJZouSQUhnqGW",
    "label": "Token Authentication",
+   "roads": "b",
+   "from": [
+    "backend/Token Authentication"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2609,6 +3392,10 @@
   {
    "id": "vp-muizdICcmU0gN8zmkS",
    "label": "OAuth",
+   "roads": "b",
+   "from": [
+    "backend/OAuth"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2633,6 +3420,10 @@
   {
    "id": "ffzsh8_5yRq85trFt9Xhk",
    "label": "Cookie Based Auth",
+   "roads": "b",
+   "from": [
+    "backend/Cookie Based Auth"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2663,6 +3454,10 @@
   {
    "id": "z3EJBpgGm0_Uj3ymhypbX",
    "label": "OpenID",
+   "roads": "b",
+   "from": [
+    "backend/OpenID"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2693,6 +3488,10 @@
   {
    "id": "UCHtaePVxS-0kpqlYxbfC",
    "label": "SAML",
+   "roads": "b",
+   "from": [
+    "backend/SAML"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2711,6 +3510,10 @@
   {
    "id": "NulaE1isWqn-feYHg4YQT",
    "label": "Elasticsearch",
+   "roads": "b",
+   "from": [
+    "backend/Elasticsearch"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -2741,6 +3544,10 @@
   {
    "id": "iN_1EuIwCx_7lRBw1Io4U",
    "label": "Solr",
+   "roads": "b",
+   "from": [
+    "backend/Solr"
+   ],
    "links": [
     {
      "kind": "opensource",
@@ -2771,6 +3578,10 @@
   {
    "id": "5XGvep2qoti31bsyqNzrU",
    "label": "Real-Time Data",
+   "roads": "b",
+   "from": [
+    "backend/Real-Time Data"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2789,6 +3600,10 @@
   {
    "id": "osvajAJlwGI3XnX0fE-kA",
    "label": "Long / Short Polling",
+   "roads": "b",
+   "from": [
+    "backend/Long / Short Polling"
+   ],
    "links": [
     {
      "kind": "article",
@@ -2805,38 +3620,12 @@
    ]
   },
   {
-   "id": "M0iaSSdVPWaCUpyTG50Vf",
-   "label": "Redis",
-   "links": [
-    {
-     "kind": "roadmap",
-     "title": "Visit Dedicated Redis Roadmap",
-     "url": "https://roadmap.sh/redis",
-     "status": 200
-    },
-    {
-     "kind": "course",
-     "title": "Redis Crash Course",
-     "url": "https://www.youtube.com/watch?v=XCsS_NVAa1g",
-     "status": 200
-    },
-    {
-     "kind": "official",
-     "title": "Redis Documentation",
-     "url": "https://redis.io/docs/latest/",
-     "status": 200
-    },
-    {
-     "kind": "video",
-     "title": "Redis Tutorial for Beginners",
-     "url": "https://www.youtube.com/watch?v=jgpVdJB2sKQ",
-     "status": 200
-    }
-   ]
-  },
-  {
    "id": "dwfEHInbX2eFiafM-nRMX",
    "label": "DynamoDB",
+   "roads": "b",
+   "from": [
+    "backend/DynamoDB"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2855,6 +3644,10 @@
   {
    "id": "RyJFLLGieJ8Xjt-DlIayM",
    "label": "Firebase",
+   "roads": "b",
+   "from": [
+    "backend/Firebase"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2873,6 +3666,10 @@
   {
    "id": "5T0ljwlHL0545ICCeehcQ",
    "label": "RethinkDB",
+   "roads": "b",
+   "from": [
+    "backend/RethinkDB"
+   ],
    "links": [
     {
      "kind": "course",
@@ -2897,6 +3694,10 @@
   {
    "id": "kdulE3Z_BdbtRmq6T2KmR",
    "label": "SQLite",
+   "roads": "b",
+   "from": [
+    "backend/SQLite"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2921,6 +3722,10 @@
   {
    "id": "XbM4TDImSH-56NsITjyHK",
    "label": "Influx DB",
+   "roads": "b",
+   "from": [
+    "backend/Influx DB"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2951,6 +3756,10 @@
   {
    "id": "WiAK70I0z-_bzbWNwiHUd",
    "label": "TimescaleDB",
+   "roads": "b",
+   "from": [
+    "backend/TimescaleDB"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2975,6 +3784,10 @@
   {
    "id": "zsiZLWJ2bMvrjuHch5fX_",
    "label": "Cassandra",
+   "roads": "b",
+   "from": [
+    "backend/Cassandra"
+   ],
    "links": [
     {
      "kind": "official",
@@ -2999,6 +3812,10 @@
   {
    "id": "5xy66yQrz1P1w7n6PcAFq",
    "label": "AWS Neptune",
+   "roads": "b",
+   "from": [
+    "backend/AWS Neptune"
+   ],
    "links": [
     {
      "kind": "official",
@@ -3023,6 +3840,10 @@
   {
    "id": "Z01E67D6KjrShvQCHjGR7",
    "label": "Observability",
+   "roads": "b",
+   "from": [
+    "backend/Observability"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3053,6 +3874,10 @@
   {
    "id": "oyg5g4-cY5EBEUgVkjnL3",
    "label": "Frontend Basics",
+   "roads": "b",
+   "from": [
+    "backend/Frontend Basics"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3077,6 +3902,10 @@
   {
    "id": "9-pCsW650T1mfj5dmRB9L",
    "label": "HTML",
+   "roads": "b",
+   "from": [
+    "backend/HTML"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3107,6 +3936,10 @@
   {
    "id": "utA1W2O6pzoV_LbtDE5DN",
    "label": "CSS",
+   "roads": "b",
+   "from": [
+    "backend/CSS"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3129,38 +3962,13 @@
    ]
   },
   {
-   "id": "An2lMuJEkkpL0cfw4RrSl",
-   "label": "JavaScript",
-   "links": [
-    {
-     "kind": "roadmap",
-     "title": "Visit Dedicated JavaScript Roadmap",
-     "url": "https://roadmap.sh/javascript",
-     "status": 200
-    },
-    {
-     "kind": "book",
-     "title": "JavaScript from Beginner to Professional",
-     "url": "https://www.gurukultti.org/admin/notice/javascript.pdf",
-     "status": 200
-    },
-    {
-     "kind": "article",
-     "title": "The Modern JavaScript Tutorial",
-     "url": "https://javascript.info/",
-     "status": 200
-    },
-    {
-     "kind": "video",
-     "title": "JavaScript Crash Course For Beginners",
-     "url": "https://www.youtube.com/watch?v=hdI2bqOjy3c&t=4s",
-     "status": 200
-    }
-   ]
-  },
-  {
    "id": "K55h3aqOGe6-hgVhiFisT",
    "label": "Microservices",
+   "roads": "bs",
+   "from": [
+    "backend/Microservices",
+    "system-design/Microservices"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3179,12 +3987,34 @@
      "title": "Microservices explained in 5 minutes",
      "url": "https://www.youtube.com/watch?v=lL_j7ilk7rc",
      "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Introduction to Microservices",
+     "url": "https://aws.amazon.com/microservices/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Microservices - Wikipedia",
+     "url": "https://en.wikipedia.org/wiki/Microservices",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Microservices",
+     "url": "https://martinfowler.com/articles/microservices.html",
+     "status": 200
     }
    ]
   },
   {
    "id": "nkmIv3dNwre4yrULMgTh3",
    "label": "Serverless",
+   "roads": "b",
+   "from": [
+    "backend/Serverless"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3209,6 +4039,10 @@
   {
    "id": "ZyGLSvx17p7QmYDy1LFbM",
    "label": "ClickHouse",
+   "roads": "b",
+   "from": [
+    "backend/ClickHouse"
+   ],
    "links": [
     {
      "kind": "official",
@@ -3239,6 +4073,10 @@
   {
    "id": "aArZ3gKwObzafCkTOd-Hj",
    "label": "ScyllaDB",
+   "roads": "b",
+   "from": [
+    "backend/ScyllaDB"
+   ],
    "links": [
     {
      "kind": "official",
@@ -3269,6 +4107,10 @@
   {
    "id": "GKrcTsUi5XWj_pP1TOK0S",
    "label": "DGraph",
+   "roads": "b",
+   "from": [
+    "backend/DGraph"
+   ],
    "links": [
     {
      "kind": "official",
@@ -3299,6 +4141,10 @@
   {
    "id": "MOLAXgs0CMCT7o84L0EaK",
    "label": "Migrations",
+   "roads": "b",
+   "from": [
+    "backend/Migrations"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3329,6 +4175,10 @@
   {
    "id": "RcC1fVuePQZ59AsJfeTdR",
    "label": "Claude Code",
+   "roads": "b",
+   "from": [
+    "backend/Claude Code"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3359,6 +4209,10 @@
   {
    "id": "HQrxxDxKN8gizvXRU5psW",
    "label": "Copilot",
+   "roads": "b",
+   "from": [
+    "backend/Copilot"
+   ],
    "links": [
     {
      "kind": "official",
@@ -3383,6 +4237,10 @@
   {
    "id": "CKlkVK_7GZ7xzIUHJqZr8",
    "label": "Grok Build",
+   "roads": "b",
+   "from": [
+    "backend/Grok Build"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3413,6 +4271,10 @@
   {
    "id": "E7-LveK7jO2npxVTLUDfw",
    "label": "Codex",
+   "roads": "b",
+   "from": [
+    "backend/Codex"
+   ],
    "links": [
     {
      "kind": "official",
@@ -3443,6 +4305,10 @@
   {
    "id": "tUNP5VRKvrPcufPDPPEo8",
    "label": "How LLMs work",
+   "roads": "b",
+   "from": [
+    "backend/How LLMs work"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3454,7 +4320,7 @@
      "kind": "article",
      "title": "What is a large language model (LLM)?",
      "url": "https://www.cloudflare.com/en-gb/learning/ai/what-is-large-language-model/",
-     "status": 200
+     "status": 403
     },
     {
      "kind": "article",
@@ -3473,6 +4339,10 @@
   {
    "id": "IZKl6PxbvgNkryAkdy3-p",
    "label": "AI vs Traditional Coding",
+   "roads": "b",
+   "from": [
+    "backend/AI vs Traditional Coding"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3503,6 +4373,10 @@
   {
    "id": "0TMdly8yiqnNR8sx36iqc",
    "label": "Code Reviews",
+   "roads": "b",
+   "from": [
+    "backend/Code Reviews"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3533,6 +4407,10 @@
   {
    "id": "q7NpwqQXUp4wt2to-yFiP",
    "label": "Documentation Generation",
+   "roads": "b",
+   "from": [
+    "backend/Documentation Generation"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3563,6 +4441,10 @@
   {
    "id": "UTupdqjOyLh7-56_0SXJ8",
    "label": "Learn the Basics",
+   "roads": "b",
+   "from": [
+    "backend/Learn the Basics"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3587,6 +4469,10 @@
   {
    "id": "fA3yi9puMbTFmbPpo6OjN",
    "label": "AI Assisted Coding",
+   "roads": "b",
+   "from": [
+    "backend/AI Assisted Coding"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3617,6 +4503,10 @@
   {
    "id": "xL8d-uHMpJKwUvT8z-Jia",
    "label": "Prompting Techniques",
+   "roads": "b",
+   "from": [
+    "backend/Prompting Techniques"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3647,6 +4537,10 @@
   {
    "id": "Bic4PHhz-YqzPWRimJO83",
    "label": "Gemini",
+   "roads": "b",
+   "from": [
+    "backend/Gemini"
+   ],
    "links": [
     {
      "kind": "official",
@@ -3671,6 +4565,10 @@
   {
    "id": "-ye5ZtYFDoYGpj-UJaBP8",
    "label": "OpenAI",
+   "roads": "b",
+   "from": [
+    "backend/OpenAI"
+   ],
    "links": [
     {
      "kind": "official",
@@ -3695,6 +4593,10 @@
   {
    "id": "Lw2nR7x8PYgq1P5CxPAxi",
    "label": "Anthropic",
+   "roads": "b",
+   "from": [
+    "backend/Anthropic"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -3725,6 +4627,10 @@
   {
    "id": "EYT2rTLZ8tUW2u8DOnAWF",
    "label": "Refactoring",
+   "roads": "b",
+   "from": [
+    "backend/Refactoring"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3755,6 +4661,10 @@
   {
    "id": "Nx7mjvYgqLpmJ0_iSx5of",
    "label": "Applications",
+   "roads": "b",
+   "from": [
+    "backend/Applications"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3779,6 +4689,10 @@
   {
    "id": "9f-aWi3_7USy4XpNzrTL6",
    "label": "Streaming",
+   "roads": "b",
+   "from": [
+    "backend/Streaming"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3803,6 +4717,10 @@
   {
    "id": "GMxPmyatxYmIPRFHfRAnr",
    "label": "Structured Outputs",
+   "roads": "b",
+   "from": [
+    "backend/Structured Outputs"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3833,6 +4751,10 @@
   {
    "id": "Uve-UObgOBfrd-cLayVWe",
    "label": "Function Calling",
+   "roads": "b",
+   "from": [
+    "backend/Function Calling"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3863,6 +4785,10 @@
   {
    "id": "iatQ3RCxESHt1CwN3PSfx",
    "label": "Integration Patterns",
+   "roads": "b",
+   "from": [
+    "backend/Integration Patterns"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3887,6 +4813,10 @@
   {
    "id": "6PCOCzCbx7jo9wO2Hl2gy",
    "label": "RAGs",
+   "roads": "b",
+   "from": [
+    "backend/RAGs"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3911,6 +4841,10 @@
   {
    "id": "yKNdBbahm_h81xdMDT-qx",
    "label": "Vectors",
+   "roads": "b",
+   "from": [
+    "backend/Vectors"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3941,6 +4875,10 @@
   {
    "id": "Ofv__kXuBk-Vv2jVhaFss",
    "label": "Embeddings",
+   "roads": "b",
+   "from": [
+    "backend/Embeddings"
+   ],
    "links": [
     {
      "kind": "article",
@@ -3971,6 +4909,10 @@
   {
    "id": "mHnI19RgZ57XDEIDaHxD0",
    "label": "MCP",
+   "roads": "b",
+   "from": [
+    "backend/MCP"
+   ],
    "links": [
     {
      "kind": "course",
@@ -4001,6 +4943,10 @@
   {
    "id": "IWubGe3oquSj882QVnhLU",
    "label": "Skills",
+   "roads": "b",
+   "from": [
+    "backend/Skills"
+   ],
    "links": [
     {
      "kind": "course",
@@ -4031,6 +4977,10 @@
   {
    "id": "w1D3-bSg93ndKK9XJTu7z",
    "label": "Agents",
+   "roads": "b",
+   "from": [
+    "backend/Agents"
+   ],
    "links": [
     {
      "kind": "roadmap",
@@ -4054,6 +5004,4868 @@
      "kind": "video",
      "title": "From Zero to Your First AI Agent in 25 Minutes (No Coding)",
      "url": "https://www.youtube.com/watch?v=EH5jx5qPabU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "idLHBxhvcIqZTqmh_E8Az",
+   "label": "What is System Design?",
+   "roads": "s",
+   "from": [
+    "system-design/What is System Design?"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "System Design: Complete Guide",
+     "url": "https://swimm.io/learn/system-design/system-design-complete-guide-with-patterns-examples-and-techniques",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "A comprehensive guide to system design",
+     "url": "https://www.crio.do/blog/a-comprehensive-guide-to-system-design/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "os3Pa6W9SSNEzgmlBbglQ",
+   "label": "Approaching System Design",
+   "roads": "s",
+   "from": [
+    "system-design/Approaching System Design"
+   ],
+   "links": [
+    {
+     "kind": "roadmap",
+     "title": "Visit the Dedicated Leetcode Roadmap",
+     "url": "https://roadmap.sh/leetcode",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "How to approach System Design?",
+     "url": "https://github.com/donnemartin/system-design-primer#how-to-approach-a-system-design-interview-question",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What are system design questions?",
+     "url": "https://www.hiredintech.com/system-design",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Architecture and Systems Design Interviews",
+     "url": "https://www.youtube.com/watch?v=ZgdS0EUmn70",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "e_15lymUjFc6VWqzPnKxG",
+   "label": "Performance vs Scalability",
+   "roads": "s",
+   "from": [
+    "system-design/Performance vs Scalability"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Scalability, Availability & Stability Patterns",
+     "url": "https://www.slideshare.net/jboner/scalability-availability-stability-patterns/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "A Word on Scalability",
+     "url": "https://www.allthingsdistributed.com/2006/03/a_word_on_scalability.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Performance vs Scalability",
+     "url": "https://blog.professorbeekums.com/performance-vs-scalability/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Scalability Basics",
+     "url": "https://system-design.muthu.co/posts/fundamentals/scalability-basics/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "O3wAHLnzrkvLWr4afHDdr",
+   "label": "Latency vs Throughput",
+   "roads": "s",
+   "from": [
+    "system-design/Latency vs Throughput"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "System Design: Latency vs Throughput",
+     "url": "https://cs.fyi/guide/latency-vs-throughput/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Understanding Latency versus Throughput",
+     "url": "https://community.cadence.com/cadence_blogs_8/b/fv/posts/understanding-latency-vs-throughput",
+     "status": 403
+    },
+    {
+     "kind": "video",
+     "title": "Latency and Throughput - MIT",
+     "url": "https://www.youtube.com/watch?v=3HIV4MnLGCw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uJc27BNAuP321HQNbjftn",
+   "label": "Availability vs Consistency",
+   "roads": "s",
+   "from": [
+    "system-design/Availability vs Consistency"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "CAP FAQ",
+     "url": "https://github.com/henryr/cap-faq",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "A plain english introduction to CAP Theorem",
+     "url": "https://www.ibm.com/think/topics/cap-theorem",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "CAP Theorem Revisited",
+     "url": "https://robertgreiner.com/cap-theorem-revisited/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "CAP Theorem",
+     "url": "https://www.youtube.com/watch?v=_RbsFXWRZ10&t=1s",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "GHe8V-REu1loRpDnHbyUn",
+   "label": "Consistency Patterns",
+   "roads": "s",
+   "from": [
+    "system-design/Consistency Patterns"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Consistency Patterns in Distributed Systems",
+     "url": "https://cs.fyi/guide/consistency-patterns-week-strong-eventual/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Data Consistency Models",
+     "url": "https://system-design.muthu.co/posts/data-management/data-consistency-models/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Consistency Models in Distributed Systems",
+     "url": "https://www.youtube.com/watch?v=Fm8iUFM2iWU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "EKD5AikZtwjtsEYRPJhQ2",
+   "label": "Weak Consistency",
+   "roads": "s",
+   "from": [
+    "system-design/Weak Consistency"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Consistency Patterns in Distributed Systems",
+     "url": "https://cs.fyi/guide/consistency-patterns-week-strong-eventual/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "rRDGVynX43inSeQ9lR_FS",
+   "label": "Eventual Consistency",
+   "roads": "s",
+   "from": [
+    "system-design/Eventual Consistency"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Consistency Patterns in Distributed Systems",
+     "url": "https://cs.fyi/guide/consistency-patterns-week-strong-eventual/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Eventual Consistency",
+     "url": "https://system-design.muthu.co/posts/distributed-systems/eventual-consistency/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What is Eventual Consistency?",
+     "url": "https://www.youtube.com/watch?v=rpqsSkTIdAw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "JjB7eB8gdRCAYf5M0RcT7",
+   "label": "Strong Consistency",
+   "roads": "s",
+   "from": [
+    "system-design/Strong Consistency"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Consistency Patterns in Distributed Systems",
+     "url": "https://cs.fyi/guide/consistency-patterns-week-strong-eventual/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Strong Consistency",
+     "url": "https://system-design.muthu.co/posts/distributed-systems/strong-consistency/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Linearizability in Distributed Systems",
+     "url": "https://www.youtube.com/watch?v=trkmI-cWzoU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ezptoTqeaepByegxS5kHL",
+   "label": "Availability Patterns",
+   "roads": "s",
+   "from": [
+    "system-design/Availability Patterns",
+    "system-design/Availability",
+    "system-design/High Availability"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "High Availability in System Design - 15 Strategies",
+     "url": "https://www.designgurus.io/blog/high-availability-system-design-basics",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "System Design: Availability Patterns",
+     "url": "https://dev.to/decoders_lord/system-design-availability-patterns-104i",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Design Patterns for High Availability",
+     "url": "https://www.youtube.com/watch?v=LdvduBxZRLs",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Availability Patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/reliability-patterns#availability",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Build Highly Available Systems",
+     "url": "https://docs.cloud.google.com/architecture/framework/reliability/build-highly-available-systems",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Fail-over and High-Availability Explained",
+     "url": "https://www.youtube.com/watch?v=Zgy1miPsTNs",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "High availability Patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/reliability-patterns#high-availability",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "High Availability Architecture",
+     "url": "https://redis.io/blog/high-availability-architecture/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "L_jRfjvMGjFbHEbozeVQl",
+   "label": "Fail-Over",
+   "roads": "s",
+   "from": [
+    "system-design/Fail-Over"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "Fail Over",
+     "url": "https://github.com/donnemartin/system-design-primer?tab=readme-ov-file#fail-over",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Active-Passive vs. Active-Active Failover",
+     "url": "https://www.serverion.com/uncategorized/active-passive-vs-active-active-failover/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Failover Strategies",
+     "url": "https://system-design.muthu.co/posts/high-availability/failover-strategies/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Active-Active vs Active-Passive Cluster",
+     "url": "https://www.youtube.com/watch?v=d-Bfi5qywFo",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uHdrZllrZFAnVkwIB3y5-",
+   "label": "Availability in Numbers",
+   "roads": "s",
+   "from": [
+    "system-design/Availability in Numbers"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Availability in System Design",
+     "url": "https://www.enjoyalgorithms.com/blog/availability-system-design-concept/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Uptime calculator: Downtime for 99.9 % uptime",
+     "url": "https://uptime.is/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Service Level Agreements",
+     "url": "https://system-design.muthu.co/posts/high-availability/service-level-agreements/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DOESIlBThd_wp2uOSd_CS",
+   "label": "Background Jobs",
+   "roads": "s",
+   "from": [
+    "system-design/Background Jobs"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Background Jobs - Best Practices",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "NEsPjQifNDlZJE-2YLVl1",
+   "label": "Event-Driven",
+   "roads": "s",
+   "from": [
+    "system-design/Event-Driven"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Background Jobs - Event Driven Triggers",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs#event-driven-triggers",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What do you mean by Event-Driven?",
+     "url": "https://www.martinfowler.com/articles/201701-event-driven.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Event Driven Architecture Explained",
+     "url": "https://www.youtube.com/watch?v=Fb_0UOD2X2I",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "zoViI4kzpKIxpU20T89K_",
+   "label": "Schedule Driven",
+   "roads": "s",
+   "from": [
+    "system-design/Schedule Driven"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Schedule Driven - Background Jobs",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs#schedule-driven-triggers",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Cron: Time-Based Job Scheduler",
+     "url": "https://en.wikipedia.org/wiki/Cron",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2gRIstNT-fTkv5GZ692gx",
+   "label": "Returning Results",
+   "roads": "s",
+   "from": [
+    "system-design/Returning Results"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Returning Results - Background Jobs",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs#returning-results",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Async Operations in REST APIs",
+     "url": "https://zuplo.com/learning-center/asynchronous-operations-in-rest-apis-managing-long-running-tasks/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "O730v5Ww3ByAiBSs6fwyM",
+   "label": "Content Delivery Networks",
+   "roads": "s",
+   "from": [
+    "system-design/Content Delivery Networks"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "Introduction to CDNs",
+     "url": "https://github.com/donnemartin/system-design-primer#content-delivery-network",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The Differences Between Push And Pull CDNs",
+     "url": "http://www.travelblogadvice.com/technical/the-differences-between-push-and-pull-cdns/",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Brief about Content delivery network",
+     "url": "https://en.wikipedia.org/wiki/Content_delivery_network",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Content Delivery Networks",
+     "url": "https://system-design.muthu.co/posts/scalability/content-delivery-networks/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uIerrf_oziiLg-KEyz8WM",
+   "label": "Push CDNs",
+   "roads": "s",
+   "from": [
+    "system-design/Push CDNs"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "Introduction to CDNs",
+     "url": "https://github.com/donnemartin/system-design-primer#content-delivery-network",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "CDNs Explained: Push vs Pull",
+     "url": "https://dev.to/rijultp/cdns-explained-push-vs-pull-and-how-they-speed-up-your-website-4i4f",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "CDN Architecture: Push vs Pull and Cache Headers",
+     "url": "https://www.youtube.com/watch?v=aqomToKg-WQ",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "HkXiEMLqxJoQyAHav3ccL",
+   "label": "Pull CDNs",
+   "roads": "s",
+   "from": [
+    "system-design/Pull CDNs"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "Introduction to CDNs",
+     "url": "https://github.com/donnemartin/system-design-primer#content-delivery-network",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The Differences Between Push And Pull CDNs",
+     "url": "http://www.travelblogadvice.com/technical/the-differences-between-push-and-pull-cdns/",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "id": "14KqLKgh090Rb3MDwelWY",
+   "label": "Load Balancers",
+   "roads": "s",
+   "from": [
+    "system-design/Load Balancers"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Understanding Load Balancers in Depth",
+     "url": "https://medium.com/thebackendtech/understanding-load-balancers-a-technical-deep-dive-ff8d73f6d8df",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "What is Load Balancing? (IBM)",
+     "url": "https://www.ibm.com/think/topics/load-balancing",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is Load Balancing? (Cloudflare)",
+     "url": "https://www.cloudflare.com/learning/performance/what-is-load-balancing/",
+     "status": 403
+    },
+    {
+     "kind": "video",
+     "title": "Load Balancer Explained",
+     "url": "https://www.youtube.com/watch?v=1fN2UDbtGDQ",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ocdcbhHrwjJX0KWgmsOL6",
+   "label": "LB vs Reverse Proxy",
+   "roads": "s",
+   "from": [
+    "system-design/LB vs Reverse Proxy"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Reverse Proxy vs Load Balancer",
+     "url": "https://www.nginx.com/resources/glossary/reverse-proxy-vs-load-balancer/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "NGINX Architecture",
+     "url": "https://blog.nginx.org/blog/inside-nginx-how-we-designed-for-performance-scale",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "HAProxy Architecture Guide",
+     "url": "http://www.haproxy.org/download/1.2/doc/architecture.txt",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Reverse Proxy",
+     "url": "https://en.wikipedia.org/wiki/Reverse_proxy",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "urSjLyLTE5IIz0TFxMBWL",
+   "label": "Load Balancing Algorithms",
+   "roads": "s",
+   "from": [
+    "system-design/Load Balancing Algorithms"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Types of Load Balancing Algorithms",
+     "url": "https://www.cloudflare.com/learning/performance/types-of-load-balancing-algorithms/",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Load Balancing Algorithms",
+     "url": "https://system-design.muthu.co/posts/scalability/load-balancing-algorithms/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "e69-JVbDj7dqV_p1j1kML",
+   "label": "Layer 7 Load Balancing",
+   "roads": "s",
+   "from": [
+    "system-design/Layer 7 Load Balancing"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Layer 4 vs Layer 7 Load Balancer",
+     "url": "https://contabo.com/blog/layer-4-vs-layer-7-load-balancer",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What Is Layer 7 Load Balancing?",
+     "url": "https://www.haproxy.com/glossary/what-is-layer-7-load-balancing",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What is Layer 7 Load Balancer?",
+     "url": "https://www.youtube.com/watch?v=LjC-pXALyLM",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Layer 4 vs Layer 7 Proxying with HAProxy",
+     "url": "https://www.youtube.com/watch?v=ibnUI-amsj8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "MpM9rT1-_LGD7YbnBjqOk",
+   "label": "Layer 4 Load Balancing",
+   "roads": "s",
+   "from": [
+    "system-design/Layer 4 Load Balancing"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Layer 4 Load Balancing",
+     "url": "https://www.f5.com/glossary/layer-4-load-balancing",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Practical Guide to L4 vs L7 Load Balancing",
+     "url": "https://builder.aws.com/content/3JLoq3PiGaiIxA1dYA7vRkyyIju/decoding-load-balancers-a-practical-guide-to-l4-vs-l7-routing",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What are L4 Load Balancers and how do they work?",
+     "url": "https://www.youtube.com/watch?v=RcarDmgWezY",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Load Balancers: Algorithms, L4 vs L7, Failover",
+     "url": "https://www.youtube.com/watch?v=WmzB4MJcCiU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "IkUCfSWNY-02wg2WCo1c6",
+   "label": "Horizontal Scaling",
+   "roads": "s",
+   "from": [
+    "system-design/Horizontal Scaling"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Horizontal vs Vertical Scaling",
+     "url": "https://www.digitalocean.com/resources/articles/horizontal-scaling-vs-vertical-scaling",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Scalability: Vertical Scaling, Horizontal Scaling",
+     "url": "https://medium.com/design-microservices-architecture-with-patterns/scalability-vertical-scaling-horizontal-scaling-adb52ff679f",
+     "status": 403
+    },
+    {
+     "kind": "video",
+     "title": "Horizontal vs Vertical Scaling",
+     "url": "https://www.youtube.com/watch?v=xpDnVSmNFX0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "XXuzTrP5UNVwSpAk-tAGr",
+   "label": "Application Layer",
+   "roads": "s",
+   "from": [
+    "system-design/Application Layer"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Intro to architecting systems for scale",
+     "url": "http://lethain.com/introduction-to-architecting-systems-for-scale/#platform_layer",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Load Balancing Reference Architecture",
+     "url": "https://developers.cloudflare.com/reference-architecture/architectures/load-balancing/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Layer 4 vs Layer 7 Proxying Explained",
+     "url": "https://www.youtube.com/watch?v=ylkAc9wmKhc",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Nt0HUWLOl4O77elF8Is1S",
+   "label": "Service Discovery",
+   "roads": "s",
+   "from": [
+    "system-design/Service Discovery"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "Intro to Service Discovery",
+     "url": "https://github.com/donnemartin/system-design-primer#Service-Discovery",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is Service-oriented architecture?",
+     "url": "https://en.wikipedia.org/wiki/Service-oriented_architecture",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Service Discovery",
+     "url": "https://system-design.muthu.co/posts/infrastructure/service-discovery/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "KLnpMR2FxlQkCHZP6-tZm",
+   "label": "SQL vs NoSQL",
+   "roads": "s",
+   "from": [
+    "system-design/SQL vs NoSQL"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Types of NoSQL Databases: How to Choose",
+     "url": "https://roadmap.sh/backend/types-of-nosql-databases",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "SQL vs NoSQL: The Differences",
+     "url": "https://www.sitepoint.com/sql-vs-nosql-differences/",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "SQL vs. NoSQL Databases: What’s the Difference?",
+     "url": "https://www.ibm.com/blog/sql-vs-nosql/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "NoSQL vs. SQL Databases",
+     "url": "https://www.mongodb.com/nosql-explained/nosql-vs-sql",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DGmVRI7oWdSOeIUn_g0rI",
+   "label": "Federation",
+   "roads": "s",
+   "from": [
+    "system-design/Federation"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "System Design: Database Federation",
+     "url": "https://dev.to/karanpratapsingh/system-design-database-federation-258i",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Zp9D4--DgtlAjE2nIfaO_",
+   "label": "Denormalization",
+   "roads": "s",
+   "from": [
+    "system-design/Denormalization"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Denormalization",
+     "url": "https://en.wikipedia.org/wiki/Denormalization",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Understanding Denormalization",
+     "url": "https://mariadb.com/docs/general-resources/database-theory/database-normalization/understanding-denormalization",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Denormalization: When to Break Normalization",
+     "url": "https://www.youtube.com/watch?v=NPGEDDr5MUo",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "fY8zgbB13wxZ1CFtMSdZZ",
+   "label": "SQL Tuning",
+   "roads": "s",
+   "from": [
+    "system-design/SQL Tuning"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Introduction to SQL Tuning - Oracle",
+     "url": "https://docs.oracle.com/en/database/oracle/oracle-database/23/tgsql/introduction-to-sql-tuning.html#GUID-B653E5F3-F078-4BBC-9516-B892960046A2",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Query Optimization for Mere Humans in PostgreSQL",
+     "url": "https://towardsdatascience.com/query-optimization-for-mere-humans-in-postgresql-875ab864390a/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Query Optimization",
+     "url": "https://system-design.muthu.co/posts/performance/query-optimization/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "KFtdmmce4bRkDyvFXZzLN",
+   "label": "Key-Value Store",
+   "roads": "s",
+   "from": [
+    "system-design/Key-Value Store"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Key–value database",
+     "url": "https://en.wikipedia.org/wiki/Key%E2%80%93value_database",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Disadvantages of using a key/value table",
+     "url": "https://stackoverflow.com/questions/4056093/what-are-the-disadvantages-of-using-a-key-value-table-over-nullable-columns-or",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "didEznSlVHqqlijtyOSr3",
+   "label": "Document Store",
+   "roads": "s",
+   "from": [
+    "system-design/Document Store"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Document-oriented database",
+     "url": "https://en.wikipedia.org/wiki/Document-oriented_database",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Document Store Design Patterns",
+     "url": "https://system-design.muthu.co/posts/data-management/document-store-design-patterns/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "WHq1AdISkcgthaugE9uY7",
+   "label": "Wide Column Store",
+   "roads": "s",
+   "from": [
+    "system-design/Wide Column Store"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Wide-Column Store",
+     "url": "https://en.wikipedia.org/wiki/Wide-column_store",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Bigtable architecture",
+     "url": "https://www.read.seas.harvard.edu/~kohler/class/cs239-w08/chang06bigtable.pdf",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "6RLgnL8qLBzYkllHeaI-Z",
+   "label": "Graph Databases",
+   "roads": "s",
+   "from": [
+    "system-design/Graph Databases"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Graph database",
+     "url": "https://en.wikipedia.org/wiki/Graph_database",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Graph Database Design",
+     "url": "https://system-design.muthu.co/posts/data-management/graph-database-design/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Introduction to NoSQL",
+     "url": "https://www.youtube.com/watch?v=qI_g07C_Q5I",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Bgqgl67FK56ioLNFivIsc",
+   "label": "Refresh Ahead",
+   "roads": "s",
+   "from": [
+    "system-design/Refresh Ahead"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Caching Strategy: Refresh Ahead Pattern",
+     "url": "https://www.enjoyalgorithms.com/blog/refresh-ahead-caching-pattern/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Read-Through, Write-Through, Write-Behind Caching",
+     "url": "https://docs.oracle.com/cd/E13924_01/coh.340/e13819/readthrough.htm",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "vNndJ-MWetcbaF2d-3-JP",
+   "label": "Write-behind",
+   "roads": "s",
+   "from": [
+    "system-design/Write-behind"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Scalability, availability, stability, patterns",
+     "url": "http://www.slideshare.net/jboner/scalability-availability-stability-patterns/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Caching Strategies Explained",
+     "url": "https://algomaster.io/learn/system-design/caching-strategies",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Cache-Aside, Write-Through, Write-Behind",
+     "url": "https://www.youtube.com/watch?v=V1oGVbxD8mk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "RNITLR1FUQWkRbSBXTD_z",
+   "label": "Write-through",
+   "roads": "s",
+   "from": [
+    "system-design/Write-through"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Scalability, availability, stability, patterns",
+     "url": "http://www.slideshare.net/jboner/scalability-availability-stability-patterns/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Cache Write Policies Explained",
+     "url": "https://www.baeldung.com/cs/cache-write-policy",
+     "status": 403
+    },
+    {
+     "kind": "video",
+     "title": "Basic Caching Techniques Explained",
+     "url": "https://www.youtube.com/watch?v=ccemOqDrc2I",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "bffJlvoLHFldS0CluWifP",
+   "label": "Cache Aside",
+   "roads": "s",
+   "from": [
+    "system-design/Cache Aside",
+    "system-design/Cache-Aside"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "From cache to in-memory data grid",
+     "url": "https://www.slideshare.net/tmatyashovsky/from-cache-to-in-memory-data-grid-introduction-to-hazelcast",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Caching Strategies: Lazy Loading, Write-Through",
+     "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Caching Strategies Explained",
+     "url": "https://www.youtube.com/watch?v=Cm7gem9mBeg",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Cache-Aside pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cache-aside",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "RHNRb6QWiGvCK3KQOPK3u",
+   "label": "Client Caching",
+   "roads": "s",
+   "from": [
+    "system-design/Client Caching"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "HTTP Caching",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Caching",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Prevent Unnecessary Requests with the HTTP Cache",
+     "url": "https://web.dev/articles/http-cache",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Everything You Need to Know About HTTP Caching",
+     "url": "https://www.youtube.com/watch?v=HiBDZgTNpXY",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Kisvxlrjb7XnKFCOdxRtb",
+   "label": "CDN Caching",
+   "roads": "s",
+   "from": [
+    "system-design/CDN Caching"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "What Is Caching and How Does a CDN Cache Work",
+     "url": "https://www.cloudflare.com/learning/cdn/caching/",
+     "status": 403
+    },
+    {
+     "kind": "video",
+     "title": "CDN (Content Delivery Network) Explained",
+     "url": "https://www.youtube.com/watch?v=nhhfSBm6v4A",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "o532nPnL-d2vXJn9k6vMl",
+   "label": "Web Server Caching",
+   "roads": "s",
+   "from": [
+    "system-design/Web Server Caching"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "HTTP Caching",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Caching",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Everything You Need to Know About HTTP Caching",
+     "url": "https://www.youtube.com/watch?v=HiBDZgTNpXY",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "BeIg4jzbij2cwc_a_VpYG",
+   "label": "Database Caching",
+   "roads": "s",
+   "from": [
+    "system-design/Database Caching"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Database Caching",
+     "url": "https://aws.amazon.com/caching/database-caching/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Introduction to database caching",
+     "url": "https://www.prisma.io/dataguide/managing-databases/introduction-database-caching",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Database Caching Strategies",
+     "url": "https://medium.com/@sesmiat/database-caching-strategies-f5e40c3c9b74",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "5Ux_JBDOkflCaIm4tVBgO",
+   "label": "Application Caching",
+   "roads": "s",
+   "from": [
+    "system-design/Application Caching"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "Intro to Application Caching",
+     "url": "https://github.com/donnemartin/system-design-primer#application-caching",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Caching Strategies (Lazy Loading, Write-Through)",
+     "url": "https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/Strategies.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Caching Strategies for System Design",
+     "url": "https://www.youtube.com/watch?v=Cm7gem9mBeg",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "84N4XY31PwXRntXX1sdCU",
+   "label": "Asynchronism",
+   "roads": "s",
+   "from": [
+    "system-design/Asynchronism"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Patterns for microservices - Sync vs Async",
+     "url": "https://medium.com/inspiredbrilliance/patterns-for-microservices-e57a2d71ff9e",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Little's law",
+     "url": "https://en.wikipedia.org/wiki/Little%27s_law",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "It's all a numbers game",
+     "url": "https://www.youtube.com/watch?v=1KRYH75wgy4",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "a9wGW_H1HpvvdYCXoS-Rf",
+   "label": "Task Queues",
+   "roads": "s",
+   "from": [
+    "system-design/Task Queues"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Celery - Distributed Task Queue",
+     "url": "https://docs.celeryq.dev/en/stable/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "3pRi8M4xQXsehkdfUNtYL",
+   "label": "Idempotent Operations",
+   "roads": "s",
+   "from": [
+    "system-design/Idempotent Operations"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "What is an idempotent operation?",
+     "url": "https://stackoverflow.com/questions/1077412/what-is-an-idempotent-operation",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Overview of Idempotent Operation",
+     "url": "https://www.baeldung.com/cs/idempotent-operations",
+     "status": 403
+    },
+    {
+     "kind": "official",
+     "title": "Idempotent requests (Stripe API)",
+     "url": "https://docs.stripe.com/api/idempotent_requests",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uQFzD_ryd-8Dr1ppjorYJ",
+   "label": "Communication",
+   "roads": "s",
+   "from": [
+    "system-design/Communication"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "REST, gRPC and Event-Driven Messaging",
+     "url": "https://www.freecodecamp.org/news/service-to-service-communication-when-to-use-rest-grpc-and-event-driven-messaging/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2nF5uC6fYKbf0RFgGNHiP",
+   "label": "TCP",
+   "roads": "s",
+   "from": [
+    "system-design/TCP"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "What Is TCP?",
+     "url": "https://github.com/donnemartin/system-design-primer#transmission-control-protocol-tcp",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "HTTP protocol vs TCP protocol - Quora",
+     "url": "https://www.quora.com/What-is-the-difference-between-HTTP-protocol-and-TCP-protocol",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Networking for game programming",
+     "url": "https://gafferongames.com/post/udp_vs_tcp/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Key differences between TCP and UDP protocols",
+     "url": "http://www.cyberciti.biz/faq/key-differences-between-tcp-and-udp-protocols/",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "LC5aTmUKNiw9RuSUt3fSE",
+   "label": "UDP",
+   "roads": "s",
+   "from": [
+    "system-design/UDP"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Networking for game programming",
+     "url": "https://gafferongames.com/post/udp_vs_tcp/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Key differences between TCP and UDP protocols",
+     "url": "http://www.cyberciti.biz/faq/key-differences-between-tcp-and-udp-protocols/",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Difference between TCP and UDP",
+     "url": "http://stackoverflow.com/questions/5970383/difference-between-tcp-and-udp",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "ixqucoAkgnphWYAFnsMe-",
+   "label": "RPC",
+   "roads": "s",
+   "from": [
+    "system-design/RPC"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "What Is RPC?",
+     "url": "https://github.com/donnemartin/system-design-primer#remote-procedure-call-rpc",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Introduction to gRPC",
+     "url": "https://grpc.io/docs/what-is-grpc/introduction/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Remote Procedure Calls (RPC)",
+     "url": "https://www.youtube.com/watch?v=QmhTjsOOrlw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "p--uEm6klLx_hKxKJiXE5",
+   "label": "Performance Antipatterns",
+   "roads": "s",
+   "from": [
+    "system-design/Performance Antipatterns"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Performance antipatterns for cloud applications",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "hxiV2uF7tvhZKe4K-4fTn",
+   "label": "Busy Database",
+   "roads": "s",
+   "from": [
+    "system-design/Busy Database"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Busy Database antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-database/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "When to Use Server-Side Logic",
+     "url": "https://www.enterprisedb.com/blog/when-use-server-side-logic",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "i_2M3VloG-xTgWDWp4ngt",
+   "label": "Busy Frontend",
+   "roads": "s",
+   "from": [
+    "system-design/Busy Frontend"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Busy Front End antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/busy-front-end/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "0IzQwuYi_E00bJwxDuw2B",
+   "label": "Chatty I/O",
+   "roads": "s",
+   "from": [
+    "system-design/Chatty I/O"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Chatty I/O antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/chatty-io/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Web APIs and the n+1 Problem",
+     "url": "https://www.infoq.com/articles/N-Plus-1/",
+     "status": 202
+    }
+   ]
+  },
+  {
+   "id": "6u3XmtJFWyJnyZUnJcGYb",
+   "label": "Extraneous Fetching",
+   "roads": "s",
+   "from": [
+    "system-design/Extraneous Fetching"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Extraneous Fetching antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/extraneous-fetching/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "lwMs4yiUHF3nQwcvauers",
+   "label": "Improper Instantiation",
+   "roads": "s",
+   "from": [
+    "system-design/Improper Instantiation"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Improper Instantiation antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/improper-instantiation/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "p1QhCptnwzTGUXVMnz_Oz",
+   "label": "Monolithic Persistence",
+   "roads": "s",
+   "from": [
+    "system-design/Monolithic Persistence"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Monolithic Persistence antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/monolithic-persistence/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Polyglot Persistence",
+     "url": "https://www.martinfowler.com/bliki/PolyglotPersistence.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "klvHk1_e03Jarn5T46QNi",
+   "label": "No Caching",
+   "roads": "s",
+   "from": [
+    "system-design/No Caching"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "No Caching antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/no-caching/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Caching Best Practices",
+     "url": "https://aws.amazon.com/caching/best-practices/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "r7uQxmurvfsYtTCieHqly",
+   "label": "Noisy Neighbor",
+   "roads": "s",
+   "from": [
+    "system-design/Noisy Neighbor"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Noisy Neighbor antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/noisy-neighbor/noisy-neighbor",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Noisy Neighbor (AWS SaaS Lens)",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/saas-lens/noisy-neighbor.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "LNmAJmh2ndFtOQIpvX_ga",
+   "label": "Retry Storm",
+   "roads": "s",
+   "from": [
+    "system-design/Retry Storm"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Retry Storm antipattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/retry-storm/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How To Avoid Retry Storms In Distributed Systems",
+     "url": "https://faun.pub/how-to-avoid-retry-storms-in-distributed-systems-91bf34f43c7f",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "Ihnmxo_bVgZABDwg1QGGk",
+   "label": "Synchronous I/O",
+   "roads": "s",
+   "from": [
+    "system-design/Synchronous I/O"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "What is Synchronous I/O antipattern?",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/synchronous-io/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Blocking vs Non-Blocking",
+     "url": "https://nodejs.org/learn/asynchronous-work/overview-of-blocking-vs-non-blocking",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "hkjYvLoVt9xKDzubm0Jy3",
+   "label": "Health Monitoring",
+   "roads": "s",
+   "from": [
+    "system-design/Health Monitoring"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Health Monitoring of a System",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring#health-monitoring",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Health Monitoring Systems",
+     "url": "https://system-design.muthu.co/posts/high-availability/health-monitoring-systems/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "rVrwaioGURvrqNBufF2dj",
+   "label": "Availability Monitoring",
+   "roads": "s",
+   "from": [
+    "system-design/Availability Monitoring"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Availability Monitoring",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring#availability-monitoring",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Uptime Checks Overview",
+     "url": "https://docs.cloud.google.com/monitoring/uptime-checks/introduction",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Uptime and Availability Explained",
+     "url": "https://www.youtube.com/watch?v=40YrKGCw4s8",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "x1i3qWFtNNjd00-kAvFHw",
+   "label": "Performance Monitoring",
+   "roads": "s",
+   "from": [
+    "system-design/Performance Monitoring"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Performance Monitoring",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring#performance-monitoring",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Monitoring Distributed Systems",
+     "url": "https://sre.google/sre-book/monitoring-distributed-systems/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "I_NfmDcBph8-oyFVFTknL",
+   "label": "Security Monitoring",
+   "roads": "s",
+   "from": [
+    "system-design/Security Monitoring"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Security Monitoring",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring#security-monitoring",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What Is SIEM?",
+     "url": "https://cloud.google.com/discover/what-is-siem",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What is SIEM?",
+     "url": "https://www.youtube.com/watch?v=1SVlUJ1lk5I",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "eSZq74lROh5lllLyTBK5a",
+   "label": "Usage Monitoring",
+   "roads": "s",
+   "from": [
+    "system-design/Usage Monitoring"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Usage Monitoring",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring#usage-monitoring",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "IwMOTpsYHApdvHZOhXtIw",
+   "label": "Visualization & Alerts",
+   "roads": "s",
+   "from": [
+    "system-design/Visualization & Alerts"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Visualize Data and Raise Alerts",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/best-practices/monitoring#visualizing-data-and-raising-alerts",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Alert System Design",
+     "url": "https://system-design.muthu.co/posts/infrastructure/alert-system-design/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "THlzcZTNnPGLRiHPWT-Jv",
+   "label": "Cloud Design Patterns",
+   "roads": "s",
+   "from": [
+    "system-design/Cloud Design Patterns"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Cloud Design Patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Cloud Design Patterns (AWS Guidance)",
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/introduction.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "dsWpta3WIBvv2K9pNVPo0",
+   "label": "Messaging",
+   "roads": "s",
+   "from": [
+    "system-design/Messaging"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Messaging Cloud Patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/category/messaging",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Understanding Message Queues",
+     "url": "https://blog.bytebytego.com/p/understanding-message-queues",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Message Queues: Queue vs Stream vs Event Bus",
+     "url": "https://www.youtube.com/watch?v=GQzXLhB7f2Q",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "VgvUWAC6JYFyPZKBRoEqf",
+   "label": "Sequential Convoy",
+   "roads": "s",
+   "from": [
+    "system-design/Sequential Convoy"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "What is Sequential Convoy?",
+     "url": "https://learn.microsoft.com/en-us/biztalk/core/sequential-convoys",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Overview - Sequential Convoy pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sequential-convoy",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "uR1fU6pm7zTtdBcNgSRi4",
+   "label": "Scheduling Agent Supervisor",
+   "roads": "s",
+   "from": [
+    "system-design/Scheduling Agent Supervisor",
+    "system-design/Scheduler Agent Supervisor"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Scheduler Agent Supervisor pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/scheduler-agent-supervisor",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "LncTxPg-wx8loy55r5NmV",
+   "label": "Queue-Based Load Leveling",
+   "roads": "s",
+   "from": [
+    "system-design/Queue-Based Load Leveling",
+    "system-design/Queue-Based Load Leveling",
+    "system-design/Queue-Based Load Leveling"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Queue-Based Load Leveling pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/queue-based-load-leveling",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Queue: Load Leveling Pattern",
+     "url": "https://www.youtube.com/watch?v=7HaVUzmIocc",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2ryzJhRDTo98gGgn9mAxR",
+   "label": "Publisher/Subscriber",
+   "roads": "s",
+   "from": [
+    "system-design/Publisher/Subscriber"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Publisher-Subscriber pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/publisher-subscriber",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Pub/Sub Systems",
+     "url": "https://system-design.muthu.co/posts/real-time-systems/pubsub-systems/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DZcZEOi7h3u0744YhASet",
+   "label": "Priority Queue",
+   "roads": "s",
+   "from": [
+    "system-design/Priority Queue"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Priority Queue pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/priority-queue",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "siXdR3TB9-4wx_qWieJ5w",
+   "label": "Pipes and Filters",
+   "roads": "s",
+   "from": [
+    "system-design/Pipes and Filters",
+    "system-design/Pipes & Filters"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Pipes and Filters pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/pipes-and-filters",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Pipes and Filters (EIP)",
+     "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/PipesAndFilters.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "9Ld07KLOqP0ICtXEjngYM",
+   "label": "Competing Consumers",
+   "roads": "s",
+   "from": [
+    "system-design/Competing Consumers"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Competing Consumers pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/competing-consumers",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Competing Consumers",
+     "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/CompetingConsumers.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "aCzRgUkVBvtHUeLU6p5ZH",
+   "label": "Choreography",
+   "roads": "s",
+   "from": [
+    "system-design/Choreography"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Choreography pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/choreography",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Choosing Your Coordination Approach",
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-integrating-microservices/choosing-approach.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Orchestration vs Choreography in Microservices",
+     "url": "https://www.youtube.com/watch?v=nWPk7rellM0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "kl4upCnnZvJSf2uII1Pa0",
+   "label": "Claim Check",
+   "roads": "s",
+   "from": [
+    "system-design/Claim Check"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Claim Check - Cloud Design patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/claim-check",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Claim Check",
+     "url": "https://www.enterpriseintegrationpatterns.com/patterns/messaging/StoreInLibrary.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Claim Check Pattern",
+     "url": "https://www.youtube.com/watch?v=w5d79vg_Mzw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "eNFNXPsFiryVxFe4unVxk",
+   "label": "Async Request Reply",
+   "roads": "s",
+   "from": [
+    "system-design/Async Request Reply"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Asynchronous Request-Reply pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/async-request-reply",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Async Workflows with a REST API",
+     "url": "https://aws.amazon.com/blogs/architecture/managing-asynchronous-workflows-with-a-rest-api/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Polling for Long-Running Tasks",
+     "url": "https://www.youtube.com/watch?v=DBU36FbPojI",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "W0cUCrhiwH_Nrzxw50x3L",
+   "label": "Data Management",
+   "roads": "s",
+   "from": [
+    "system-design/Data Management"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Data management patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/category/data-management",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "stZOcr8EUBOK_ZB48uToj",
+   "label": "Valet Key",
+   "roads": "s",
+   "from": [
+    "system-design/Valet Key",
+    "system-design/Valet Key"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Valet Key pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/valet-key",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Sharing Objects with Presigned URLs",
+     "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Valet Key Pattern Explained in Plain English",
+     "url": "https://www.youtube.com/watch?v=sapu2CE1W8s",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "-lKq-LT7EPK7r3xbXLgwS",
+   "label": "Static Content Hosting",
+   "roads": "s",
+   "from": [
+    "system-design/Static Content Hosting",
+    "system-design/Static Content Hosting"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Static Content Hosting pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/static-content-hosting",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Amazon S3 and CloudFront for Static Content",
+     "url": "https://aws.amazon.com/blogs/networking-and-content-delivery/amazon-s3-amazon-cloudfront-a-match-made-in-the-cloud/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "WB7vQ4IJ0TPh2MbZvxP6V",
+   "label": "Materialized View",
+   "roads": "s",
+   "from": [
+    "system-design/Materialized View"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Materialized View pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/materialized-view",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What Is a Materialized View?",
+     "url": "https://aws.amazon.com/what-is/materialized-view/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "AH0nVeVsfYOjcI3vZvcdz",
+   "label": "Index Table",
+   "roads": "s",
+   "from": [
+    "system-design/Index Table"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Index Table pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/index-table",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Secondary Indexes in DynamoDB",
+     "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/SecondaryIndexes.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "7OgRKlwFqrk3XO2z49EI1",
+   "label": "Event Sourcing",
+   "roads": "s",
+   "from": [
+    "system-design/Event Sourcing"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Event Sourcing pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Event Sourcing Explained Using Football",
+     "url": "https://www.youtube.com/watch?v=xPmQxYIi5fA&list=PLCl5BUbK0jXt5l18S5UNAoUc4eQ2PJDye",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "LTD3dn05c0ruUJW0IQO7z",
+   "label": "CQRS",
+   "roads": "s",
+   "from": [
+    "system-design/CQRS",
+    "system-design/CQRS"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "CQRS pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "CQRS Pattern",
+     "url": "https://system-design.muthu.co/posts/modern-architecture-patterns/cqrs-pattern/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What is CQRS?",
+     "url": "https://www.youtube.com/watch?v=q07BGZBDo7g",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "PtJ7-v1VCLsyaWWYHYujV",
+   "label": "Design & Implementation",
+   "roads": "s",
+   "from": [
+    "system-design/Design & Implementation"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Design and implementation patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/category/design-implementation",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What Are Microservices Design Patterns?",
+     "url": "https://www.ibm.com/think/topics/microservices-design-patterns",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "VIbXf7Jh9PbQ9L-g6pHUG",
+   "label": "Strangler Fig",
+   "roads": "s",
+   "from": [
+    "system-design/Strangler Fig"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Strangler Fig - Martin Fowler",
+     "url": "https://martinfowler.com/bliki/StranglerFigApplication.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is Strangler fig?",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/strangler-fig",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Strangler fig pattern - AWS Prescriptive Guidance",
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/strangler-fig.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Strangler Fig Routing with Feature Flags - Unleash",
+     "url": "https://docs.getunleash.io/guides/feature-flags-for-migrations#strangler-fig",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "AAgOGrra5Yz3_eG6tD2Fx",
+   "label": "Sidecar",
+   "roads": "s",
+   "from": [
+    "system-design/Sidecar"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Sidecar pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/sidecar",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Sidecar Pattern",
+     "url": "https://system-design.muthu.co/posts/modern-architecture-patterns/sidecar-pattern/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "The Sidecar Pattern in Microservices",
+     "url": "https://www.youtube.com/watch?v=zcJWvhzkPsw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "beWKUIB6Za27yhxQwEYe3",
+   "label": "Leader Election",
+   "roads": "s",
+   "from": [
+    "system-design/Leader Election",
+    "system-design/Leader Election"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Leader Election Pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/leader-election",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Leader Election",
+     "url": "https://system-design.muthu.co/posts/distributed-systems/leader-election/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "LXH_mDlILqcyIKtMYTWqy",
+   "label": "Gateway Routing",
+   "roads": "s",
+   "from": [
+    "system-design/Gateway Routing"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Gateway Routing pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-routing",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "API Gateway Patterns",
+     "url": "https://system-design.muthu.co/posts/api-design/api-gateway-patterns/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "0SOWAA8hrLM-WsG5k66fd",
+   "label": "Gateway Offloading",
+   "roads": "s",
+   "from": [
+    "system-design/Gateway Offloading"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Gateway Offloading pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-offloading",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What Does an API Gateway Do?",
+     "url": "https://www.redhat.com/en/topics/api/what-does-an-api-gateway-do",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "bANGLm_5zR9mqMd6Oox8s",
+   "label": "Gateway Aggregation",
+   "roads": "s",
+   "from": [
+    "system-design/Gateway Aggregation"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Gateway Aggregation pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gateway-aggregation",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "API Composition Pattern",
+     "url": "https://docs.aws.amazon.com/prescriptive-guidance/latest/modernization-data-persistence/api-composition.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "BrgXwf7g2F-6Rqfjryvpj",
+   "label": "External Config Store",
+   "roads": "s",
+   "from": [
+    "system-design/External Config Store"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "External Configuration Store pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/external-configuration-store",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Configuration Management",
+     "url": "https://system-design.muthu.co/posts/infrastructure/configuration-management/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ODjVoXnvJasPvCS2A5iMO",
+   "label": "Compute Resource Consolidation",
+   "roads": "s",
+   "from": [
+    "system-design/Compute Resource Consolidation"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Compute Resource Consolidation pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compute-resource-consolidation",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "n4It-lr7FFtSY83DcGydX",
+   "label": "Backends for Frontend",
+   "roads": "s",
+   "from": [
+    "system-design/Backends for Frontend"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Backends for Frontends pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/backends-for-frontends",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Backend for Frontend",
+     "url": "https://system-design.muthu.co/posts/modern-architecture-patterns/backend-for-frontend/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Backends For Frontends (BFF) Pattern",
+     "url": "https://www.youtube.com/watch?v=wgD9t3R3x-w",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "4hi7LvjLcv8eR6m-uk8XQ",
+   "label": "Anti-Corruption Layer",
+   "roads": "s",
+   "from": [
+    "system-design/Anti-Corruption Layer"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Anti-corruption Layer pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Anti-Corruption Layer",
+     "url": "https://system-design.muthu.co/posts/modern-architecture-patterns/anti-corruption-layer/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What is an Anti-Corruption Layer?",
+     "url": "https://www.youtube.com/watch?v=2xnpHo0eXNQ",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Hja4YF3JcgM6CPwB1mxmo",
+   "label": "Ambassador",
+   "roads": "s",
+   "from": [
+    "system-design/Ambassador"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Ambassador pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/ambassador",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Ambassador Pattern",
+     "url": "https://system-design.muthu.co/posts/modern-architecture-patterns/ambassador-pattern/index.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "The Sidecar and Ambassador Patterns",
+     "url": "https://www.youtube.com/watch?v=6-pQKhIYbEU",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DYkdM_L7T2GcTPAoZNnUR",
+   "label": "Reliability Patterns",
+   "roads": "s",
+   "from": [
+    "system-design/Reliability Patterns",
+    "system-design/Resiliency"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Reliability Patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/reliability-patterns",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "AWS Well-Architected: Reliability Pillar",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/framework/reliability.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Resiliency Patterns",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/framework/resiliency/reliability-patterns#resiliency",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Failure Management (AWS Reliability Pillar)",
+     "url": "https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/failure-management.html",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Top 5 Microservices Resilience Patterns",
+     "url": "https://www.youtube.com/watch?v=RfPNuaj5Ax0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "FPPJw-I1cw8OxKwmDh0dT",
+   "label": "Deployment Stamps",
+   "roads": "s",
+   "from": [
+    "system-design/Deployment Stamps",
+    "system-design/Deployment Stamps"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Deployment Stamps pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/deployment-stamp",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Deployment Stamps 101",
+     "url": "https://blog.devgenius.io/deployment-stamps-101-7c04a6f704a2",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "Ml9lPDGjRAJTHkBnX51Un",
+   "label": "Geodes",
+   "roads": "s",
+   "from": [
+    "system-design/Geodes",
+    "system-design/Geodes"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Geode pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/geodes",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "cNJQoMNZmxNygWAJIA8HI",
+   "label": "Health Endpoint Monitoring",
+   "roads": "s",
+   "from": [
+    "system-design/Health Endpoint Monitoring",
+    "system-design/Health Endpoint Monitoring",
+    "system-design/Health Endpoint Monitoring"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Health Endpoint Monitoring pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/health-endpoint-monitoring",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Explaining the health endpoint monitoring pattern",
+     "url": "https://www.oreilly.com/library/view/java-ee-8/9781788830621/5012c01e-90ca-4809-a210-d3736574f5b3.xhtml",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "IR2_kgs2U9rnAJiDBmpqK",
+   "label": "Bulkhead",
+   "roads": "s",
+   "from": [
+    "system-design/Bulkhead",
+    "system-design/Bulkhead"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Bulkhead pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Get started with Bulkhead",
+     "url": "https://dzone.com/articles/resilient-microservices-pattern-bulkhead-pattern",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Bulkhead Pattern",
+     "url": "https://system-design.muthu.co/posts/modern-architecture-patterns/bulkhead-pattern/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "MNlWNjrG8eh5OzPVlbb9t",
+   "label": "Compensating Transaction",
+   "roads": "s",
+   "from": [
+    "system-design/Compensating Transaction"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Compensating Transaction pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Intro to Compensation Transaction",
+     "url": "https://en.wikipedia.org/wiki/Compensating_transaction",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Saga Pattern",
+     "url": "https://system-design.muthu.co/posts/modern-architecture-patterns/saga-pattern/index.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "xX_9VGUaOkBYFH3jPjnww",
+   "label": "Retry",
+   "roads": "s",
+   "from": [
+    "system-design/Retry"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Retry pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/retry",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Exponential Backoff and Jitter",
+     "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "lHPl-kr1ArblR7bJeQEB9",
+   "label": "Federated Identity",
+   "roads": "s",
+   "from": [
+    "system-design/Federated Identity"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Federated Identity pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/federated-identity",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Federated Identity",
+     "url": "https://developer.mozilla.org/en-US/docs/Web/Security/Authentication/Federated_identity",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Single Sign-On Explained in 10 Minutes",
+     "url": "https://www.youtube.com/watch?v=5KChrGWFcpk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DTQJu0AvgWOhMFcOYqzTD",
+   "label": "Gatekeeper",
+   "roads": "s",
+   "from": [
+    "system-design/Gatekeeper"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Gatekeeper pattern",
+     "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/gatekeeper",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Wkinqi6G9jKN_JlRGpmrL",
+   "label": "System Design in the AI Era",
+   "roads": "s",
+   "from": [
+    "system-design/System Design in the AI Era"
+   ],
+   "links": [
+    {
+     "kind": "opensource",
+     "title": "AI System Design",
+     "url": "https://github.com/amitshekhariitbhu/ai-system-design",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The Complete Guide to System Design in 2026 AI-Native and Serverless",
+     "url": "https://dev.to/devin-rosario/the-complete-guide-to-system-design-in-2026-ai-native-and-serverless-1kpb",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "AI has changed System Design Roadmap — Here’s What To Learn",
+     "url": "https://www.youtube.com/watch?v=qpGFAWPlP0g",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "AI System Design Tutorial",
+     "url": "https://www.youtube.com/watch?v=S6jy0T85DFs",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "2TGq1y2QthnxxN-FfToSe",
+   "label": "Java Basics",
+   "roads": "j",
+   "from": [
+    "java/Learn the Basics"
+   ],
+   "links": [
+    {
+     "kind": "course",
+     "title": "Introduction to Java by Hyperskill (JetBrains Academy)",
+     "url": "https://hyperskill.org/tracks/8",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Head First Java",
+     "url": "https://www.amazon.co.uk/Head-First-Java-3rd-Brain-Friendly/dp/1491910771",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Thinking in Java",
+     "url": "https://www.amazon.co.uk/Thinking-Java-Eckel-Bruce-February/dp/B00IBON6C6",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Effective Java",
+     "url": "https://www.amazon.com/Effective-Java-Joshua-Bloch/dp/0134685997",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OlbQNB6YXZjO1J7D0lZU1",
+   "label": "Basic Syntax",
+   "roads": "j",
+   "from": [
+    "java/Basic Syntax"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Java Language Basics",
+     "url": "https://dev.java/learn/language-basics",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Java - Basic Syntax",
+     "url": "https://www.youtube.com/watch?v=81piDKqPxjQ",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Java Tutorial for Beginners",
+     "url": "https://www.youtube.com/watch?v=RRubcjpTkks",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "5g9mmi01WeZ4aDqNzwx_V",
+   "label": "Data Types",
+   "roads": "j",
+   "from": [
+    "java/Data Types"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Data Types",
+     "url": "https://jenkov.com/tutorials/java/variables.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "What are Data Types & Variables?",
+     "url": "https://jenkov.com/tutorials/java/data-types.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Creating Primitive Type Variables in Your Programs",
+     "url": "https://dev.java/learn/language/constructs/basics/primitive-types/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "sG_3ZQIE1-FQXQkk-OduQ",
+   "label": "Conditionals",
+   "roads": "j",
+   "from": [
+    "java/Conditionals"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "What are Conditional statements?",
+     "url": "https://www.educative.io/answers/what-are-conditional-statements-in-programming",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Conditionals and Loops in Java",
+     "url": "https://youtu.be/ldYLYRNaucM",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Switch Statements + Nested Case in Java",
+     "url": "https://youtu.be/mA23x39DjbI",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "5khApwg1FZ-0qorsLyH-F",
+   "label": "Arrays",
+   "roads": "j",
+   "from": [
+    "java/Arrays"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Arrays",
+     "url": "https://jenkov.com/tutorials/java/arrays.html",
+     "status": "failed"
+    },
+    {
+     "kind": "video",
+     "title": "Java Arrays Tutorial",
+     "url": "https://www.youtube.com/watch?v=ei_4Nt7XWOw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "JHUhVEjWFXTn6-wKcKevg",
+   "label": "Loops",
+   "roads": "j",
+   "from": [
+    "java/Loops"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Loops in Java.",
+     "url": "https://www.programiz.com/java-programming/for-loop",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "VBNcAO0STaZJ1iV9A7utv",
+   "label": "Variables and Scopes",
+   "roads": "j",
+   "from": [
+    "java/Variables and Scopes"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Variables",
+     "url": "https://jenkov.com/tutorials/java/variables.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Variable Scope",
+     "url": "https://www.baeldung.com/java-variable-scope",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "yNDbk6r5wFqBi25xmIRF_",
+   "label": "Type Casting",
+   "roads": "j",
+   "from": [
+    "java/Type Casting"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Type Casting in Java: Everything You Need to Know",
+     "url": "https://www.simplilearn.com/tutorials/java-tutorial/type-casting-in-java",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Java Type Casting (With Examples)",
+     "url": "https://www.programiz.com/java-programming/typecasting",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "aEaBobzFWv0mJHGAbgxKY",
+   "label": "Strings and Methods",
+   "roads": "j",
+   "from": [
+    "java/Strings and Methods"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Strings",
+     "url": "https://jenkov.com/tutorials/java/strings.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Strings",
+     "url": "https://dev.java/learn/language/constructs/numbers-strings/strings/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ziD_XwzJSFQP_3iLjq9pA",
+   "label": "Math Operations",
+   "roads": "j",
+   "from": [
+    "java/Math Operations"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Math",
+     "url": "https://jenkov.com/tutorials/java/math-operators-and-math-class.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Summary of Operators",
+     "url": "https://dev.java/learn/language/constructs/basics/all-operators/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "QgWalJLIb6Fw0HhN1wb02",
+   "label": "Lifecycle of a Program",
+   "roads": "j",
+   "from": [
+    "java/Lifecycle of a Program"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Life Cycle of a Java Program",
+     "url": "https://www.startertutorials.com/corejava/life-cycle-java-program.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How the JVM Executes Java Code",
+     "url": "https://www.cesarsotovalero.net/blog/how-the-jvm-executes-java-code.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "JIT vs. AOT Compilation in Java",
+     "url": "https://bell-sw.com/blog/compilation-in-java-jit-vs-aot/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "LenPrQwxFsE1UVbXO_dE7",
+   "label": "Classes and Objects",
+   "roads": "j",
+   "from": [
+    "java/Classes and Objects"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Class and Objects",
+     "url": "https://www.programiz.com/java-programming/class-objects",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Java Classes and Objects",
+     "url": "https://www.youtube.com/watch?v=IUqKuGNasdM",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "xTwJYcA6ldgaw3yGmbDEd",
+   "label": "Attributes and Methods",
+   "roads": "j",
+   "from": [
+    "java/Attributes and Methods"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Classes",
+     "url": "https://jenkov.com/tutorials/java/classes.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Methods",
+     "url": "https://jenkov.com/tutorials/java/methods.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Properties",
+     "url": "https://jenkov.com/tutorials/java-collections/properties.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Creating Classes",
+     "url": "https://dev.java/learn/language/oop/classes-objects/creating-classes/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "KYndNwfQcwRCf3zCXOwd_",
+   "label": "Access Specifiers",
+   "roads": "j",
+   "from": [
+    "java/Access Specifiers"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Access Modifiers",
+     "url": "https://jenkov.com/tutorials/java/access-modifiers.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "More on Classes",
+     "url": "https://dev.java/learn/language/oop/classes-objects/more-on-classes/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ZcNxO6qIXIg7RaWYnZj2e",
+   "label": "Static Keyword",
+   "roads": "j",
+   "from": [
+    "java/Static Keyword"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Static Keyword Explained With Examples",
+     "url": "https://www.freecodecamp.org/news/java-static-keyword-explained/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Static and Non-static Fields in Java",
+     "url": "https://jenkov.com/tutorials/java/fields.html#static-and-non-static-fields",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Guide to the Java 'static' Keyword",
+     "url": "https://www.baeldung.com/java-static",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "zDBW20W2XMCtNTG3emJ_A",
+   "label": "Nested Classes",
+   "roads": "j",
+   "from": [
+    "java/Nested Classes"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Nested Classes",
+     "url": "https://jenkov.com/tutorials/java/nested-classes.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Guide to Nested Classes in Java",
+     "url": "https://www.baeldung.com/java-nested-classes",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DZ4BX4NYeCQbjGSj56lng",
+   "label": "Basics of OOP",
+   "roads": "j",
+   "from": [
+    "java/Basics of OOP"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Classes and Objects",
+     "url": "https://jenkov.com/tutorials/java/classes.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Objects, Classes, Interfaces, Packages, and Inheritance",
+     "url": "https://dev.java/learn/language/oop/classes/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Ax2ouIZgN1DpPzKDy4fwp",
+   "label": "Method Chaining",
+   "roads": "j",
+   "from": [
+    "java/Method Chaining"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "How to achieve method chaining in Java",
+     "url": "https://stackoverflow.com/questions/21180269/how-to-achieve-method-chaining-in-java",
+     "status": 403
+    },
+    {
+     "kind": "official",
+     "title": "Calling Methods and Constructors",
+     "url": "https://dev.java/learn/language/oop/classes-objects/calling-methods-constructors/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ey1f8IsdAlDv1O3E_tNog",
+   "label": "Enums",
+   "roads": "j",
+   "from": [
+    "java/Enums"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Enums",
+     "url": "https://jenkov.com/tutorials/java/enums.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Enums",
+     "url": "https://www.programiz.com/java-programming/enums",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Ajuc_rHObqMQBXLqRIuxh",
+   "label": "Final Keyword",
+   "roads": "j",
+   "from": [
+    "java/Final Keyword"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Final Keyword",
+     "url": "https://www.baeldung.com/java-final",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How does the final keyword in Java work? I can still modify an object",
+     "url": "https://stackoverflow.com/questions/15655012/how-does-the-final-keyword-in-java-work-i-can-still-modify-an-object",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "3qowgj1pas1X7oRric9eU",
+   "label": "Object Lifecycle",
+   "roads": "j",
+   "from": [
+    "java/Object Lifecycle"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Java Language Specification: Execution",
+     "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-12.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "qdA6bK9ZkP8p0_NH_wMuj",
+   "label": "Abstraction",
+   "roads": "j",
+   "from": [
+    "java/Abstraction"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Abstract Classes",
+     "url": "https://jenkov.com/tutorials/java/abstract-classes.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Interfaces vs. Abstract Classes",
+     "url": "https://jenkov.com/tutorials/java/interfaces-vs-abstract-classes.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Abstract Methods and Classes",
+     "url": "https://dev.java/learn/language/oop/inheritance/abstract-classes/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "PXpPEmCEBUKRjwP3B5LzJ",
+   "label": "Inheritance",
+   "roads": "j",
+   "from": [
+    "java/Inheritance"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Inheritance",
+     "url": "https://jenkov.com/tutorials/java/inheritance.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Inheritance in Java with Example",
+     "url": "https://www.digitalocean.com/community/tutorials/inheritance-java-example",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "y-i56f1P_mMdvyBr7J4XE",
+   "label": "Method Overloading / Overriding",
+   "roads": "j",
+   "from": [
+    "java/Method Overloading / Overriding"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Overriding vs Overloading in Java",
+     "url": "https://www.digitalocean.com/community/tutorials/overriding-vs-overloading-in-java",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Java Inheritance Tutorial",
+     "url": "https://jenkov.com/tutorials/java/inheritance.html",
+     "status": "failed"
+    }
+   ]
+  },
+  {
+   "id": "Kjdj862xnz8fqDYE3HKhC",
+   "label": "Static vs Dynamic Binding",
+   "roads": "j",
+   "from": [
+    "java/Static vs Dynamic Binding"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Static and Dynamic Binding in Java",
+     "url": "https://www.baeldung.com/java-static-dynamic-binding",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Static and Dynamic Binding in Java with Examples",
+     "url": "https://beginnersbook.com/2013/04/java-static-dynamic-binding/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "6wTRN2PYC6zM_Txkekx53",
+   "label": "Interfaces",
+   "roads": "j",
+   "from": [
+    "java/Interfaces"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Interfaces in Java",
+     "url": "https://jenkov.com/tutorials/java/interfaces.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "A Guide to Java Interfaces",
+     "url": "https://www.baeldung.com/java-interfaces",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "iH9wSsOK4a77pS7U0Yu5z",
+   "label": "Encapsulation",
+   "roads": "j",
+   "from": [
+    "java/Encapsulation"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java - Encapsulation",
+     "url": "https://www.tutorialspoint.com/java/java_encapsulation.htm",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "VqLV7kolfRFnvOuJAvzlg",
+   "label": "Record",
+   "roads": "j",
+   "from": [
+    "java/Record"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Records",
+     "url": "https://jenkov.com/tutorials/java/record.html",
+     "status": "failed"
+    },
+    {
+     "kind": "video",
+     "title": "Java Records",
+     "url": "https://www.youtube.com/watch?v=xs7DiEIHW0U",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "60POZOjwHSdKYL6rfkyEy",
+   "label": "Packages",
+   "roads": "j",
+   "from": [
+    "java/Packages"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Packages in Java",
+     "url": "https://docs.oracle.com/javase/8/docs/api/java/lang/Package.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "dg_UpaO8TzIN7w_QZ1n-6",
+   "label": "Initializer Block",
+   "roads": "j",
+   "from": [
+    "java/Initializer Block"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Static and Instance Initializer Blocks in Java",
+     "url": "https://www.baeldung.com/java-static-instance-initializer-blocks",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "All About Java Instance Initializer Blocks",
+     "url": "https://blogs.oracle.com/javamagazine/post/java-instance-initializer-block",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is an initialization block?",
+     "url": "https://stackoverflow.com/questions/3987428/what-is-an-initialization-block",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "3r0Er9XZHovIZz3gNyj4A",
+   "label": "Pass by Value / Pass by Reference",
+   "roads": "j",
+   "from": [
+    "java/Pass by Value / Pass by Reference"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java is Pass-by-Value, Not Pass-by-Reference",
+     "url": "https://www.baeldung.com/java-pass-by-value-or-pass-by-reference",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Is Java \"pass-by-reference\" or \"pass-by-value\"?",
+     "url": "https://stackoverflow.com/questions/40480/is-java-pass-by-reference-or-pass-by-value",
+     "status": 403
+    }
+   ]
+  },
+  {
+   "id": "c--y6GcKj9am0CBdu_Hnt",
+   "label": "Annotations",
+   "roads": "j",
+   "from": [
+    "java/Annotations"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Annotations Tutorial",
+     "url": "https://jenkov.com/tutorials/java/annotations.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Annotations",
+     "url": "https://dev.java/learn/language/annotations-exceptions/annotations/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "00_q6I95eO-PUUrKpPFY8",
+   "label": "Lambda Expressions",
+   "roads": "j",
+   "from": [
+    "java/Lambda Expressions"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Lambda Expressions",
+     "url": "https://jenkov.com/tutorials/java/lambda-expressions.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Lambda Expressions",
+     "url": "https://dev.java/learn/language/fp/lambdas/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "kdxy8Zssnc5lJjdmjUyMc",
+   "label": "Modules",
+   "roads": "j",
+   "from": [
+    "java/Modules"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Modules",
+     "url": "https://jenkov.com/tutorials/java/modules.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "A Guide to Java 9 Modularity",
+     "url": "https://www.baeldung.com/java-modularity",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "a-EQiBUlSgdZba1mW36op",
+   "label": "Array vs ArrayList",
+   "roads": "j",
+   "from": [
+    "java/Array vs ArrayList"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Arrays",
+     "url": "https://jenkov.com/tutorials/java/arrays.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java ArrayLists",
+     "url": "https://jenkov.com/tutorials/java-collections/list.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Extending Collection with List",
+     "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/lists/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "XjkNd5WJ9yxW48dwHQNkZ",
+   "label": "Set",
+   "roads": "j",
+   "from": [
+    "java/Set"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Set",
+     "url": "https://jenkov.com/tutorials/java-collections/set.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Set Interface and Implementation",
+     "url": "https://www.digitalocean.com/community/tutorials/java-set",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "eKtdDtiJygKQ4PuEylFQY",
+   "label": "Map",
+   "roads": "j",
+   "from": [
+    "java/Map"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Generic Map in Java",
+     "url": "https://jenkov.com/tutorials/java-generics/generic-map.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Map",
+     "url": "https://jenkov.com/tutorials/java-collections/map.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java ConcurrentMap",
+     "url": "https://jenkov.com/tutorials/java-util-concurrent/concurrentmap.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java SortedMap",
+     "url": "https://jenkov.com/tutorials/java-collections/sortedmap.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Using Maps to Store Key Value Pairs",
+     "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/maps/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "ThoWhXb4vUvNfE70_wMfa",
+   "label": "Queue",
+   "roads": "j",
+   "from": [
+    "java/Queue"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Queue",
+     "url": "https://jenkov.com/tutorials/java-collections/queue.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Storing Elements in Stacks and Queues",
+     "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/stacks-queues/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DzfE_9WLAp-BrG3C1-MwU",
+   "label": "Stack",
+   "roads": "j",
+   "from": [
+    "java/Stack"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Stack Tutorial",
+     "url": "https://jenkov.com/tutorials/java-collections/stack.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Guide to Java Stack",
+     "url": "https://www.baeldung.com/java-stack",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "DWO2-EPIUeKK5aQGiTuKc",
+   "label": "Dequeue",
+   "roads": "j",
+   "from": [
+    "java/Dequeue"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Deque Tutorial",
+     "url": "https://jenkov.com/tutorials/java-collections/deque.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Deque",
+     "url": "https://www.programiz.com/java-programming/deque",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "-17LFO72I8RKjJRMXct9k",
+   "label": "Iterator",
+   "roads": "j",
+   "from": [
+    "java/Iterator"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Iterator Tutorial",
+     "url": "https://jenkov.com/tutorials/java-collections/iterator.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Iterable Tutorial",
+     "url": "https://jenkov.com/tutorials/java-collections/iterable.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Iterating over the Elements of a Collection",
+     "url": "https://dev.java/learn/api/collections-and-streams/collections-framework/iterating/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "eL4pc6SaNiKP48PzN7mNe",
+   "label": "Generic Collections",
+   "roads": "j",
+   "from": [
+    "java/Generic Collections"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java - Generics",
+     "url": "https://www.tutorialspoint.com/java/java_generics.htm",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Generics in Java",
+     "url": "https://www.youtube.com/watch?v=XMvznsY02Mk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "l9fxK8K9fcUqR7hs5TkWU",
+   "label": "Optionals",
+   "roads": "j",
+   "from": [
+    "java/Optionals"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Guide To Optionals",
+     "url": "https://www.baeldung.com/java-optional",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Java Optional",
+     "url": "https://dzone.com/articles/optional-in-java",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "g9P3548F38tYGjevBc42w",
+   "label": "Exception Handling",
+   "roads": "j",
+   "from": [
+    "java/Exception Handling"
+   ],
+   "links": [
+    {
+     "kind": "video",
+     "title": "Understanding Java Exceptions",
+     "url": "https://www.youtube.com/watch?v=W-N2ltgU-X4",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Java Exception Handling",
+     "url": "https://www.youtube.com/watch?v=1XAfapkBQjk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "_W84u4UXMSY0zvy6RJvFi",
+   "label": "Web Frameworks",
+   "roads": "j",
+   "from": [
+    "java/Web Frameworks"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Building a RESTful Web Service",
+     "url": "https://spring.io/guides/gs/rest-service",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "xoryfi4SpJlkz-PV05ql6",
+   "label": "Spring (Spring Boot)",
+   "roads": "j",
+   "from": [
+    "java/Spring (Spring Boot)"
+   ],
+   "links": [
+    {
+     "kind": "roadmap",
+     "title": "Visit Dedicated Spring Boot Roadmap",
+     "url": "https://roadmap.sh/spring-boot",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Spring Boot",
+     "url": "https://spring.io/projects/spring-boot/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is Spring Boot?",
+     "url": "https://www.ibm.com/cloud/learn/java-spring-boot",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Spring Boot Tutorial",
+     "url": "https://www.javaguides.net/2021/07/spring-boot-tutorial-for-beginners.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "kN-mXxqUPNJNsJGQ0U_7J",
+   "label": "Play Framework",
+   "roads": "j",
+   "from": [
+    "java/Play Framework"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Play Framework Website",
+     "url": "https://www.playframework.com/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "What is Play Framework?",
+     "url": "https://en.wikipedia.org/wiki/Play_Framework",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Intro to Play Framework",
+     "url": "https://www.baeldung.com/java-intro-to-the-play-framework",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Introduction to Play Framework",
+     "url": "https://youtu.be/bLrmnjPQsZc",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "w-kcKPh8U0P_jtT90_1Xy",
+   "label": "Quarkus",
+   "roads": "j",
+   "from": [
+    "java/Quarkus"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Official Website",
+     "url": "https://quarkus.io/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "81N1cZLue_Ii0uD5CV6kZ",
+   "label": "Build Tools",
+   "roads": "j",
+   "from": [
+    "java/Build Tools"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Gradle User Manual",
+     "url": "https://docs.gradle.org/current/userguide/userguide.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "VdL_fAHxmRbuF0J627beA",
+   "label": "Maven",
+   "roads": "j",
+   "from": [
+    "java/Maven"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Getting started",
+     "url": "https://maven.apache.org/guides/getting-started/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Building Spring Projects with Maven",
+     "url": "https://www.baeldung.com/spring-with-maven",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "rmDIm5dqtdlNfPhvpqS7-",
+   "label": "Gradle",
+   "roads": "j",
+   "from": [
+    "java/Gradle"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Gradle",
+     "url": "https://gradle.org/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Building Spring Boot Projects with Gradle",
+     "url": "https://www.baeldung.com/spring-boot-gradle-plugin",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Gradle Tutorial",
+     "url": "https://youtu.be/kONQCIAcWeI",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Working with Gradle",
+     "url": "https://youtu.be/6V6G3RyxEMk",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "6FMj9tMAQPii_1kLtHJLk",
+   "label": "Bazel",
+   "roads": "j",
+   "from": [
+    "java/Bazel"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Getting started with Bazel",
+     "url": "https://bazel.build/start",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Build Java Projects with Bazel",
+     "url": "https://earthly.dev/blog/build-java-projects-with-bazel/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Introduction to the Bazel Build Tool",
+     "url": "https://www.baeldung.com/bazel-build-tool",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "zItXmuluDtl6HkTYQ7qMh",
+   "label": "Dependency Injection",
+   "roads": "j",
+   "from": [
+    "java/Dependency Injection"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Dependency Injection Tutorial",
+     "url": "https://jenkov.com/tutorials/dependency-injection/index.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Dependency Injection Design Pattern Example Tutorial",
+     "url": "https://www.digitalocean.com/community/tutorials/java-dependency-injection-design-pattern-example-tutorial",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "M0ybgK1JCycXhZ1dEpCFo",
+   "label": "I/O Operations",
+   "roads": "j",
+   "from": [
+    "java/I/O Operations"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java IO Tutorial",
+     "url": "https://jenkov.com/tutorials/java-io/index.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "The Java I/O API",
+     "url": "https://dev.java/learn/api/io/java-io/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "NowpzyPVFcX082j5YS5i8",
+   "label": "File Operations",
+   "roads": "j",
+   "from": [
+    "java/File Operations"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "How To Work With Files In Java",
+     "url": "https://www.marcobehler.com/guides/java-files",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "(old) Java HttpURLConnection Example - Java HTTP Request GET, POST",
+     "url": "https://www.digitalocean.com/community/tutorials/java-httpurlconnection-example-java-http-request-get-post",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "New Java HttpClient",
+     "url": "https://www.baeldung.com/java-9-http-client",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "5 ways to make HTTP requests in Java",
+     "url": "https://www.twilio.com/blog/5-ways-to-make-http-requests-in-java",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "shqS9-hg__mkOtnnl_I4l",
+   "label": "Concurrency",
+   "roads": "j",
+   "from": [
+    "java/Concurrency"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Concurrency and Multithreading Tutorial",
+     "url": "https://jenkov.com/tutorials/java-concurrency/index.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Concurrency in Practice",
+     "url": "https://www.baeldung.com/java-concurrency",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "u_YysD7Bpnq-xkFX5yJGz",
+   "label": "Threads",
+   "roads": "j",
+   "from": [
+    "java/Threads"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Threads in Java",
+     "url": "https://jenkov.com/tutorials/java-concurrency/index.html",
+     "status": "failed"
+    },
+    {
+     "kind": "video",
+     "title": "Java Threads Tutorial",
+     "url": "https://www.youtube.com/watch?v=TCd8QIS-2KI",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "vJSq1GJLIMQ6IIB8CMK8g",
+   "label": "Virtual Threads",
+   "roads": "j",
+   "from": [
+    "java/Virtual Threads"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java 21 Virtual Threads: Dude, Where's My Lock?",
+     "url": "https://netflixtechblog.com/java-21-virtual-threads-dude-wheres-my-lock-3052540e231d",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Virtual Thread vs Thread in Java",
+     "url": "https://www.baeldung.com/java-virtual-thread-vs-thread",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "The Ultimate Guide to Java Virtual Threads",
+     "url": "https://rockthejvm.com/articles/the-ultimate-guide-to-java-virtual-threads",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "wEc7pSVU5G2c6Zqmtb_1k",
+   "label": "Java Memory Model",
+   "roads": "j",
+   "from": [
+    "java/Java Memory Model"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Memory Model",
+     "url": "https://jenkov.com/tutorials/java-concurrency/java-memory-model.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Java Language Specification: Threads and Locks",
+     "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "U4Wx3MH3LgJLa0n9Ne0Br",
+   "label": "volatile keyword",
+   "roads": "j",
+   "from": [
+    "java/volatile keyword"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Volatile Keyword",
+     "url": "https://jenkov.com/tutorials/java-concurrency/volatile.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Guide to the Volatile Keyword in Java",
+     "url": "https://www.baeldung.com/java-volatile",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "_wV2VQq6MIY1rVHjK8pfu",
+   "label": "Cryptography",
+   "roads": "j",
+   "from": [
+    "java/Cryptography"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Cryptography Tutorial",
+     "url": "https://jenkov.com/tutorials/java-cryptography/index.html",
+     "status": "failed"
+    },
+    {
+     "kind": "video",
+     "title": "Cryptography 101 for Java developers",
+     "url": "https://www.youtube.com/watch?v=itmNhVckTPc",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "9h20XVRli7TDq0QIJwX2U",
+   "label": "Date and Time",
+   "roads": "j",
+   "from": [
+    "java/Date and Time"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Date and Time API in Java",
+     "url": "https://chamalwr.medium.com/datetime-api-in-java-2aef5df1c39b",
+     "status": 403
+    },
+    {
+     "kind": "article",
+     "title": "Introduction to Date and Time in Java",
+     "url": "https://www.baeldung.com/java-8-date-time-intro",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Java SE 8 Date and Time",
+     "url": "https://www.oracle.com/technical-resources/articles/java/jf14-date-time.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "1Mk_zXxCCcUoX-gFxtlnf",
+   "label": "Functional Composition",
+   "roads": "j",
+   "from": [
+    "java/Functional Composition"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Functional Composition in Java",
+     "url": "https://jenkov.com/tutorials/java-functional-programming/functional-composition.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Functional Programming",
+     "url": "https://www.baeldung.com/java-functional-programming",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "dz6bCmB4dgA7VVZ448cN6",
+   "label": "High Order Functions",
+   "roads": "j",
+   "from": [
+    "java/High Order Functions"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java High Order Functions",
+     "url": "https://jenkov.com/tutorials/java-functional-programming/higher-order-functions.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Using Lambdas Expressions in Your Application",
+     "url": "https://dev.java/learn/language/fp/lambdas/functional-interfaces/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "SityDdjhhNZ9CO3Tg0VI9",
+   "label": "Functional Interfaces",
+   "roads": "j",
+   "from": [
+    "java/Functional Interfaces"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Functional Interfaces",
+     "url": "https://jenkov.com/tutorials/java-functional-programming/functional-interfaces.html",
+     "status": "failed"
+    },
+    {
+     "kind": "article",
+     "title": "Java Functional Interfaces",
+     "url": "https://www.baeldung.com/java-8-functional-interfaces",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "WHxAwfdKHQSOg0TLX05EG",
+   "label": "Stream API",
+   "roads": "j",
+   "from": [
+    "java/Stream API"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "The Java 8 Stream API Tutorial",
+     "url": "https://www.baeldung.com/java-8-streams",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Streams API Tutorial in Java 8+",
+     "url": "https://www.youtube.com/watch?v=VNovNwHr9jY",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Java 8 Streams Tutorial",
+     "url": "https://www.youtube.com/watch?v=t1-YZ6bF-g0",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "JeMG0gU8IVRBZgczjXmPi",
+   "label": "Networking",
+   "roads": "j",
+   "from": [
+    "java/Networking"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Sockets",
+     "url": "https://docs.oracle.com/javase/tutorial/networking/sockets/index.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Java Networking",
+     "url": "https://www.tutorialspoint.com/java/java_networking.htm",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "What is Socket Programming?",
+     "url": "https://youtu.be/BqBKEXLqdvI",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "C7rB3jkshHFN7TkHRJPlz",
+   "label": "Regular Expressions",
+   "roads": "j",
+   "from": [
+    "java/Regular Expressions"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Java Regular Expressions Tutorial",
+     "url": "https://jenkov.com/tutorials/java-regex/index.html",
+     "status": "failed"
+    },
+    {
+     "kind": "official",
+     "title": "Regular Expressions",
+     "url": "https://dev.java/learn/api/date-time-regex/regex/",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "fV-gW51jhna2__Ln2HIIh",
+   "label": "Database Access",
+   "roads": "j",
+   "from": [
+    "java/Database Access"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "ORM tutorial",
+     "url": "https://www.altexsoft.com/blog/object-relational-mapping/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Java Databases: An Overview of Libraries & APIs",
+     "url": "https://www.marcobehler.com/guides/java-databases",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "WzWOxBUKKg6LeuBmVesc2",
+   "label": "Spring Data JPA",
+   "roads": "j",
+   "from": [
+    "java/Spring Data JPA"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Spring Data JPA",
+     "url": "https://spring.io/projects/spring-data-jpa",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Introduction to Spring Data JPA",
+     "url": "https://www.baeldung.com/the-persistence-layer-with-spring-data-jpa",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Spring Data JPA Tutorial",
+     "url": "https://youtu.be/XszpXoII9Sg",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Spring Boot Tutorial - Spring Data JPA",
+     "url": "https://youtu.be/8SGI_XS5OPw",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "UEiDzzodyEu5O1xFAFDly",
+   "label": "Hibernate",
+   "roads": "j",
+   "from": [
+    "java/Hibernate"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Hibernate",
+     "url": "https://hibernate.org/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Second-level caching explained",
+     "url": "https://hazelcast.com/glossary/hibernate-second-level-cache/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "X2rJ3BY1ytFKsbJqJETFu",
+   "label": "EBean",
+   "roads": "j",
+   "from": [
+    "java/EBean"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Ebean",
+     "url": "https://ebean.io/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Ebean Documentation",
+     "url": "https://ebean.io/docs/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Guide to Ebean",
+     "url": "https://www.baeldung.com/ebean-orm",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "d9F5Wt8onY125DLuzNULg",
+   "label": "Logging Frameworks",
+   "roads": "j",
+   "from": [
+    "java/Logging Frameworks"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Introduction to Java Logging",
+     "url": "https://www.baeldung.com/java-logging-intro",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Java Logging Frameworks",
+     "url": "https://en.wikipedia.org/wiki/Java_logging_framework",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "How to Do Logging In Java",
+     "url": "https://www.marcobehler.com/guides/java-logging",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "okC1uMdyfIJAhX_R9Npsw",
+   "label": "Logback",
+   "roads": "j",
+   "from": [
+    "java/Logback"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Official Website",
+     "url": "https://logback.qos.ch/manual/configuration.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "sFaNj_1MviaTc6UIfjXl6",
+   "label": "Log4j2",
+   "roads": "j",
+   "from": [
+    "java/Log4j2"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Official Website",
+     "url": "https://logging.apache.org/log4j/2.x/manual/configuration.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Log4j explained: Everything you need to know",
+     "url": "https://www.techtarget.com/whatis/feature/Log4j-explained-Everything-you-need-to-know",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "LGlZHKqyQ-aWtHnhklhgn",
+   "label": "SLF4J",
+   "roads": "j",
+   "from": [
+    "java/SLF4J"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Official Website",
+     "url": "https://www.slf4j.org/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "Fn7aAaGbwYsAp4xLuuFud",
+   "label": "TinyLog",
+   "roads": "j",
+   "from": [
+    "java/TinyLog"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Official Website",
+     "url": "https://tinylog.org/v1/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "TinyLog v2",
+     "url": "https://tinylog.org/v2/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "9UbRG752qxJdUwmqEAjN3",
+   "label": "JDBC",
+   "roads": "j",
+   "from": [
+    "java/JDBC"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "IBM: What is JDBC",
+     "url": "https://www.ibm.com/docs/en/informix-servers/12.10?topic=started-what-is-jdbc",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "hY1-sEpTmpaj1PregdkFf",
+   "label": "JUnit",
+   "roads": "j",
+   "from": [
+    "java/JUnit"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "JUnit",
+     "url": "https://junit.org/junit5/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "JUnit Documentation",
+     "url": "https://junit.org/junit5/docs/current/user-guide/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "JUnit tutorial",
+     "url": "https://www.guru99.com/junit-tutorial.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Basic JUnit tutorial",
+     "url": "https://www.baeldung.com/junit-5",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "XU2C8bF9ICej8LS7ZGTTv",
+   "label": "TestNG",
+   "roads": "j",
+   "from": [
+    "java/TestNG"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Testng",
+     "url": "https://testng.org",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Testng tutorial",
+     "url": "https://www.guru99.com/all-about-testng-and-selenium.html",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "gB4XUR9nCdF1-dOEwGcHi",
+   "label": "REST Assured",
+   "roads": "j",
+   "from": [
+    "java/REST Assured"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Rest-assured",
+     "url": "https://rest-assured.io/",
+     "status": 200
+    },
+    {
+     "kind": "opensource",
+     "title": "Rest-assured Documentation",
+     "url": "https://github.com/rest-assured/rest-assured/wiki",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "A Guide to REST-assured",
+     "url": "https://www.baeldung.com/rest-assured-tutorial",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "U2BqOY49HaII6mKQB3SVt",
+   "label": "JMeter",
+   "roads": "j",
+   "from": [
+    "java/JMeter"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Apache JMeter Website",
+     "url": "https://jmeter.apache.org/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "UFDy19TNkykRsKv4vRsVJ",
+   "label": "Cucumber-JVM",
+   "roads": "j",
+   "from": [
+    "java/Cucumber-JVM"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Cucumber",
+     "url": "https://cucumber.io/",
+     "status": 200
+    },
+    {
+     "kind": "official",
+     "title": "Cucumber Documentation",
+     "url": "https://cucumber.io/docs/cucumber/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Cucumber-JVM for Java",
+     "url": "https://automationpanda.com/2017/10/24/cucumber-jvm-for-java/",
+     "status": 200
+    },
+    {
+     "kind": "video",
+     "title": "Cucumber-JVM 5 with Enhanced Cucumber Expression",
+     "url": "https://www.youtube.com/watch?v=jCzpxvAJoZM",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "mLM1HJf6_pxrUDOmb45ew",
+   "label": "Mocking > Mockito",
+   "roads": "j",
+   "from": [
+    "java/Mocking > Mockito"
+   ],
+   "links": [
+    {
+     "kind": "article",
+     "title": "Mockito - Mocking Framework for Java",
+     "url": "https://site.mockito.org/",
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "OrkJa48HIDmrLOgCBpimA",
+   "label": "Javalin",
+   "roads": "j",
+   "from": [
+    "java/Javalin"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "Javalin Website",
+     "url": "https://javalin.io/",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Creating a REST API with Javalin",
+     "url": "https://www.baeldung.com/javalin-rest-microservices",
+     "status": 429
+    }
+   ]
+  },
+  {
+   "id": "vRZAtylN3zfHIv3SidYkA",
+   "label": "Documentation",
+   "roads": "j",
+   "from": [
+    "java/Documentation"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "The javadoc command",
+     "url": "https://docs.oracle.com/en/java/javase/21/docs/specs/man/javadoc.html",
+     "addedByCodepath": true,
+     "status": 200
+    }
+   ]
+  },
+  {
+   "id": "d3Tsc7KPhtjS0eC4Zbq8B",
+   "label": "Javadoc",
+   "roads": "j",
+   "from": [
+    "java/Javadoc"
+   ],
+   "links": [
+    {
+     "kind": "official",
+     "title": "javadoc",
+     "url": "https://docs.oracle.com/javase/8/docs/technotes/tools/windows/javadoc.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Javadocs",
+     "url": "https://www.jetbrains.com/help/idea/javadocs.html",
+     "status": 200
+    },
+    {
+     "kind": "article",
+     "title": "Introduction to Javadoc",
+     "url": "https://www.baeldung.com/javadoc",
+     "status": 429
+    },
+    {
+     "kind": "article",
+     "title": "How to Write Doc Comments for the Javadoc Tool",
+     "url": "https://www.oracle.com/technical-resources/articles/java/javadoc-tool.html",
      "status": 200
     }
    ]
@@ -4337,6 +10149,94 @@
    "title": "HTTP response status codes",
    "org": "MDN Web Docs",
    "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "primer",
+   "title": "The System Design Primer",
+   "org": "Donne Martin and contributors",
+   "url": "https://github.com/donnemartin/system-design-primer",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "cloudpatterns",
+   "title": "Cloud design patterns",
+   "org": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "antipatterns",
+   "title": "Performance antipatterns for cloud applications",
+   "org": "Microsoft Learn",
+   "url": "https://learn.microsoft.com/en-us/azure/architecture/antipatterns/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "javaapi",
+   "title": "Java Platform API specification",
+   "org": "Oracle",
+   "url": "https://docs.oracle.com/en/java/javase/21/docs/api/index.html",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "jls",
+   "title": "Java Language Specification: Threads and Locks",
+   "org": "Oracle",
+   "url": "https://docs.oracle.com/javase/specs/jls/se21/html/jls-17.html",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "gradle",
+   "title": "Gradle User Manual",
+   "org": "Gradle",
+   "url": "https://docs.gradle.org/current/userguide/userguide.html",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "maven",
+   "title": "Maven Getting Started Guide",
+   "org": "Apache Software Foundation",
+   "url": "https://maven.apache.org/guides/getting-started/index.html",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "slf4j",
+   "title": "SLF4J user manual",
+   "org": "SLF4J",
+   "url": "https://www.slf4j.org/manual.html",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "junit",
+   "title": "JUnit User Guide",
+   "org": "JUnit",
+   "url": "https://docs.junit.org/current/user-guide/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "hibernate",
+   "title": "Hibernate ORM documentation",
+   "org": "Hibernate",
+   "url": "https://hibernate.org/orm/documentation/",
+   "lang": "en",
+   "status": 200
+  },
+  {
+   "id": "quarkus",
+   "title": "Quarkus guides",
+   "org": "Quarkus",
+   "url": "https://quarkus.io/guides/",
    "lang": "en",
    "status": 200
   },

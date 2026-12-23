@@ -97,6 +97,8 @@
 #rm .rmRef{font-size:13px;min-height:32px;padding:3px 10px}.rmGap{font-size:13px;font-weight:600;color:var(--need)}
 .rmDetail summary{font-weight:650;cursor:pointer;padding:6px 0}.rmAct{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .rmNone{color:var(--soft)}
+.rmRoad{display:inline-block;font-size:12px;font-weight:600;color:var(--soft);border:1px solid var(--edge);border-radius:6px;padding:0 6px}.rmTopics .found{background:var(--wash);outline:2px solid var(--go);outline-offset:4px;border-radius:8px}
+#rm :is(#rmRoad,#rmFind){font:inherit;color:var(--ink);background:var(--paper);border:1px solid var(--edge);border-radius:10px;padding:7px 11px;min-height:40px;width:auto;max-width:100%;margin:0}#rmFind::placeholder{color:var(--soft);opacity:1}
 
 .cpTour{max-width:350px;border-radius:16px;font-family:inherit}
 .cpTourRow{display:flex;gap:14px;margin-top:12px;border-top:1px solid #d8ddd6;padding-top:9px}
