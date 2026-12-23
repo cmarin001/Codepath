@@ -83,11 +83,14 @@ Add a preview folder as a third argument to render stills instead. Market items 
 
 ## The Erased Archive
 
-Open `/#archive` for the big game. Each door is one minigame. The first is an SQL investigation with seven cases. Four questions per case lead to an accusation and an ending. The other doors are placeholders in [archive.js](hosted/public/archive.js).
+Open `/#archive` for the seven original SQL story cases. Night shift adds 1,200 playable investigations across 12 chapters. Browse them at `/#case-levels` or open a file directly, for example `/#case-level-1200`. Any level is available from the start.
+
+Each night file has four suspects, three clues and four read-only SQL questions. Identify the duty roster and establish three alibis before making an accusation. The generator combines chapter-specific question templates with a stable set of people and readings for each file. Chapter 11 uses the Oracle translator. The level browser tracks closed cases and lets you resume unfinished ones. Replaying keeps your completion credit.
 
 | File in `hosted/public` | Holds |
 |---|---|
 | `detective-cases.js` | Story, clues, data, questions and answers. Every text is `English\|Español`. |
+| `detective-levels.js` | Night shift chapters, seeded evidence, witness questions and alternate data for answer checks |
 | `detective-scenes.js` | One drawing per case and the position of its clues |
 | `detective.js`, `detective.css` | Screens and animations |
 | `detective-db.js` | The database worker and the answer checker |
@@ -96,7 +99,15 @@ Open `/#archive` for the big game. Each door is one minigame. The first is an SQ
 
 Answers are checked by their result. A question is asked again on slightly different data, so a typed constant does not pass. Run `node tests/detective.cjs` after editing a case. It solves every question on the real engine.
 
+The test generates all 1,200 night files and runs a sample from every chapter on PostgreSQL. Set `CODEPATH_ALL_LEVELS=1` to run all 4,800 night questions and check each against a copied result. Keep level IDs and generation order stable because the saved proofs refer to those IDs.
+
 To update PGlite, bundle `export {PGlite} from '@electric-sql/pglite'` with esbuild (`--bundle --minify --format=esm`), replace the two top-level imports of `fs` and `path` with empty variables, and gzip `pglite.wasm`, `initdb.wasm` and `pglite.data` as `pglite-engine.bin`, `pglite-init.bin` and `pglite-files.bin`.
+
+## MOTIFF: the coding adventure
+
+Open `/#motiff`. Learners write programs with blocks, Kotlin, Java or Rust, and Mango or Limón follows them. The first world opens after passing the lessons on logic and control flow. Worlds 1 to 3 are playable (300 levels). The other ten are listed as not built. See the [design and status](docs/superpowers/specs/2026-12-23-motiff-adventure-design.md) and the [level report](docs/quest-levels.md).
+
+Programs run in the page on a runner for the part of each language that the levels teach. `node tests/quest.cjs` checks every level. `node hosted/tests/quest-real.mjs` compares the runner with the real Kotlin and Java compilers. After changing levels, run `node scripts/quest-report.mjs` and update the fingerprint in the test.
 
 ## Module progression
 

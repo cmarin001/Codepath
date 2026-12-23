@@ -24,10 +24,12 @@ export function compare(want,got,ordered){
 }
 
 export function caseDb(pg){
- let oracle=false,notices=[]
+ let oracle=false,night=false,notices=[]
  const option={rowMode:'array',onNotice:n=>{if(n.severity==='NOTICE'&&!/does not exist, skipping|drop cascades/.test(n.message))notices.push(n.message)}}
  const raw=sql=>pg.exec(sql,option)
  const lines=sql=>oracle?translate(sql):[sql]
+ const uncomment=sql=>sql.replace(/^(?:\s|--[^\n]*\n|\/\*[\s\S]*?\*\/)+/,'')
+ const isQuery=sql=>/^(?:select|with)\b/i.test(uncomment(sql))
  async function exec(sql){const all=[];for(const s of lines(sql))all.push(...await raw(s));return all}
  const rows=async sql=>(await exec(sql)).at(-1).rows
  // Whatever the learner left open is closed first. A failed transaction is rolled back by the same word.
@@ -35,7 +37,7 @@ export function caseDb(pg){
  async function safely(work){await settle();await raw('begin');try{return await work()}finally{await raw('rollback')}}
  return {
   async open(c){
-   await settle();oracle=c.dialect==='oracle'
+   await settle();oracle=c.dialect==='oracle';night=!!c.level
    const {rows:old}=(await raw("select nspname from pg_namespace where nspname !~ '^pg_' and nspname <> 'information_schema'"))[0]
    for(const [n] of old)await raw('drop schema "'+n.replaceAll('"','""')+'" cascade')
    await raw('create schema public');await raw('set search_path to public')
@@ -44,7 +46,17 @@ export function caseDb(pg){
   },
   async run(sql){
    notices=[]
-   try{const all=await exec(sql);return {tables:all.filter(r=>r.fields.length).map(r=>({fields:r.fields.map(f=>f.name),rows:r.rows.slice(0,200),total:r.rows.length})),changed:all.reduce((n,r)=>n+(r.fields.length?0:r.affectedRows||0),0),notices:notices.slice(0,200)}}
+   try{
+    let all
+    if(night){
+     // Night cases only ask for a result. Keep the original evidence intact on retries.
+     const queries=lines(sql)
+     if(queries.length!==1||!isQuery(queries[0]))return {error:'queryOnly'}
+     await raw('begin read only')
+     try{all=[await pg.query(queries[0],[],option)]}finally{await raw('rollback')}
+    }else all=await exec(sql)
+    return {tables:all.filter(r=>r.fields.length).map(r=>({fields:r.fields.map(f=>f.name),rows:r.rows.slice(0,200),total:r.rows.length})),changed:all.reduce((n,r)=>n+(r.fields.length?0:r.affectedRows||0),0),notices:notices.slice(0,200)}
+   }
    catch(e){return {error:String(e.message),hint:e.hint||''}}
    finally{await settle()}
   },
@@ -64,9 +76,8 @@ export function caseDb(pg){
     }
     return ''
    }
-   const query=sql.replace(/^(?:\s|--[^\n]*\n|\/\*[\s\S]*?\*\/)+/,'')
-   if(!/^(?:select|with)\b/i.test(query))return 'select'
-   const once=async()=>compare(await rows(step.answer),await rows(query),step.ordered)
+   if(!isQuery(sql))return 'select'
+   const once=async()=>compare(await rows(step.answer),await rows(uncomment(sql)),step.ordered)
    try{
     const first=await safely(once)
     if(first)return first

@@ -57,6 +57,61 @@ assert.deepEqual((await say("select file_id, what from history")).tables[0].rows
 await say("create or replace trigger t1 before insert or update on files for each row when (new.id > 100)\ndeclare n number;\nbegin\n select count(*) into n from files;\n if inserting then :new.name := upper(:new.name); end if;\nend;\n/\ninsert into files values (101, 'low', 'open');")
 assert.equal((await say('select name from files where id = 101')).tables[0].rows[0][0],'LOW')
 assert.match((await db.run('drop package public')).error,/oracle:package/)
+// Generate every level on each run. Set CODEPATH_ALL_LEVELS=1 for the full database playthrough.
+const {level,levelId,total,size,volumes}=await load('detective-levels.js')
+assert.equal(total,1200)
+assert.equal(volumes.length*size,total)
+for(const n of [0,-1,1201,1.5,NaN,'1'])assert.equal(level(n),undefined)
+const signatures=new Set(),owners=new Set()
+let played=0
+for(let n=1;n<=total;n++){
+ const c=level(n),where=c.id
+ assert.equal(c.id,levelId(n))
+ assert(!owners.has(c.gain),where);owners.add(c.gain)
+ for(const [,line] of [...c.intro,...c.finale])both(line,where)
+ assert.equal(c.steps.length,4);assert.equal(c.clues.length,3);assert.equal(c.accuse.options.length,4)
+ assert.equal(new Set(c.clues.map(([spot])=>spot)).size,3)
+ for(const [spot,name,detail] of c.clues){assert(spots[spot]);both(name,where);both(detail,where)}
+ const alibis=c.steps.slice(1).map(s=>s.found.split(' was at')[0])
+ assert.equal(new Set(alibis).size,3)
+ for(const [name,why] of c.accuse.options)assert.equal(Boolean(why),alibis.includes(name),where)
+ assert.equal(c.accuse.options.filter(o=>!o[1]).length,1)
+ for(const s of c.steps){both(s.ask,where);both(s.found,where);assert(s.twist);assert.equal(s.hints.length,2)}
+ const signature=c.steps.map(s=>s.answer).join(';')
+ assert(!signatures.has(signature),where);signatures.add(signature)
+ if(process.env.CODEPATH_ALL_LEVELS!=='1'&&![0,1,2,99].includes((n-1)%size))continue
+ assert.deepEqual(level(n),c)
+ await db.open(c)
+ if(n===1){
+  assert.equal((await db.run('delete from roster')).error,'queryOnly')
+  assert((await db.run('with stolen as (delete from roster returning *) select * from stolen')).error)
+  assert((await db.run('select 1; select 2')).error)
+ }
+ for(const [i,s] of c.steps.entries()){
+  const msg=where+' '+s.answer
+  const result=await db.run(s.answer)
+  assert(!result.error,msg+' '+result.error)
+  const rows=result.tables[0].rows
+  assert(rows.length>0,msg)
+  if(i===0)assert.deepEqual(rows.map(([badge,name])=>name+' #'+badge).sort(),c.accuse.options.map(([name])=>name).sort(),msg)
+  else{
+   const [name,id]=alibis[i-1].split(' #'),badge=Number(id)
+   const proof=rows.length===1?rows:rows.filter(row=>row.includes('review'))
+   assert.equal(proof.length,1,msg)
+   const row=proof[0]
+   if(row.includes(name))assert(c.accuse.options.some(([label])=>label===name+' #'+badge))
+   else if(s.answer.startsWith('select ticket ')){
+    const lookup=await db.run('select badge from logs where ticket='+row[0])
+    assert.deepEqual(lookup.tables[0].rows,[[badge]],msg)
+   }else assert(row.includes(badge),msg+' expected '+badge+' in '+JSON.stringify(row))
+  }
+  assert.equal(await db.check(s,s.answer),'',msg)
+  const literal=rows.map(row=>'select '+row.map(v=>"'"+String(v).replaceAll("'","''")+"'").join(',')+(c.dialect==='oracle'?' from dual':'')).join(' union all ')
+  assert.equal(await db.check(s,literal),'luck',msg+' accepts a copied result')
+ }
+ played++
+}
+console.log(signatures.size+' unique investigations, '+played+' played on PostgreSQL.')
 console.log(cases.length+' cases and '+steps+' steps solved on the real engine.')
 process.exit(0)
 })().catch(e=>{console.error(e);process.exit(1)})

@@ -1,11 +1,71 @@
 // The SQL investigation: scenes, clues, questions, accusation and ending. Data in detective-cases.js, database in detective-db.js.
 import {cases} from './detective-cases.js'
+import {level,levelId,size,total,volumes} from './detective-levels.js'
 import {scene,spots} from './detective-scenes.js'
 let x,state,c,at,db,drafts={},pending=[],misses=0,hints=0,busy=false,turn=0,visit=0
 const names=['ember','moss','vesper','nova','mango','limon']
 const T=(...a)=>x.T(...a),e=s=>x.esc(x.tr(s)),still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const file=()=>state.cases[c.id]??={clues:[],sql:[]}
 const closed=id=>!!state.cases[id]?.closed
+// Render one volume at a time. The other 1,100 cases need neither DOM nodes nor databases.
+const cleared=n=>closed(levelId(n))||!!state.cases[levelId(n)]?.before
+function nightProgress(){
+ let solved=0,first
+ for(let n=1;n<=total;n++){
+  if(cleared(n))solved++
+  else first??=n
+ }
+ const last=state.lastLevel
+ const resume=Number.isInteger(last)&&last>=1&&last<=total&&!closed(levelId(last))?last:first
+ return {solved,resume}
+}
+function nightCard(){
+ const {solved,resume}=nightProgress()
+ return '<section class="dtDispatch" aria-labelledby="dtShift"><div><p class="dtKick">'+T('SQL detective · Night shift','Detective SQL · Turno de noche')+'</p><h2 id="dtShift">'+T('1,200 investigations','1.200 investigaciones')+'</h2>'+
+ '<p>'+T('Four suspects. Three alibis. Use the records to find the missing page.','Cuatro sospechosos. Tres coartadas. Usa los registros para recuperar la página.')+'</p>'+
+ meter(solved,total)+'</div><div class="dtLaunch">'+(resume?'<button class="primary" data-case="'+levelId(resume)+'">'+T('Play level ','Jugar nivel ')+resume+' →</button>':'')+
+ '<button data-case="levels">'+T('Browse levels','Ver niveles')+'</button></div></section>'
+}
+const meter=(count,max)=>'<div class="dtMeter"><progress value="'+count+'" max="'+max+'" aria-label="'+T('Investigations closed','Investigaciones cerradas')+'"></progress><span>'+count+' / '+max+'</span></div>'
+const bindCases=()=>x.root.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>go(b.dataset.case))
+function levelMap(){
+ const {solved,resume}=nightProgress()
+ const chosen=Number(x.id.split('-')[1])
+ let volume=chosen>=1&&chosen<=volumes.length?chosen-1:Math.floor(((resume||total)-1)/size)
+ x.root.innerHTML='<section id="dt" class="dtMap" translate="no"><div class="dtHub">'+
+ '<div class="dtTop"><button data-case="">← '+T('Archive','Archivo')+'</button><span>'+T('SQL detective · Night shift','Detective SQL · Turno de noche')+'</span></div>'+
+ '<h1>'+T('The night registers','Los registros de la noche')+'</h1>'+
+ '<p class="dtLead">'+(solved===total?T('All twelve registers are whole again. At 3:17, Elias opens the doors for the morning shift. Every name is still there.','Los doce registros están completos. A las 3:17, Elias abre las puertas para el turno de la mañana. Siguen todos los nombres.'):T('Choose any file. Each level has three clues, four SQL questions and one accusation.','Elige cualquier ficha. Cada nivel tiene tres pistas, cuatro preguntas SQL y una acusación.'))+'</p>'+
+ meter(solved,total)+'<div class="dtJump">'+(resume?'<button class="primary" data-case="'+levelId(resume)+'">'+T('Continue at level ','Seguir en el nivel ')+resume+' →</button>':'')+
+ '<form><label for="dtJump">'+T('Jump to level','Ir al nivel')+'</label><input id="dtJump" type="number" min="1" max="'+total+'" inputmode="numeric" required placeholder="1–'+total+'"><button>'+T('Open','Abrir')+'</button></form></div>'+
+ '<label for="dtVolume">'+T('Chapter','Capítulo')+'</label><select id="dtVolume">'+volumes.map((v,i)=>'<option value="'+i+'">'+(i+1)+' · '+e(v.title)+' ('+(i*size+1)+'–'+((i+1)*size)+')</option>').join('')+'</select>'+
+ '<div id="dtShelf"></div></div></section>'
+ $('.dtJump form').onsubmit=ev=>{ev.preventDefault();go(levelId($('#dtJump').valueAsNumber))}
+ const choose=$('#dtVolume')
+ function render(){
+  const v=volumes[volume],start=volume*size
+  const ids=Array.from({length:size},(_,i)=>start+i+1),count=ids.filter(cleared).length
+  choose.value=volume
+  const done=T('Closed','Cerrado'),started=T('Started','Empezado')
+  $('#dtShelf').innerHTML='<section class="dtShelf"><div class="dtHead"><div><p class="dtKick">'+T('Chapter ','Capítulo ')+(volume+1)+' · '+e(v.skill)+'</p><h2>'+e(v.title)+'</h2></div><strong>'+count+' / '+size+'</strong></div>'+
+   '<p>'+e(count===size?v.ending:v.problem)+'</p><p class="dtSmall">'+(volume===10?T('Oracle syntax runs through the PostgreSQL translator.','La sintaxis de Oracle se ejecuta con el traductor de PostgreSQL.')+' · ':'')+e(v.ledger)+' · ✓ '+done+' · • '+started+'</p>'+
+   '<div class="dtGrid">'+ids.map(n=>{
+    const id=levelId(n),finished=cleared(n),begun=!!state.cases[id]
+    return '<button data-case="'+id+'" class="'+(finished?'done':begun?'started':'')+'" '+(n===resume?'aria-current="step" ':'')+'aria-label="'+T('Level ','Nivel ')+n+(finished?' · '+done:begun?' · '+started:'')+'">'+n+(finished?'<i>✓</i>':begun?'<i>•</i>':'')+'</button>'
+   }).join('')+'</div><div class="dtHead"><button id="dtPrev" '+(!volume?'disabled':'')+'>← '+T('Previous','Anterior')+'</button><button id="dtNextVol" '+(volume===volumes.length-1?'disabled':'')+'>'+T('Next','Siguiente')+' →</button></div></section>'
+  $('#dtPrev').onclick=()=>move(volume-1)
+  $('#dtNextVol').onclick=()=>move(volume+1)
+  bindCases()
+ }
+ function move(i){
+  volume=i
+  x.id='levels-'+(i+1)
+  history.replaceState(null,'','#case-'+x.id)
+  render();choose.focus();choose.scrollIntoView({block:'center'})
+ }
+ choose.onchange=()=>move(Number(choose.value))
+ render()
+}
 const $=s=>x.root.querySelector(s)
 const who=n=>n==='pet'?realmRules.tales[x.hero][0]:x.tr(n)
 
@@ -26,10 +86,19 @@ function connect(){
 async function open(){
  db??=connect()
  const mine=db
- if(mine.at!==c.id){
-  await mine.call('open',{dialect:c.dialect,seed:c.seed})
-  for(const list of file().sql)for(const s of list)await mine.call('run',s)
-  mine.at=c.id;pending=[]
+ const current=c,proofs=file().sql
+ // Opening the editor while the dialogue is loading must not reseed the database.
+ if(mine.loading){
+  await mine.loading
+  if(db!==mine||c?.id!==current.id)throw Error('stopped')
+ }
+ if(mine.at!==current.id){
+  mine.loading=(async()=>{
+   await mine.call('open',{dialect:current.dialect,seed:current.seed,level:current.level})
+   for(const list of proofs)for(const s of list)await mine.call('run',s)
+   mine.at=current.id;pending=[]
+  })()
+  try{await mine.loading}finally{mine.loading=null}
  }
  return mine
 }
@@ -37,9 +106,12 @@ async function open(){
 // ---- pages
 export function show(context){
  const same=x&&c&&context.id===c.id;x=context;state=x.load();visit++
- c=cases.find(k=>k.id===x.id)
+ const number=/^level-([1-9]\d{0,3})$/.exec(x.id)
+ c=number?level(Number(number[1])):cases.find(k=>k.id===x.id)
+ if(/^levels(?:-\d{1,2})?$/.test(x.id))return levelMap()
+ if(c?.level)state.lastLevel=c.level
  if(!c)return hub()
- if(!same){at=null;turn=0;misses=hints=0}
+ if(!same){at=null;turn=0;misses=hints=0;drafts={}}
  play()
 }
 export function leave(){visit++;db?.stop();db=null;at=null}
@@ -48,22 +120,24 @@ function hub(){
  const next=cases.find(k=>!closed(k.id)),n=cases.filter(k=>closed(k.id)).length
  x.root.innerHTML='<section id="dt" translate="no"><div class="dtHub"><p class="dtKick">'+T('The big game','El gran juego')+'</p><h1>'+T('The Erased Archive','El Archivo Borrado')+'</h1>'+
  '<p class="dtLead">'+T('The gray folder fell, but every night at 3:17 more names disappear. You and ','La carpeta gris cayó, pero cada noche a las 3:17 desaparecen más nombres. Tú y ')+'<b>'+x.esc(who('pet'))+'</b>'+T(' are going to bring them back. Each door is a game. Behind this one, you investigate with SQL.',' van a traerlos de vuelta. Cada puerta es un juego. Detrás de esta se investiga con SQL.')+'</p>'+
+ nightCard()+
  '<div class="dtDoors"><div class="dtDoor open"><i aria-hidden="true">🔎</i><b>'+T('SQL detective','Detective SQL')+'</b><span>'+n+' / '+cases.length+' '+T('cases closed','casos cerrados')+'</span></div>'+
- [1,2,3].map(()=>'<div class="dtDoor"><i aria-hidden="true">🔒</i><b>'+T('Sealed door','Puerta sellada')+'</b><span>'+T('Its story is not written yet','Su historia aún no está escrita')+'</span></div>').join('')+'</div>'+
+ '<button class="dtDoor open dtQuest" onclick="go(12,\'#motiff\')"><i aria-hidden="true">🐾</i><b>'+T('The Coding Adventure','La aventura del código')+'</b><span>'+(archive.open()?T('Your companion needs your help','Tu compañero necesita tu ayuda'):T('Opens with the logic lessons','Se abre con las lecciones de lógica'))+'</span></button>'+[1,2].map(()=>'<div class="dtDoor"><i aria-hidden="true">🔒</i><b>'+T('Sealed door','Puerta sellada')+'</b><span>'+T('Its story is not written yet','Su historia aún no está escrita')+'</span></div>').join('')+'</div>'+
  '<h2>'+T('Case files','Expedientes')+'</h2><ol class="dtCases">'+cases.map((k,i)=>{const done=closed(k.id),now=k===next,started=!!state.cases[k.id],lock=!done&&!now&&!started
   return '<li class="'+(done?'done':now?'now':'')+'"><button data-case="'+k.id+'"><span class="dtNo">'+(i+1)+'</span><span><b>'+e(k.title)+'</b><small>'+e(k.where)+'</small><small class="dtLearn">'+e(k.learn)+'</small></span><em>'+(done?'✓ '+e(k.gain):now?T('Investigate →','Investigar →'):started?T('Continue →','Continuar →'):lock?T('Later in the story','Más adelante en la historia'):'')+'</em></button></li>'}).join('')+'</ol>'+
  '<p class="dtSmall">'+T('Cases 1 to 5 use SQL that runs on a real PostgreSQL inside your browser. Cases 6 and 7 use Oracle syntax. The first time it downloads about 6 MB. You can open any case, but the story goes in order.','Los casos 1 a 5 usan SQL que corre en un PostgreSQL real dentro de tu navegador. Los casos 6 y 7 usan la sintaxis de Oracle. La primera vez descarga unos 6 MB. Puedes abrir cualquier caso, pero la historia va en orden.')+'</p></div></section>'
- x.root.querySelectorAll('[data-case]').forEach(b=>b.onclick=()=>go(b.dataset.case))
+ bindCases()
 }
 const phase=()=>{const f=file();return at||(f.closed?'end':!f.met?'intro':f.clues.length<3?'look':f.sql.length<c.steps.length?'ask':'accuse')}
 function play(){
  const p=phase(),f=file(),n=cases.indexOf(c)
- x.root.innerHTML='<section id="dt" translate="no" class="dt-'+p+'"><nav class="dtTop"><button class="outline" data-hub>← '+T('Archive','Archivo')+'</button><span>'+T('Case','Caso')+' '+(n+1)+' · '+e(c.learn)+'</span></nav><h1>'+e(c.title)+'</h1>'+
+ const back=c.level?'levels-'+Math.ceil(c.level/size):''
+ x.root.innerHTML='<section id="dt" translate="no" class="dt-'+p+'"><nav class="dtTop"><button class="outline" data-hub>← '+(c.level?T('Levels','Niveles'):T('Archive','Archivo'))+'</button><span>'+(c.level?T('Level ','Nivel ')+c.level+' / '+total:T('Case ','Caso ')+(n+1))+' · '+e(c.learn)+'</span></nav><h1>'+e(c.title)+'</h1>'+
  '<div class="dtGame"><div class="dtLeft"><div class="dtScene '+(p==='end'?'lit':p==='look'||p==='intro'?'dark':'calm')+'"><svg viewBox="0 0 800 450" role="img" aria-label="'+e(c.where)+'">'+scene(c.scene)+'</svg><div class="dtNight" aria-hidden="true"></div>'+
  '<img class="dtPet" src="pet-'+names[x.hero]+'.webp" alt="">'+
  (p==='look'?c.clues.map(([id,name])=>'<button class="dtSpot '+(f.clues.includes(id)?'seen':'')+'" style="left:'+spots[id][0]/8+'%;top:'+spots[id][1]/4.5+'%" data-clue="'+id+'"><span>'+e(name)+'</span></button>').join(''):'')+
  '<p class="dtWhere">'+e(c.where)+'</p></div>'+board(f)+'</div><div class="dtPanel" id="dtPanel" tabindex="-1"></div></div></section>'
- $('[data-hub]').onclick=()=>go('')
+ $('[data-hub]').onclick=()=>go(back)
  const box=$('.dtScene')
  box.onpointermove=ev=>{const r=box.getBoundingClientRect();box.style.setProperty('--x',(ev.clientX-r.left)/r.width*100+'%');box.style.setProperty('--y',(ev.clientY-r.top)/r.height*100+'%')}
  ;({intro,look,ask,accuse,end})[p]()
@@ -115,7 +189,7 @@ function table(t){
  return '<div class="dtWide" tabindex="0"><table><thead><tr>'+t.fields.map(f=>'<th>'+x.esc(f)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(v=>'<td>'+(v===null?'<i>null</i>':x.esc(typeof v==='object'?JSON.stringify(v):v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="dtSmall">'+t.total+' '+(t.total===1?T('row','fila'):T('rows','filas'))+(t.total>t.rows.length?' · '+T('showing the first 200','se muestran las primeras 200'):'')+'</p>'
 }
 function ask(){
- const f=file(),i=f.sql.length,s=c.steps[i],panel=$('#dtPanel'),id=c.id+i
+ const f=file(),i=f.sql.length,s=c.steps[i],panel=$('#dtPanel'),id=c.id+':'+i
  panel.innerHTML='<p class="dtKick">'+T('Question','Pregunta')+' '+(i+1)+' / '+c.steps.length+'</p><p class="dtAsk">'+e(s.ask)+'</p><details class="dtTables"><summary>'+T('Tables of this case','Tablas de este caso')+'</summary><div id="dtTables">…</div></details>'+
  '<label for="dtSql">'+(c.dialect==='oracle'?'Oracle SQL':'SQL')+'</label><textarea id="dtSql" maxlength="20000" spellcheck="false" autocapitalize="off" autocomplete="off" rows="'+Math.min(16,Math.max(6,(drafts[id]??s.starter??'').split('\n').length+1))+'"></textarea>'+
  '<div class="dtActs"><button class="primary" id="dtRun">▶ '+T('Run','Ejecutar')+'</button><button class="outline" id="dtHint">'+T('Hint','Pista')+'</button><button class="outline" id="dtReset">'+T('Restore the data','Restaurar los datos')+'</button><small>Ctrl + Enter</small></div>'+
@@ -134,20 +208,22 @@ function ask(){
  async function run(){
   const sql=area.value
   if(busy||!sql.trim())return
+  if(area.readOnly)return
   busy=true;$('#dtRun').disabled=true;out.innerHTML='<p>'+(db?.at===c.id?T('Running…','Ejecutando…'):wait)+'</p>'
   try{
    const d=await open(),r=await d.call('run',sql)
    if(mine!==visit)return
    if(r.error){
     misses++;const known=r.error.match(/^oracle:(\w+)/)
+    if(r.error==='queryOnly'){out.innerHTML='<p class="dtMiss">'+T('Use a single SELECT or WITH query. The night registers are read-only.','Usa una sola consulta SELECT o WITH. Los registros de la noche son de solo lectura.')+'</p>';return}
     out.innerHTML='<div class="dtBad"><b>'+T('The database answers:','La base responde:')+'</b><pre>'+(known?e(problems[known[1]][0]):x.esc(r.error+(r.hint?'\n'+r.hint:'')))+'</pre></div>';globalThis.saga?.react?.('retry');return
    }
-   if(!r.tables.length||r.changed)pending.push(sql)
+   if(!c.level&&(!r.tables.length||r.changed))pending.push(sql)
    const miss=await d.call('check',s,sql,r.notices)
    if(mine!==visit)return
    const shown=(r.notices.length?'<pre class="dtPrint">'+x.esc(r.notices.join('\n'))+'</pre>':'')+r.tables.map(table).join('')+(r.tables.length||r.notices.length?'':'<p>'+T('Done.','Hecho.')+(r.changed?' '+r.changed+' '+T('rows changed.','filas cambiadas.'):'')+'</p>')
    if(miss){misses++;out.innerHTML=shown+'<p class="dtMiss">'+e(said[miss][0])+'</p>';if(misses>2&&!hints){hints=1;help()}return}
-   f.sql.push(pending.splice(0));delete drafts[id];misses=hints=0
+   f.sql.push(c.level?[]:pending.splice(0));delete drafts[id];misses=hints=0
    const kept=x.save(state)
    globalThis.saga?.react?.('win')
    out.innerHTML=shown+'<div class="dtFound"><b>'+T('Proof found','Prueba encontrada')+'</b><p>'+e(s.found)+'</p>'+(kept?'':'<p>'+T('It could not be saved on this device.','No se pudo guardar en este dispositivo.')+'</p>')+'<button class="primary" id="dtMore">'+(f.sql.length<c.steps.length?T('Next question','Siguiente pregunta'):T('I know who it was','Ya sé quién fue'))+' →</button></div>'
@@ -162,7 +238,7 @@ function real(){
  return '<details class="dtReal"><summary>'+T('Use the real Oracle Database','Usar la base Oracle real')+'</summary><p>'+T('This page translates the Oracle syntax of these cases and runs it on PostgreSQL. It does not know all of Oracle. To do the same case on a real Oracle Database, copy the data and paste it into FreeSQL, Oracle’s free website. Creating tables, triggers or packages there needs a free Oracle account. Your progress is only recorded here.','Esta página traduce la sintaxis de Oracle de estos casos y la ejecuta en PostgreSQL. No conoce todo Oracle. Para hacer el mismo caso en una base Oracle real, copia los datos y pégalos en FreeSQL, el sitio gratuito de Oracle. Crear allí tablas, triggers o paquetes requiere una cuenta gratuita de Oracle. Tu avance solo se registra aquí.')+'</p><p><button class="outline" id="dtCopy">'+T('Copy the case data','Copiar los datos del caso')+'</button> <a href="https://freesql.com/worksheet/" target="_blank" rel="noopener noreferrer">'+T('Open FreeSQL','Abrir FreeSQL')+' ↗</a></p><pre id="dtScript" hidden></pre></details>'
 }
 function accuse(){
- const n=cases.indexOf(c),list=c.accuse.options.map((o,i)=>[o,i]),tried=file().tried??=[]
+ const n=c.level||cases.indexOf(c),list=c.accuse.options.map((o,i)=>[o,i]),tried=file().tried??=[]
  list.push(...list.splice(0,(n*3+1)%list.length))
  $('#dtPanel').innerHTML='<h2>'+e(c.accuse.ask)+'</h2><p>'+T('Look at the evidence board before you speak. An accusation needs proof.','Mira el tablero antes de hablar. Una acusación necesita pruebas.')+'</p><div class="dtSuspects">'+list.map(([o,i])=>'<button data-who="'+i+'" '+(tried.includes(i)?'disabled':'')+'>'+e(o[0])+'</button>').join('')+'</div><div id="dtWhy" role="status"></div>'
  x.root.querySelectorAll('[data-who]').forEach(b=>b.onclick=()=>{
@@ -175,11 +251,12 @@ function end(){
  const n=cases.indexOf(c),box=$('.dtScene')
  const finish=()=>{
   box.insertAdjacentHTML('beforeend','<div class="dtStamp"><span>'+T('Case closed','Caso cerrado')+'</span></div><div class="dtName" aria-label="'+e(c.gain)+'">'+[...x.tr(c.gain)].map((ch,i)=>'<i aria-hidden="true" style="--i:'+i+'">'+(ch===' '?'&nbsp;':x.esc(ch))+'</i>').join('')+'</div>'+(still()?'':'<div class="dtPapers" aria-hidden="true">'+Array.from({length:14},(_,i)=>'<i style="--i:'+i+';--l:'+(i*37%100)+'%"></i>').join('')+'</div>'))
-  const next=cases[n+1]
-  $('#dtPanel').insertAdjacentHTML('beforeend','<div class="dtActs">'+(next?'<button class="primary" id="dtThen">'+T('Next case','Siguiente caso')+': '+e(next.title)+' →</button>':'<p><b>'+T('The archive is complete. Behind the shelves you hear three more doors. They will open when their story is written.','El archivo está completo. Detrás de las repisas se oyen tres puertas más. Se abrirán cuando se escriba su historia.')+'</b></p>')+'<button class="outline" id="dtAgain">'+T('Investigate again','Investigar otra vez')+'</button></div>')
+  const next=c.level?level(c.level+1):cases[n+1]
+  $('#dtPanel').insertAdjacentHTML('beforeend','<div class="dtActs">'+(next?'<button class="primary" id="dtThen">'+(c.level?T('Next level','Siguiente nivel'):T('Next case','Siguiente caso'))+': '+e(next.title)+' →</button>':'<button class="primary" id="dtBrowse">'+(c.level?T('View all levels','Ver niveles'):T('Start the night shift','Empezar el turno de noche'))+' →</button>')+'<button class="outline" id="dtAgain">'+T('Investigate again','Investigar otra vez')+'</button></div>')
   if(next)$('#dtThen').onclick=()=>go(next.id)
-  $('#dtAgain').onclick=()=>{const f=file();state.cases[c.id]={clues:[],sql:[],before:f.closed};if(db)db.at='';at=null;turn=0;x.save(state);play();scrollTo(0,0)}
-  $(next?'#dtThen':'#dtAgain').focus({preventScroll:true})
+  else $('#dtBrowse').onclick=()=>go('levels')
+  $('#dtAgain').onclick=()=>{const f=file();state.cases[c.id]={clues:[],sql:[],before:f.closed||f.before};if(db)db.at='';at=null;turn=0;x.save(state);play();scrollTo(0,0)}
+  $(next?'#dtThen':'#dtBrowse').focus({preventScroll:true})
  }
  talk(c.finale,T('Close the case','Cerrar el caso'),()=>{$('#dtNext').parentElement.remove();finish();box.scrollIntoView({block:'center',behavior:still()?'auto':'smooth'})})
 }

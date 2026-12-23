@@ -141,7 +141,7 @@ let engine
 const load=()=>engine??=import('./three-engine.js')
 const files=new Map()
 
-async function animal(who){
+export async function animal(who){
  const E=await load()
  // One download, one independent copy per stage.
  if(!files.has(who))files.set(who,new E.FileLoader().setResponseType('arraybuffer').loadAsync(new URL('pet-'+who+'.glb',document.baseURI).href))

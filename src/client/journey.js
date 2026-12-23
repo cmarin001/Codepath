@@ -256,7 +256,7 @@ function draw(){
 }
 function celebrate(l){
  const stage=document.querySelector('#jyStage');if(!stage||stage.querySelector('.jyWin'))return
- stage.insertAdjacentHTML('afterbegin','<div class="jyWin" role="status"><b>✓ '+esc(line('win'))+'</b><p>'+T('You can now: ','Ahora puedes: ')+e(l.skill)+' '+T('We will ask you again tomorrow, because remembering is part of knowing.','Te preguntaremos otra vez mañana, porque recordar es parte de saber.')+'</p><button class="primary" data-step="explore">'+T('Continue','Continuar')+' →</button></div>')
+ stage.insertAdjacentHTML('afterbegin','<div class="jyWin" role="status"><b>✓ '+esc(line('win'))+'</b><p>'+T('You can now: ','Ahora puedes: ')+e(l.skill)+' '+T('We will ask you again tomorrow, because remembering is part of knowing.','Te preguntaremos otra vez mañana, porque recordar es parte de saber.')+'</p><button class="primary" data-step="explore">'+T('Continue','Continuar')+' →</button>'+(['truth','flow'].includes(l.id)?archive.invite():'')+'</div>')
  stage.querySelector('.jyWin').scrollIntoView({block:'nearest'})
 }
 const nextLesson=id=>{const i=journeyLessons.findIndex(l=>l.id===id)

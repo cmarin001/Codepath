@@ -1,0 +1,269 @@
+// The Coding Adventure: worlds, levels and the player that shows a program running. Rules live in the other quest files.
+import {api,languages,parse,print,toBlocks,tokens,nameIn} from './quest-lang.js'
+import {record,trial,stars} from './quest-check.js'
+import {bands,byId,concepts,demo,families,levelsOf,playable,proofs,worlds} from './quest-levels.js'
+import {bandNames,both,parts,extra,facts,problems,advice} from './quest-text.js'
+import * as R from './quest-state.js'
+import {board} from './quest-board.js'
+import {blocks} from './quest-blocks.js'
+let x,s,L,view=null,player=null,parsed=null
+const key=()=>(globalThis.accountPrefix||'')+'codepath-quest-v1',store=()=>globalThis.progressStore||localStorage
+const T=(en,es)=>preferences.values.language==='es'?es:en,es=()=>preferences.values.language==='es'
+const hero=()=>s.hero??([4,5].includes(ranked.player().hero)?ranked.player().hero:4),heroName=()=>hero()===4?'Mango':'Limón'
+const tr=t=>{const p=both(t);return (es()?p[1]??p[0]:p[0]).replaceAll('{hero}',heroName())}
+const esc=t=>String(t??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;'),e=t=>esc(tr(t))
+const $=q=>x.root.querySelector(q),load=()=>{let v;try{v=JSON.parse(store().getItem(key()))}catch{}return R.clean(v)}
+let saved=true
+const save=()=>{try{store().setItem(key(),JSON.stringify(s));saved=true}catch{saved=false}}
+const know=id=>journey.proven('logic')||roadmap.evidence()('n:'+id).passed
+const link=(h,text,cls='outline')=>'<button class="'+cls+'" data-go="'+h+'">'+text+'</button>'
+const starRow=r=>'<span class="qsStars" aria-label="'+R.marks(r)+' / 3">'+[1,2,4].map(b=>'<i class="'+(r&&r.s&b?'on':'')+'">★</i>').join('')+'</span>'
+
+export function show(ctx){
+ leave();x=ctx;s=load()
+ const h=location.hash.slice(1).replace(/^motiff-?/,''),l=/^w\d+-\d{3}$/.test(h)&&byId(h)
+ L=null
+ if(l){if(R.open(s,l,know))return level(l);return closed(l)}
+ if(/^\d+$/.test(h)&&worlds[h-1])return land(+h)
+ map()
+}
+export function leave(){player?.stop();player=null;view?.stop?.();view=null;for(const b of extras.splice(0))b.stop()}
+const extras=[]
+const go=h=>{history.pushState(null,'',location.pathname+location.search+'#motiff'+(h?'-'+h:''));show(x);scrollTo(0,0)}
+function frame(body,cls=''){x.root.innerHTML='<section id="qs" translate="no" class="'+cls+'">'+body+'</section>';$('#qs').addEventListener('click',ev=>{const b=ev.target.closest('[data-go],[data-lesson],[data-hero]');if(!b)return;if(b.dataset.go!==undefined)go(b.dataset.go);if(b.dataset.lesson){s.back=location.hash;save();journey.show(b.dataset.lesson)}if(b.dataset.hero){s.hero=+b.dataset.hero;save();const keep=L&&view?.state();show(x);if(keep)view?.restore(keep)}})}
+const heroes=()=>'<div class="qsHeroes" role="group" aria-label="'+T('Companion','Compañero')+'">'+[4,5].map(h=>'<button data-hero="'+h+'" aria-pressed="'+(hero()===h)+'"><img src="pet-'+(h===4?'mango':'limon')+'.webp" alt=""> '+(h===4?T('King Mango','Rey Mango'):T('Grandmaster Limón','Gran maestro Limón'))+'</button>').join('')+'</div>'
+
+// ---- the thirteen worlds
+function map(){
+ const total=playable*100,done=worlds.reduce((n,_,i)=>n+(i<playable?R.count(s,i+1):0),0),review=Object.keys(s.concepts).filter(c=>s.concepts[c].review),shown=Object.keys(concepts).filter(c=>R.mastered(s,c))
+ frame('<nav class="qsTop"><button class="outline" data-hub>← '+T('Archive','Archivo')+'</button></nav><p class="qsKick">MOTIFF</p><h1>'+T('The Coding Adventure','La aventura del código')+'</h1><p class="qsLead">'+T('Write programs and '+heroName()+' follows them, step by step. What you learn on the roadmap becomes something you can do here.','Escribe programas y '+heroName()+' los sigue, paso a paso. Lo que aprendes en el mapa se vuelve algo que puedes hacer aquí.')+'</p>'+heroes()+
+ '<p><b>'+done+' / '+total+'</b> '+T('levels solved','niveles resueltos')+(shown.length?' · '+shown.length+' '+T('ideas shown in practice','ideas demostradas en la práctica'):'')+'</p>'+
+ (review.length?'<div class="qsNote"><b>'+T('Worth another look','Vale la pena repasar')+'</b><p>'+review.map(c=>e(concepts[c][0])).join(' · ')+'</p></div>':'')+
+ '<ol class="qsWorlds">'+worlds.map((w,i)=>{const r=R.world(s,i+1,know),n=r.built?R.count(s,i+1):0
+  return '<li class="'+(r.open?'open':r.built?'shut':'later')+' '+(w.id||'')+'"><'+(r.built?'button data-go="'+(i+1)+'"':'div')+'><span class="qsNum">'+(i+1)+'</span><span><b>'+e(w.name)+'</b><small>'+e(w.learn)+'</small></span><em>'+(r.open?n+' / 100':r.built?'🔒 '+T('Locked','Cerrado'):T('Not built yet','Aún sin construir'))+'</em></'+(r.built?'button':'div')+'></li>'}).join('')+'</ol>')
+ $('[data-hub]').onclick=()=>x.hub()
+}
+const needs=r=>(r.need.length?'<p>'+T('To enter, pass these lessons. Reading them is not enough: each one ends with its own exercises.','Para entrar, supera estas lecciones. Leerlas no basta: cada una termina con sus ejercicios.')+'</p><p class="qsRow">'+r.need.map(l=>'<button class="primary" data-lesson="'+l+'">'+esc(journey.tr(journey.byId[l].title))+' →</button>').join('')+'</p>':'')+(r.before?'<p>'+T('Solve '+r.before+' more levels of the previous world.','Resuelve '+r.before+' niveles más del mundo anterior.')+'</p>':'')
+function closed(l){frame('<nav class="qsTop">'+link(l.world,'← '+e(worlds[l.world-1].name))+'</nav><h1>🔒 '+T('Not open yet','Todavía cerrado')+'</h1>'+(needs(R.world(s,l.world,know))||'<p>'+T('Solve more levels of the earlier groups first.','Resuelve primero más niveles de los grupos anteriores.')+'</p>'))}
+function land(n){
+ const w=worlds[n-1],r=R.world(s,n,know)
+ if(!r.built)return map()
+ const all=levelsOf(n),next=all.find(l=>!s.levels[l.id]?.s&&R.open(s,l,know))
+ frame('<nav class="qsTop">'+link('','← '+T('Worlds','Mundos'))+'</nav><p class="qsKick">'+T('World','Mundo')+' '+n+'</p><h1>'+e(w.name)+'</h1><p class="qsLead">'+e(w.learn)+'</p>'+
+ (r.open?'<p class="qsRow">'+(next?link(next.id,(R.count(s,n)?T('Continue','Continuar'):T('Start','Empezar'))+' · '+next.n+' →','primary'):'<b>'+T('Every open level is solved.','Todos los niveles abiertos están resueltos.')+'</b>')+'</p>':'<div class="qsNote"><b>🔒 '+T('This world is still closed','Este mundo sigue cerrado')+'</b>'+needs(r)+'</div>')+
+ bands.map((_,b)=>{const [from,to]=R.range(b),left=r.open?R.band(s,n,b):1
+  return '<section class="qsBand"><h2>'+e(bandNames[b])+' <small>'+from+'–'+to+'</small></h2>'+(r.open&&left?'<p class="qsSmall">🔒 '+T('Opens after '+left+' more solved above.','Se abre con '+left+' más resueltos arriba.')+'</p>':'')+'<ol class="qsLevels">'+all.slice(from-1,to).map(l=>{const k=s.levels[l.id];return '<li><button data-go="'+l.id+'" '+(left?'disabled':'')+' class="'+(k?.s?'done':'')+'" title="'+e(title(l))+'" aria-label="'+l.n+'. '+e(title(l))+'"><b>'+l.n+'</b>'+(l.concept?'<i class="qsNew" title="'+T('New idea','Idea nueva')+'">●</i>':'')+starRow(k)+'</button></li>'}).join('')+'</ol></section>'}).join('')+
+ '<p class="qsSmall"><i class="qsNew">●</i> '+T('teaches a new idea','enseña una idea nueva')+' · ★ '+T('works','funciona')+' · ★ '+T('no wasted actions','sin acciones de sobra')+' · ★ '+T('nothing said twice','nada dicho dos veces')+'</p>')
+}
+
+// ---- the words of a level
+const title=l=>{const t=families[l.family][0];return t[l.n%t.length]}
+const said=c=>c.k==='ask'?tr(facts[c.name][0]):c.k==='not'?tr(facts[c.a.name][1]):said(c.a)+(c.op==='&&'?T(' and ',' y '):T(', or else ',', o bien '))+said(c.b)
+function mission(l){
+ const out=[l.repair?tr(extra.repair):'',tr(families[l.family][1])]
+ if(l.rule)out.push(tr(extra.rule).replace('{x}',said(l.rule)))
+ out.push(...l.parts.map(p=>tr(parts[p])));if(l.places[0].order)out.push(tr(extra.sign).replace('{x}',[...l.places[0].order.toUpperCase()].join(', ')))
+ if(l.ban.length)out.push(T('turnLeft is not available.','turnLeft no está disponible.'))
+ if(l.budget)out.push(T('Energy: '+l.budget+' actions.','Energía: '+l.budget+' acciones.'))
+ if(l.places.length>1)out.push(T('The same program must work on all '+l.places.length+' maps.','El mismo programa debe funcionar en los '+l.places.length+' mapas.'))
+ return out.filter(Boolean)
+}
+const plainly=c=>c.k==='ask'?api[c.name][es()?2:1]:c.k==='not'?T('it is not true that ','no es cierto que ')+plainly(c.a):plainly(c.a)+(c.op==='&&'?T(' and ',' y '):T(' or ',' o '))+plainly(c.b)
+function outline(tree,d=0){return tree.map(k=>{const pad='  '.repeat(d);return pad+(k.k==='call'?api[k.name][es()?2:1]:k.k==='if'?T('if ','si ')+plainly(k.c)+':\n'+outline(k.then,d+1)+(k.else?.length?'\n'+pad+T('if not:','si no:')+'\n'+outline(k.else,d+1):''):k.k==='while'?T('while ','mientras ')+plainly(k.c)+':\n'+outline(k.body,d+1):T('repeat '+k.n.v+' times:','repetir '+k.n.v+' veces:')+'\n'+outline(k.body,d+1))}).join('\n')}
+// The first square where the good program does something other than walking, or where the broken one leaves the plan.
+function focus(l,at){
+ const good=record(l.places[at],l.ref),spot=ev=>[ev.world.state.x,ev.world.state.y]
+ if(l.start){const bad=record(l.places[at],l.start),i=good.events.findIndex((v,k)=>bad.events[k]?.name!==v.name||bad.events[k]?.value!==v.value);return spot(good.events[Math.max(0,i-1)]||good.events[0])}
+ return spot(good.events.find(v=>v.name!=='moveForward')||good.events[0])
+}
+const colour=(code,lang)=>tokens(code,lang).map(t=>{const c={note:'c',str:'s',num:'n',key:'k',bad:'x'}[t.k]||(t.k==='id'&&(t.t==='cat'?'o':Object.keys(api).some(a=>nameIn(a,lang)===t.t)?'f':''));return c?'<i class="'+c+'">'+esc(t.t)+'</i>':esc(t.t)}).join('')
+let sound
+function beep(f,ms=70){if(!s.sound)return;try{sound??=new AudioContext();const o=sound.createOscillator(),g=sound.createGain();o.frequency.value=f;o.type='triangle';g.gain.setValueAtTime(.06,sound.currentTime);g.gain.exponentialRampToValueAtTime(.001,sound.currentTime+ms/1000);o.connect(g).connect(sound.destination);o.start();o.stop(sound.currentTime+ms/1000)}catch{}}
+
+// ---- a new idea: what, why, an example, and a prediction before seeing it run
+function teach(id,done){
+ const c=concepts[id],place=demo(c[3]),tree=parse(c[4],'kotlin'),r=record(place,tree),end=r.world.state,code=print(tree,s.lang).text
+ const path=[];for(const v of [{world:r.first},...r.events]){const q=[v.world.state.x,v.world.state.y];if(!path.some(p=>p+''===q+''))path.push(q)}
+ for(const [y,row] of place.rows.entries())for(const [cx,ch] of [...row].entries())if(!'#~'.includes(ch)&&!path.some(p=>p+''===cx+','+y))path.push([cx,y])
+ const answer=[end.x,end.y]+'',spots=[...path.filter(p=>p+''!==answer).slice(-2),path.find(p=>p+''===answer)].sort((a,b)=>a[0]-b[0]||a[1]-b[1])
+ $('#qs').insertAdjacentHTML('beforeend','<div class="qsTeach" role="dialog" aria-modal="true" aria-labelledby="qsTeachT"><div><p class="qsKick">'+T('New idea','Idea nueva')+'</p><h2 id="qsTeachT">'+e(c[0])+'</h2><p>'+e(c[1])+'</p><p><b>'+T('Why it matters. ','Por qué importa. ')+'</b>'+e(c[2])+'</p><div class="qsDemo"><pre>'+colour(code,s.lang)+'</pre><div id="qsDemo"></div></div><p id="qsAsk"><b>'+T('Predict: where does '+heroName()+' stop?','Predice: ¿dónde se detiene '+heroName()+'?')+'</b></p><div class="qsRow" id="qsPick">'+spots.map((_,i)=>'<button class="outline" data-i="'+i+'">'+'ABC'[i]+'</button>').join('')+'</div><p class="qsRow"><button class="'+(s.seen[id]?'primary':'outline')+'" id="qsTeachGo">'+(s.seen[id]?T('Back to the level','Volver al nivel'):T('Skip','Saltar'))+'</button></p></div></div>')
+ const box=$('.qsTeach'),b=board($('#qsDemo'),{who:hero()===4?'mango':'limon',es:es(),theme:0,small:true});extras.push(b);b.draw(r.first,{spots})
+ let timer;const close=()=>{clearInterval(timer);b.stop();box.remove();s.seen[id]=1;save();done()}
+ $('#qsTeachGo').onclick=close;box.onkeydown=ev=>{if(ev.key==='Escape')close();if(ev.key==='Tab'){const f=[...box.querySelectorAll('button')],i=f.indexOf(document.activeElement);if(ev.shiftKey?i<=0:i===f.length-1){ev.preventDefault();f.at(ev.shiftKey?-1:0).focus()}}}
+ $('#qsPick').onclick=ev=>{const k=ev.target.closest('button');if(!k)return;const right=spots[k.dataset.i]+''===answer;$('#qsPick').remove();let i=0
+  $('#qsAsk').innerHTML='<b>'+(right?T('Yes. Watch it run.','Sí. Mira cómo se ejecuta.'):T('Not there. Watch each step.','Ahí no. Mira cada paso.'))+'</b>'
+  timer=setInterval(()=>{const v=r.events[i++];if(!v){clearInterval(timer);b.draw(r.world,{spots,pose:'idle'});$('#qsAsk').innerHTML+=' '+T('It stops at ','Se detiene en ')+'<b>'+'ABC'[spots.findIndex(p=>p+''===answer)]+'</b>.';return}b.draw(v.world,{spots,ms:350,pose:v.name})},500)
+  $('#qsTeachGo').className='primary';$('#qsTeachGo').textContent=T('Try it yourself','Ahora tú')+' →';$('#qsTeachGo').focus()}
+ $('#qsPick button').focus({preventScroll:true})
+}
+
+// ---- one level
+function level(l){
+ L=l;const w=worlds[l.world-1],mem=s.levels[l.id],drafts=s.code[l.id]??={}
+ const fresh=()=>l.start?JSON.parse(JSON.stringify(l.start)):[]
+ let tree=fresh(),text='',at=0,rec=null,pos=-1,timer=0,playing=false,hints=0,editor=null,breaks=new Set(),judged=false,spot=null,lines=[]
+ const lang=()=>s.lang
+ if(drafts[lang()]!==undefined){text=drafts[lang()];try{const t=toBlocks(parse(text,lang()));if(t)tree=t;else if(s.mode!=='code')s.mode='code'}catch{s.mode='code'}}
+ else text=print(tree,lang()).text
+ const said=w.say[hero()],voice=said[l.n%said.length]
+ frame('<nav class="qsTop">'+link(l.world,'← '+e(w.name))+'<span>'+e(bandNames[l.band])+' · '+l.n+' / 100 · ≈ '+l.minutes+' min</span>'+starRow(mem)+'<button class="outline" id="qsSound" aria-pressed="'+!!s.sound+'">'+(s.sound?'🔊':'🔇')+' '+T('Sound','Sonido')+'</button></nav>'+
+ '<h1>'+l.n+'. '+e(title(l))+'</h1><div class="qsGame"><div class="qsLeft"><div class="qsMaps" id="qsMaps"></div><div id="qsSky" class="qsSky"></div><div id="qsBoard"></div><p class="qsNow" id="qsNow" role="status"></p>'+
+ '<div class="qsPlay"><button class="primary" id="qsRun">▶ '+T('Run','Ejecutar')+'</button><button class="outline" id="qsStep">'+T('One step','Un paso')+' →</button><button class="outline" id="qsBack" aria-label="'+T('One step back','Un paso atrás')+'">←</button><button class="outline" id="qsAgain">⟲ '+T('Restart','Reiniciar')+'</button><label>'+T('Speed','Velocidad')+' <select id="qsSpeed">'+[[.5,T('slow','lenta')],[1,'normal'],[2.5,T('fast','rápida')],[8,T('very fast','muy rápida')]].map(([v,n])=>'<option value="'+v+'" '+(s.speed==v?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
+ '<label class="qsTime">'+T('Timeline','Línea de tiempo')+' <input type="range" id="qsTime" min="0" max="0" value="0" disabled><span id="qsCount"></span></label><div id="qsWatch"></div><div id="qsOut" aria-live="polite"></div></div>'+
+ '<div class="qsRight"><div class="qsSay"><img src="pet-'+(hero()===4?'mango':'limon')+'.webp" alt=""><p>'+e(voice)+'</p></div><div class="qsMission"><h2>'+T('Your mission','Tu misión')+'</h2>'+mission(l).map(m=>'<p>'+esc(m)+'</p>').join('')+'<p class="qsSmall">'+T('You practise: ','Practicas: ')+l.concepts.map(c=>'<button class="qsIdea" data-idea="'+c+'">'+e(concepts[c][0])+'</button>').join(' ')+'</p></div>'+
+ '<div class="qsModes" role="group" aria-label="'+T('Editor','Editor')+'">'+[['blocks',T('Blocks','Bloques')],['both',T('Blocks and code','Bloques y código')],['code',T('Code','Código')]].map(([m,n])=>'<button data-mode="'+m+'" aria-pressed="'+(s.mode===m)+'">'+n+'</button>').join('')+'<label>'+T('Language','Lenguaje')+' <select id="qsLang">'+Object.entries(languages).map(([k,n])=>'<option value="'+k+'" '+(k===lang()?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
+ '<div id="qsEdit"></div><div class="qsHints"><h2>'+T('Hints','Pistas')+'</h2><div id="qsHints"></div><button class="outline" id="qsHint"></button></div></div></div>','w'+l.world)
+ const world=()=>rec?pos<0?rec.first:rec.events[pos].world:record(l.places[at],[]).first
+ const b=board($('#qsBoard'),{who:hero()===4?'mango':'limon',es:es(),theme:l.world-1})
+ const keep=()=>{drafts[lang()]=text.slice(0,8000);save()}
+ const edited=()=>{halt();rec=null;pos=-1;judged=false;keep();paint();$('#qsOut').innerHTML=''}
+ const halt=()=>{clearTimeout(timer);playing=false;$('#qsRun').innerHTML='▶ '+T('Run','Ejecutar')}
+
+ function maps(){
+  $('#qsMaps').innerHTML=l.places.length>1?'<span>'+T('Map','Mapa')+'</span>'+l.places.map((_,i)=>'<button data-map="'+i+'" aria-pressed="'+(i===at)+'">'+(i+1)+'</button>').join(''):''
+  const f=l.places[at].flags;$('#qsSky').innerHTML=f?Object.entries(f).map(([k,v])=>'<span class="'+(v?'on':'')+'">'+({isRaining:v?'🌧️':'🌤️',isNight:v?'🌙':'☀️',isLanternLit:v?'🏮':'▫️'})[k]+' '+e(facts[k][v?0:1])+'</span>').join(''):''
+  $('#qsBoard').classList.toggle('night',!!f?.isNight);$('#qsBoard').classList.toggle('rain',!!f?.isRaining)
+ }
+ function edit(){
+  $('#qs').querySelectorAll('[data-mode]').forEach(m=>m.setAttribute('aria-pressed',m.dataset.mode===s.mode))
+  const box=$('#qsEdit'),blocky=s.mode!=='code'
+  box.innerHTML=(blocky?'<div id="qsBlocks"></div>':'')+(s.mode==='both'?'<div class="qsCode" id="qsView"></div>':'')+(blocky?'':'<div class="qsCode live"><div class="qsGutter" id="qsGutter"></div><div class="qsPaper"><pre id="qsInk" aria-hidden="true"></pre><textarea id="qsText" spellcheck="false" autocapitalize="off" autocomplete="off" maxlength="8000" aria-label="'+T('Program','Programa')+'"></textarea></div></div><div class="qsRow" id="qsWords"></div><p class="qsSmall">'+T('Click a line number to pause there. Tab completes a word.','Haz clic en un número de línea para pausar ahí. Tab completa una palabra.')+'</p>')
+  editor=null
+  if(blocky)editor=blocks($('#qsBlocks'),{tree,allow:l.allow,forms:l.forms,es:es(),most:l.most,changed(){text=print(tree,lang()).text;edited()}})
+  else{
+   const area=$('#qsText');area.value=text
+   area.oninput=()=>{text=area.value;edited();words()};area.onclick=area.onkeyup=words;area.onscroll=()=>{$('#qsInk').scrollLeft=area.scrollLeft}
+   area.onkeydown=ev=>{
+    if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)){ev.preventDefault();run()}
+    else if(ev.key==='Tab'&&!ev.shiftKey){const w=suggest();if(w.part&&w.list.length){ev.preventDefault();put(w,w.list[0])}}
+    else if(ev.key==='Enter'){const a=area.selectionStart,row=area.value.slice(0,a).split('\n').at(-1),pad=/^\s*/.exec(row)[0]+(row.trimEnd().endsWith('{')?'    ':'');if(pad){ev.preventDefault();area.setRangeText('\n'+pad,a,area.selectionEnd,'end');area.oninput()}}
+   }
+   $('#qsWords').onclick=ev=>{const k=ev.target.closest('button');if(k)put(suggest(),k.dataset.w)}
+   $('#qsGutter').onclick=ev=>{const n=+ev.target.closest('button')?.dataset.line;if(!n)return;breaks.has(n)?breaks.delete(n):breaks.add(n);paint()}
+   words()
+  }
+  paint()
+ }
+ // Completion: the names this level offers, filtered by the word under the cursor.
+ function suggest(){const area=$('#qsText'),a=area.selectionStart,part=/[A-Za-z_]*$/.exec(area.value.slice(0,a))[0],list=l.allow.map(n=>nameIn(n,lang())).filter(n=>n.toLowerCase().startsWith(part.toLowerCase())&&n!==part);return {part,list,a,dot:/cat\.[A-Za-z_]*$/.test(area.value.slice(0,a))}}
+ function words(){const w=suggest();$('#qsWords').innerHTML=w.list.slice(0,14).map(n=>'<button class="outline" data-w="'+n+'">'+n+'</button>').join('')}
+ function put(w,name){const area=$('#qsText'),ask=api[Object.keys(api).find(n=>nameIn(n,lang())===name)][0]==='ask',tail=ask?'()':'()'+(lang()==='kotlin'?'':';');area.focus();area.setRangeText((w.dot?'':'cat.')+name+tail,w.a-w.part.length,w.a,'end');area.oninput()}
+ function paint(){
+  const v=rec?.events[pos],now=rec?.problem&&pos===rec.events.length-1&&rec.problem.line||v?.line||0
+  const row=(t,i)=>'<span class="'+(i+1===now?'now':'')+'">'+(colour(t,lang())||' ')+'</span>'
+  if($('#qsView'))$('#qsView').innerHTML='<pre>'+(text?text.split('\n').map(row).join('\n'):'<i class="c">'+T('// Your blocks become code here','// Aquí tus bloques se vuelven código')+'</i>')+'</pre>'
+  if($('#qsInk')){$('#qsInk').innerHTML=text.split('\n').map(row).join('\n')+'\n';const n=Math.max(6,text.split('\n').length);$('#qsText').style.height=$('#qsInk').style.height=(n*24+20)+'px';$('#qsGutter').innerHTML=text.split('\n').map((_,i)=>'<button data-line="'+(i+1)+'" class="'+(breaks.has(i+1)?'stop':'')+(i+1===now?' now':'')+'" aria-label="'+T('Pause at line ','Pausar en la línea ')+(i+1)+'" aria-pressed="'+breaks.has(i+1)+'">'+(i+1)+'</button>').join('')}
+  if(editor)editor.mark(now?lines[now-1]:null)
+  $('#qsTime').max=rec?rec.events.length:0;$('#qsTime').value=pos+1;$('#qsTime').disabled=!rec?.events.length;$('#qsCount').textContent=rec?pos+1+' / '+rec.events.length:''
+  const act=v?.k==='act'?v.name:'idle',ended=rec&&pos===rec.events.length-1
+  b.draw(world(),{pose:ended&&rec.problem?'sad':ended&&rec.ok?'win':act,ms:playing?pace(v)*.85:160,mark:spot})
+  $('#qsNow').innerHTML=v?tell(v):b.where(world())
+  watch(v)
+ }
+ const pace=v=>(v?.k==='act'?430:210)/s.speed
+ const tell=v=>v.k==='ask'?'<code>cat.'+nameIn(v.name,lang())+'()</code> → <b class="'+v.value+'">'+v.value+'</b>':v.k==='act'?'<code>cat.'+nameIn(v.name,lang())+'()</code>':v.k==='print'?T('Prints: ','Imprime: ')+esc(v.text):v.k==='set'?'<code>'+esc(v.name)+' = '+esc(v.value)+'</code>':v.k==='if'?(v.value?T('The condition is true: enter the block.','La condición es verdadera: entra al bloque.'):T('The condition is false: skip the block.','La condición es falsa: salta el bloque.')):v.value?(v.count?T('Lap '+v.count+' of '+v.of+'.','Vuelta '+v.count+' de '+v.of+'.'):T('Another lap.','Otra vuelta.')):T('The loop ends.','El ciclo termina.')
+ function watch(v){
+  const vars=Object.entries(v?.vars||{}),out=(rec?.events.slice(0,pos+1)||[]).filter(q=>q.k==='print').map(q=>q.text),st=world().state,bag=[st.key&&T('key','llave'),st.parcel&&T('parcel','paquete')].filter(Boolean)
+  $('#qsWatch').innerHTML='<dl class="qsVars"><dt>'+T('Actions','Acciones')+'</dt><dd>'+(v?.actions||0)+(l.budget?' / '+l.budget:'')+'</dd><dt>'+T('Bag','Bolsa')+'</dt><dd>'+(bag.join(', ')||T('empty','vacía'))+'</dd>'+vars.map(([k,q])=>'<dt><code>'+esc(k)+'</code></dt><dd>'+esc(q)+'</dd>').join('')+'</dl>'+(out.length?'<pre class="qsConsole">'+esc(out.slice(-12).join('\n'))+'</pre>':'')
+ }
+ function start(){ // reads the program and runs it once in memory. The page then shows that run.
+  let t
+  try{t=parse(text,lang());const used=l.ban.find(n=>JSON.stringify(t).includes('"'+n+'"'));if(used)throw Object.assign(Error(),{line:text.split('\n').findIndex(r=>r.includes(nameIn(used,lang())))+1,text:'turnLeft is not available on this level.|turnLeft no está disponible en este nivel.'})}
+  catch(err){if(!err.text){if(err instanceof RangeError)err=Object.assign(err,{line:1,text:'This program has too many brackets inside each other.|Este programa tiene demasiados paréntesis unos dentro de otros.'});else throw err}
+   $('#qsOut').innerHTML='<div class="qsBad"><b>'+T('I can’t read line ','No puedo leer la línea ')+err.line+'</b><pre>'+esc(text.split('\n')[err.line-1]||'')+'</pre><p>'+e(err.text)+'</p></div>';beep(160,160);return false}
+  if(!t.length){$('#qsOut').innerHTML='<div class="qsBad"><p>'+T('The program is empty. Add the first instruction.','El programa está vacío. Agrega la primera instrucción.')+'</p></div>';return false}
+  parsed=t;lines=editor?print(tree,lang()).at:[]
+  rec=record(l.places[at],t,lang(),{budget:l.budget});pos=-1;judged=false;$('#qsOut').innerHTML='';return true
+ }
+ function advance(){
+  if(!rec&&!start())return false
+  if(pos>=rec.events.length-1){judge();return false}
+  pos++;const v=rec.events[pos];paint()
+  if(v.k==='act')beep(v.bad?150:{moveForward:330,jump:520,eat:600,drink:660,pickUp:560,openDoor:440,pull:400}[v.name]||300)
+  if(pos===rec.events.length-1)judge()
+  return pos<rec.events.length-1
+ }
+ function roll(){
+  if(!playing)return
+  const more=advance(),v=rec?.events[pos]
+  if(!more){halt();return}
+  const line=rec.events[pos+1]?.line
+  if(breaks.has(line)&&line!==v.line){halt();$('#qsNow').innerHTML+=' · '+T('Paused before line ','En pausa antes de la línea ')+line;return}
+  timer=setTimeout(roll,pace(v))
+ }
+ function run(){
+  if(playing)return halt()
+  if(!rec||pos>=rec.events.length-1){rec=null;if(!start())return}
+  playing=true;$('#qsRun').innerHTML='❚❚ '+T('Pause','Pausa');roll()
+ }
+ // ---- the verdict
+ function why(p){
+  const row=text.split('\n')[p.line-1]?.trim(),where=row?T('line ','la línea ')+p.line+' ('+row+')':T('the end','el final')
+  const smart=l.world>1&&(p.why==='wall'||p.why==='wet')
+  return '<p>'+esc(tr(problems[p.why]||p.text).replace('{line}',where))+'</p><p>'+esc(b.where(rec.world))+'. '+(rec.events.findLast(q=>q.k==='ask')?T('Last answer: ','Última respuesta: ')+'<code>'+nameIn(rec.events.findLast(q=>q.k==='ask').name,lang())+'() = '+rec.events.findLast(q=>q.k==='ask').value+'</code>.':'')+'</p><p><b>'+heroName()+':</b> '+e((advice[p.why]||advice.other)[smart?1:0]||advice.other[0])+'</p>'
+ }
+ function judge(){
+  if(judged)return;judged=true
+  const result=trial(l,parsed,lang()),got=stars(l,result),first=R.attempt(s,l,result,got,hints,Date.now()),r=s.levels[l.id]
+  save()
+  globalThis.saga?.react?.(result.ok?'win':'retry')
+  if(!result.ok){
+   beep(170,220);const here=!rec.ok,blocks_=result.problem.why==='blocks'
+   $('#qsOut').innerHTML='<div class="qsMiss"><b>'+esc(mentor.voice(hero(),'retry'))+'</b>'+(here?why(rec.problem):blocks_?'<p>'+e(problems.blocks)+' '+result.blocks+' / '+l.most+'.</p>':'<p>'+T('It works on this map, but not on map '+(result.at+1)+'. The program assumed something that is not always true.','Funciona en este mapa, pero no en el mapa '+(result.at+1)+'. El programa supuso algo que no siempre es cierto.')+'</p><button class="primary" id="qsSee">'+T('See map '+(result.at+1),'Ver el mapa '+(result.at+1))+' →</button>')+
+   (r.t>=3&&!r.s?'<p class="qsRow">'+T('Stuck? The lesson explains this idea.','¿Atascado? La lección explica esta idea.')+' <button class="outline" data-lesson="'+(l.world===1?'flow':l.concepts.some(c=>['and','or','not'].includes(c))?'truth':'flow')+'">'+T('Open the lesson','Abrir la lección')+'</button> '+T('Your program stays saved here.','Tu programa queda guardado aquí.')+'</p>':'')+'</div>'
+   $('#qsOut').scrollIntoView({block:'nearest'})
+   if($('#qsSee'))$('#qsSee').onclick=()=>{at=result.at;maps();rec=null;run()}
+   return
+  }
+  [523,659,784].forEach((f,i)=>setTimeout(()=>beep(f,160),i*120))
+  $('.qsTop .qsStars').outerHTML=starRow(r)
+  const next=levelsOf(l.world)[l.n],nextWorld=!next&&worlds[l.world]&&R.world(s,l.world+1,know).open,proof=l.band===5?proofs[l.world-1][l.n-96]:null
+  const row=(ok,a,bad)=>'<li class="'+(ok?'ok':'')+'">'+(ok?'★':'☆')+' '+a+(ok?'':' '+bad)+'</li>'
+  $('#qsOut').innerHTML='<div class="qsWin"><b>'+esc(mentor.voice(hero(),'win'))+'</b><ul>'+row(true,T('It works'+(l.places.length>1?' on all '+l.places.length+' maps':''),'Funciona'+(l.places.length>1?' en los '+l.places.length+' mapas':'')),'')+
+   row(got.efficient,T('No wasted actions','Sin acciones de sobra'),'· '+result.actions+' → '+l.par.actions)+row(got.clear,T('Nothing said twice','Nada dicho dos veces'),'· '+result.blocks+' → '+l.par.blocks+' '+T('instructions','instrucciones'))+'</ul><p><b>'+T('Why it works. ','Por qué funciona. ')+'</b>'+e(families[l.family][3])+'</p>'+
+   (saved?'':'<p>'+T('It could not be saved on this device.','No se pudo guardar en este dispositivo.')+'</p>')+(proof?'<div id="qsProof"></div>':'')+
+   '<details><summary>'+T('Compare with another solution','Comparar con otra solución')+'</summary><pre>'+colour(print(l.ref,lang()).text,lang())+'</pre><p>'+compare(result)+'</p></details><p class="qsRow">'+(next&&R.open(s,next,know)?link(next.id,T('Next level','Siguiente nivel')+' →','primary'):nextWorld?link(l.world+1,T('Next world','Siguiente mundo')+' →','primary'):link(l.world,T('Back to the world','Volver al mundo'),'primary'))+'</p></div>'
+  if(proof)reason(proof,r)
+  $('#qsOut .primary')?.focus({preventScroll:true});$('#qsOut').scrollIntoView({block:'nearest'})
+ }
+ const compare=r=>r.blocks===l.par.blocks&&r.actions===l.par.actions?T('Yours has the same size and the same cost. If they look different, both are right: keep the one you would understand in a month.','La tuya tiene el mismo tamaño y el mismo costo. Si se ven distintas, ambas son correctas: quédate con la que entenderías dentro de un mes.'):r.blocks>l.par.blocks?T('This one is shorter. Look for lines of yours that appear in both branches or that a loop could say once.','Esta es más corta. Busca líneas tuyas que aparezcan en las dos ramas o que un ciclo pueda decir una vez.'):r.blocks<l.par.blocks?T('Yours is shorter than this one. Shorter is good while it is still easy to read.','La tuya es más corta que esta. Más corta es mejor mientras siga siendo fácil de leer.'):T('Same size, but this one takes fewer actions.','Mismo tamaño, pero esta usa menos acciones.')
+ function reason(q,r){
+  const order=[1,2,3].sort((p,k)=>(p*7+l.n)%5-(k*7+l.n)%5),box=$('#qsProof')
+  box.innerHTML='<p><b>'+T('Explain it: ','Explícalo: ')+e(q[0])+'</b></p>'+order.map(i=>'<button class="outline" data-a="'+i+'">'+e(q[i])+'</button>').join('')+'<p id="qsProofSay" role="status">'+(r.p?'✓ '+T('You explained this before.','Ya explicaste esto antes.'):'')+'</p>'
+  box.onclick=ev=>{const k=ev.target.closest('button');if(!k)return;if(k.dataset.a==='1'){r.p=1;save();box.querySelectorAll('button').forEach(z=>z.disabled=true);k.classList.add('ok');$('#qsProofSay').textContent='✓ '+T('That is the reason.','Esa es la razón.')}else{k.disabled=true;$('#qsProofSay').textContent=T('Not that one. Think about what your program does when the map changes or a line moves.','Esa no. Piensa en qué hace tu programa cuando cambia el mapa o se mueve una línea.')}}
+ }
+ // ---- five layers of help. The whole answer only when it is asked for.
+ function help(){
+  const all=print(l.ref,lang()).text.split('\n'),part=Math.max(1,Math.ceil(all.length/2)),f=families[l.family]
+  const list=['<p>'+e(f[2])+'</p>','<p>'+(l.start?T('Look at the marked square. Up to there the program does what it should.','Mira la casilla marcada. Hasta ahí el programa hace lo que debe.'):T('Look at the marked square. The first step that is not walking happens there.','Mira la casilla marcada. Ahí ocurre el primer paso que no es caminar.'))+'</p>','<p>'+T('One plan in plain words:','Un plan en palabras sencillas:')+'</p><pre>'+esc(outline(l.ref))+'</pre>','<p>'+T('The beginning of one solution:','El comienzo de una solución:')+'</p><pre>'+colour(all.slice(0,part).join('\n'),lang())+'\n…</pre>','<p>'+T('One full solution:','Una solución completa:')+'</p><pre>'+colour(all.join('\n'),lang())+'</pre><p>'+e(f[3])+'</p>']
+  $('#qsHints').innerHTML=list.slice(0,hints).map((h,i)=>'<div class="qsHelp"><small>'+(i+1)+' / 5</small>'+h+'</div>').join('')
+  $('#qsHint').textContent=[T('Give me an idea','Dame una idea'),T('Show me where to look','Muéstrame dónde mirar'),T('Show me a plan','Muéstrame un plan'),T('Show me the beginning','Muéstrame el comienzo'),T('Show me the whole solution','Muéstrame la solución completa')][hints]||T('No more hints','No hay más pistas');$('#qsHint').disabled=hints>4
+  spot=hints>1?focus(l,at):null
+ }
+ $('#qsHint').onclick=()=>{hints++;help();paint()}
+ $('#qsRun').onclick=run
+ $('#qsStep').onclick=()=>{halt();if(rec&&pos>=rec.events.length-1)return;advance()}
+ $('#qsBack').onclick=()=>{halt();if(rec&&pos>=0){pos--;paint()}}
+ $('#qsAgain').onclick=()=>{halt();rec=null;pos=-1;$('#qsOut').innerHTML='';paint()}
+ $('#qsSpeed').onchange=ev=>{s.speed=+ev.target.value;save()}
+ $('#qsTime').oninput=ev=>{halt();pos=+ev.target.value-1;paint()}
+ $('#qsMaps').onclick=ev=>{const k=ev.target.closest('[data-map]');if(k){at=+k.dataset.map;halt();rec=null;pos=-1;maps();help();paint()}}
+ $('#qsSound').onclick=ev=>{s.sound=!s.sound;save();ev.currentTarget.setAttribute('aria-pressed',s.sound);ev.currentTarget.textContent=(s.sound?'🔊 ':'🔇 ')+T('Sound','Sonido');beep(440)}
+ $('#qs').addEventListener('click',ev=>{
+  const m=ev.target.closest('[data-mode]'),i=ev.target.closest('[data-idea]')
+  if(i){halt();return teach(i.dataset.idea,()=>i.focus())}
+  if(!m||m.dataset.mode===s.mode)return
+  if(s.mode==='code'){let t=null;try{t=toBlocks(parse(text,lang()))}catch{}if(!t&&text.trim()){$('#qsOut').innerHTML='<div class="qsBad"><p>'+T('This code can’t be shown as blocks: it has a mistake or uses variables. It stays here as code.','Este código no se puede mostrar en bloques: tiene un error o usa variables. Sigue aquí como código.')+'</p></div>';return}tree=t||[];text=print(tree,lang()).text}
+  halt();rec=null;pos=-1;s.mode=m.dataset.mode;keep();edit()
+ })
+ $('#qsLang').onchange=ev=>{
+  let t=null;try{t=toBlocks(parse(text,lang()))}catch{}
+  s.lang=ev.target.value;halt();rec=null;pos=-1;breaks.clear()
+  // A program with variables has no blocks, so each language keeps its own draft.
+  if(t){tree=t;text=print(tree,lang()).text}else text=drafts[lang()]??''
+  keep();help();edit()
+ }
+ view={stop(){clearTimeout(timer);playing=false;b.stop()},state:()=>({at,hints}),restore(k){at=k.at;hints=k.hints;maps();help();paint()}}
+ maps();help();edit()
+ if(l.concept&&!s.seen[l.concept])teach(l.concept,()=>$('#qsEdit button,#qsText')?.focus({preventScroll:true}))
+}

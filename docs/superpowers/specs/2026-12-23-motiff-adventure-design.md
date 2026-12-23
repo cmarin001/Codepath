@@ -1,0 +1,49 @@
+# MOTIFF, the coding adventure: design and status
+
+## What the audit found
+
+- Lessons `truth` and `flow` on the roadmap already end in graded exercises. The first world depends on them, or on the `logic` module being shown by assessment.
+- `pal3d.js` already animates Mango and Limón in 3D, so the board reuses those models.
+- The existing IDE sends Kotlin to a remote compiler. It cannot pause, step or report which instruction moved the character, so the adventure needs its own runner.
+
+## How programs run: approaches considered
+
+| Approach | For | Against |
+|---|---|---|
+| Own runner for the part of each language the levels teach (chosen) | Steps, breakpoints and timeline. Works offline and for guests. Code is walked as a tree and never becomes JavaScript, so it can reach only the game | Not the whole language |
+| Send code to a real compiler | Whole language | No stepping, needs a network, and learner code leaves the site |
+| Compile in the browser with WebAssembly | Closer to the real thing | No practical Kotlin or Rust compiler of a reasonable size |
+
+`hosted/tests/quest-real.mjs` compiles every reference program with the real `kotlinc` and `javac` and compares each call. Rust has no such comparison yet, because no Rust compiler was available.
+
+## Parts
+
+| File in `hosted/public` | Job |
+|---|---|
+| `quest-world.js` | Grid, rules, commands and questions, and an independent solver |
+| `quest-lang.js` | Kotlin, Java and Rust to one tree, the step-by-step runner, and tree to code |
+| `quest-check.js` | Runs a program on every map of a level and gives the three stars |
+| `quest-levels.js` | Level plan and deterministic generator |
+| `quest-text.js` | Every sentence, `English\|Español` |
+| `quest-state.js` | Opening of worlds and groups, attempts, mastery and review |
+| `quest-board.js`, `quest-blocks.js`, `quest.js`, `quest.css` | Drawing, block editor and pages |
+
+Progress is saved under `codepath-quest-v1` with the rest of the learner's account data.
+
+## Rules
+
+- A level is judged by what the program does on every map, never by its text.
+- Three stars: it works, no wasted actions, nothing said twice. Attempts and hints never remove stars.
+- A group opens with four of every five levels of the previous one. A world opens with 40 solved in the previous world.
+- A program stops after 3,000 steps. Programs are limited to 8,000 characters and 30 nested blocks.
+- Level IDs and definitions are pinned by a fingerprint in the test, because saved progress refers to them.
+
+## Milestones
+
+1. **Done:** engine, three languages, blocks, unlocking, saving, worlds 1 to 3 (300 levels). See [the level report](../../quest-levels.md).
+2. Worlds 4 to 6: nested logic, variables, functions. The runner already has variables and arithmetic. It needs user functions.
+3. Worlds 7 to 9: collections, objects, lambdas.
+4. Worlds 10 and 11: algorithms and design patterns, with several characters on the board.
+5. Worlds 12 and 13: concurrency and the final trials with written reasoning.
+
+Not done from the brief: links to ranked play, custom input values for a map, and typed (not chosen) explanations in the last trials.
