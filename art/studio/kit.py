@@ -262,13 +262,14 @@ def room():
         n = more(26, 80); rows = more(8, 24); v = [Vector((wx + s*(ww/2 + .30 - .34*(k/n)*(1 - .55*sin(pi*min(1, i/rows*1.15)))), D/2 - .20 + .055*sin(k/n*TAU*4.5), wz + wh/2 + .28 - i/rows*(wh + .75))) for i in range(rows+1) for k in range(n+1)]; p.add(v, [(i*(n+1)+k, i*(n+1)+k+1, (i+1)*(n+1)+k+1, (i+1)*(n+1)+k) for i in range(rows) for k in range(n)], 'cloth', '#3f6d74')
     p.tube([(wx - 1.35, D/2 - .2, wz + wh/2 + .30), (wx + 1.35, D/2 - .2, wz + wh/2 + .30)], .035, 'wood', '#5f402c')
     fx, fy = -1.35, D/2 - .28      # fireplace of river stones
+    for x, zz, w, h in ((-.87, .73, .56, 1.46), (.87, .73, .56, 1.46), (0, 1.71, 2.30, .50)): p.box((w, .30, h), 'matte', '#6f6255', at(fx + x, fy - .09, zz), .02, 3, .01)      # mortar
     z = 0
     for row in range(9):      # cut stones in rows, with an arch over the fire
         hh = r.uniform(.19, .24); x = -1.17
         while x < 1.12:
             w = min(r.uniform(.24, .46), 1.17 - x); mid = x + w/2; x += w
             if abs(mid) < .56 + w/2 and z < .62 or abs(mid) < .86 and math.hypot(mid, max(0, z + hh/2 - .62)) < .84 and z + hh/2 > .40: continue
-            p.box((w - .022, .40 + r.uniform(-.03, .04), hh - .022), 'matte', mix_hex(r.choice(['#8d857b', '#a39a8c', '#77777c', '#9a8672']), '#b8ab98', r.random()*.6), at(fx + mid, fy - .10, z + hh/2, ry=r.uniform(-.02, .02)), .045, 3, .022)
+            p.box((w - .012, .40 + r.uniform(-.03, .04), hh - .012), 'matte', mix_hex(r.choice(['#8d857b', '#a39a8c', '#77777c', '#9a8672']), '#b8ab98', r.random()*.6), at(fx + mid, fy - .10, z + hh/2, ry=r.uniform(-.02, .02)), .045, 3, .022)
         z += hh
     for k in range(9): a = pi*(k + .5)/9; p.box((.215, .46, .235), 'matte', mix_hex('#a08b74', '#c2b199', r.random()), at(fx + cos(a)*.70, fy - .13, .62 + sin(a)*.70, ry=pi/2 - a), .04, 3, .014)
     p.box((2.35, .42, 1.95), 'matte', '#5c5a5a', at(fx, fy + .12, .97), .04); p.box((1.30, .10, 1.10), 'matte', '#17100d', at(fx, fy - .13, .56), .02); p.box((2.75, .62, .14), 'wood', '#7a5036', at(fx, fy - .12, 2.02), .03, 3, .01); p.box((1.7, D/2 - 2.0, .07), 'matte', '#75767a', at(fx, fy - .52, .035), .03, 3, .02); p.box((1.3, .55, 2.2), 'matte', wall, at(fx, fy + .1, 3.15), .03, 3)

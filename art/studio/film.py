@@ -11,7 +11,7 @@ quick = float(os.environ.get('QUICK', 0)); sc = renderer(*(round(v*(quick or 1))
 try: sc.cycles.denoiser = 'OPTIX'
 except TypeError: pass
 if hasattr(sc.cycles, 'denoising_use_gpu'): sc.cycles.denoising_use_gpu = True
-sc.view_settings.look = 'None'; sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = S.get('exposure', .35 if S['scene'] == 'garden' else .1)      # keeps orange orange
+sc.view_settings.look = 'None'; sc.view_settings.view_transform = 'Khronos PBR Neutral'; sc.view_settings.exposure = S.get('exposure', .6 if S['scene'] == 'garden' else .15)      # keeps orange orange
 kit = {o.name: o for o in bpy.data.objects if o.type == 'MESH'}
 for o in kit.values(): o.hide_render = True
 
@@ -27,7 +27,7 @@ class Actor:
             if o.name.startswith(('gear_', 'prop_')): o.hide_render = o.name != 'gear_-1'
         for g in gear: g.hide_render = True      # the other animal's collar must not flatten this coat
         if who != 'mouse': eyes(who)
-        self.keys = face(self.parts) if who != 'mouse' else {}
+        had = set(bpy.data.objects); self.keys = face(self.parts) if who != 'mouse' else {}; self.lashes = [o for o in bpy.data.objects if o not in had and o.name.startswith('lash')]
         self.furs = grow(who, [o for o in self.parts if o.type == 'MESH' and 'Coat' in o.data.attributes], count, thick)
         for g in gear: g.hide_render = False
         self.clips = {}; names = [n for n in json.load(open(os.path.join(cast_dir, 'clips.json')))[who]]; self.speed = json.load(open(os.path.join(cast_dir, 'clips.json')))[who]
@@ -76,6 +76,7 @@ class Actor:
             for k in self.keys.get(name, []): k.value = max(0, min(1.2, self.level(name, t, rest)))
         lid = self.level('lids', t, -1); shut = max(0, lid)
         if lid < 0 and 'sleep' in self.clips: shut = max([0] + [max(0, 1 - abs(t - at)/.11)**.6 for at in self.act.get('blink', [1.7, 4.4])])
+        for o in self.lashes: o.hide_render = shut < .35      # on an open eye they would read as an angry brow
         if lid >= 0 or shut:
             closed = self.sample('sleep', 0, False)
             for S_ in 'LR': b = self.rig.pose.bones['lid' + S_]; q = Quaternion(closed['lid' + S_]['rotation_quaternion']); b.rotation_quaternion = (Quaternion() if lid >= 0 else b.rotation_quaternion).slerp(q, shut)
@@ -152,7 +153,7 @@ def house():
     world((.05, .10, .26), .55); light('AREA', 'moon', (2.6, 5.8, 4.2), 420, (.50, .68, 1), 1.5, (.9, 0, 0)); light('POINT', 'lamp', (2.9, 1.9, 3.3), 42, (1, .70, .40), .35); light('AREA', 'fill', (.6, -5.4, 4), 42, (1, .78, .58), 4, (-.5, 0, .5)); light('AREA', 'dusk', (-4.4, -1.15, .7), 26, (.45, .62, 1), .7, (-1, -1.1, 0))
     fire = light('POINT', 'fire', (-1.35, 1.95, .55), 150, (1, .42, .13), .22); moving.append(flames((-1.35, 2.30, .20), .95, .78))
     for x, z in ((-2.25, 2.30), (-2.02, 2.40), (-.52, 2.26)): moving.append(flames((x, 2.47, z), .07, .13, 1)); light('POINT', 'candle', (x, 2.36, z + .10), 3.2, (1, .55, .2), .03)
-    m, t, b = nodes('spark'); b.inputs['Emission Color'].default_value = (1, .38, .06, 1); b.inputs['Emission Strength'].default_value = 14; bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=.008); f = bpy.context.object; f.data.materials.append(m); f.hide_render = True
+    m, t, b = nodes('spark'); b.inputs['Emission Color'].default_value = (1, .38, .06, 1); b.inputs['Emission Strength'].default_value = 14; bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=2, radius=.006); f = bpy.context.object; f.data.materials.append(m); f.hide_render = True
     for i in range(14):
         o = bpy.data.objects.new('spark', f.data); bpy.context.collection.objects.link(o); o.visible_diffuse = False
         def rise(t, o=o, i=i): u = (t*.55 + i*.618) % 1; o.location = (-1.35 + .55*math.sin(i*4.1) + .10*math.sin(t*3 + i), 2.22 + .1*math.cos(i), .35 + u*1.05); o.scale = (1.2*(1 - u),)*3
@@ -181,4 +182,5 @@ for f in range(first, frames, step):
     k = S['camera']; a, b = next(((a, b) for a, b in zip(k, k[1:]) if a[0] <= t <= b[0]), (k[-1], k[-1])); u = smooth((t - a[0])/(b[0] - a[0])) if b[0] > a[0] else 0
     at = Vector(a[1]).lerp(Vector(b[1]), u); to = Vector(a[2]).lerp(Vector(b[2]), u); aim(cam, at, to); cam.data.lens = a[3] + (b[3]-a[3])*u; bpy.context.view_layer.update(); [q.finish(t) for q in cast.values()]; crumb and carry(t)
     look = S.get('focus', 'target'); spot = to if look == 'target' else cast[look].rig.matrix_world @ cast[look].rig.pose.bones['head'].head; cam.data.dof.focus_distance = (spot - at).length
+    if quick: print('HEADS', {n: tuple(round(v, 2) for v in a.rig.matrix_world @ a.rig.pose.bones['head'].tail) for n, a in cast.items()})
     shot(path)

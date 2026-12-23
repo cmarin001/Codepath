@@ -107,9 +107,10 @@ def grow(who, objects, count, thick=.0021):
     """Fur for every painted part, shared out by how much hair it can hold."""
     mat = fur_material(who); out = []
     for o in objects:
-        big = o.name.startswith('body'); under_material(who, o)
-        lid = o.name.startswith('lid')      # velvet, so a closed eye looks like the rest of the face
-        out.append(Fur(o, who, count if big else count // (16 if lid else 26), seed=len(out)+1, mat=mat, thick=thick*(.6 if lid else 1), short=.055 if lid else 0))
+        big = o.name.startswith('body'); lid = o.name.startswith('lid')      # velvet in the colour of the cheek, so a closed eye looks like the rest of the face
+        if lid: o.data.attributes['Coat'].data.foreach_set('color', np.tile([1, 0, .25, .22], len(o.data.vertices)).astype('f'))
+        under_material(who, o)
+        out.append(Fur(o, who, count if big else count // (9 if lid else 26), seed=len(out)+1, mat=mat, thick=thick*(.6 if lid else 1), short=.10 if lid else 0))
     return out
 
 IRIS = {'mango': ('#0d3a2a', '#3f9a58', '#c6ed84'), 'limon': ('#052f27', '#1f9d68', '#57efae'), 'mouse': ('#0a0605', '#1c100c', '#4a2a1c')}
@@ -162,7 +163,7 @@ def face(parts):
         like(l, 'lash', v, f, dark)
     for m in get('mouth'):
         w = max(abs(v.co.x) for v in m.data.vertices)
-        def smile(v, w=w): u = (abs(v.x)/w)**2; v.x *= 1.12; v.z += .52*w*u; v.y += .16*w*u; return v
+        def smile(v, w=w): u = (abs(v.x)/w)**2; v.x *= 1.30; v.z += .80*w*u; v.y += .34*w*u; return v
         key(m, 'smile', smile)
     for m in get('philtrum'):
         low = min((v.co for v in m.data.vertices), key=lambda c: c.z).copy(); low.x = 0
@@ -189,8 +190,8 @@ def flames(at, width, tall, count=7):
     bend = op('MULTIPLY', op('MULTIPLY', turbulence(1.1, 1.7, 1.5, 1), z), 2.3); lick = op('MULTIPLY', turbulence(3.2, 2.6, 2.7, 3), op('ADD', .25, op('MULTIPLY', z, .9)))
     body = op('MULTIPLY', .62, op('POWER', op('MAXIMUM', op('SUBTRACT', 1, z), 0), .75)); foot = op('MINIMUM', 1, op('ADD', .45, op('MULTIPLY', z, 3)))
     d = op('ADD', op('SUBTRACT', op('MULTIPLY', body, foot), op('ABSOLUTE', op('ADD', x, bend))), lick)
-    ramp = N('ShaderNodeValToRGB'); e = ramp.color_ramp.elements; e[0].position, e[0].color = 0, (.75, .035, .002, 1); e[1].position, e[1].color = 1, (1, .80, .34, 1); q = e.new(.30); q.color = (1, .17, .008, 1); q = e.new(.62); q.color = (1, .44, .05, 1)
-    L(op('MULTIPLY', d, op('SUBTRACT', 2.1, z)), ramp.inputs[0]); em = N('ShaderNodeEmission'); L(ramp.outputs[0], em.inputs[0]); L(op('ADD', 1.2, op('MULTIPLY', op('MAXIMUM', d, 0), 9)), em.inputs[1])
+    ramp = N('ShaderNodeValToRGB'); e = ramp.color_ramp.elements; e[0].position, e[0].color = 0, (.85, .10, .004, 1); e[1].position, e[1].color = 1, (1, .80, .34, 1); q = e.new(.30); q.color = (1, .17, .008, 1); q = e.new(.62); q.color = (1, .44, .05, 1)
+    L(op('MULTIPLY', d, op('SUBTRACT', 2.1, z)), ramp.inputs[0]); em = N('ShaderNodeEmission'); L(ramp.outputs[0], em.inputs[0]); L(op('ADD', .7, op('MULTIPLY', op('MAXIMUM', d, 0), 6)), em.inputs[1])
     clear = N('ShaderNodeBsdfTransparent'); mix = N('ShaderNodeMixShader'); L(op('MINIMUM', 1, op('MAXIMUM', 0, op('MULTIPLY', op('SUBTRACT', d, .02), 6))), mix.inputs[0]); L(clear.outputs[0], mix.inputs[1]); L(em.outputs[0], mix.inputs[2]); o_ = N('ShaderNodeOutputMaterial'); L(mix.outputs[0], o_.inputs[0])
     for i in range(count):
         me = bpy.data.meshes.new('flame'); me.from_pydata([(-1, 0, 0), (1, 0, 0), (1, 0, 1.15), (-1, 0, 1.15)], [], [(0, 1, 2, 3)]); me.materials.append(m); o = bpy.data.objects.new('flame', me); bpy.context.collection.objects.link(o); u = i/(count-1)*2 - 1 if count > 1 else 0
