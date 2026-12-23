@@ -99,14 +99,19 @@ export function createWalker(size,floorId='floor'){
 // base, patches, underside, points, stripes, then the strength of each mask
 const natural={
  mango:['#ffbe80','#ee793c','#fffaf4','#ff9a52','#a6391b',.88,1,0,.82],
- limon:['#f2a04a','#df7a26','#ffedd2','#df7a26','#a8480f',.8,1,0,.9],
+ limon:['#ff9737','#ed6615','#ffdf9b','#df7a26','#a43609',.88,1,0,.94],
  nova:['#b3c0cf','#7d90a6','#f8fafc','#7d90a6','#46566d',.85,1,0,.88],
  ember:['#f08a3e','#c85a1e','#fff7ea','#2c2024','#2c2024',.85,1,1,0],
  moss:['#fbf5ea','#fbf5ea','#fbf5ea','#2b2832','#2b2832',0,0,1,0],
  vesper:['#b89472','#7d5f4c','#fdf1dd','#4b382f','#5a4335',.9,1,1,.85]
 }
 // Length of the longest hairs. Feathers stay short.
-const plush={mango:.116,ember:.092,moss:.080,vesper:.042}
+const plush={mango:.116,limon:.108,nova:.102,ember:.092,moss:.080,vesper:.042}
+// Darker beneath the lid, with light reflected in the lower iris.
+const irisTones={
+ mango:['#154c3a','#c6ed84'],limon:['#074237','#57efae'],nova:['#75310b','#ffce57'],
+ ember:['#622610','#ffae3b'],moss:['#371b15','#c2773b'],vesper:['#813d0b','#ffd958']
+}
 // Keyed by position in the market list.
 const special={
  20:['#efe0c8','#efe0c8','#f8efdf','#4a3429','#4a3429',0,.5,.95,0],
@@ -146,7 +151,7 @@ async function animal(who){
  scene.add(turn);turn.add(model)
  scene.add(new E.HemisphereLight('#fff6ea','#8d7fa8',2.1))
  const sun=new E.DirectionalLight('#fff1da',2.6);sun.position.set(-2,4,4);scene.add(sun)
- const rim=new E.DirectionalLight('#b9d4ff',1.5);rim.position.set(3,3,-3);scene.add(rim)
+ const rim=new E.DirectionalLight('#ffda91',1.85);rim.position.set(-3,3,-3);scene.add(rim)
  const canvas=document.createElement('canvas')
  canvas.className='palCanvas';canvas.setAttribute('aria-hidden','true')
  const renderer=new E.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'low-power'})
@@ -183,13 +188,12 @@ async function animal(who){
      gear.get(id).push(piece)
      continue
    }
-   if(who==='mango'&&o.material.name==='iris'){
-     // Jade at the lid, warmer green at the lower edge.
+   if(o.material.name==='iris'&&irisTones[who]){
      const p=o.geometry.attributes.position,colors=new E.BufferAttribute(new Float32Array(p.count*3),3)
      o.geometry.computeBoundingBox()
-     const {min,max}=o.geometry.boundingBox,green=new E.Color('#154c3a'),lime=new E.Color('#c6ed84'),tint=new E.Color()
+     const {min,max}=o.geometry.boundingBox,[top,bottom]=irisTones[who].map(hex=>new E.Color(hex)),tint=new E.Color()
      for(let i=0;i<p.count;i++){
-       tint.copy(lime).lerp(green,(p.getY(i)-min.y)/(max.y-min.y))
+       tint.copy(bottom).lerp(top,(p.getY(i)-min.y)/(max.y-min.y))
        colors.setXYZ(i,tint.r,tint.g,tint.b)
      }
      o.geometry.setAttribute('color',colors)
@@ -368,8 +372,7 @@ export async function open({root,face,who,view,place}){
  function rest(){
    if(mood>=3)return 'sad'
    if(time>restUntil){
-     restClip=['sit','groom','sit','beg','idle','sit','play','stretch','sit','turn','sleep'][(rested+(who==='mango'?0:1))%11]
-     rested++
+     restClip=['sit','groom','sit','beg','idle','sit','play','stretch','sit','turn','sleep'][rested++%11]
      restUntil=time+pet.length(restClip)*(restClip==='sleep'?14:restClip==='sit'?3:1)
    }
    return restClip
@@ -423,7 +426,7 @@ export async function open({root,face,who,view,place}){
    place(walker.x-size/2,walker.y-size,size)
    // The illustrated resting pose has its own silhouette. Keep the rig for every action.
    const resting=illustrated&&s==='stand'&&root.dataset.roam==='off'&&(pet.clip==='sit'||(pet.clip==='sad'&&mood>=3))
-   root.classList.toggle('mangoRest',resting)
+   root.classList.toggle('illustratedRest',resting)
    if(!resting)pet.draw(mode==='paused'?0:dt)
    if(mode==='free')frame=requestAnimationFrame(tick)
  }
@@ -441,7 +444,7 @@ export async function open({root,face,who,view,place}){
      else if(walker.on==='floor'&&!walker.plan&&walker.state==='stand')walker.put(homeAt(),floor())
      scanned=0;wake()
    },
-   look(v){illustrated=who==='mango'&&!Object.keys(v).length;pet.dress(v);wake()},
+   look(v){illustrated=!Object.keys(v).length;pet.dress(v);wake()},
    pose(kind,level){
      if(illustrated&&kind==='idle')rested=0
      pose=kind;mood=level;restUntil=0;wake()
@@ -477,7 +480,7 @@ export async function open({root,face,who,view,place}){
      returning=true;wake()
    },
    debug:()=>({x:walker.x,y:walker.y,state:walker.state,on:walker.on==='floor'?'floor':walker.on?.className||walker.on?.tagName||null,clip:pet.clip,list:scan(0).length}),
-   close(){alive=false;root.classList.remove('mangoRest');cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});pet.dispose()}
+   close(){alive=false;root.classList.remove('illustratedRest');cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});pet.dispose()}
  }
 }
 

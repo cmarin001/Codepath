@@ -862,7 +862,7 @@ const collectionLab=(()=>{
 // A taller frame with the same animal. Low spirits use the sad picture.
 function companionBody(h,portrait,mood=0,floating=false){
  if(mood>=3)portrait=portrait.replace(/href="[^"]*"/,'href="pet-'+petNames[h]+'-sad.webp"')
- if(floating&&h===4)return portrait
+ if(floating)return portrait
  return portrait.replace('0 0 120 120','0 -46 120 166')
 }
 globalThis.companionBody=companionBody

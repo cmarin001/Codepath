@@ -37,16 +37,19 @@ const file=__dirname+'/../public/'
    const glb=readFileSync(file+'pet-'+who+'.glb');assert.equal(glb.toString('latin1',0,4),'glTF')
    const model=JSON.parse(glb.subarray(20,20+glb.readUInt32LE(12)))
    const clips=model.animations.map(a=>a.name),nodes=model.nodes.map(n=>n.name)
-   if(who==='mango'){
-     assert(nodes.includes('gear_-1')&&!nodes.includes('tongue'))
+   if(who==='mango'||who==='limon'){
+     assert.equal(nodes.includes('gear_-1'),who==='mango')
+     assert(!nodes.includes('tongue'))
      const iris=model.materials.find(m=>m.name==='iris').pbrMetallicRoughness.baseColorFactor
      assert(iris[1]>iris[0]&&iris[1]>iris[2])
-     for(const suffix of ['','-sad']){
-       const webp=readFileSync(file+'pet-mango'+suffix+'.webp')
-       assert.equal(webp.toString('ascii',8,16),'WEBPVP8X')
-       assert(webp[20]&16,'Transparent Mango portrait')
-       assert.equal(webp.readUIntLE(24,3),webp.readUIntLE(27,3))
-     }
+   }
+   const portraits=['','-sad'].map(suffix=>readFileSync(file+'pet-'+who+suffix+'.webp'))
+   assert(!portraits[0].equals(portraits[1]),who+' has a distinct sad pose')
+   for(const webp of portraits){
+     assert.equal(webp.toString('ascii',8,16),'WEBPVP8X')
+     assert(webp[20]&16,'Transparent portrait for '+who)
+     assert.equal(webp.readUIntLE(24,3)+1,768)
+     assert.equal(webp.readUIntLE(27,3)+1,768)
    }
    for(const c of ['idle','walk','run','crouch','jump','fall','land','sit','groom','sleep','type','think','sad','win','play','bat','scratch','piano','stretch','turn','beg',...extra[who]||[]])assert(clips.includes(c),who+' '+c)
    for(const i of [3,4,5,6,7,8,9,12,14,15,16,17,18,19])assert(nodes.includes('gear_'+i),who+' gear_'+i)

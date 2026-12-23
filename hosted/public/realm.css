@@ -376,7 +376,8 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 /* Full figures share the wardrobe artwork. Only the actor travels, leaving controls docked. */
 .studyPal .palActor>i{display:none}
 .studyPal .palShadow{width:58%;height:9%;bottom:1%}
-.studyPal .palSkin svg.rgFace{overflow:visible;filter:none}
+.studyPal .palSkin svg.rgFace{overflow:visible;filter:drop-shadow(0 2px 2px #34162935)}
+.studyPal[data-edge=right] .palSkin svg.rgFace{transform:scaleX(-1)}
 .studyPal[data-roam=on] button.palFace{pointer-events:none;will-change:transform}
 .studyPal[data-roam=on][data-pose] :is(.palActor,.palSkin,.palShadow,.palToy b){animation-iteration-count:infinite}
 .studyPal[data-roam=on][data-pose] .palActor{animation-timing-function:ease-in-out}
@@ -416,10 +417,8 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 .palCanvas{display:block;pointer-events:none}
 .studyPal .palCanvas{position:absolute;max-width:none}
 .studyPal.pal3d :is(.palActor,.palShadow,.palToy){display:none}
-.studyPal[data-who=mango] .palActor i,.studyPal.pal3d.mangoRest .palCanvas{display:none}
-.studyPal.pal3d.mangoRest :is(.palActor,.palShadow){display:block}
-.studyPal[data-who=mango] .palSkin svg.rgFace{filter:drop-shadow(0 2px 2px #34162935)}
-.studyPal[data-who=mango][data-edge=right] .palSkin svg.rgFace{transform:scaleX(-1)}
+.studyPal.pal3d.illustratedRest .palCanvas{display:none}
+.studyPal.pal3d.illustratedRest :is(.palActor,.palShadow){display:block}
 .studyPal.pal3d,.studyPal.pal3d .palFace{transition:none}
 .studyPal.pal3d[data-roam=on] .palToggle{opacity:0;pointer-events:none}
 .realm .fitting.has3d>.rgFace{display:none}

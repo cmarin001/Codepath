@@ -5,7 +5,7 @@ The built-in imagegen tool created the resting pose from the supplied character 
 - [Resting](../../hosted/public/pet-mango.webp)
 - [Sad](../../hosted/public/pet-mango-sad.webp)
 
-Keep the alpha channel when exporting. The Blender build supplies the [moving model](../../hosted/public/pet-mango.glb). The portrait generator in `stills.mjs` skips Mango to preserve both illustrations.
+Keep the alpha channel when exporting. The Blender build supplies the [moving model](../../hosted/public/pet-mango.glb). The preview script in `stills.mjs` writes to a temporary directory to preserve [all six companions’ illustrations](portraits.md).
 
 ## Resting pose prompt
 
