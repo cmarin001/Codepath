@@ -350,8 +350,10 @@ console.log('48 bilingual missions and chapter reveals match the atlas and repla
  root.querySelector=k=>k===':focus-visible'?null:get(k)
  assert.match(get('.palSkin').innerHTML,/data-pet="mango".*pet-mango\.webp/)
  const draw=vm.runInNewContext(src+'\n;companionBody',{localStorage:{getItem:()=>null}})
- // Every hero is one 3D animal. Outfits, sadness and every page use the same portrait.
+ // Cards reserve the same headroom for every pet. Floating Mango fills the square.
+ assert.match(get('.palSkin').innerHTML,/viewBox="0 0 120 120"/)
  for(const [i,who] of ['ember','moss','vesper','nova','mango','limon'].entries()){
+   assert.match(draw(i,ranked.avatar(i)),/viewBox="0 -46 120 166"/)
    assert.match(ranked.avatar(i),new RegExp('data-pet="'+who+'".*href="pet-'+who+'\\.webp"'));assert.doesNotMatch(ranked.avatar(i),/<path/)
    assert.match(draw(i,ranked.avatar(i),4),new RegExp('pet-'+who+'-sad\\.webp'));assert.doesNotMatch(draw(i,ranked.avatar(i),2),/-sad/)
  }

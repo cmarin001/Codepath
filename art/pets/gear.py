@@ -94,12 +94,29 @@ def tube(name, pts, r, mat, k=8):
     f += [tuple(reversed(range(k))), tuple(range(len(v)-k, len(v)))]
     return mesh_object(name, v, f, mat)
 
-def dress(body, rig, neck, neck_axis, chest_y, chest_z, crown, crown_scale, reach, lift=.02, head=None):
+def dress(body, rig, neck, neck_axis, chest_y, chest_z, crown, crown_scale, reach, lift=.02, head=None, medallion=False):
     """neck/neck_axis: collar plane. crown: point between the ears. reach: toy spot in front of the paws."""
     F = Fitter(body, rig); tint, metal, trim = F.tint, F.metal, F.tint2
     skull = Fitter(head, rig) if head else F      # a bird's head is a separate piece on an upright body
     out = []
     front = Vector()
+    if medallion:
+        # Mango's own collar has no inventory slot or saved purchase.
+        band = F.ring('ribbon', neck, neck_axis, .050, lift + .012)
+        F.drape(band)
+        edge = min((v.co for v in band.data.vertices if abs(v.co.x) < .02), key=lambda c: c.y + c.z*.5)
+        center = Vector((0, edge.y-.038, edge.z-.114))
+        gold = material('gold', (.99, .52, .06), .27)
+        amber = material('amber', (.58, .22, .025), .4)
+        parts = [ball_object('disc', center, (.046, .011, .052), gold),
+                 tube('loop', [edge, center + Vector((0, 0, .045))], .010, gold)]
+        parts.append(tube('leaf', [center + Vector((x, -.012, z)) for x,z in
+                     [(0,-.024),(-.015,.002),(0,.024),(.015,.002),(0,-.024)]], .0035, amber))
+        for radius, depth, width, mat in ((.043, -.009, .005, gold), (.033, -.011, .0025, amber)):
+            ring = [center + Vector((radius*math.cos(a), depth, radius*1.12*math.sin(a))) for a in (i*math.pi/16 for i in range(33))]
+            parts.append(tube('rim', ring, width, mat))
+        for piece in parts: rig.attach(piece, 'chest')
+        out.append(F.join('gear_-1', [band] + parts))
     # 6-8 collars
     charms = {
         6: lambda: [slab('c', HEART, 0, .02, metal, front + Vector((0, -.012, -.055)), .042, .2)],
@@ -198,5 +215,8 @@ def dress(body, rig, neck, neck_axis, chest_y, chest_z, crown, crown_scale, reac
     for i, make in toys.items():
         parts = make()
         for p in parts: rig.attach(p, 'root')
-        out.append(F.join('gear_%d' % i, parts))
+        if len(parts) == 1:
+            parts[0].name = 'gear_%d' % i
+            out.append(parts[0])
+        else: out.append(F.join('gear_%d' % i, parts))
     return out

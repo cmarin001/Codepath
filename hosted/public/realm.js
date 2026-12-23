@@ -860,8 +860,9 @@ const collectionLab=(()=>{
 // A single companion moves between the page and the active modal. Only
 // preferences persist. Typing, pointer positions and messages stay ephemeral.
 // A taller frame with the same animal. Low spirits use the sad picture.
-function companionBody(h,portrait,mood=0){
+function companionBody(h,portrait,mood=0,floating=false){
  if(mood>=3)portrait=portrait.replace(/href="[^"]*"/,'href="pet-'+petNames[h]+'-sad.webp"')
+ if(floating&&h===4)return portrait
  return portrait.replace('0 0 120 120','0 -46 120 166')
 }
 globalThis.companionBody=companionBody
@@ -1533,7 +1534,7 @@ function createStudyPal({read,write,hero,avatar,look=()=>({})}){
  }
  function paintMood(){
    root.dataset.mood=String(mood)
-     el('.palSkin').innerHTML=companionBody(identity,skin,mood)
+     el('.palSkin').innerHTML=companionBody(identity,skin,mood,true)
      el('.palSkin svg').setAttribute('aria-hidden','true')
      el('.palSkin svg').querySelectorAll('g[transform="translate(41 53)"],g[transform="translate(79 53)"],ellipse[cy="53"][rx="6.5"],circle[cy="49"][r="2.7"]').forEach(n=>n.classList.add('palEye'))
  }

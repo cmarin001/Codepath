@@ -29,6 +29,15 @@ class Cat:
     lid = (.5, 0, .6, 0)
     blaze, sock, tip = 1, 1, 1      # white markings
     extra = ()
+class Mango(Cat):
+    """Long-haired ginger tabby with the pale blaze and green eyes of the portrait."""
+    eyes, pupil = (.17, .67, .24), (.60, .39)
+    eye, eye_r = (.098, -.176, .022), .056
+    ear = (.112, .231, .31, .80)
+    nose_mat, tongue = ('coral', (.91, .26, .19)), False
+    tail_r = [.078, .129, .164, .156, .068]
+    paw, tip = 1.29, 0
+    girth = (1.09, 1.06)
 class Limon(Cat):
     eyes, blaze, sock, tip = (.32, .62, .08), 0, .45, 0
 class Nova(Cat):
@@ -63,7 +72,7 @@ class Panda(Cat):
     beg_tail, tail_k, beg_lift, five = 0, .2, .085, (-.36, 1.16)
     lid = (0, 0, 1, 0)
     extra = ('munch', 'roll')
-A = {'mango': Cat, 'limon': Limon, 'nova': Nova, 'ember': Fox, 'moss': Panda}[NAME]
+A = {'mango': Mango, 'limon': Limon, 'nova': Nova, 'ember': Fox, 'moss': Panda}[NAME]
 
 HS, DROP = A.HS, A.drop
 SQUEEZE = 1 - DROP / .4
@@ -83,6 +92,12 @@ trunk((0, -.38, .64), (.155, .17, .20))          # chest
 H = Vector(A.H)
 s.limb([(0, -.34, .70, .165), (0, -.46, .82, .15), (0, -.52, .92, .14)])  # neck
 s.ball((0, -.44, .72), (.200, .175, .20), (.3, 0, 0))   # ruff
+if A is Mango:
+    s.ball((0, -.425, .675), (.238, .188, .24), (.3, 0, 0))
+    for side in (-1, 1):
+        for j in range(3):
+            s.limb([(side*.145, -.45, .76-j*.055, .089),
+                    (side*(.275-.018*j), -.445, .66-j*.072, .012)])
 for i in range(-3, 4):                                 # locks of the bib
     a = i / 3
     if A.tufts: s.limb([(a*.14, -.52 + .10*a*a, .76, .078), (a*.165, -.62 + .16*a*a, .61 + .05*abs(a), .052), (a*.155, -.645 + .18*a*a, .49 + .08*abs(a), .012)])
@@ -153,6 +168,17 @@ def kitten(p, n):
     elif tail > .5: st = smoothstep(.35, .7, .5 + .5*math.sin((q.y*.7 + q.z)*27 + w*16))
     elif q.z < .46: st = smoothstep(.4, .75, .5 + .5*math.sin(q.z*44 + w*30))
     else: st = smoothstep(.42, .76, .5 + .5*math.sin(q.y*23 + w*36 + math.sin(q.z*8)*1.3)) * smoothstep(.46, .54, q.z)
+    if A is Mango:
+        if head:
+            ridge = .048 + .075*smoothstep(1.17, 1.02, q.z)
+            nose_white = smoothstep(.01, -.012, ax + w*.45 - ridge) * smoothstep(1.23, 1.17, q.z+w) * smoothstep(-.75, -.83, q.y)
+            cheeks = smoothstep(1.04, .998, q.z + w*.6) * smoothstep(-.59, -.72, q.y)
+            white = max(white, nose_white, cheeks)
+            deep = max(deep, .95*smoothstep(.085, .145, ax))
+            st = max(st, smoothstep(.021, .006, abs(q.z - 1.04 - .34*(ax-.16) + w*.3)) * smoothstep(.116, .16, ax))
+        else:
+            white = max(white, smoothstep(-.27, -.39, q.y+w) * smoothstep(.4, .50, q.z))
+            st *= .5
     # points: face mask, legs and tail, only shown by coats such as Siamese
     mask = head * smoothstep(.20, .10, math.sqrt(ax**2 + (q.z - 1.035)**2 + max(0, q.y + .86)**2))
     return deep, white, max(tail, mask, (1 - head) * smoothstep(.34, .16, q.z)), st
@@ -197,6 +223,7 @@ def fur(p, n):
     face_ = head * smoothstep(-.62, -.76, p.y)
     cheek = head * smoothstep(.12, .19, side) * smoothstep(.02, -.06, low)
     length = .58 + .42 * tail + .55 * ruff + .22 * cheek - .34 * paw - .36 * face_
+    if A is Mango: length += .24 * cheek + .24 * ruff + .16 * tail
     if A is Fox: length -= .30 * smoothstep(.34, .22, p.z) + .30 * head * smoothstep(-.17, -.24, (p.y * A.long - H.y) / HS)      # slim legs and muzzle
     length *= (1 - nose) * smoothstep(.052, .115, eyes)
     shade = .62 + .38 * smoothstep(-1, .5, n.z)
@@ -215,7 +242,7 @@ for x, side in ((1, 'L'), (-1, 'R')):
     c, yaw = h(x*ex, ey, ez), x * .34
     R = A.eye_r * HS; k = A.eye_r / .058 * HS
     rigid += [(ball_object('eyeDark' + side, c, R, dark), 'eye' + side),
-              (cap('iris' + side, c, R * 1.012, .80, iris, yaw=yaw), 'eye' + side),
+              (cap('iris' + side, c, R * 1.012, .99 if A is Mango else .80, iris, yaw=yaw), 'eye' + side),
               (cap('pupil' + side, c, R * 1.028, A.pupil[0], dark, (A.pupil[1], 1), yaw=yaw), 'eye' + side)]
     rigid.append((shine('shineA' + side, c, R, (.019, -.0545, .025), .0135 * k, white, yaw), 'eye' + side))
     rigid.append((shine('shineB' + side, c, R, (-.016, -.058, -.018), .0068 * k, white, yaw), 'eye' + side))
@@ -236,7 +263,8 @@ for x, side in ((1, 'L'), (-1, 'R')):
             foot_, end = Vector((u*.075, -.030, .0)), Vector((u*.050 - .030, -.055 - .012*(i % 2), .125 - .05*abs(u) + .02*(i % 3)))
             for q in (foot_ + Vector((-.016, 0, 0)), foot_ + Vector((.016, 0, 0)), foot_.lerp(end, .55) + Vector((-.010, -.010, 0)), foot_.lerp(end, .55) + Vector((.010, -.010, 0)), end):
                 v.append(Vector(base) + turn_ @ (q * HS))
-            f += [(o, o+1, o+3, o+2), (o+2, o+3, o+4), (o+2, o+3, o+1, o), (o+4, o+3, o+2)]
+            # The cream material is double-sided. Reversed duplicates break glTF mesh validation.
+            f += [(o, o+1, o+3, o+2), (o+2, o+3, o+4)]
         rigid.append((mesh_object('tuft' + side, v, f, material('cream', (.96, .86, .72), .9)), 'ear' + side))
 nose = ball_object('nose', h(*A.nose), big(*A.nose_r), material(A.nose_mat[0], A.nose_mat[1]))
 if A.tongue: rigid.append((ball_object('tongue', h(0, -.236, -.103), big(.014, .016, .013), pink, .3), 'head'))
@@ -290,7 +318,7 @@ for S in 'LR':
     rig.ik('shin'+S, 'footCtl'+S); rig.follow('foot'+S, 'footCtl'+S)
 
 import gear
-gear.dress(body, rig, K((0, -.455, .815)), (0, -.55, .84), K((0, -.36, .62)).y, K((0, -.36, .62)).z, h(0, -.01, .215), .115*HS, K((0, -.80, 0)), .040)
+gear.dress(body, rig, K((0, -.455, .815)), (0, -.55, .84), K((0, -.36, .62)).y, K((0, -.36, .62)).z, h(0, -.01, .215), .115*HS, K((0, -.80, 0)), .040, medallion=A is Mango)
 
 # ---------- movement ----------
 sin, cos, pi, TAU = math.sin, math.cos, math.pi, 2 * math.pi

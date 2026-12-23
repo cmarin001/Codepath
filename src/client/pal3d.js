@@ -98,7 +98,7 @@ export function createWalker(size,floorId='floor'){
 /* ---------- coats: palettes for the masks painted in Blender ---------- */
 // base, patches, underside, points, stripes, then the strength of each mask
 const natural={
- mango:['#fbd9ae','#f2a75c','#fffaf2','#f2a75c','#d9792c',.75,1,0,.82],
+ mango:['#ffbe80','#ee793c','#fffaf4','#ff9a52','#a6391b',.88,1,0,.82],
  limon:['#f2a04a','#df7a26','#ffedd2','#df7a26','#a8480f',.8,1,0,.9],
  nova:['#b3c0cf','#7d90a6','#f8fafc','#7d90a6','#46566d',.85,1,0,.88],
  ember:['#f08a3e','#c85a1e','#fff7ea','#2c2024','#2c2024',.85,1,1,0],
@@ -106,7 +106,7 @@ const natural={
  vesper:['#b89472','#7d5f4c','#fdf1dd','#4b382f','#5a4335',.9,1,1,.85]
 }
 // Length of the longest hairs. Feathers stay short.
-const plush={ember:.092,moss:.080,vesper:.042}
+const plush={mango:.116,ember:.092,moss:.080,vesper:.042}
 // Keyed by position in the market list.
 const special={
  20:['#efe0c8','#efe0c8','#f8efdf','#4a3429','#4a3429',0,.5,.95,0],
@@ -182,6 +182,18 @@ async function animal(who){
      if(!gear.has(id))gear.set(id,[])
      gear.get(id).push(piece)
      continue
+   }
+   if(who==='mango'&&o.material.name==='iris'){
+     // Jade at the lid, warmer green at the lower edge.
+     const p=o.geometry.attributes.position,colors=new E.BufferAttribute(new Float32Array(p.count*3),3)
+     o.geometry.computeBoundingBox()
+     const {min,max}=o.geometry.boundingBox,green=new E.Color('#154c3a'),lime=new E.Color('#c6ed84'),tint=new E.Color()
+     for(let i=0;i<p.count;i++){
+       tint.copy(lime).lerp(green,(p.getY(i)-min.y)/(max.y-min.y))
+       colors.setXYZ(i,tint.r,tint.g,tint.b)
+     }
+     o.geometry.setAttribute('color',colors)
+     o.material=new E.MeshStandardMaterial({vertexColors:true,roughness:.22})
    }
    if(o.material.name!=='fur')continue
    const mask=o.geometry.attributes.color,pigment=new E.BufferAttribute(new Float32Array(mask.count*3),3)
@@ -270,7 +282,9 @@ async function animal(who){
        pigment.needsUpdate=true
      }
      const ids=new Map(Object.values(look).map(v=>[shape(v.id),v.color]))
-     const cover=[...ids.keys()].filter(id=>id>2&&id<14&&gear.has(id)).map(under)
+     // The blue ribbon is part of Mango's default look, outside the market inventory.
+     if(who==='mango'&&!look.Gem&&!look.Cape&&!look.Glasses)ids.set(-1,'#215ab0')
+     const cover=[...ids.keys()].filter(id=>(id===-1||id>2&&id<14)&&gear.has(id)).map(under)
      skins.forEach(({press},n)=>{for(let i=0;i<press.count;i++)press.setX(i,Math.min(1,...cover.map(c=>c[n][i])));press.needsUpdate=true})
      for(const [id,parts] of gear)for(const p of parts){
        if(id<14)p.visible=ids.has(id)
@@ -317,6 +331,7 @@ const tricks=['spin','five','beg']
 export async function open({root,face,who,view,place}){
  const pet=await animal(who)
  face.append(pet.canvas)
+ let illustrated=false
  let size=100,mode='paused',pose='idle',mood=0,roamUntil=0,nextMove=0,homeX=null,boxes=[],scanned=0,last=0,frame=0,yaw=-.6,restClip='sit',restUntil=0,perform=null,alive=true,time=0,rested=0,shown=0,spin=0
  const walker=createWalker(size)
  const box=()=>{const v=view();return {x0:v.x,x1:v.x+v.w,y0:v.y,y1:v.y+v.h}}
@@ -353,8 +368,8 @@ export async function open({root,face,who,view,place}){
  function rest(){
    if(mood>=3)return 'sad'
    if(time>restUntil){
+     restClip=['sit','groom','sit','beg','idle','sit','play','stretch','sit','turn','sleep'][(rested+(who==='mango'?0:1))%11]
      rested++
-     restClip=['sit','groom','sit','beg','idle','sit','play','stretch','sit','turn','sleep'][rested%11]
      restUntil=time+pet.length(restClip)*(restClip==='sleep'?14:restClip==='sit'?3:1)
    }
    return restClip
@@ -406,7 +421,10 @@ export async function open({root,face,who,view,place}){
    pet.toy(s==='stand'?pet.clip==='bat'?'bat':'rest':null,time,pose==='hunt'?19:18)
    root.dataset.roam=roaming()||returning||walker.busy()&&s!=='held'?'on':'off'
    place(walker.x-size/2,walker.y-size,size)
-   pet.draw(mode==='paused'?0:dt)
+   // The illustrated resting pose has its own silhouette. Keep the rig for every action.
+   const resting=illustrated&&s==='stand'&&root.dataset.roam==='off'&&(pet.clip==='sit'||(pet.clip==='sad'&&mood>=3))
+   root.classList.toggle('mangoRest',resting)
+   if(!resting)pet.draw(mode==='paused'?0:dt)
    if(mode==='free')frame=requestAnimationFrame(tick)
  }
  let returning=false
@@ -423,8 +441,11 @@ export async function open({root,face,who,view,place}){
      else if(walker.on==='floor'&&!walker.plan&&walker.state==='stand')walker.put(homeAt(),floor())
      scanned=0;wake()
    },
-   look(v){pet.dress(v);wake()},
-   pose(kind,level){pose=kind;mood=level;restUntil=0;wake()},
+   look(v){illustrated=who==='mango'&&!Object.keys(v).length;pet.dress(v);wake()},
+   pose(kind,level){
+     if(illustrated&&kind==='idle')rested=0
+     pose=kind;mood=level;restUntil=0;wake()
+   },
    mode(v){
      mode=v;if(v!=='free'){roamUntil=0;returning=false;walker.plan=null}
      wake()
@@ -456,7 +477,7 @@ export async function open({root,face,who,view,place}){
      returning=true;wake()
    },
    debug:()=>({x:walker.x,y:walker.y,state:walker.state,on:walker.on==='floor'?'floor':walker.on?.className||walker.on?.tagName||null,clip:pet.clip,list:scan(0).length}),
-   close(){alive=false;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});pet.dispose()}
+   close(){alive=false;root.classList.remove('mangoRest');cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});pet.dispose()}
  }
 }
 
