@@ -21,7 +21,7 @@ Status on 2026-12-23. The topic-by-topic list is in [traceability.md](traceabili
 - It combines twelve roadmap.sh maps: Backend, System Design, Java, Kotlin, Backend Performance, Computer Science, Software Design and Architecture, API Design, TypeScript, Node.js, Shell and Bash, and Design System. Their 1,471 entries become 892 different topics, because names with the same meaning are merged. The merge list is at the top of `scripts/roadmap-refresh.mjs`.
 - Every topic shows which maps it comes from and one to four links that answered. The page can show one map at a time and find a topic by name.
 - Every topic has a guide in both languages: what it is, why a backend needs it, a common mistake and one question. Most have an example. The 289 Kotlin and Java examples that need no library are compiled and run, and their output is compared. The page marks the others as illustrations.
-- 39 modules have guides and no lesson or lab of their own. Answering the guides moves the route forward. They never block another module and never count as mastered. A missed question comes back for review.
+- 58 modules have guides and no lesson or lab of their own. Answering the guides moves the route forward. They never block another module and never count as mastered. A missed question comes back for review.
 - The Java modules are part of the required road for everybody. Rust stays optional unless the learner chooses it.
 - Experienced learners can show what they know, module by module. That counts as "shown", never as "mastered".
 - Stage Zero has nine lessons without code. Two more explain names, hosting, DNS, browsers and HTTP. Each has 13 steps, a model to step through and both languages.
