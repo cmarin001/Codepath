@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{pathToFileURL}=require('node:url')
 const dir=[__dirname+'/../dist/',__dirname+'/../public/'].find(d=>fs.existsSync(d+'era-sim.js')),load=f=>import(pathToFileURL(dir+f).href)
 ;(async()=>{
-const P=await load('era-parts.js'),{draw,layout}=await load('era-design.js'),{simulate,single,gaps,need}=await load('era-sim.js'),C=await load('era-check.js'),L=await load('era-levels.js'),R=await load('era-state.js'),K=await load('era-talk.js'),M=await load('era-method.js'),{room}=await import(pathToFileURL(__dirname+'/era-room.mjs').href)
+const P=await load('era-parts.js'),{draw,layout}=await load('era-design.js'),{simulate,single,gaps,need}=await load('era-sim.js'),C=await load('era-check.js'),L=await load('era-levels.js'),R=await load('era-state.js'),K=await load('era-talk.js'),M=await load('era-method.js'),X=await load('era-cross.js'),{room}=await import(pathToFileURL(__dirname+'/era-room.mjs').href)
 const both=(t,where)=>{assert.equal(typeof t,'string',where);const [en,es,more]=t.split('|');assert(en&&es&&!more,where+': two languages in “'+t+'”');assert(!/undefined|NaN/.test(t),where)}
 // ---- registry
 for(const [k,p] of Object.entries(P.parts)){both(p.name.includes('|')?p.name:p.name+'|'+p.name,k);both(p.duty,k);assert(P.icons[p.icon]&&P.groups[p.group],k);for(const to of p.to)assert(P.parts[to],k+' → '+to);for(const q of Object.values(p.props))both(q.label,k);assert(P.cost({type:k,props:P.defaults(k)})>=0,k)}
@@ -22,6 +22,14 @@ const trace=simulate(one,shop).ticks[9].flows.a.trace;assert(trace.s>8&&trace.q>
 for(const bad of [null,1,'x',[],{},{nodes:1},{nodes:[null,{id:'a b',type:'sql'},{id:'x',type:'constructor'},{id:'x',type:'__proto__'},{id:'ok',type:'service',props:{copies:1e9,size:'<b>',timeout:'9e99'},x:1e9,y:-5,name:'<img src=x onerror=1>'}],links:[['ok','ok'],['ok','no'],5,null]}]){const d=P.clean(bad);assert(d.nodes.every(a=>P.parts[a.type]&&/^\w+$/.test(a.id)));assert.equal(d.links.length,0);simulate(d,shop)}
 {const a=P.clean({nodes:[{id:'s',type:'service',props:{copies:1e9,size:'<b>'}}]}).nodes[0];assert.equal(a.props.copies,40);assert.equal(a.props.size,'S')}
 // ---- the levels
+function scene(c,at){
+ for(const t of [c.says,...Object.values(c.show),...c.who,...Object.values(c.guards||{}).map(g=>g[0]),...c.run.flat().map(p=>p[2])])both(t,at)
+ for(const k of Object.keys(c.show))assert(k in c.vars,at);const used=c.run.flat().flatMap(p=>p[0].split(/[ ,]+/)).filter(Boolean).map(w=>w.replace('!',''));for(const k of used)assert(k in (c.guards||{}),at+' '+k)
+ assert.equal(c.run.length,c.who.length,at)
+}
+// The engine of crossed steps, against numbers that can be counted by hand.
+{const c={vars:{n:0},show:{n:'a|b'},who:['A|A','B|B'],rule:'n == 2',run:[0,1].map(()=>[['','r n a','a|b'],['','w n a+1','a|b']])},r=X.every(c);assert.deepEqual([r.total,r.good,r.bad,r.stuck],[6,2,4,0]);assert.equal(X.play(c,[],r.way).result,'bad');assert.equal(X.play(c,[],[0,0,1,1]).result,'good');assert.equal(X.play(c,[],[7,'x']).log.length,0,'impossible moves do nothing')
+ for(const s of X.scenes){for(const t of [s.name,s.story,s.look])both(t,'scene');scene(s,s.name);const g=Object.keys(s.guards),sets=Array.from({length:2**g.length},(_,b)=>g.filter((_,i)=>b>>i&1));assert(X.every(s).way&&sets.some(on=>!X.every(s,on).way),s.name)}}
 let count=0,alt=0;const wrong=[];const signs=new Map(),titles=new Set(),stories=new Set()
 for(const w of L.built){
  const list=await L.load(w);assert.equal(list.length,L.total,'world '+w);assert.deepEqual(list.map(l=>l.n),Array.from({length:100},(_,i)=>i+1))
@@ -30,7 +38,7 @@ for(const w of L.built){
   for(const lang of [0,1]){const t=l.title.split('|')[lang]+lang,s=l.story.split('|')[lang];assert(!titles.has(t)&&!stories.has(s),at+' repeats words');titles.add(t);stories.add(s)}
   const rel=M.related(l);assert(rel.src.length&&rel.src.every(k=>M.sources[k]),at)
   // What makes two levels different is the problem, not the names in it.
-  const sign=JSON.stringify(l.kind==='build'?[l.load.flows.map(f=>[f.rps,f.cpu,f.needs.map(s=>s.split(' ')[0]),!!f.open]),l.load.events,Object.values(l.load.data||{}),l.goals,l.start.replace(/\w+:/g,'')]:l.kind==='split'?[l.uses,l.changes.map(c=>c[1]),l.goals]:l.kind==='order'?l.cards.map(c=>c[0]):l.kind==='math'?l.ask.map(a=>a[2]):l.cards.map(c=>c[0]));assert(!signs.has(sign),at+' is the same problem as '+signs.get(sign));signs.set(sign,at)
+  const sign=JSON.stringify(l.kind==='build'?[l.load.flows.map(f=>[f.rps,f.cpu,f.needs.map(s=>s.split(' ')[0]),!!f.open]),l.load.events,Object.values(l.load.data||{}),l.goals,l.start.replace(/\w+:/g,'')]:l.kind==='split'?[l.uses,l.changes.map(c=>c[1]),l.goals]:l.kind==='order'?l.cards.map(c=>c[0]):l.kind==='math'?l.ask.map(a=>a[2]):l.kind==='race'?[l.scene.task,l.scene.run.map(p=>p.map(c=>c.slice(0,2))),l.scene.rule]:l.cards.map(c=>c[0]));assert(!signs.has(sign),at+' is the same problem as '+signs.get(sign));signs.set(sign,at)
   if(l.kind==='build'){
    for(const f of l.load.flows){both(f.name,at);for(const s of f.needs){const n=need(s);if(n.verb==='job')assert(l.load.jobs[n.what],at);else if(n.verb==='call')assert(l.load.vendors[n.what],at);else if(n.verb!=='login')assert(l.load.data[n.what],at+' '+s)}}
    for(const k of [...Object.keys(l.load.data||{}),...Object.keys(l.load.jobs||{})])both(P.nouns[k],at+' '+k);for(const k of Object.keys(l.load.vendors||{}))both(P.vendorNames[k],at)
@@ -60,6 +68,13 @@ for(const w of L.built){
   if(l.kind==='brief'){for(const c of l.cards)both(c[0],at);l.bins.forEach(b=>both(b.includes('|')?b:b+'|'+b,at));assert(l.bins.every((_,b)=>l.cards.some(c=>c[1]===b)),at);assert(C.brief(l,l.cards.map(c=>c[1])).pass);assert(!C.brief(l,l.cards.map(()=>0)).pass)}
   if(l.kind==='ask'){for(const c of l.cards){both(c[0],at);both(c[1],at)}assert(l.cards.filter(c=>c[2]).length<=l.budget&&l.cards.length>l.budget,at);assert(C.ask(l,l.cards.map((c,i)=>c[2]?i:-1).filter(i=>i>=0)).pass);assert(!C.ask(l,l.cards.map((_,i)=>i).slice(-l.budget)).pass)}
   if(l.kind==='math'){for(const q of l.ask){both(q[0],at);both(q[4],at);const near=n=>Math.abs(n-q[2])<=Math.max(.006,Math.abs(q[2])*.005);for(const t of q[4].split('|'))assert(t.replace(/(\d) (?=\d{3})/g,'$1').match(/\d+(\.\d+)?/g).some(n=>near(+n)),at+' shows its result: '+t)}assert(C.math(l,l.ask.map(q=>String(q[2]))).pass);assert(!C.math(l,l.ask.map(q=>String(q[2]*1.5+1))).pass);assert(!C.math(l,l.ask.map(()=>'x')).ready)}
+  if(l.kind==='race'){
+   const c=l.scene,g=Object.keys(c.guards||{});scene(c,at)
+   if(c.task==='break'){const r=X.every(c,c.on);assert(r.good&&r.way,at+' has good and bad orders');assert(C.race(l,r.way).pass&&!C.race(l,r.way.slice(0,-1)).ready,at)}
+   else{
+    assert(C.race(l,l.ref).pass&&!C.race(l,[]).pass&&!C.race(l,g).pass,at+' answer');for(const k of l.ref)assert(!C.race(l,l.ref.filter(q=>q!==k)).pass,at+' needs '+k)
+    // Nobody passes without the protections of the answer.
+    for(let b=0;b<2**g.length;b++){const on=g.filter((_,i)=>b>>i&1);assert(!C.race(l,on).pass||l.ref.every(k=>on.includes(k)),at+' also passes with '+on)}}}
   if(l.kind!=='build')for(let i=0;i<2;i++)both(K.clue(l,i,null,null),at+' clue')
  }catch(e){wrong.push(e.message.includes(l.id)?e.message:l.id+': '+e.message)}
 }

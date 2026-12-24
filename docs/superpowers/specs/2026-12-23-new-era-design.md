@@ -13,9 +13,11 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | Worlds 2 to 5, 100 levels each | Done |
 | World 6, caches, indexes, CDN and performance | 100 levels: 38 to build, 20 to calculate, 16 to classify, 14 to put in order, 6 to ask, 6 to divide. Includes two founding missions: the cache (level 4) and the slow query with 20 connections (level 50) |
 | World 7, queues, events and messaging | 100 levels: 37 to build, 17 to calculate, 17 to put in order, 16 to classify, 7 to ask, 6 to divide. Includes four founding missions: the burst (26), the outbox (24), the double debit (18) and the receipts (89) |
-| Worlds 8 to 15 | **Not built.** They are on the map, marked as planned |
+| World 8, concurrency, transactions and consistency | 100 levels: 36 to cross steps, 20 to build, 13 to calculate, 12 to classify, 8 to put in order, 6 to ask, 5 to divide. Includes one founding mission: read your own transfer (74) |
+| Crossed steps, `#era-cross` | Six free scenes. The learner plays the steps of two people in any order, chooses protections and tries every order. The same engine judges the levels |
+| Worlds 9 to 15 | **Not built.** They are on the map, marked as planned |
 
-**700 of 1,500 levels exist.**
+**800 of 1,500 levels exist.**
 
 | World | Building | Divisions of duties | Sorting | Steps in order | Calculations | Interviews |
 |---|---|---|---|---|---|---|
@@ -26,10 +28,11 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | 5 Library of Memory | 36 | 13 | 16 | 14 | 14 | 7 |
 | 6 Crystal Shortcut | 38 | 6 | 16 | 14 | 20 | 6 |
 | 7 Night Post | 37 | 6 | 16 | 17 | 17 | 7 |
+| 8 Mirror of Two Hands (and 36 to cross steps) | 20 | 5 | 12 | 8 | 13 | 6 |
 
 A world counts only when its file passes `tests/era.cjs`.
 
-Not built yet: the exploration of message orders and crashes (planned for worlds 8 and 9), several regions (worlds 14 and 15), and four of the ten founding missions rewritten as campaign levels. They teach balancing, caches, queues, replication, partitions and retries, so each one will be rewritten with its world (6 to 11). Until then they work inside the gate.
+Not built yet: several regions (worlds 14 and 15), and three of the ten founding missions rewritten as campaign levels. They teach balancing, caches, queues, replication, partitions and retries, so each one will be rewritten with its world (6 to 11). The three that are left are balancing, partitions of the account ledger and the retry storm. Until then they work inside the gate.
 
 ## What existed before
 

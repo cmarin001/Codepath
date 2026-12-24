@@ -83,7 +83,7 @@ Add a preview folder as a third argument to render stills instead. Market items 
 
 ## Designing the New Era
 
-A system design game inside the Archive (`#era`). The learner draws a system with real components, runs a deterministic simulation and repairs what fails. Worlds 1 to 7 have 100 levels each; worlds 8 to 15 are planned. It also has a free laboratory and an album of designs. Architecture has no section of its own: its first missions and laboratories open here.
+A system design game inside the Archive (`#era`). The learner draws a system with real components, runs a deterministic simulation and repairs what fails. Worlds 1 to 8 have 100 levels each; worlds 9 to 15 are planned. World 8 and the page `#era-cross` use a second engine (`era-cross.js`) that tries every order in which the steps of several people can mix. It also has a free laboratory and an album of designs. Architecture has no section of its own: its first missions and laboratories open here.
 
 Model, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-23-new-era-design.md). Check it with `node tests/era.cjs`.
 

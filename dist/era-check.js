@@ -1,5 +1,6 @@
 // Judges an answer. Every kind of level has one function here; none of them looks at the reference solution.
 import {clean,parts} from './era-parts.js'
+import {every,play,price} from './era-cross.js'
 import {gaps,simulate,single} from './era-sim.js'
 const num=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d})
 // The goals of a building level. Each item says what was asked, what was measured and whether it holds.
@@ -67,7 +68,14 @@ export function math(level,answers){
  const items=level.ask.map((q,i)=>{const v=near(answers[i],q[2]);return {kind:'sum',ok:Math.abs(v-q[2])<=Math.abs(q[2])*(q[3]??5)/100+1e-9,goal:q[2],got:v,on:i}})
  const ready=items.every(i=>Number.isFinite(i.got)),pass=ready&&items.every(i=>i.ok);return {ready,items,pass,stars:pass?1:0}
 }
-export const check=(level,answer,o)=>({build,split,brief,ask,math,order})[level.kind](level,answer,o)
+// Two hands on the same memory: either one order that breaks the rule, or protections that hold in every order.
+export function race(level,answer){
+ const c=level.scene
+ if(c.task==='break'){const g=play(c,c.on||[],answer),ok=g.done&&g.result!=='good';return {ready:g.done,items:[{kind:'break',ok,goal:c.says}],pass:ok,stars:ok?1:0}}
+ const r=every(c,answer),spent=price(c,answer),items=[{kind:'guard',ok:!r.way,goal:c.says},{kind:'spend',ok:spent<=c.budget,goal:c.budget,got:spent}],pass=items.every(i=>i.ok)
+ return {ready:true,items,pass,stars:pass?1:0,way:r.way}
+}
+export const check=(level,answer,o)=>({build,split,brief,ask,math,order,race})[level.kind](level,answer,o)
 
 // What a design gains and what it pays. Used by the bosses, the notes of a decision and the comparison.
 export const traits={
