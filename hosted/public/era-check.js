@@ -3,6 +3,7 @@ import {clean,parts} from './era-parts.js'
 import {every,play,price} from './era-cross.js'
 import {verdict} from './era-deal.js'
 import {verdict as rehearse} from './era-drill.js'
+import {verdict as sealed} from './era-seal.js'
 import {gaps,simulate,single} from './era-sim.js'
 const num=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d})
 // The goals of a building level. Each item says what was asked, what was measured and whether it holds.
@@ -81,7 +82,9 @@ export function race(level,answer){
 export function share(level,answer){const v=verdict(level.scene,answer);return {ready:true,items:v.items,pass:v.pass,stars:v.pass?1:0}}
 // A rehearsal of a disaster: the plan, the storm of retries or the vote of the copies.
 export function drill(level,answer){const v=rehearse(level.scene,answer);return {ready:true,items:v.items,pass:v.pass,stars:v.pass?1:0}}
-export const check=(level,answer,o)=>({deal:share,drill,build,split,brief,ask,math,order,race})[level.kind](level,answer,o)
+// Who may enter: permissions, sessions, passwords or walls.
+export function seal(level,answer){const v=sealed(level.scene,answer);return {ready:true,items:v.items,pass:v.pass,stars:v.pass?1:0}}
+export const check=(level,answer,o)=>({deal:share,drill,seal,build,split,brief,ask,math,order,race})[level.kind](level,answer,o)
 
 // What a design gains and what it pays. Used by the bosses, the notes of a decision and the comparison.
 export const traits={

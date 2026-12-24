@@ -17,10 +17,11 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | World 9, microservices, domains, sagas and integration | 100 levels: 28 to build, 18 to divide, 14 to classify, 14 to cross steps, 11 to put in order, 9 to calculate, 6 to ask |
 | World 10, load balancing, scaling and partitioning | 100 levels: 36 to build, 26 to share out among doors, 11 to calculate, 8 to classify, 7 to put in order, 4 to divide, 4 to cross steps, 4 to ask |
 | World 11, resilience, replication and recovery | 100 levels: 34 to build, 27 drills, 11 to calculate, 8 to classify, 7 to put in order, 5 to cross steps, 4 to divide, 4 to ask |
+| World 12, security, identity and permissions | 100 levels: 34 seals, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
 | Crossed steps, `#era-cross` | Six free scenes. The learner plays the steps of two people in any order, chooses protections and tries every order. The same engine judges the levels |
-| Worlds 12 to 15 | **Not built.** They are on the map, marked as planned |
+| Worlds 13 to 15 | **Not built.** They are on the map, marked as planned |
 
-**1,100 of 1,500 levels exist.**
+**1,200 of 1,500 levels exist.**
 
 | World | Building | Divisions of duties | Sorting | Steps in order | Calculations | Interviews |
 |---|---|---|---|---|---|---|
@@ -35,6 +36,7 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | 9 Free Towns (and 14 to cross steps) | 28 | 18 | 14 | 11 | 9 | 6 |
 | 10 Hundred Gates (and 26 to share out, 4 to cross steps) | 36 | 4 | 8 | 7 | 11 | 4 |
 | 11 Fortress That Falls Up (and 27 drills, 5 to cross steps) | 34 | 4 | 8 | 7 | 11 | 4 |
+| 12 The Red Seal (and 34 seals, 4 to cross steps) | 30 | 4 | 8 | 7 | 10 | 3 |
 
 A world counts only when its file passes `tests/era.cjs`.
 
@@ -55,10 +57,11 @@ Architecture has no section, menu entry or page of its own. Everything opens ins
 | `era-design.js` | Short notation for a design, and automatic layout |
 | `era-sim.js` | The simulation |
 | `era-check.js` | Judges answers, gives stars, names the trade-offs of a design |
-| `era-levels.js`, `era-w1.js` to `era-w11.js` | Worlds, and their authored levels |
+| `era-levels.js`, `era-w1.js` to `era-w12.js` | Worlds, and their authored levels |
 | `era-cross.js` | Tries every order in which the steps of several people can mix |
 | `era-deal.js` | The dealer: shares invented rows among doors with nine rules (turns, weights, chance, two choices, least work, ranges, hash, ring, list) and counts load, disk, doors visited and data moved |
 | `era-drill.js` | The drill: recovery plans against disasters, retry storms second by second, and votes among copies. Its rules are shown on the board |
+| `era-seal.js` | The seal: permission cards, the life of a session, passwords under attack, and doors between rooms. Every case is tried and its rules are shown on the board |
 | `era-state.js` | Progress, opening of groups, titles, album |
 | `era-talk.js` | What the six companions say, and the clues |
 | `era-method.js` | Eight steps, formulas, limits of the model, sources |
@@ -96,6 +99,17 @@ A division level lists duties, who uses whom, and the changes that are coming. G
 A level of steps (`order`) has people, messages and rules such as “a before b, because…”. Every order that keeps the rules is right.
 
 In world 5 many division levels are about tables (`tables:true`): a module is a table, a duty is a column and a call is a reference.
+
+## The seal
+
+World 12 adds `seal` levels, judged by `era-seal.js`. The learner decides, presses a button and sees every case.
+
+- `rules`: cards that allow or forbid. Every person, action and thing is tried. What is needed must open, and nothing else may. Without a card all is closed, and a forbidding card always wins.
+- `ticket`: the life of a session. For each accident (somebody loses their permission, a pass leaks, a pass and its renewal are stolen, a thief tries something serious) it says how long the door stays open, and what the protection costs in questions to the guard and in logins.
+- `lock`: passwords. How many are found with a stolen book, at the door, or with the book of another site. The share of common passwords is invented and the board says so.
+- `walls`: doors between rooms. From each broken room it finds everything a thief can reach.
+
+The levels attack nothing real: people, passwords and networks are invented, and no attack tool is taught.
 
 ## What the map loads
 
