@@ -2,6 +2,7 @@
 // It is a model: one step is never cut in half. What a step does is written in a tiny language, so no code of a level is ever evaluated.
 //  r x a        copy the shared x into the private a          w x a-1      write a sum in the shared x
 //  add x 1      read, add and write in one go                  if a >= 1    go on only when it is true; if not, this person ends
+//  when x >= 1  do the rest of this step only when it is true, and go on in any case
 //  wait x >= 1  stay still until it is true                    lock L [t]   take the lock, or stay still; t receives a number that only grows
 //  free L       give it back (it is also given back at the end)  drop L 0   the lock of person 0 expires; it waits until they have it
 //  mine L t     go on only when the lock is still theirs; if not, this person ends
@@ -27,6 +28,7 @@ function step(s0,runs,i){
   else if(k==='w')s.v[a]=value(b,me.l,s.v)
   else if(k==='add')s.v[a]+=value(b,me.l,s.v)
   else if(k==='if'){if(!holds(a,b,c,me.l,s.v)){end=true;break}}
+  else if(k==='when'){if(!holds(a,b,c,me.l,s.v))break}
   else if(k==='wait'){if(!holds(a,b,c,me.l,s.v))return null}
   else if(k==='lock'){if(s.locks[a]!==undefined&&s.locks[a]!==i)return null;s.locks[a]=i;s.count[a]=(s.count[a]||0)+1;if(b)me.l[b]=s.count[a]}
   else if(k==='free'){if(s.locks[a]===i)delete s.locks[a]}

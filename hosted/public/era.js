@@ -4,7 +4,7 @@ import * as R from './era-state.js'
 import * as M from './era-method.js'
 import * as K from './era-talk.js'
 import {check,num,traits,traitsOf,build} from './era-check.js'
-import {clean,parts,vendorNames} from './era-parts.js'
+import {clean,nouns,parts,vendorNames} from './era-parts.js'
 import {draw as sketch} from './era-design.js'
 import {gaps,simulate} from './era-sim.js'
 import {brief,lab,picture} from './era-lab.js'
@@ -67,7 +67,7 @@ function goalsOf(l){
  if(l.kind==='race')return l.scene.task==='break'?[goal.break(l.scene.says)]:[goal.guard(l.scene.says),goal.spend(l.scene.budget)]
  return [goal[{brief:'cards',ask:'facts',math:'sum',order:'order'}[l.kind]](l.kind==='ask'?l.cards.filter(c=>c[2]).length:0)]
 }
-const faults=l=>(l.load?.events||[]).map(v=>{const n=v.on&&(vendorNames[v.on]||parts[v.on]?.name),who=n?tr(n):'';return T('Second ','Segundo ')+v.at+': '+(v.kind==='traffic'?T('traffic ×','tráfico ×')+v.x+T(' for ',' durante ')+v.for+' s':v.kind==='cold'?who+T(': it restarts empty',': se reinicia vacía'):v.kind==='slow'?who+': '+v.x+T(' times slower for ',' veces más lenta durante ')+v.for+' s':who+': '+(v.on==='service'||v.on==='worker'?v.one===false?T('all the copies fall for ','caen todas las copias durante '):T('one copy falls for ','cae una copia durante '):T('it falls for ','cae durante '))+v.for+' s'+(v.exact?'':T(' (twice as long if nobody is watching)',' (el doble si nadie vigila)')))})
+const faults=l=>(l.load?.events||[]).map(v=>{const at=v.on&&sketch(l.start).nodes.find(a=>a.id===v.on),n=v.on&&(vendorNames[v.on]||parts[at?.type||v.on]?.name),home=at&&Object.keys(l.load.home||{}).filter(k=>l.load.home[k]===v.on).map(k=>tr(nouns[k])).join(', '),copies=['service','worker'].includes(at?.type||v.on)||v.on[0]==='#',who=v.on[0]==='@'?T('The store of ','El almacén de ')+tr(nouns[v.on.slice(1)]):v.on[0]==='#'?T('The service of ','El servicio de ')+'“'+flowName(l,v.on.slice(1))+'”':n?tr(n)+(home?' ('+home+')':''):'';return T('Second ','Segundo ')+v.at+': '+(v.kind==='traffic'?T('traffic ×','tráfico ×')+v.x+T(' for ',' durante ')+v.for+' s':v.kind==='cold'?who+T(': it restarts empty',': se reinicia vacía'):v.kind==='slow'?who+': '+v.x+T(' times slower for ',' veces más lenta durante ')+v.for+' s':who+': '+(copies?v.one===false?T('all the copies fall for ','caen todas las copias durante '):T('one copy falls for ','cae una copia durante '):T('it falls for ','cae durante '))+v.for+' s'+(v.exact?'':T(' (twice as long if nobody is watching)',' (el doble si nadie vigila)')))})
 let L0,list0,clues,guess,second,result,found,last
 function level(l,list){
  L0=l;list0=list;clues=0;guess=second=null;result=null;found=!l.find;last=null

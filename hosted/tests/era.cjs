@@ -43,6 +43,8 @@ for(const w of L.built){
    for(const f of l.load.flows){both(f.name,at);for(const s of f.needs){const n=need(s);if(n.verb==='job')assert(l.load.jobs[n.what],at);else if(n.verb==='call')assert(l.load.vendors[n.what],at);else if(n.verb!=='login')assert(l.load.data[n.what],at+' '+s)}}
    for(const k of [...Object.keys(l.load.data||{}),...Object.keys(l.load.jobs||{})])both(P.nouns[k],at+' '+k);for(const k of Object.keys(l.load.vendors||{}))both(P.vendorNames[k],at)
    for(const k of l.kit)assert(P.parts[k]&&!P.parts[k].fixed,at)
+   for(const [what,k] of Object.entries(l.load.home||{}))assert(l.load.data[what]&&l.locked?.includes(k),at+' the home of '+what+' is fixed')
+   for(const v of l.load.events||[])if(v.on&&!P.parts[v.on]&&!P.vendorNames[v.on])assert(v.on[0]==='@'?l.load.data[v.on.slice(1)]:v.on[0]==='#'?l.load.flows.some(f=>f.id===v.on.slice(1)):l.locked?.includes(v.on),at+': the player can avoid the event on '+v.on)
    for(const k of l.locked||[])assert(draw(l.start).nodes.some(a=>a.id===k)&&[l.ref,l.alt].every(d=>draw(d).nodes.some(a=>a.id===k)),at+' keeps '+k)
    const begin=C.build(l,draw(l.start)),ref=C.build(l,draw(l.ref));assert(!begin.pass,at+' starts solved');assert(ref.pass,at+' reference '+JSON.stringify(ref.items.filter(i=>!i.ok)))
    const other=C.build(l,draw(l.alt));assert(other.pass,at+' alternative '+JSON.stringify(other.items.filter(i=>!i.ok)));assert.notEqual(l.ref,l.alt);alt++

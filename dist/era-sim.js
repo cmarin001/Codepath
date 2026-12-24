@@ -32,16 +32,18 @@ function plan(design,load){
  const by=Object.fromEntries(design.nodes.map(a=>[a.id,a])),out=Object.fromEntries(design.nodes.map(a=>[a.id,[]]))
  for(const [a,b] of design.links)out[a].push(by[b])
  const memo=new Map()
+ // A level may say in which store some data lives (load.home: {people:'p'}). Then no other store can answer for it, except a search index.
+ const lives=(a,what)=>!load.home?.[what]||load.home[what]===a.id||!['sql','nosql','storage'].includes(a.type)
  // Can this component, alone or with what it calls, give what is needed?
  function gives(a,s,seen=''){
   const k=a.id+'|'+s;if(memo.has(k))return memo.get(k);if(seen.includes(','+a.id+','))return false
   const {verb,what}=need(s),path=(seen||',')+a.id+',';let r=false
-  if(fits[verb]?.includes(a.type))r=verb!=='call'||a.vendor===what
+  if(fits[verb]?.includes(a.type))r=(verb!=='call'||a.vendor===what)&&lives(a,what)
   else if(a.type==='cache')r=['r','find','f','join'].includes(verb)&&out[a.id].some(b=>gives(b,s,path))
   else if(door(a.type)||a.type==='service'||a.type==='worker')r=(!a.runs||door(a.type)||!load.jobs?.[what]||a.runs.includes(what)||true)&&(verb==='login'&&a.type==='gateway'&&a.props.login||verb==='job'&&(a.type==='service'||a.type==='worker')||out[a.id].some(b=>gives(b,s,path)))
   if(!seen)memo.set(k,r);return r
  }
- return {by,out,gives}
+ return {by,out,gives,lives}
 }
 const runs=(a,f)=>!a.runs||a.runs.includes(f.id)
 // Can a request of this flow be answered from here? Files that anybody may see need no service.
@@ -62,14 +64,17 @@ export const gaps=(input,load)=>{
 
 export function simulate(input,load,{events=load.events||[],seconds=load.seconds||60,scale=1,skip=null}={}){
  const design=clean(input);if(skip)design.nodes=design.nodes.filter(a=>a.id!==skip),design.links=design.links.filter(l=>!l.includes(skip))
- const P=plan(design,load),{by,out,gives}=P,users=design.nodes.filter(a=>a.type==='client'),watch=design.nodes.some(a=>a.type==='monitor')
+ const P=plan(design,load),{by,out,gives,lives}=P,users=design.nodes.filter(a=>a.type==='client'),watch=design.nodes.some(a=>a.type==='monitor')
  const S={};for(const a of design.nodes)S[a.id]={backlog:0,cold:0,copies:a.props.copies||1,hot:0,seen:0,sum:0,up:1,gb:0,done:0,lost:0,held:0}
  const data=load.data||{},parents=Object.fromEntries(design.nodes.map(a=>[a.id,design.links.filter(l=>l[1]===a.id).map(l=>by[l[0]])]))
  const balanced=a=>parents[a.id].some(b=>['balancer','gateway','dns','queue','stream'].includes(b.type))||!parents[a.id].length
- const full=design.nodes.filter(a=>a.props.disk&&['sql','nosql'].includes(a.type)).filter(a=>{const files=Object.entries(data).filter(([d,v])=>v.files?!design.nodes.some(b=>b.type==='storage'):true);return files.reduce((s,[,v])=>s+(v.gb||0),0)>a.props.disk*(a.props.shards||1)*.9&&owner(a)}).map(a=>a.id)
+ // A store keeps the data that is asked of it, and the data nobody asks for. It does not keep what lives in the store of another team.
+ const kept={},keeps=(id,d)=>kept[id]?.has(d)||!Object.values(kept).some(x=>x.has(d))
+ const isFull=a=>!!a.props.disk&&['sql','nosql'].includes(a.type)&&owner(a)&&Object.entries(data).filter(([d,v])=>(load.home?.[d]?load.home[d]===a.id:keeps(a.id,d))&&!(v.files&&design.nodes.some(b=>b.type==='storage'))).reduce((s,[,v])=>s+(v.gb||0),0)>a.props.disk*(a.props.shards||1)*.9
  function owner(a){return parents[a.id].length>0&&(a.type==='nosql'||!parents[a.id].some(p=>out[p.id].some(b=>b.type==='nosql')))}
  const ticks=[],log=[],say=(t,k,id,x)=>log.push({t,k,id,x}),total={},spans={};let stale=0,lost=0,broke=0
- const hits=e=>design.nodes.filter(a=>a.id===e.on||a.type===e.on||a.vendor===e.on)
+ // An event names a piece, a kind of piece, a company, '@ships' (the store that keeps the ships) or '#buy' (the services that attend that request).
+ const hits=e=>design.nodes.filter(a=>a.id===e.on||a.type===e.on||a.vendor===e.on||kept[a.id]?.has(e.on))
  let state={}
  for(let t=0;t<seconds;t++){
   let push=scale;const down={},slow={}
@@ -108,14 +113,14 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
    const mark=(a,ways,rate)=>{if(cur){const x=trace[cur];x[a.id]=(x[a.id]||0)+mean(ways)*rate}return ways}
    const file=what=>data[what]?.kb||100
    function store(a,n,rate){
-    const x=now[a.id],times=n.times,d=data[n.what]||{};x.rate+=rate;const write=n.verb==='w'||n.verb==='u',sl=slow[a.id]||1
+    const x=now[a.id],times=n.times,d=data[n.what]||{};x.rate+=rate;(kept[a.id]??=new Set()).add(n.what).add('@'+n.what);const write=n.verb==='w'||n.verb==='u',sl=slow[a.id]||1
     let ops=times,ms=n.verb==='w'?8:4
     if(a.type==='sql'){if(n.verb==='join')ops=20*times,ms=30;if(n.verb==='find')ops=25*times,ms=60;if(n.verb==='f'||n.verb==='u')x.gb+=rate*file(n.what)/1e6,ops=Math.max(2,file(n.what)/32),ms=6+file(n.what)/40;if(!a.props.index&&!write)ops*=12,ms*=6;if(a.props.sync&&a.props.replicas&&write)ms+=6}
     if(a.type==='nosql')ms=n.verb==='w'?5:3;if(a.type==='storage'){ms=25+file(n.what)/60;x.gb+=rate*file(n.what)/1e6;return step(ms*sl)}
     if(a.type==='search'){ms=12;stale=Math.max(stale,2)}
     if(write)x.writes+=rate*ops;else x.reads+=rate*ops
     if(a.type==='sql'&&a.props.replicas&&!write)stale=Math.max(stale,u(a.id)>.8?5:1)
-    if(full.includes(a.id)&&write)return step(ms,0,0)
+    if(write&&isFull(a))return step(ms,0,0)
     if(down[a.id]&&!alive[a.id]){if(!write&&S[a.id].reads)return step(ms*sl,wait(ms,u(a.id),4),ok(a.id));return step(1000,0,0)}
     return step(ms*sl*times**.5,wait(ms*sl,u(a.id),4),ok(a.id))
    }
@@ -135,7 +140,7 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
      return job(a,n.what,rate)
     }
     const c=['r','find','f','join'].includes(n.verb)&&kids.find(b=>b.type==='cache')
-    const direct=kids.filter(b=>fits[n.verb]?.includes(b.type)&&(n.verb!=='call'||b.vendor===n.what)).sort((x,y)=>fits[n.verb].indexOf(x.type)-fits[n.verb].indexOf(y.type))[0]
+    const direct=kids.filter(b=>fits[n.verb]?.includes(b.type)&&(n.verb!=='call'||b.vendor===n.what)&&lives(b,n.what)).sort((x,y)=>fits[n.verb].indexOf(x.type)-fits[n.verb].indexOf(y.type))[0]
     const via=()=>direct||kids.find(b=>b.type!=='cache'&&gives(b,s))
     if(c&&(gives(c,s)||via())){
      link(a,c,rate);now[c.id].rate+=rate;const hit=remember(c,n,rate),behind=gives(c,s)?c:a,to=behind===c?out[c.id].find(b=>gives(b,s)):via()
@@ -156,7 +161,7 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
    }
    function job(a,name,rate){const j=load.jobs[name];return work(a,j.cpu,j.needs||[],rate,null,true)}
    function work(a,cpu,needs,rate,f,inside=false){
-    const x=now[a.id];if(!inside)x.rate+=rate;x.work+=rate*cpu;x.count+=rate;const c=Math.max(1,alive[a.id]*cores[a.props.size]),sl=slow[a.id]||1
+    const x=now[a.id];if(!inside)x.rate+=rate;if(f)(kept[a.id]??=new Set()).add('#'+f.id);x.work+=rate*cpu;x.count+=rate;const c=Math.max(1,alive[a.id]*cores[a.props.size]),sl=slow[a.id]||1
     if(!alive[a.id])return step(1000,0,0)
     let ways=step(cpu*sl,wait(last[a.id]?.count?last[a.id].work/last[a.id].count:cpu,u(a.id),c),inside?1:ok(a.id)*able[a.id])
     mark(a,ways,rate)
@@ -254,7 +259,7 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
  const month=30*86400/seconds,nodes={};let price=0
  for(const a of design.nodes){const s=S[a.id],c=cost(a,s.gb*month,a.type==='service'?s.sum/seconds:undefined);price+=c;nodes[a.id]={top:s.top||0,cost:c,hit:s.asked?s.saved/s.asked:undefined,lag:s.most,left:Math.round(s.backlog),dropped:s.lost}}
  const queues=design.nodes.filter(a=>a.type==='queue'||a.type==='stream')
- return {design,ticks,log,flows,nodes,cost:price,ok:all?good/all:1,rate:all/seconds,stale,lost:lost+queues.reduce((s,q)=>s+S[q.id].lost,0),lag:Math.max(0,...queues.map(q=>S[q.id].most||0)),left:queues.reduce((s,q)=>s+S[q.id].backlog,0),full,top:Math.max(0,...design.nodes.map(a=>S[a.id].top||0))}
+ return {design,ticks,log,flows,nodes,cost:price,ok:all?good/all:1,rate:all/seconds,stale,lost:lost+queues.reduce((s,q)=>s+S[q.id].lost,0),lag:Math.max(0,...queues.map(q=>S[q.id].most||0)),left:queues.reduce((s,q)=>s+S[q.id].backlog,0),full:design.nodes.filter(isFull).map(a=>a.id),top:Math.max(0,...design.nodes.map(a=>S[a.id].top||0))}
 }
 // Components that take a flow down with them when their only copy stops. Things that belong to others are not yours to fix.
 export function single(input,load){
