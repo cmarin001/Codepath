@@ -18,10 +18,11 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | World 10, load balancing, scaling and partitioning | 100 levels: 36 to build, 26 to share out among doors, 11 to calculate, 8 to classify, 7 to put in order, 4 to divide, 4 to cross steps, 4 to ask |
 | World 11, resilience, replication and recovery | 100 levels: 34 to build, 27 drills, 11 to calculate, 8 to classify, 7 to put in order, 5 to cross steps, 4 to divide, 4 to ask |
 | World 12, security, identity and permissions | 100 levels: 34 seals, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
+| World 13, containers, Kubernetes, cloud and observability | 100 levels: 34 in the yard, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
 | Crossed steps, `#era-cross` | Six free scenes. The learner plays the steps of two people in any order, chooses protections and tries every order. The same engine judges the levels |
-| Worlds 13 to 15 | **Not built.** They are on the map, marked as planned |
+| Worlds 14 and 15 | **Not built.** They are on the map, marked as planned |
 
-**1,200 of 1,500 levels exist.**
+**1,300 of 1,500 levels exist.**
 
 | World | Building | Divisions of duties | Sorting | Steps in order | Calculations | Interviews |
 |---|---|---|---|---|---|---|
@@ -37,6 +38,7 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | 10 Hundred Gates (and 26 to share out, 4 to cross steps) | 36 | 4 | 8 | 7 | 11 | 4 |
 | 11 Fortress That Falls Up (and 27 drills, 5 to cross steps) | 34 | 4 | 8 | 7 | 11 | 4 |
 | 12 The Red Seal (and 34 seals, 4 to cross steps) | 30 | 4 | 8 | 7 | 10 | 3 |
+| 13 Floating Yards (and 34 in the yard, 4 to cross steps) | 30 | 4 | 8 | 7 | 10 | 3 |
 
 A world counts only when its file passes `tests/era.cjs`.
 
@@ -57,11 +59,12 @@ Architecture has no section, menu entry or page of its own. Everything opens ins
 | `era-design.js` | Short notation for a design, and automatic layout |
 | `era-sim.js` | The simulation |
 | `era-check.js` | Judges answers, gives stars, names the trade-offs of a design |
-| `era-levels.js`, `era-w1.js` to `era-w12.js` | Worlds, and their authored levels |
+| `era-levels.js`, `era-w1.js` to `era-w13.js` | Worlds, and their authored levels |
 | `era-cross.js` | Tries every order in which the steps of several people can mix |
 | `era-deal.js` | The dealer: shares invented rows among doors with nine rules (turns, weights, chance, two choices, least work, ranges, hash, ring, list) and counts load, disk, doors visited and data moved |
 | `era-drill.js` | The drill: recovery plans against disasters, retry storms second by second, and votes among copies. Its rules are shown on the board |
 | `era-seal.js` | The seal: permission cards, the life of a session, passwords under attack, and doors between rooms. Every case is tried and its rules are shown on the board |
+| `era-yard.js` | The yard: container images, launches, copies on machines, automatic growth and alarms. Its rules are shown on the board |
 | `era-state.js` | Progress, opening of groups, titles, album |
 | `era-talk.js` | What the six companions say, and the clues |
 | `era-method.js` | Eight steps, formulas, limits of the model, sources |
@@ -110,6 +113,18 @@ World 12 adds `seal` levels, judged by `era-seal.js`. The learner decides, press
 - `walls`: doors between rooms. From each broken room it finds everything a thief can reach.
 
 The levels attack nothing real: people, passwords and networks are invented, and no attack tool is taught.
+
+## The yard
+
+World 13 adds `yard` levels, judged by `era-yard.js`. The learner takes a few decisions, sets sail and sees what each one costs.
+
+- `image`: base, order of the layers, building apart, secret key and tag. It gives the size, the time of a usual build and what each release moves.
+- `ship`: a new version goes out (all at once, in turns, with a second set, or first for a few people). It counts the requests lost if the version is good and the ones that fail if it is bad.
+- `pack`: copies are placed on machines by what they reserve. Then each machine falls, and the worst case counts.
+- `tend`: the rule that adds and removes copies, every 15 seconds.
+- `alarm`: which bad moments of last month an alarm hears, how soon, and how many times it rings for nothing.
+
+The weights, prices and stories are invented. The rules are simplified from the real tools, and nothing here runs a container.
 
 ## What the map loads
 

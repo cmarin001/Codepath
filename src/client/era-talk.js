@@ -3,6 +3,7 @@ import {parts,clean} from './era-parts.js'
 import {every} from './era-cross.js'
 import {hows,keyed,nameOf} from './era-deal.js'
 import {picks,words as pickWords} from './era-drill.js'
+import {clue as yardClue} from './era-yard.js'
 import {clue as sealClue} from './era-seal.js'
 import {gaps,need} from './era-sim.js'
 import {draw} from './era-design.js'
@@ -38,6 +39,7 @@ export function clue(level,step,design,result){
    if(level.kind==='order'){const r=level.rules[result?.wrong?.[0]??0];return r[2]}
    if(level.kind==='deal')return keyed(level.ref.how)&&(level.scene.by||[]).length>1?join('This key works: |Esta clave sirve: ',nameOf(level.scene,level.ref.by,t=>t.split('|')[0])+'|'+nameOf(level.scene,level.ref.by,t=>t.split('|')[1])):join('This rule works: |Esta regla sirve: ',hows[level.ref.how][0])
    if(level.kind==='drill'){const s=level.scene,k=Object.keys(s.picks).find(k=>String((design||s.start||{})[k]??s.picks[k][0])!==String(level.ref[k]))||Object.keys(s.picks)[0];return join('This part of the plan works: |Esta parte del plan sirve: ',picks[k][0].split('|').map(t=>t.replace(/…$/,'')).join('|'),' → ',pickWords(k,level.ref[k]))}
+   if(level.kind==='yard')return yardClue(level.scene,level.ref,design)
    if(level.kind==='seal')return sealClue(level.scene,level.ref,design)
    if(level.kind==='race'){const s=level.scene,name=m=>m==='x'?'⚡|⚡':s.who[m];if(s.task==='break')return join('Begin with these steps: |Empieza con estos pasos: ',every(s,s.on).way.slice(0,3).map(name).reduce((a,b)=>join(a,' → ',b)));return join('This protection is part of the answer: |Esta protección es parte de la respuesta: ',s.guards[level.ref[0]][0])}
    if(level.goals.ports&&result?.items?.find(i=>!i.ok&&['free','down','near'].includes(i.kind)))return 'The cards can stay. Find a call that goes the wrong way, and put a contract on it.|Las tarjetas pueden quedarse. Busca una llamada que va en la dirección equivocada y ponle un contrato.'
