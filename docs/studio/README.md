@@ -29,7 +29,7 @@ Add a name (`mango`, `limon`, `mouse` or `kit`) to do only that one, and `--forc
 | `art/studio/lib.py` | Fur strands, eyes, lights and camera |
 | `art/studio/audit.py`, `review.py`, `sets.py` | Measuring and photographing |
 | `art/studio/shots.json`, `film.py`, `anime.js`, `sound.py` | The film: shot list, Blender backgrounds, drawing and sound |
-| `hosted/public/painting.js` | Brings the painted Mango to life, on the site and in the film |
+| `hosted/public/painting.js` | Brings the six painted portraits to life on the site, and Mango's in the film. Each animal has a rig: eyes, ears, tail and paws measured on its portrait |
 | `art/studio/relief.py` | The same painting as a relief in Blender. A finished test, not used by the film |
 | `art/studio/blend/` | Editable Blender files. The detailed film set is rebuilt into `art/studio/.cache` |
 
@@ -104,6 +104,7 @@ The film and the game use the same mouse, garden and pieces. The film is a video
 ## Known defects
 
 - Mango is painted only in the pose of his portrait. In the leap across the moon he is a silhouette of the 3D body, and on the site he changes to that body when he walks, jumps or wears clothes.
+- The other five companions follow the same rule. Their 3D bodies have the colours of their portraits, but not Mango's long painted coat.
 - The mouse of the film is the 3D model with a painterly filter, not a painting.
 - `pet-mango.glb` is 3.26 MB and over its budget, so `validate` reports one problem.
 - The sheets of Mango's iterations, stages and movements show his model before the long coat.

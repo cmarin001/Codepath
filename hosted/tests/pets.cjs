@@ -31,6 +31,17 @@ const file=__dirname+'/../public/'
  // Dropped by hand, it lands on what is below. Phone-width pages keep it inside.
  w.hold(500,200);run(w,list,.5);assert.equal(w.y,200);w.release();run(w,list,3);assert.equal(w.on,'card')
  const phone={id:'floor',x0:0,x1:320,y:600};w=createWalker(S);w.put(900,phone);assert(w.x<=320-S*.4)
+ // Every companion's portrait can breathe, blink and look around: lids open downwards and meet inside the eye.
+ const {rigs}=await import('data:text/javascript,'+encodeURIComponent(readFileSync(file+'painting.js','utf8')))
+ assert.deepEqual(Object.keys(rigs).sort(),['ember','limon','mango','moss','nova','vesper'])
+ for(const [who,rig] of Object.entries(rigs)){
+   for(const mood of ['','-sad'])assert.equal(readFileSync(file+'pet-'+who+mood+'.webp').toString('latin1',8,12),'WEBP')
+   assert.equal(rig.eyes.length,2)
+   for(const e of rig.eyes){
+     assert(e.up.length===6&&e.low.length===6&&e.up.every((y,i)=>y<=e.low[i]),who)
+     if(rig.fold[3])for(let i=1;i<5;i++){const t=i/5,y=e.close[0]+(e.close[1]-e.close[0])*t+e.close[2]*4*t*(1-t);assert(y>e.up[i]&&y<e.low[i]+2,who+' lid '+i)}
+   }
+ }
  // Every model carries each movement and accessory the page asks for.
  const extra={ember:['sniff','dig'],moss:['munch','roll']}
  for(const who of ['ember','moss','vesper','nova','mango','limon']){

@@ -100,10 +100,10 @@ export function createWalker(size,floorId='floor'){
 const natural={
  mango:['#ffc58d','#f59a57','#fffdfb','#ff9a52','#cf5a2a',.88,1,0,.95],
  limon:['#ff9737','#ed6615','#ffdf9b','#df7a26','#a43609',.88,1,0,.94],
- nova:['#b3c0cf','#7d90a6','#f8fafc','#7d90a6','#46566d',.85,1,0,.88],
- ember:['#f08a3e','#c85a1e','#fff7ea','#2c2024','#2c2024',.85,1,1,0],
- moss:['#fbf5ea','#fbf5ea','#fbf5ea','#2b2832','#2b2832',0,0,1,0],
- vesper:['#b89472','#7d5f4c','#fdf1dd','#4b382f','#5a4335',.9,1,1,.85],
+ nova:['#aaaec0','#777b8e','#faf4f1','#777b8e','#3f4051',.85,1,0,.88],
+ ember:['#ee6d1f','#c2480f','#fdebd0','#2c2024','#2c2024',.85,1,1,0],
+ moss:['#f7d6ac','#f7d6ac','#f7d6ac','#2c2325','#2c2325',0,0,1,0],
+ vesper:['#c07a35','#84441c','#f6dcae','#6a3215','#6e3516',.9,1,1,.85],
  mouse:['#cdb29c','#a58a76','#fff4e8','#6b564b','#5c483f',.85,1,0,.25]
 }
 // Length of the longest hairs. Feathers stay short.
