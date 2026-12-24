@@ -22,6 +22,7 @@ The learner may be `root` inside the machine. The verifier runs there too, so a 
 | `build.sh` | Downloads Alpine and makes `vmlinuz`, `root.cpio` and `packages.txt` |
 | `guest/` | Our files inside the machine: first program, terminal, verifier (`agent`), mission vocabulary (`lab.sh`) and practice files |
 | `snapshot.mjs` | Starts the image, saves its picture as `range-state-N.bin` and writes its version in `range.js` |
+| `tools.mjs` | Runs the example of every command card |
 | `play.mjs` | Plays the laboratories on the real machine without a browser |
 
 `hosted/public/range.js` is the service the site calls. It knows machines, not missions. Nothing in it depends on the rest of the site, but browsers only start a worker from the page's own address. Hosting it elsewhere needs a small frame page there, which is not built.

@@ -73,7 +73,7 @@ body:is(:has(#tt),.driver-active) .studyPal{display:none!important}
 
 /* Films */
 .tlFilm{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#05070b!important;color:#fff;overflow:hidden}
-.tlFilm [hidden]{display:none!important}
+.tlFilm [hidden]{display:none!important}body:has(.tlFilm) .studyPal{display:none}
 .tlFilm::backdrop{background:#05070b}
 .tlView{position:absolute;inset:5vh 0 21vh;overflow:hidden}
 .tlBack{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.3s}

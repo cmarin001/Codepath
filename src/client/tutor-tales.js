@@ -87,13 +87,13 @@ function music(tale){
  }
 }
 
-// Plays inside its own dialog. done(choice) receives 'pick', 'other' or 'close'.
-export async function play(who,{lang,name,muted=false,known=false,onMute=()=>{},file=n=>new URL(n,import.meta.url).href,done}){
- const tale=tales[who],es=lang==='es',T=(a,b)=>es?b:a,still=matchMedia('(prefers-reduced-motion: reduce)').matches
+// Plays inside its own dialog. done(choice) receives 'pick', 'other' or 'close'. Another story may bring its own film: {title,notes,shots,pic} and the words of its last button.
+export async function play(who,{lang,name,muted=false,known=false,film=null,enter='',onMute=()=>{},file=n=>new URL(n,import.meta.url).href,done}){
+ const tale=film||tales[who],pic=k=>file((tale.pic||'tale-'+names[who]+'-')+k+'.webp'),es=lang==='es',T=(a,b)=>es?b:a,still=matchMedia('(prefers-reduced-motion: reduce)').matches
  const box=document.createElement('dialog');box.className='tlFilm';box.setAttribute('translate','no');box.setAttribute('aria-label',tale.title.split('|')[es?1:0]);box.lang=lang
  box.innerHTML='<div class="tlView"><img class="tlBack" alt=""><img class="tlBack" alt=""><div class="tlShade"></div><img class="tlFoe" alt="" hidden><div class="tlActor"><img alt="" src="'+file('pet-'+names[who]+'.webp')+'"></div><canvas class="tlAir" aria-hidden="true"></canvas></div>'+
  '<div class="tlTitle"><small>'+name+'</small><b>'+tale.title.split('|')[es?1:0]+'</b></div><p class="tlWords" aria-live="polite"></p>'+
- '<div class="tlEnd" hidden><button class="tlMain" data-act="pick">'+(known?T('Back to ','Volver con ')+name:T('Walk with ','Caminar con ')+name)+' →</button><button data-act="again">'+T('Watch again','Ver otra vez')+'</button><button data-act="other">'+T('Meet the others','Conocer a los demás')+'</button></div>'+
+ '<div class="tlEnd" hidden><button class="tlMain" data-act="pick">'+(enter||(known?T('Back to ','Volver con ')+name:T('Walk with ','Caminar con ')+name))+' →</button><button data-act="again">'+T('Watch again','Ver otra vez')+'</button>'+(film?'':'<button data-act="other">'+T('Meet the others','Conocer a los demás')+'</button>')+'</div>'+
  '<div class="tlBar"><button data-act="pause"></button><button data-act="mute"></button><span class="tlDots">'+tale.shots.map(()=>'<i></i>').join('')+'</span><button data-act="skip">'+T('Skip','Saltar')+' ⏭</button></div>'
  const $=s=>box.querySelector(s),backs=[...box.querySelectorAll('.tlBack')],dots=[...box.querySelectorAll('.tlDots i')]
  document.body.append(box);box.showModal()
@@ -105,7 +105,7 @@ export async function play(who,{lang,name,muted=false,known=false,onMute=()=>{},
  }
  function cut(i){
   at=i;time=0;const s=tale.shots[i],b=backs[face^=1],[x,y,z]=s.from,[X,Y,Z]=s.to
-  b.src=file('tale-'+names[who]+'-'+s.scene+'.webp');b.style.objectPosition='50% '+Y+'%'
+  b.src=pic(s.scene);b.style.objectPosition='50% '+Y+'%'
   b.getAnimations().forEach(a=>a.cancel())
   // The origin moves with the camera, so both ends stay inside the picture.
   b.animate(still?[{transform:'scale('+Z+')',transformOrigin:X+'% '+Y+'%'},{transform:'scale('+Z+')',transformOrigin:X+'% '+Y+'%'}]:[{transform:'scale('+z+')',transformOrigin:x+'% '+y+'%'},{transform:'scale('+Z+')',transformOrigin:X+'% '+Y+'%'}],{duration:(seconds(s,lang)+1.5)*1000,easing:'ease-in-out',fill:'forwards'})
@@ -139,7 +139,7 @@ export async function play(who,{lang,name,muted=false,known=false,onMute=()=>{},
  box.oncancel=ev=>{ev.preventDefault();close('close')}
  label();$('[data-act=pause]').focus()
  // Wait for the pictures, but never longer than two seconds.
- await Promise.race([Promise.all([1,2].map(k=>{const i=new Image();i.src=file('tale-'+names[who]+'-'+k+'.webp');return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,2000))])
+ await Promise.race([Promise.all([...new Set(tale.shots.map(s=>s.scene))].map(k=>{const i=new Image();i.src=pic(k);return i.decode().catch(()=>{})})),new Promise(r=>setTimeout(r,2000))])
  if(!open)return
  last=performance.now();if(at<0)cut(0);requestAnimationFrame(frame)
  try{

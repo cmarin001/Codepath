@@ -26,7 +26,7 @@ want="bridge veth af_packet nf_tables nft_ct nft_counter nft_log nft_reject_inet
 for m in $want; do awk -v m="/$m.ko" 'index($1,m){print}' kern/lib/modules/$K/modules.dep | tr -d ':' | awk '{for(i=NF;i>0;i--)print $i}' >> list; done
 awk '!s[$0]++' list | while read f; do mkdir -p $M/$(dirname $f); cp kern/lib/modules/$K/$f $M/$f; done
 cp kern/lib/modules/$K/modules.{order,builtin,builtin.modinfo} $M/
-cp -r $here/guest/. root/; chmod 755 root/init root/usr/local/bin/* 2>/dev/null || true
+cp -r $here/guest/. root/; find root/home/cadet/practice -type f -exec chmod 644 {} +; chmod 755 root/init root/usr/local/bin/* 2>/dev/null || true
 rm -rf root/usr/share/{man,doc,info,locale,perl5} root/var/cache/apk/* root/usr/share/git-core/templates/hooks root/etc/apk/cache
 rm -f root/usr/libexec/git-core/git-{daemon,http-backend,http-fetch,http-push,imap-send,shell,remote-http,remote-https,remote-ftp,remote-ftps}
 chroot root /sbin/depmod $K || true

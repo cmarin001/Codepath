@@ -87,9 +87,11 @@ A system design game inside the Archive (`#era`). The learner draws a system wit
 
 Model, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-23-new-era-design.md). Check it with `node tests/era.cjs`.
 
-## The Fractured Timeline (in progress)
+## The Fractured Timeline
 
-A cybersecurity academy planned as 20 worlds of 100 levels. This repository has the 100 levels of world 1 and the [training computer](range/README.md) that runs them. **There is no page for them yet**: the gate, roadmap and terminal screen come next.
+A cybersecurity academy inside the Archive (`#rift`). Missions run on a real Linux inside the browser tab, without a network card or disk: see the [training computer](range/README.md). World 1 has 100 levels; worlds 2 to 20 are planned.
+
+Coverage, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-24-fractured-timeline-design.md). Check it with `node tests/rift.cjs`, `node range/play.mjs 1 all 6` and `node range/tools.mjs`.
 
 ## The Erased Archive
 
