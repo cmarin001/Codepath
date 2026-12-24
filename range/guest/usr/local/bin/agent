@@ -1,0 +1,10 @@
+#!/bin/bash
+# The verifier. It reads one base64 script per line on the second serial port, runs it as root and answers:  <id> <exit> <base64 output>
+# The script goes through a file that only root reads: on the command line, ps and pkill -f would find it.
+stty raw -echo 2>/dev/null
+echo READY
+while read -r id body; do
+ { echo '. /usr/local/lib/lab.sh'; echo "$body" | base64 -d; } > /root/.check
+ out=$(set -o pipefail; timeout -k 1 40 bash /root/.check 2>&1 </dev/null | head -c 60000 | base64 -w0)
+ echo "$id $? $out"
+done

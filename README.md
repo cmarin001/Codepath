@@ -87,6 +87,10 @@ A system design game inside the Archive (`#era`). The learner draws a system wit
 
 Model, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-23-new-era-design.md). Check it with `node tests/era.cjs`.
 
+## The Fractured Timeline (in progress)
+
+A cybersecurity academy planned as 20 worlds of 100 levels. This repository has the 100 levels of world 1 and the [training computer](range/README.md) that runs them. **There is no page for them yet**: the gate, roadmap and terminal screen come next.
+
 ## The Erased Archive
 
 Open `/#archive` for the seven original SQL story cases. Night shift adds 1,200 playable investigations across 12 chapters. Browse them at `/#case-levels` or open a file directly, for example `/#case-level-1200`. Any level is available from the start.

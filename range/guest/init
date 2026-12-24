@@ -1,0 +1,14 @@
+#!/bin/bash
+# First program of the training computer. It has no network card and no disk: everything lives in memory.
+export PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+mount -t proc proc /proc; mount -t sysfs sys /sys; mount -t devtmpfs dev /dev 2>/dev/null
+mkdir -p /dev/pts /dev/shm /run; mount -t devpts devpts /dev/pts; mount -t tmpfs -o mode=1777,size=8m tmpfs /dev/shm; mount -t tmpfs -o mode=755,size=8m tmpfs /run
+ln -sf /proc/self/fd /dev/fd; ln -sf /proc/self/fd/0 /dev/stdin; ln -sf /proc/self/fd/1 /dev/stdout; ln -sf /proc/self/fd/2 /dev/stderr
+date -s '2091-03-14 08:00:00' >/dev/null; hostname outpost; echo 'kernel.printk = 1 1 1 1' | sysctl -p - >/dev/null
+echo 1 > /proc/sys/kernel/yama/ptrace_scope 2>/dev/null
+for m in af_packet bridge veth nf_tables nft_ct nft_counter nft_log nft_reject_inet nf_log_syslog nft_limit; do modprobe $m 2>/dev/null; done
+ip link set lo up; ulimit -c 0
+chown root:root / /etc /root /var 2>/dev/null; chmod 1777 /tmp; chmod 700 /root; chmod 4755 /usr/bin/sudo; chmod 440 /etc/sudoers.d/* /etc/sudoers
+mkdir -p /home/cadet; chown -R 1000:1000 /home/cadet
+agent </dev/ttyS1 >/dev/ttyS1 2>/dev/null &
+while :; do setsid -c console </dev/ttyS0 >/dev/ttyS0 2>&1; sleep 1; done

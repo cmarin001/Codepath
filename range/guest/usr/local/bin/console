@@ -1,0 +1,3 @@
+#!/bin/bash
+stty sane -ixon cols ${COLS:-80} rows ${ROWS:-24}
+cd /home/cadet; exec setpriv --reuid 1000 --regid 1000 --init-groups --inh-caps=-all env -i HOME=/home/cadet USER=cadet LOGNAME=cadet SHELL=/bin/bash TERM=xterm-256color LANG=C.UTF-8 PATH=/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin bash -l

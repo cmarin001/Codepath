@@ -1,0 +1,5 @@
+boat lantern
+boat heron
+ferry lantern
+boat lantern
+raft otter

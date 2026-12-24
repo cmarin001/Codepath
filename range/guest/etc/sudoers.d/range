@@ -1,0 +1,2 @@
+Defaults !lecture
+Defaults secure_path="/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"

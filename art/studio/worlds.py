@@ -1,5 +1,5 @@
 """Paints the villains, the places and the board tiles of the thirteen worlds.
-blender -b --factory-startup -P worlds.py -- <boss|minion|place|tiles|tale> <folder> <worlds 1,2,3, names for tale, or all> [scale]"""
+blender -b --factory-startup -P worlds.py -- <boss|minion|place|tiles|tale|rift> <folder> <worlds 1,2,3, names for tale and rift, or all> [scale]"""
 import sys, os; os.environ['HI'] = '1'; sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from places import *
 import lib, numpy as np
@@ -34,7 +34,7 @@ def stage(build, air_, out):
         me = o.data; k = len(me.vertices); co = np.empty(k*3, 'f'); me.vertices.foreach_get('co', co); y = (np.c_[co.reshape(-1, 3), np.ones(k)] @ np.array(o.matrix_world).T)[:, 1]; a = me.color_attributes['Color']; c = np.empty(k*4, 'f'); a.data.foreach_get('color', c); c = c.reshape(-1, 4); f = (np.clip((y - 5)/44, 0, 1)**.8*thick*1.25)[:, None]; c[:, :3] = c[:, :3]*(1 - f) + air*f; a.data.foreach_set('color', c.ravel())
     w = lib.world((1, 1, 1), sky); t = w.node_tree; N, L = t.nodes.new, t.links.new; c = N('ShaderNodeTexCoord'); s = N('ShaderNodeSeparateXYZ'); r = N('ShaderNodeValToRGB'); L(c.outputs['Generated'], s.inputs[0]); L(s.outputs[2], r.inputs[0]); L(r.outputs[0], t.nodes['Background'].inputs[0]); e = r.color_ramp.elements; e[0].position, e[0].color = .02, (*rgb(horizon), 1); e[1].position, e[1].color = .60, (*rgb(top), 1); q = e.new(.20); q.color = (*rgb(middle), 1)
     lib.light('SUN', 'sun', tuple(20*v for v in way), power, rgb(colour), .04, (0, 6, 0)); cam = lib.camera(27); lib.aim(cam, (0, -8.4, 2.0), (0, 10, 3.0)); lib.shot(out)
-numbers = range(1, 14) if which == 'all' else [] if what == 'tale' else [int(x) for x in which.split(',')]
+numbers = range(1, 14) if which == 'all' else [] if what in ('tale', 'rift') else [int(x) for x in which.split(',')]
 if what in ('boss', 'minion'):
     big = what == 'boss'; sc = begin(*((760, 760) if big else (440, 440))); painter(sc, (3.4 if big else 2.4)*scale)
     for n in numbers:
@@ -47,6 +47,10 @@ elif what in ('place', 'tale'):
     sc = begin(1600, 560 if what == 'place' else 900, 48, False); painter(sc, 3.2*scale); sc.view_settings.exposure = .15
     if what == 'place': [stage(PLACE[n-1], AIR[n-1], os.path.join(folder, 'place-%02d.png' % n)) for n in numbers]
     else: [stage(*t, os.path.join(folder, 'tale-%s-%d.png' % (who, k + 1))) for who in (TALE if which == 'all' else which.split(',')) for k, t in enumerate(TALE[who])]
+elif what == 'rift':
+    from rift import RIFT
+    sc = begin(1600, 900, 48, False); painter(sc, 3.2*scale); sc.view_settings.exposure = .95
+    [stage(*RIFT[k], os.path.join(folder, 'rift-%s.png' % k)) for k in (RIFT if which == 'all' else which.split(','))]
 elif what == 'tiles':
     sc = begin(200, 200, 40); painter(sc, 1.4*scale)
     for n in numbers:
