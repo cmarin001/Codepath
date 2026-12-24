@@ -16,10 +16,11 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | World 8, concurrency, transactions and consistency | 100 levels: 36 to cross steps, 20 to build, 13 to calculate, 12 to classify, 8 to put in order, 6 to ask, 5 to divide. Includes one founding mission: read your own transfer (74) |
 | World 9, microservices, domains, sagas and integration | 100 levels: 28 to build, 18 to divide, 14 to classify, 14 to cross steps, 11 to put in order, 9 to calculate, 6 to ask |
 | World 10, load balancing, scaling and partitioning | 100 levels: 36 to build, 26 to share out among doors, 11 to calculate, 8 to classify, 7 to put in order, 4 to divide, 4 to cross steps, 4 to ask |
+| World 11, resilience, replication and recovery | 100 levels: 34 to build, 27 drills, 11 to calculate, 8 to classify, 7 to put in order, 5 to cross steps, 4 to divide, 4 to ask |
 | Crossed steps, `#era-cross` | Six free scenes. The learner plays the steps of two people in any order, chooses protections and tries every order. The same engine judges the levels |
-| Worlds 11 to 15 | **Not built.** They are on the map, marked as planned |
+| Worlds 12 to 15 | **Not built.** They are on the map, marked as planned |
 
-**1,000 of 1,500 levels exist.**
+**1,100 of 1,500 levels exist.**
 
 | World | Building | Divisions of duties | Sorting | Steps in order | Calculations | Interviews |
 |---|---|---|---|---|---|---|
@@ -33,10 +34,11 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | 8 Mirror of Two Hands (and 36 to cross steps) | 20 | 5 | 12 | 8 | 13 | 6 |
 | 9 Free Towns (and 14 to cross steps) | 28 | 18 | 14 | 11 | 9 | 6 |
 | 10 Hundred Gates (and 26 to share out, 4 to cross steps) | 36 | 4 | 8 | 7 | 11 | 4 |
+| 11 Fortress That Falls Up (and 27 drills, 5 to cross steps) | 34 | 4 | 8 | 7 | 11 | 4 |
 
 A world counts only when its file passes `tests/era.cjs`.
 
-Not built yet: several regions (worlds 14 and 15), and one of the ten founding missions rewritten as campaign levels. They teach balancing, caches, queues, replication, partitions and retries, so each one will be rewritten with its world (6 to 11). The one that is left is the retry storm (world 11). Until then it works inside the gate.
+Not built yet: several regions in the building simulator (worlds 14 and 15). The ten founding missions have been rewritten as campaign levels of worlds 6 to 11, and the originals still open inside the gate.
 
 ## What existed before
 
@@ -53,9 +55,10 @@ Architecture has no section, menu entry or page of its own. Everything opens ins
 | `era-design.js` | Short notation for a design, and automatic layout |
 | `era-sim.js` | The simulation |
 | `era-check.js` | Judges answers, gives stars, names the trade-offs of a design |
-| `era-levels.js`, `era-w1.js` to `era-w10.js` | Worlds, and their authored levels |
+| `era-levels.js`, `era-w1.js` to `era-w11.js` | Worlds, and their authored levels |
 | `era-cross.js` | Tries every order in which the steps of several people can mix |
 | `era-deal.js` | The dealer: shares invented rows among doors with nine rules (turns, weights, chance, two choices, least work, ranges, hash, ring, list) and counts load, disk, doors visited and data moved |
+| `era-drill.js` | The drill: recovery plans against disasters, retry storms second by second, and votes among copies. Its rules are shown on the board |
 | `era-state.js` | Progress, opening of groups, titles, album |
 | `era-talk.js` | What the six companions say, and the clues |
 | `era-method.js` | Eight steps, formulas, limits of the model, sources |

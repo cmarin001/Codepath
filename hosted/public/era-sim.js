@@ -101,7 +101,7 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
     alive[a.id]=take&&d.since>=8?1:0;s.reads=rep>0
     if(d.since===0&&rep>0&&!a.props.sync&&a.type==='sql'&&a.props.failover){const w=(state[a.id]?.writes||0)*.5;lost+=w;if(w>=1)say(t,'loss',a.id,Math.round(w))}
     if(take&&d.since===8)say(t,'takeover',a.id)
-   }else s.reads=true
+   }else s.reads=!d
   }
   let last=state,now,flows,edges,trace,cur=null
   for(let pass=0;pass<4;pass++){
@@ -128,7 +128,9 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
     const d=data[n.what]||{},x=now[a.id],gb=a.type==='cdn'?1e6:a.props.gb*Math.max(1,alive[a.id]),room=Math.min(1,gb/Math.max(.001,d.hot??(d.gb||1)*.2)),keys=d.keys||1000,ttl=a.props.ttl
     let hit=Math.pow(room,1-(d.skew??.8))*Math.max(0,1-Math.min(1,keys/(Math.max(rate,.01)*ttl)));hit=Math.min(.99,hit)
     if(!alive[a.id])hit=0
-    const cold=S[a.id].wiped?t-S[a.id].cold:down[a.id]?0:99;hit*=Math.min(1,cold/20)
+    const cold=S[a.id].wiped?t-S[a.id].cold:99;hit*=Math.min(1,cold/20)
+    // One of several copies fell: its part of the memory is missing.
+    if(down[a.id])hit*=1-1/Math.max(1,a.props.copies||1)
     x.saved+=rate*hit;x.asked+=rate;if(hit>.01)stale=Math.max(stale,ttl);return hit
    }
    function ask(a,s,rate,f){// a needs s: from a cache, a store, or another service

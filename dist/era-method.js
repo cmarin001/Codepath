@@ -180,6 +180,12 @@ standby:['PostgreSQL: Log-Shipping Standby Servers','https://www.postgresql.org/
 kafka:['Apache Kafka documentation|Documentación de Apache Kafka','https://kafka.apache.org/documentation/','Event logs|Registros de eventos'],
 k8s:['Kubernetes: Horizontal Pod Autoscaling','https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/','Growing alone|Crecer solo'],
 little:['J. D. C. Little: Little’s Law as Viewed on Its 50th Anniversary','https://people.cs.umass.edu/~emery/classes/cmpsci691st/readings/OS/Littles-Law-50-Years-Later.pdf','L = λW'],
+drguide:['AWS: Disaster recovery options in the cloud','https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws/disaster-recovery-options-in-the-cloud.html','Backups, warm and hot spares|Copias, repuestos tibios y calientes'],
+cells:['AWS: Reducing the Scope of Impact with Cell-Based Architecture','https://docs.aws.amazon.com/wellarchitected/latest/reducing-scope-of-impact-with-cell-based-architecture/reducing-scope-of-impact-with-cell-based-architecture.html','Cells|Celdas'],
+incident:['Google SRE: Managing Incidents','https://sre.google/sre-book/managing-incidents/','Who leads, who acts, who speaks|Quién dirige, quién actúa, quién habla'],
+postmortem:['Google SRE: Postmortem Culture','https://sre.google/sre-book/postmortem-culture/','Learning without blame|Aprender sin buscar culpables'],
+ransom:['CISA: #StopRansomware Guide','https://www.cisa.gov/stopransomware/ransomware-guide','Copies that a thief cannot delete|Copias que un ladrón no puede borrar'],
+probes:['Kubernetes: Liveness, Readiness, and Startup Probes','https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/','Alive or ready|Viva o lista'],
 adr:['Architectural Decision Records','https://adr.github.io/','Writing decisions|Escribir decisiones']}
 // Which sources and which founding missions go with a level, from what the level uses.
 export function related(l){
