@@ -13,7 +13,7 @@ const lines=[
 export const say=(hero,event)=>(lines[hero]||lines[5])[event]
 export const events=Object.keys(lines[0])
 
-export const causes={index:'It reads every row for each answer|Lee todas las filas para cada respuesta',small:'It is too small for the work|Es demasiado pequeña para el trabajo',one:'It has only one copy, and it stops|Tiene una sola copia, y se detiene',slow:'It answers slowly and others wait for it|Responde lento y los demás la esperan',retries:'It repeats failed calls many times|Repite muchas veces las llamadas que fallan',mix:'It mixes long tasks with short ones|Mezcla tareas largas con cortas'}
+export const causes={index:'It reads every row for each answer|Lee todas las filas para cada respuesta',small:'It is too small for the work|Es demasiado pequeña para el trabajo',one:'It has only one copy, and it stops|Tiene una sola copia, y se detiene',slow:'It answers slowly and others wait for it|Responde lento y los demás la esperan',retries:'It repeats failed calls many times|Repite muchas veces las llamadas que fallan',mix:'It mixes long tasks with short ones|Mezcla tareas largas con cortas',short:'It forgets its copies too soon|Olvida sus copias demasiado pronto'}
 const label=a=>a.name?a.name+'|'+a.name:parts[a.type].name.includes('|')?parts[a.type].name:parts[a.type].name+'|'+parts[a.type].name
 const join=(...x)=>{const f=i=>x.map(s=>{const p=String(s).split('|');return p[i]??p[0]}).join('');return f(0)+'|'+f(1)}
 const words={r:'read|leer',w:'write|escribir',f:'read files|leer archivos',u:'save files|guardar archivos',find:'search words|buscar palabras',join:'join tables|unir tablas',job:'do later work|hacer trabajo que puede esperar',call:'call the outside company|llamar a la empresa externa',login:'know who is asking|saber quién pide'}
@@ -31,6 +31,8 @@ export function clue(level,step,design,result){
    if(level.kind==='math')return join('First step. |Primer paso. ',level.ask[0][4])
    if(level.kind==='ask'){const c=level.cards.find(c=>c[2]);return join('This one matters: |Esta importa: ',c[0])}
    if(level.kind==='brief'){const i=result?.wrong?.[0]??0;return join('Look again at: “|Mira otra vez: «',level.cards[i][0],'”. It belongs to: |». Pertenece a: ',level.bins[level.cards[i][1]])}
+   if(level.kind==='order'){const r=level.rules[result?.wrong?.[0]??0];return r[2]}
+   if(level.goals.ports&&result?.items?.find(i=>!i.ok&&['free','down','near'].includes(i.kind)))return 'The cards can stay. Find a call that goes the wrong way, and put a contract on it.|Las tarjetas pueden quedarse. Busca una llamada que va en la dirección equivocada y ponle un contrato.'
    const c=level.changes[0];return join('These belong together, because of the first change: |Van juntos, por el primer cambio: ',c[1].map(i=>level.cards[i]).reduce((a,b)=>join(a,' · ',b)))
   }
   return level.why

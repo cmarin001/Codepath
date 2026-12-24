@@ -10,10 +10,10 @@ const workflow=(()=>{
  function pause(){clearInterval(timer);timer=null;if($('#wfplay'))$('#wfplay').textContent=index===run?.frames.length-1?'Replay':'Play'}
  function stop(){messaging.stop();pause();ro?.disconnect()}
  function open(context){
-  stop();board=context;if(location.hash==='#messages'){messages();return}tab=location.hash==='#workflow'?1:0;prev=null;history.replaceState(null,'','#workflow');draw();scrollTo(0,0)
+  stop();board=context;if(location.hash==='#era-messages'){messages();return}tab=location.hash==='#era-flow'?1:0;prev=null;history.replaceState(null,'','#era-flow');draw();scrollTo(0,0)
  }
  function messages(){stop();messaging.open(board.mark,board)}
- function select(n){history.replaceState(null,'','#workflow');tab=n;prev=null;draw()}
+ function select(n){history.replaceState(null,'','#era-flow');tab=n;prev=null;draw()}
  function config(){
   if(!tab)return `<b>${missions[board.i].title}</b>${options('mode','Test scenario',board.options,board.mode)}<button class=outline onclick="workflow.back()">Edit design</button>`
   return Object.entries(settings[tab]).map(([k,v],j)=>{
@@ -39,7 +39,7 @@ const workflow=(()=>{
    const pos=j++,k=run.nodes[pos],isExtra=extra[k]
    return `<button class="wnode" data-id="${pos}" onclick="workflow.jump(${pos})">${board.mark(isExtra?({server:'api',db:'db',key:'guard',queue:'queue',branch:'router'})[isExtra[1]]:k)}<strong>${label(k)}</strong><small>${!tab&&board.i===0&&(pos===2||pos===3)?'API '+(pos===2?'A':'B'):'Stage '+(pos+1)}</small></button>`
   }).join('')+'</div>').join('')
-  main.innerHTML=`<section class="flowpage"><div class="flex between wraptext"><h1>Workflow simulator</h1><button class=outline onclick="workflow.back()">Architecture lab</button></div>
+  main.innerHTML=`<section class="flowpage"><div class="flex between wraptext"><h1>Workflow simulator</h1><button class=outline onclick="workflow.back()">Founding missions</button></div>
   <div class="wtabs">${tabs.map((t,j)=>`<button class="${tab===j?'selected':''}" onclick="workflow.select(${j})">${t}</button>`).join('')}<button onclick="workflow.messages()">Message lab</button></div>
   <div class="card"><div class=wfhead><p>${descriptions[tab]}</p>${guide.flow(tab)}
   <form class="flex wraptext" id=wform>${config()}<button class=primary>Run simulation</button></form><div id=wchange></div></div>

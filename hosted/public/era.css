@@ -63,3 +63,9 @@
 #eraBack{max-width:1200px;margin:12px auto -6px;padding:0 20px}
 @media(max-width:760px){.erLab{grid-template-columns:minmax(0,1fr)}.erKit{grid-column:auto;flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.erKit>div{flex-wrap:nowrap}.erSide{max-height:none}.erHero,.erMission{min-height:0}.erHero>div,.erMission>div{padding:90px 16px 16px}.erTools .erCost{margin-left:0;width:100%}.erTrace li{grid-template-columns:92px 1fr 60px}}
 @media(prefers-reduced-motion:no-preference){.erNode.full{animation:erPulse 1s infinite alternate}@keyframes erPulse{to{box-shadow:0 0 0 5px #ff746655}}}
+/* contracts between modules, and sequence diagrams */
+.erTurns{list-style:none;padding:0;display:grid;gap:8px;margin:8px 0 0}.erTurns li{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;align-items:center;border-top:1px solid var(--edge);padding-top:8px}
+.erSteps2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;align-items:start}.erSteps2>*{min-width:0}.erOrder{list-style:none;padding:0;margin:0;display:grid;gap:7px;counter-reset:k}
+.erOrder li{counter-increment:k;display:grid;grid-template-columns:26px 1fr 44px 44px;gap:7px;align-items:center;background:var(--wash);border:1px solid var(--edge);border-radius:12px;padding:6px 8px;cursor:grab}.erOrder li:before{content:counter(k);color:var(--warn);font-weight:700}.erOrder li.bad{border:2px solid var(--bad)}#er .erOrder li.bad span{color:var(--ink)}#er .erOrder button{padding:4px 0}
+.erSeq{width:100%;height:auto;background:var(--paper);border:1px solid var(--edge);border-radius:14px;stroke:#8fa6cf;fill:none;stroke-width:1.6}.erSeq rect{fill:var(--glow)}.erSeq line{stroke-dasharray:4 5;stroke:var(--edge)}.erSeq text{fill:var(--ink);stroke:none;text-anchor:middle;font-size:12.5px;font-weight:600}.erSeq .k{fill:var(--warn);font-size:12px}.erSeq .tip{fill:#8fa6cf;stroke:none}
+#er .erCard:disabled{opacity:.88;cursor:default;border-style:dashed}

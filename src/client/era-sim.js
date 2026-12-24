@@ -195,7 +195,7 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
    const scaleOut=()=>1
    for(const f of load.flows){
     const rate=f.rps*push*(f.shape?f.shape(t):1),from=users.find(a=>a.id===f.from)||users[0]
-    const first=from?out[from.id].filter(b=>serves(P,b,f)):[],cdn=first.find(b=>b.type==='cdn'),go=cdn?[cdn]:first.slice(0,1)
+    const first=from?out[from.id].filter(b=>serves(P,b,f)):[],cdn=first.find(b=>b.type==='cdn'),go=cdn?[cdn]:[first.find(b=>b.type==='storage')||first[0]].filter(Boolean)
     if(from)now[from.id].rate+=rate
     cur=f.id;trace[cur]={}
     let ways=go.length?either(go.map(b=>{link(from,b,rate);return [1,enter(b,f,rate)]})):step(0,0,0)

@@ -92,7 +92,7 @@ function paint(){
 events publish 3
 events trace
 systemctl start worker
-events drain 3</code><p>Try events use nats and repeat. What survives downtime?</p><button class="purple" onclick="go(5);campaign.messages()">Open visual message lab →</button>`
+events drain 3</code><p>Try events use nats and repeat. What survives downtime?</p><button class="purple" onclick="go(12,'#era-messages')">Open visual message lab →</button>`
  if($('#thint'))$('#thint').onclick=()=>{hints++;paint()}
  if($('#tnext'))$('#tnext').onclick=()=>{start(next);show()}
  const out=$('#tlog')

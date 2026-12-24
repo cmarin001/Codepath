@@ -129,7 +129,7 @@ Execution order|Orden de ejecución
 Think it through|Reflexiona
 Apply to recalculate the trace.|Pulsa Aplicar para recalcular la traza.
 Complete|Completado
-Architecture lab|Laboratorio de arquitectura
+Founding missions|Misiones fundadoras
 Workflow simulator|Simulador de flujos
 Message lab|Laboratorio de mensajes
 Trace this design or experiment with bottlenecks, circuit breakers and sagas.|Sigue el flujo de tu diseño o experimenta con cuellos de botella, circuit breakers y sagas.

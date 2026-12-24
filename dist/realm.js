@@ -2399,9 +2399,7 @@ globalThis.saga=(()=>{
    box.close()
    if(x.lab.includes('.'))return course.open(...x.lab.split('.').map(Number))
    if(x.lab==='terminal')return go(6)
-   go(5)
-   if(x.lab==='messages')campaign.messages()
-   if(x.lab==='flow')campaign.flow()
+   go(12,{messages:'#era-messages',flow:'#era-flow'}[x.lab]||'#era-founders')
  }
 
  function paths(){

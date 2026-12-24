@@ -10,7 +10,7 @@ const save=s=>{try{store().setItem(key(),JSON.stringify(s));return true}catch{re
 async function show(){
  if(location.hash.startsWith('#motiff')){era?.leave();rift?.leave();return adventure()}
  quest?.leave()
- if(isEra()){rift?.leave();return design()}
+ if(isEra()){rift?.leave();return bench()?studio():design()}
  era?.leave()
  if(isRift())return fracture()
  rift?.leave()
@@ -36,7 +36,14 @@ async function design(){
  const place=(globalThis.accountPrefix||'')+'codepath-era-v1',read=k=>{try{return JSON.parse(store().getItem(k))}catch{return null}}
  era.show({root:main,T,tr,esc,hero:hero(),load:()=>read(place),save:v=>{try{store().setItem(place,JSON.stringify(v));return true}catch{return false}},hub:()=>go(12,'#archive'),
   missions:()=>missions.map(m=>({title:localeText(m.title),topic:localeText(m.topic)})),old:()=>read((globalThis.accountPrefix||'')+'codepath-design-v1')||{},
-  founding:i=>{go(5);if(i==='flow')campaign.flow();else if(i==='messages')campaign.messages();else campaign.open(i)}})
+  founding:i=>{location.hash=Number.isInteger(i)?'#era-founder-'+(i+1):'#era-'+i}})
+}
+// The ten founding missions and the two laboratories are rooms of the same gate.
+const bench=()=>/^#era-(?:founder-([1-9]|10)|(flow|messages))$/.exec(location.hash)
+function studio(){
+ game?.leave();era?.leave();const [,n,lab]=bench()
+ document.querySelector('#eraBack')?.remove();main.insertAdjacentHTML('beforebegin','<p id="eraBack" translate="no"><button class="outline" onclick="go(12,\'#era-founders\')">← '+T('Designing the New Era','Diseñar la nueva era')+'</button></p>')
+ if(lab)campaign[lab]();else campaign.open(n-1)
 }
 // The security game. It borrows the board styles of the architecture game.
 const isRift=()=>/^#rift(-|$)/.test(location.hash)

@@ -10,18 +10,30 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | Laboratory, component registry, simulation | Done |
 | World 1 with 100 levels and the Festival boss | Done |
 | Free laboratory, album, comparison, decision record, export | Done |
-| Worlds 2 to 15 | **Not built.** They are on the map, marked as planned |
+| Worlds 2 to 5, 100 levels each | Done |
+| World 6, caches, indexes, CDN and performance | 100 levels: 38 to build, 20 to calculate, 16 to classify, 14 to put in order, 6 to ask, 6 to divide. Includes two founding missions: the cache (level 4) and the slow query with 20 connections (level 50) |
+| Worlds 7 to 15 | **Not built.** They are on the map, marked as planned |
 
-**100 of 1,500 levels exist.** World 1 has 68 building levels, 12 calculations, 9 divisions of duties, 6 card levels and 5 interviews. A world counts only when its file passes `tests/era.cjs`.
+**600 of 1,500 levels exist.**
 
-Not built yet: the exploration of message orders and crashes (planned for worlds 7 to 9), several regions, and the ten founding missions rewritten as campaign levels. The founding missions still work in their original form.
+| World | Building | Divisions of duties | Sorting | Steps in order | Calculations | Interviews |
+|---|---|---|---|---|---|---|
+| 1 First Questions | 68 | 9 | 6 | 0 | 12 | 5 |
+| 2 Workshop of Pieces | 20 | 35 | 17 | 14 | 8 | 6 |
+| 3 Castle of Layers | 22 | 35 | 17 | 12 | 9 | 5 |
+| 4 Harbour of Messages | 36 | 7 | 17 | 18 | 16 | 6 |
+| 5 Library of Memory | 36 | 13 | 16 | 14 | 14 | 7 |
+
+A world counts only when its file passes `tests/era.cjs`.
+
+Not built yet: the exploration of message orders and crashes (planned for worlds 7 to 9), several regions (worlds 14 and 15), and eight of the ten founding missions rewritten as campaign levels. They teach balancing, caches, queues, replication, partitions and retries, so each one will be rewritten with its world (6 to 11). Until then they work inside the gate.
 
 ## What existed before
 
 - `architecture.js` and `missions.js`: ten fixed missions with slots, saved in `codepath-design-v1`.
 - `workflow.js`, `messaging.js`: request flow and message laboratories.
 
-They were moved, not copied. They open from **Founding missions** inside the gate. The old progress record is not touched. `#architecture` now opens the gate; `#workflow` and `#messages` open what they always did. Links from the roadmap and the lessons still reach each mission. The menu no longer has a separate Architecture entry.
+Architecture has no section, menu entry or page of its own. Everything opens inside the gate: `#era-founders` (the list), `#era-founder-1` to `#era-founder-10`, `#era-flow` and `#era-messages`. The old addresses `#architecture`, `#founding`, `#workflow` and `#messages` lead there, and so do the links of the roadmap, the career paths and the terminal. The old progress record is not touched.
 
 ## Files (`hosted/public`)
 
@@ -31,11 +43,11 @@ They were moved, not copied. They open from **Founding missions** inside the gat
 | `era-design.js` | Short notation for a design, and automatic layout |
 | `era-sim.js` | The simulation |
 | `era-check.js` | Judges answers, gives stars, names the trade-offs of a design |
-| `era-levels.js`, `era-w1.js` | Worlds, and the authored levels of world 1 |
+| `era-levels.js`, `era-w1.js` to `era-w5.js` | Worlds, and their authored levels |
 | `era-state.js` | Progress, opening of groups, titles, album |
 | `era-talk.js` | What the six companions say, and the clues |
 | `era-method.js` | Eight steps, formulas, limits of the model, sources |
-| `era-lab.js`, `era-board.js` | The board with its player; cards, questions and sums |
+| `era-lab.js`, `era-board.js` | The board with its player; cards, contracts, sequence diagrams, questions and sums |
 | `era.js`, `era.css` | Pages and styles |
 
 Everything loads when the gate opens, never before.
@@ -56,9 +68,27 @@ A group of levels opens when four of every five in the one before are solved. Re
 
 Titles such as Mechanic or Good steward are shown for what was done. They do not change the MOTIFF rank.
 
+## Dividing duties, contracts and layers
+
+A division level lists duties, who uses whom, and the changes that are coming. Goals: `touch` (modules opened by one change), `links` (calls between modules), `size`, `circle`. Worlds 2 and 3 add names for the modules, locked cards and four goals:
+
+- `ports`: contracts allowed. A contract on a call turns its arrow around, because the called module must now know the caller's promise.
+- `free`: a module that knows no other, such as the heart of a hexagon.
+- `down`: arrows only go to later modules. `near`: only to the next one, as in closed layers.
+
+A level of steps (`order`) has people, messages and rules such as “a before b, because…”. Every order that keeps the rules is right.
+
+In world 5 many division levels are about tables (`tables:true`): a module is a table, a duty is a column and a call is a reference.
+
+## What the map loads
+
+`plan` in `era-levels.js` keeps the mode of each level, one letter per level. The map finds the next level and counts the titles with it, so it downloads only the world of the next level. The free laboratory still loads every built world, because it offers their workloads.
+
 ## Add a world
 
-1. Write `era-w2.js` with a hundred entries. Put `0` in `cost`, `thrift`, `p95` or `ok` when the value should be measured.
+First add an empty line for the world in `files` and in `plan` of `era-levels.js`. The calibrator fills the line of `plan`.
+
+1. Write `era-w6.js` with a hundred entries. Put `0` in `cost`, `thrift`, `p95` or `ok`, and `-1` in `links` or `size`, when the value should be measured.
 2. Add it to `files` in `era-levels.js`, to the list in `scripts/build.mjs` and to `tests/server.cjs`.
-3. Run `node tests/era-calibrate.mjs 2 --write`. It measures the reference and the alternative, and fills the zeros.
+3. Run `node tests/era-calibrate.mjs 6 --write`. It measures the reference and the alternative, and fills those values. For divisions it also tries every answer and names the levels that are too easy or have a better answer than the reference.
 4. Run `npm run sync:site` and `node tests/era.cjs`. It rejects levels that start solved, cannot be solved, repeat another level, lack a language or need a piece that is not on offer.

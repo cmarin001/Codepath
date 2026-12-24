@@ -53,7 +53,7 @@ if(!r.level||r.reviewing){r.level++;r.due=Date.now()+[1,3,7,14,30][Math.min(4,r.
 r.reviewing=false;r.passed=true;feedback='win';save();show()
 }
 function show(){
-clean()
+clean();history.replaceState(null,'','#era-founder-'+(i+1))
 let m=missions[i],r=rec(i),{cols,slots}=layout(m),b=r.board,won=feedback==='win',ok=result&&!result.errors.length,quiz=r.reviewing?m.recall:[i===8?'At 100 ms per query, what is the ideal throughput ceiling?':m.why,...m.choices],total=missions.filter((_,j)=>rec(j).level).length,mastered=missions.filter((_,j)=>rec(j).level>1&&!due(j)).length
 let choices=[1,2,3];choices.push(...choices.splice(0,(i+1+(r.reviewing?1:0))%3))
 let after=missions.findIndex((_,n)=>n!==i&&(due(n)||!rec(n).level))
@@ -63,7 +63,7 @@ let label=m.labels?.[n]||(!i&&n>0?'API '+(n===1?'A':'B'):'Slot '+(n+1))
 return `<button class="node ${k?'filled':''} ${off?'offline':''} ${err?'invalid':''}" ${fixed?'disabled':`data-slot="${n}" aria-label="${label}, ${k?parts[k][0]:'empty'}" onclick="campaign.slot(${n})"`}>${k?mark(k)+'<b>'+parts[k][0]+'</b>':'<span class=place>+</span><b>'+label+'</b>'}${off?'<small>Offline</small>':!fixed&&k?'<small>'+label+'</small>':''}</button>`
 }
 main.innerHTML=`<section class=studio>
-<div class="flex between wraptext"><h1>Architecture lab</h1><div class="flex badge">${icon('flag')} ${total} / 10 cleared · ${mastered} mastered</div></div>
+<div class="flex between wraptext"><h1>Founding missions</h1><div class="flex badge">${icon('flag')} ${total} / 10 cleared · ${mastered} mastered</div></div>
 <div class="wfentry"><button class=primary onclick="campaign.flow()">${icon("play",16)} Workflow simulator</button><button class=outline onclick="campaign.messages()">Message lab</button><span>Trace this design or experiment with bottlenecks, circuit breakers and sagas.</span></div>
 ${globalThis.saga?.invocation?.()||''}
 <div class="levels">${missions.map((ms,j)=>`<button class="${j===i?'here':''} ${rec(j).level?'cleared':''}" title="${ms.title}" aria-label="Mission ${j+1} · ${ms.title}" onclick="campaign.open(${j})">${due(j)?'↻':rec(j).level?'✓':j+1}</button>`).join('')}</div>
@@ -106,5 +106,5 @@ if(target)change(+target.dataset.slot,k);else{chosen=k;show()}
 })
 }
 function flow(){clean();workflow.open({i,b:[...rec(i).board],mode,options:opts[i],mark,back:show})}
-return {messages:()=>{history.replaceState(null,'','#messages');flow()},flow,show:()=>start(i),clean,open:n=>{start(n);scrollTo(0,0)},run,answer,slot:n=>{if(chosen||rec(i).board[n])change(n,chosen);else $('#partnote').textContent='Select a component first.'},pick:k=>{chosen=chosen===k?'':k;main.querySelectorAll('[data-part]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.part===chosen));$('#partnote').textContent=chosen?parts[k][2]:'Tap a placed part to remove it.'},mode:n=>{mode=n;result=null;active=-1;feedback='';show()},reset:()=>{rec(i).board=[];save();start(i)},hint:()=>{hint=(hint+1)%3;show()},read:()=>{bookFilter=missions[i].ref[0];routeFilter='';go(3)}}
+return {messages:()=>{history.replaceState(null,'','#era-messages');flow()},flow,show:()=>start(i),clean,open:n=>{start(n);scrollTo(0,0)},run,answer,slot:n=>{if(chosen||rec(i).board[n])change(n,chosen);else $('#partnote').textContent='Select a component first.'},pick:k=>{chosen=chosen===k?'':k;main.querySelectorAll('[data-part]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.part===chosen));$('#partnote').textContent=chosen?parts[k][2]:'Tap a placed part to remove it.'},mode:n=>{mode=n;result=null;active=-1;feedback='';show()},reset:()=>{rec(i).board=[];save();start(i)},hint:()=>{hint=(hint+1)%3;show()},read:()=>{bookFilter=missions[i].ref[0];routeFilter='';go(3)}}
 })()

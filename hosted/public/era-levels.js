@@ -18,9 +18,20 @@ export const worlds=[
 ['The Evening City|La ciudad del anochecer','Distributed systems at production scale|Sistemas distribuidos a escala de producción','world-11-place.webp'],
 ['The World Without Edges|El mundo sin bordes','Global architecture and legendary projects|Arquitectura global y proyectos legendarios','tale-vesper-2.webp']
 ].map(([name,learn,art],i)=>({n:i+1,name,learn,art}))
-const files={1:()=>import('./era-w1.js')},ready={}
+const files={1:()=>import('./era-w1.js'),2:()=>import('./era-w2.js'),3:()=>import('./era-w3.js'),4:()=>import('./era-w4.js'),5:()=>import('./era-w5.js'),6:()=>import('./era-w6.js')},ready={}
 export const built=Object.keys(files).map(Number)
+// The mode of each level, one letter per level, so that the map does not load every world. The calibrator writes these lines and tests/era.cjs compares them.
+const plan={
+1:'00aa90b0a091ba14a9b01741b11aa194b01490b0b010a119b0a240b4952077747a12b197411b14a72222522366932b288888',
+2:'9ac9ab0a9ac9a19abc919ac9ab9a6c9a49ca9b099a0c9ab94a9c9a29b09a79ac919ab979ca91c9a969a59cb969a9c2a88888',
+3:'a9c0a9b9aa9c1a9b9ca19a96c9ba9a49ac9b19a29a94ac9b90a9c959ab9679ac919ba979ac93a9b469c92a9b59ac92a88888',
+4:'abca0cba0caa0b9c1ab0ca1ba49c5ab1ca92ba6cb4acb09c7ba1ac5ba09c7ac7ab7a93c7ba4ac1b72c2a692b5a6c2a288888',
+5:'a9b0ca1a90ac0b91acb0a91ac0b91ac4b96aa1bc90ac1b94aa4bc1a96bac7aa7b97ac3ab7a91b4c1a2c2b692a5c6a2c88888',
+6:'abc0ab0c1ba1cab1ac90ba4cb2aa1bc1ab47b2a096cb7a4c1ba0a92c7ab3a4bc6b492a2ba7cb96baa4c2a7b0ca93ba088888',
+}
+export const code=mode=>Object.keys(modes).indexOf(mode).toString(36)
+export const outline=()=>built.flatMap(w=>[...plan[w]].map((c,i)=>({n:i+1,id:id(w,i+1),world:w,band:bands.findIndex(b=>i<b[1]),mode:Object.keys(modes)[parseInt(c,36)]})))
 export const id=(w,n)=>'w'+w+'-'+String(n).padStart(3,'0')
 export async function load(w){if(!files[w])return [];return ready[w]??=(await files[w]()).levels.map(l=>({...l,id:id(w,l.n),world:w,band:bands.findIndex(b=>l.n<=b[1])}))}
 export const picture={village:'world-3-place.webp',garden:'world-1-place.webp',market:'world-7-place.webp',harbour:'world-7-place.webp',library:'world-6-place.webp',castle:'world-5-place.webp',factory:'world-12-place.webp',forest:'world-2-place.webp',city:'world-11-place.webp',night:'world-2-place.webp',festival:'world-13-place.webp'}
-export const modes={Build:'Build|Construir',Repair:'Repair|Reparar',Survive:'Survive|Sobrevivir',Rescue:'Rescue|Rescatar',Optimize:'Optimize|Optimizar',Defend:'Defend|Defender',Evolve:'Evolve|Evolucionar',Investigate:'Investigate|Investigar',Boss:'Boss battle|Batalla final',Divide:'Divide|Dividir',Clarify:'Clarify|Aclarar',Estimate:'Estimate|Calcular'}
+export const modes={Build:'Build|Construir',Repair:'Repair|Reparar',Survive:'Survive|Sobrevivir',Rescue:'Rescue|Rescatar',Optimize:'Optimize|Optimizar',Defend:'Defend|Defender',Evolve:'Evolve|Evolucionar',Investigate:'Investigate|Investigar',Boss:'Boss battle|Batalla final',Divide:'Divide|Dividir',Clarify:'Clarify|Aclarar',Estimate:'Estimate|Calcular',Order:'Put in order|Ordenar'}

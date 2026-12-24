@@ -14,7 +14,7 @@ const messaging=(()=>{
     template='Starting from “'+missions[mission.i].title+'”. This experiment adds receipt workers and an optional audit subscriber. The crash here occurs at the consumer.'
    }else template='Your mission diagram has missing or misplaced parts. This sandbox uses a separate example until you correct the design.'
   }
-  history.replaceState(null,'','#messages');draw();scrollTo(0,0)
+  history.replaceState(null,'','#era-messages');draw();scrollTo(0,0)
  }
  function choose(k){if(!$('#compose').reportValidity())return;read();cfg.broker=k;draw();scrollTo(0,0)}
  function pick(k,label,options){return `<label>${label}<select name="${k}">${options.map(([v,t])=>`<option value="${v}" ${String(cfg[k])===String(v)?'selected':''}>${t}</option>`).join('')}</select></label>`}

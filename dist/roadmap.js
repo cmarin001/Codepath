@@ -32,7 +32,7 @@ function openUnit(u){
  if(kind==='g')return guides.show(u.slice(2))
  if(kind==='n')return journey.show(id)
  if(kind==='l'){go(0);return practice(+id)}
- if(kind==='m'){go(5);return campaign.open(+id)}
+ if(kind==='m')return go(12,'#era-founder-'+(+id+1))
  if(kind==='t'){go(6);const s=document.querySelector('#tselect');s.value=id;return s.dispatchEvent(new Event('change'))}
  const [m,t]=id.split('.');course.open(+m,+t)
 }
@@ -41,7 +41,7 @@ function openModule(id){
  const m=curriculum.byId[id],ev=evidence(),list=curriculum.units(m),unit=list.find(u=>!ev(u).passed)||list.find(u=>ev(u).due||ev(u).weak)
  if(unit)return openUnit(unit)
  if(m.course!=null)return course.list(m.course)
- if(m.labs?.includes('messages')){go(5);return campaign.messages()}
+ if(m.labs?.includes('messages'))return go(12,'#era-messages')
  if(list.length)return openUnit(list[0])
  chosen=id;show()
 }
@@ -50,7 +50,7 @@ const current=()=>{const {p,ev}=plan();return curriculum.route(p,ev)}
 function begin(){openModule(current().start)}
 
 const work=x=>x==='w'?'Workflow lab|Laboratorio de flujos':x==='k'?'Message lab|Laboratorio de mensajes':x.startsWith('c:')?(()=>{const [a,b]=x.slice(2).split('.');const t=course.catalog[a][b].topic.name;return t+'|'+localeText(t,'es')})():unitName(x)
-function openRef(x){if(x==='w'){go(5);return campaign.flow()}if(x==='k'){go(5);return campaign.messages()}return openUnit(x)}
+function openRef(x){if(x==='w')return go(12,'#era-flow');if(x==='k')return go(12,'#era-messages');return openUnit(x)}
 function detail(m,ev){
  const units=curriculum.units(m),missing=curriculum.missing(m,ev),topics=Object.entries(m.topics),after=curriculum.modules.filter(x=>x.needs.includes(m.id))
  return '<div class="rmDetail" id="rmDetail"><h3 tabindex="-1">'+e(m.title)+'</h3><p>'+e(m.why)+'</p>'+

@@ -23,22 +23,38 @@ export function build(level,input,{scale=1,light=false}={}){
  if(pass&&!light){if(sim.cost<=level.thrift)stars|=2;const more=build(level,design,{scale:1.2,light:true});if(more.items.every(i=>i.ok||i.kind==='cost'))stars|=4}
  return {ready:true,gaps:[],items,pass,outcome,stars,sim}
 }
-export function split(level,box){
- const n=level.cards.length,used=new Set(box),items=[],g=level.goals
- if(box.length!==n||box.some(b=>b==null))return {ready:false,items:[],pass:false}
- const cross=new Set(),calls=new Set();for(const [a,b] of level.uses)if(box[a]!==box[b]){cross.add(a+'>'+b);calls.add(box[a]+'>'+box[b])}
+// A call between modules is an arrow: the one that calls must know the other. A contract kept by the caller turns the arrow around.
+// The answer is the list of modules, or {box,flip} where flip names the calls that have a contract.
+export function split(level,answer){
+ const {box,flip=[]}=Array.isArray(answer)?{box:answer}:answer,n=level.cards.length,used=new Set(box),items=[],g=level.goals
+ if(box.length!==n||box.some(b=>b==null)||(level.lock||[]).some(([c,r])=>box[c]!==r))return {ready:false,items:[],pass:false}
+ const turned=(a,b)=>g.ports!==undefined&&flip.includes(level.uses.findIndex(u=>u[0]===a&&u[1]===b))
+ const cross=new Set(),calls=new Set();for(const [a,b] of level.uses)if(box[a]!==box[b]){cross.add(a+'>'+b);calls.add(turned(a,b)?box[b]+'>'+box[a]:box[a]+'>'+box[b])}
  const touch=level.changes.map(c=>new Set(c[1].map(i=>box[i])).size),size=Math.max(...[...used].map(b=>box.filter(x=>x===b).length))
  const reach=(a,b,seen=[])=>[...calls].some(c=>{const [p,q]=c.split('>');return +p===a&&(+q===b||!seen.includes(+q)&&reach(+q,b,[...seen,+q]))}),circle=[...used].some(b=>reach(b,b))
  items.push({kind:'touch',ok:Math.max(...touch)<=g.touch,goal:g.touch,got:Math.max(...touch)})
  items.push({kind:'links',ok:cross.size<=g.links,goal:g.links,got:cross.size})
  items.push({kind:'size',ok:size<=g.size,goal:g.size,got:size})
  if(g.circle===0)items.push({kind:'circle',ok:!circle,goal:0,got:circle?1:0})
+ const arrows=[...calls].map(c=>c.split('>').map(Number)),rule=(kind,bad,on)=>{if(g[kind]!==undefined)items.push({kind,ok:!bad,goal:g[kind],got:bad,on})}
+ rule('down',arrows.filter(([p,q])=>p>q).length);rule('near',arrows.filter(([p,q])=>Math.abs(p-q)>1).length);rule('free',arrows.filter(([p])=>p===g.free).length,g.free)
+ if(g.ports!==undefined){const k=[...cross].filter(c=>turned(...c.split('>').map(Number))).length;items.push({kind:'ports',ok:k<=g.ports,goal:g.ports,got:k})}
  const pass=items.every(i=>i.ok);return {ready:true,items,pass,touch,cross:[...cross],stars:pass?1:0}
 }
 export function brief(level,box){
  if(level.cards.some((_,i)=>box[i]==null))return {ready:false,items:[],pass:false}
  const wrong=level.cards.map((c,i)=>c[1]===box[i]?-1:i).filter(i=>i>=0)
  return {ready:true,items:[{kind:'cards',ok:!wrong.length,goal:level.cards.length,got:level.cards.length-wrong.length}],pass:!wrong.length,wrong,stars:wrong.length?0:1}
+}
+// The steps of a sequence. A rule [a,b,why] says that step a must happen before step b, so every order that keeps the rules is right.
+export function order(level,list){
+ if(new Set(list).size!==level.cards.length)return {ready:false,items:[],pass:false}
+ const wrong=level.rules.map((r,i)=>list.indexOf(r[0])<list.indexOf(r[1])?-1:i).filter(i=>i>=0)
+ return {ready:true,items:[{kind:'order',ok:!wrong.length,goal:level.rules.length,got:level.rules.length-wrong.length}],pass:!wrong.length,wrong,stars:wrong.length?0:1}
+}
+// The same shuffled start for everybody, and never one that is already right.
+export function mixed(level){
+ const list=level.cards.map((_,i)=>i).sort((a,b)=>(a*7+level.n*3)%11-(b*7+level.n*3)%11||b-a);return order(level,list).pass?list.reverse():list
 }
 export function ask(level,picked){
  const key=level.cards.map((c,i)=>c[2]?i:-1).filter(i=>i>=0),got=key.filter(i=>picked.includes(i)).length
@@ -51,7 +67,7 @@ export function math(level,answers){
  const items=level.ask.map((q,i)=>{const v=near(answers[i],q[2]);return {kind:'sum',ok:Math.abs(v-q[2])<=Math.abs(q[2])*(q[3]??5)/100+1e-9,goal:q[2],got:v,on:i}})
  const ready=items.every(i=>Number.isFinite(i.got)),pass=ready&&items.every(i=>i.ok);return {ready,items,pass,stars:pass?1:0}
 }
-export const check=(level,answer,o)=>({build,split,brief,ask,math})[level.kind](level,answer,o)
+export const check=(level,answer,o)=>({build,split,brief,ask,math,order})[level.kind](level,answer,o)
 
 // What a design gains and what it pays. Used by the bosses, the notes of a decision and the comparison.
 export const traits={

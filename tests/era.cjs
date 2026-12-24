@@ -30,7 +30,7 @@ for(const w of L.built){
   for(const lang of [0,1]){const t=l.title.split('|')[lang]+lang,s=l.story.split('|')[lang];assert(!titles.has(t)&&!stories.has(s),at+' repeats words');titles.add(t);stories.add(s)}
   const rel=M.related(l);assert(rel.src.length&&rel.src.every(k=>M.sources[k]),at)
   // What makes two levels different is the problem, not the names in it.
-  const sign=JSON.stringify(l.kind==='build'?[l.load.flows.map(f=>[f.rps,f.cpu,f.needs.map(s=>s.split(' ')[0]),!!f.open]),l.load.events,Object.values(l.load.data||{}),l.goals,l.start.replace(/\w+:/g,'')]:l.kind==='split'?[l.uses,l.changes.map(c=>c[1]),l.goals]:l.kind==='math'?l.ask.map(a=>a[2]):l.cards.map(c=>c[0]));assert(!signs.has(sign),at+' is the same problem as '+signs.get(sign));signs.set(sign,at)
+  const sign=JSON.stringify(l.kind==='build'?[l.load.flows.map(f=>[f.rps,f.cpu,f.needs.map(s=>s.split(' ')[0]),!!f.open]),l.load.events,Object.values(l.load.data||{}),l.goals,l.start.replace(/\w+:/g,'')]:l.kind==='split'?[l.uses,l.changes.map(c=>c[1]),l.goals]:l.kind==='order'?l.cards.map(c=>c[0]):l.kind==='math'?l.ask.map(a=>a[2]):l.cards.map(c=>c[0]));assert(!signs.has(sign),at+' is the same problem as '+signs.get(sign));signs.set(sign,at)
   if(l.kind==='build'){
    for(const f of l.load.flows){both(f.name,at);for(const s of f.needs){const n=need(s);if(n.verb==='job')assert(l.load.jobs[n.what],at);else if(n.verb==='call')assert(l.load.vendors[n.what],at);else if(n.verb!=='login')assert(l.load.data[n.what],at+' '+s)}}
    for(const k of [...Object.keys(l.load.data||{}),...Object.keys(l.load.jobs||{})])both(P.nouns[k],at+' '+k);for(const k of Object.keys(l.load.vendors||{}))both(P.vendorNames[k],at)
@@ -48,8 +48,16 @@ for(const w of L.built){
    // A copy of the answer with a needed road cut must not pass.
    const cut=draw(l.ref);cut.links=cut.links.filter(k=>cut.nodes.find(a=>a.id===k[0]).type!=='client');assert(!C.build(l,cut).pass,at+' passes without users')
   }
-  if(l.kind==='split'){for(const c of l.cards)both(c,at);for(const c of l.changes)both(c[0],at);assert(C.split(l,l.ref).pass&&Math.max(...l.ref)<l.rooms,at);assert(!C.split(l,l.cards.map(()=>0)).pass&&!C.split(l,l.cards.map((_,i)=>i%l.rooms)).pass|| l.ref.every((b,i)=>b===i%l.rooms),at);assert(!C.split(l,[]).ready)}
-  if(l.kind==='brief'){for(const c of l.cards)both(c[0],at);l.bins.forEach(b=>both(b,at));assert(l.bins.every((_,b)=>l.cards.some(c=>c[1]===b)),at);assert(C.brief(l,l.cards.map(c=>c[1])).pass);assert(!C.brief(l,l.cards.map(()=>0)).pass)}
+  if(l.kind==='split'){for(const c of l.cards)both(c,at);for(const c of l.changes)both(c[0],at);const ref={box:l.ref,flip:l.flip||[]};assert(C.split(l,ref).pass&&Math.max(...l.ref)<l.rooms,at+' '+JSON.stringify(C.split(l,ref).items));assert(!C.split(l,l.cards.map(()=>0)).pass&&!C.split(l,l.cards.map((_,i)=>i%l.rooms)).pass|| l.ref.every((b,i)=>b===i%l.rooms),at)
+   if(l.names){assert.equal(l.names.length,l.rooms,at);l.names.forEach(b=>both(b.includes('|')?b:b+'|'+b,at))}for(const u of [...l.uses,...l.changes.map(c=>c[1])])assert(u.every(i=>l.cards[i]),at);assert.equal(new Set(l.uses.map(String)).size,l.uses.length,at+' repeats a call')
+   // A contract that is asked for is really needed, and a locked card cannot be moved.
+   if(l.flip?.length)assert(!C.split(l,l.ref).pass,at+' does not need its contracts');if(l.lock){const [c,r]=l.lock[0];assert(!C.split(l,{box:l.ref.map((b,i)=>i===c?(r+1)%l.rooms:b),flip:l.flip||[]}).ready,at)}
+   both(K.clue(l,1,null,C.split(l,l.lock?l.ref:l.cards.map(()=>0))),at);assert(!C.split(l,[]).ready)}
+  if(l.kind==='order'){
+   l.who.forEach(p=>both(p.includes('|')?p:p+'|'+p,at));for(const c of l.cards){both(c[0],at);assert(l.who[c[1]]&&l.who[c[2]],at)}for(const r of l.rules){both(r[2],at);assert(r[0]<r[1]&&l.cards[r[1]],at)}
+   const right=l.cards.map((_,i)=>i),start=C.mixed(l);assert(C.order(l,right).pass&&!C.order(l,start).pass&&!C.order(l,[...right].reverse()).pass&&!C.order(l,[]).ready&&!C.order(l,right.map(()=>0)).ready,at);assert.deepEqual([...start].sort((a,b)=>a-b),right);both(K.clue(l,1,null,C.order(l,start)),at)
+  }
+  if(l.kind==='brief'){for(const c of l.cards)both(c[0],at);l.bins.forEach(b=>both(b.includes('|')?b:b+'|'+b,at));assert(l.bins.every((_,b)=>l.cards.some(c=>c[1]===b)),at);assert(C.brief(l,l.cards.map(c=>c[1])).pass);assert(!C.brief(l,l.cards.map(()=>0)).pass)}
   if(l.kind==='ask'){for(const c of l.cards){both(c[0],at);both(c[1],at)}assert(l.cards.filter(c=>c[2]).length<=l.budget&&l.cards.length>l.budget,at);assert(C.ask(l,l.cards.map((c,i)=>c[2]?i:-1).filter(i=>i>=0)).pass);assert(!C.ask(l,l.cards.map((_,i)=>i).slice(-l.budget)).pass)}
   if(l.kind==='math'){for(const q of l.ask){both(q[0],at);both(q[4],at);const near=n=>Math.abs(n-q[2])<=Math.max(.006,Math.abs(q[2])*.005);for(const t of q[4].split('|'))assert(t.replace(/(\d) (?=\d{3})/g,'$1').match(/\d+(\.\d+)?/g).some(n=>near(+n)),at+' shows its result: '+t)}assert(C.math(l,l.ask.map(q=>String(q[2]))).pass);assert(!C.math(l,l.ask.map(q=>String(q[2]*1.5+1))).pass);assert(!C.math(l,l.ask.map(()=>'x')).ready)}
   if(l.kind!=='build')for(let i=0;i<2;i++)both(K.clue(l,i,null,null),at+' clue')
@@ -72,6 +80,17 @@ for(const x of [...M.steps.flat(),...M.model])both(x,'method');for(const [n,f,wh
 for(const [n,u] of Object.values(M.sources))assert(!u||/^https:\/\//.test(u),n)
 assert.equal(L.worlds.length,15);for(const w of L.worlds){both(w.name,'world');both(w.learn,'world');assert(fs.existsSync(dir+w.art),w.art)}for(const p of Object.values(L.picture))assert(fs.existsSync(dir+p))
 // ---- the save key is allowed on both sides and the gate has its door
-const sync=fs.readFileSync(dir+'sync.js','utf8');assert(sync.includes('|era-v1|'));assert(fs.readFileSync(dir+'detective.js','utf8').includes("#era"));assert(/#architecture'\)go\(12/.test(fs.readFileSync(dir+'app.js','utf8')))
+const sync=fs.readFileSync(dir+'sync.js','utf8');assert(sync.includes('|era-v1|'));assert(fs.readFileSync(dir+'detective.js','utf8').includes("#era"));{const app=fs.readFileSync(dir+'app.js','utf8');for(const [a,b] of [['architecture','era'],['founding','era-founders'],['workflow','era-flow'],['messages','era-messages']])assert(app.includes("'#"+a+"':'#"+b+"'"),a);assert(!/go\(5\)|page===5/.test(['app.js','archive.js','realm.js','roadmap.js','terminal.js'].map(f=>fs.readFileSync(dir+f,'utf8')).join('')),'architecture has no page of its own')}
+assert.deepEqual(L.outline().map(l=>l.id+l.n+l.world+l.band+l.mode),(await Promise.all(L.built.map(L.load))).flat().map(l=>l.id+l.n+l.world+l.band+l.mode),'the plan of the worlds is up to date')
+// every level page draws, in both languages, on a page that answers anything
+{const any=new Proxy(function(){},{get:(_,k)=>k===Symbol.iterator?function*(){}:k===Symbol.toPrimitive?()=>0:any,set:()=>true,apply:()=>any,construct:()=>any}),keep={}
+ for(const k of ['document','location','history','scrollTo','requestAnimationFrame','cancelAnimationFrame','matchMedia','ResizeObserver','localStorage','addEventListener','removeEventListener']){keep[k]=Object.getOwnPropertyDescriptor(globalThis,k);Object.defineProperty(globalThis,k,{value:any,configurable:true,writable:true})}
+ const page=await load('era.js'),list=[];for(const w of L.built)list.push(...await L.load(w))
+ const done={v:1,levels:Object.fromEntries(list.map(l=>[l.id,{s:1,t:1,h:0}])),guess:{good:0,all:0},album:[]}
+ for(const es of [0,1])for(const l of list){let html='';globalThis.location={hash:'#era-'+l.id,pathname:'/',search:''}
+  const root={set innerHTML(v){html=v},querySelector:()=>any,querySelectorAll:()=>[]}
+  await page.show({root,hero:0,T:(a,b)=>es?b:a,tr:t=>String(t).split('|')[es]??String(t),esc:String,load:()=>structuredClone(done),save:()=>true})
+  assert.ok(html.includes(l.title.split('|')[es]),l.id+' does not draw');assert.ok(!/undefined|NaN|\[object/.test(html),l.id+' draws a missing value')}
+ for(const k in keep)keep[k]?Object.defineProperty(globalThis,k,keep[k]):delete globalThis[k]}
 console.log(count+' levels in '+L.built.length+' of 15 worlds: references, '+alt+' alternatives, starts, stars, clues, words and progress ok')
 })().catch(e=>{console.error(e);process.exitCode=1})
