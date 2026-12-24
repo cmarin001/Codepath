@@ -106,7 +106,7 @@
        for(const k of Object.keys(localStorage)){
          if(!k.startsWith(prefix))continue
          const name=k.slice(prefix.length)
-         if(/^codepath-(history-v1|master-v1|tutor-v1|modules-v1|design-v1|read-v1|saga-v1|drills-v1|ranked-v1|live-kotlin-v1|journey-v1|detective-v1|quest-v1|terminal-1|draft-[\w-]+)$/.test(name))previous[name]=localStorage.getItem(k)
+         if(/^codepath-(history-v1|master-v1|tutor-v1|modules-v1|design-v1|read-v1|saga-v1|drills-v1|ranked-v1|live-kotlin-v1|journey-v1|detective-v1|quest-v1|era-v1|terminal-1|draft-[\w-]+)$/.test(name))previous[name]=localStorage.getItem(k)
        }
      }catch{}
      if(meaningful(previous)){

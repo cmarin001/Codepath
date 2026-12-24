@@ -81,6 +81,12 @@ The six companions use [painted portraits](art/pets/portraits.md) in the picker 
 
 Add a preview folder as a third argument to render stills instead. Market items are saved by position, so only append to `gear`. `three-engine.js` is three.js 0.188.0 (MIT), bundled from `art/pets/three-entry.js` with `npx esbuild art/pets/three-entry.js --bundle --minify --format=esm --legal-comments=inline`.
 
+## Designing the New Era
+
+A system design game inside the Archive (`#era`). The learner draws a system with real components, runs a deterministic simulation and repairs what fails. World 1 has 100 levels; worlds 2 to 15 are planned. It also has a free laboratory and an album of designs. The former Architecture missions live here as **Founding missions**.
+
+Model, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-23-new-era-design.md). Check it with `node tests/era.cjs`.
+
 ## The Erased Archive
 
 Open `/#archive` for the seven original SQL story cases. Night shift adds 1,200 playable investigations across 12 chapters. Browse them at `/#case-levels` or open a file directly, for example `/#case-level-1200`. Any level is available from the start.

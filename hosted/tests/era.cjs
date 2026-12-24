@@ -1,0 +1,77 @@
+// Checks Designing the New Era: the model, every level, the progress rules, the words and hostile data.
+const assert=require('node:assert/strict'),fs=require('node:fs'),{pathToFileURL}=require('node:url')
+const dir=[__dirname+'/../dist/',__dirname+'/../public/'].find(d=>fs.existsSync(d+'era-sim.js')),load=f=>import(pathToFileURL(dir+f).href)
+;(async()=>{
+const P=await load('era-parts.js'),{draw,layout}=await load('era-design.js'),{simulate,single,gaps,need}=await load('era-sim.js'),C=await load('era-check.js'),L=await load('era-levels.js'),R=await load('era-state.js'),K=await load('era-talk.js'),M=await load('era-method.js'),{room}=await import(pathToFileURL(__dirname+'/era-room.mjs').href)
+const both=(t,where)=>{assert.equal(typeof t,'string',where);const [en,es,more]=t.split('|');assert(en&&es&&!more,where+': two languages in “'+t+'”');assert(!/undefined|NaN/.test(t),where)}
+// ---- registry
+for(const [k,p] of Object.entries(P.parts)){both(p.name.includes('|')?p.name:p.name+'|'+p.name,k);both(p.duty,k);assert(P.icons[p.icon]&&P.groups[p.group],k);for(const to of p.to)assert(P.parts[to],k+' → '+to);for(const q of Object.values(p.props))both(q.label,k);assert(P.cost({type:k,props:P.defaults(k)})>=0,k)}
+for(const a of Object.keys(P.parts))for(const b of Object.keys(P.parts)){const w=P.why({id:'a',type:a},{id:'b',type:b});assert.equal(!w,P.parts[a].to.includes(b),a+' → '+b);if(w)both(w,a+' → '+b)}
+// ---- the model
+const shop={flows:[{id:'a',rps:80,cpu:8,needs:['r books']}],data:{books:{gb:5,hot:1,keys:2000}}},one=draw('u:client s:service q:sql | u>s>q'),cached=draw('u:client s:service k:cache q:sql | u>s>k s>q')
+assert.equal(JSON.stringify(simulate(one,shop)),JSON.stringify(simulate(one,shop)),'the same design gives the same numbers')
+let before=null;for(const scale of [.2,.6,1,1.4,2,4]){const r=simulate(one,shop,{scale});for(const f of Object.values(r.flows)){assert(f.p50<=f.p95&&f.p95<=f.p99&&f.ok>=0&&f.ok<=1);assert(Object.values(f).every(Number.isFinite))}if(before)assert(r.ok<=before.ok+1e-9&&r.top>before.top,'more load is never easier');before=r}
+assert(Math.abs(simulate(one,shop).nodes.s.top-.64)<.01,'80 requests of 8 ms use 64% of a core');assert(simulate(cached,shop).nodes.q.top<simulate(one,shop).nodes.q.top/2,'a cache rests the database')
+assert.deepEqual(single(one,shop).sort(),['q','s']);assert.equal(gaps(draw('u:client s:service | u>s'),shop)[0].missing[0],'r books')
+const down={events:[{at:10,for:10,on:'service',kind:'down',exact:true}],seconds:30},r1=simulate(one,shop,down),r3=simulate(draw('u:client b:balancer s:service(3) q:sql | u>b>s>q'),shop,down)
+assert(Math.abs(r1.ok-2/3)<.02&&r3.ok>.97&&r3.ticks[5].flows.a.ok>.999,'copies survive a fall')
+assert.equal(r1.ticks[25].flows.a.ok,1,'and the system comes back')
+const pile={flows:[{id:'a',rps:20,cpu:1,needs:['job x']}],jobs:{x:{cpu:100}},seconds:50},q=simulate(draw('u:client s:service m:queue w:worker | u>s>m>w'),pile);assert(Math.abs(q.left-50*(20-9.5))<20,'a queue grows by arrivals minus work done: '+q.left)
+const trace=simulate(one,shop).ticks[9].flows.a.trace;assert(trace.s>8&&trace.q>=4)
+// ---- hostile or old designs
+for(const bad of [null,1,'x',[],{},{nodes:1},{nodes:[null,{id:'a b',type:'sql'},{id:'x',type:'constructor'},{id:'x',type:'__proto__'},{id:'ok',type:'service',props:{copies:1e9,size:'<b>',timeout:'9e99'},x:1e9,y:-5,name:'<img src=x onerror=1>'}],links:[['ok','ok'],['ok','no'],5,null]}]){const d=P.clean(bad);assert(d.nodes.every(a=>P.parts[a.type]&&/^\w+$/.test(a.id)));assert.equal(d.links.length,0);simulate(d,shop)}
+{const a=P.clean({nodes:[{id:'s',type:'service',props:{copies:1e9,size:'<b>'}}]}).nodes[0];assert.equal(a.props.copies,40);assert.equal(a.props.size,'S')}
+// ---- the levels
+let count=0,alt=0;const wrong=[];const signs=new Map(),titles=new Set(),stories=new Set()
+for(const w of L.built){
+ const list=await L.load(w);assert.equal(list.length,L.total,'world '+w);assert.deepEqual(list.map(l=>l.n),Array.from({length:100},(_,i)=>i+1))
+ for(const l of list)try{
+  const at=l.id;count++;for(const k of ['title','story','hint','why'])both(l[k],at+' '+k);assert(L.modes[l.mode]&&L.picture[l.place],at)
+  for(const lang of [0,1]){const t=l.title.split('|')[lang]+lang,s=l.story.split('|')[lang];assert(!titles.has(t)&&!stories.has(s),at+' repeats words');titles.add(t);stories.add(s)}
+  const rel=M.related(l);assert(rel.src.length&&rel.src.every(k=>M.sources[k]),at)
+  // What makes two levels different is the problem, not the names in it.
+  const sign=JSON.stringify(l.kind==='build'?[l.load.flows.map(f=>[f.rps,f.cpu,f.needs.map(s=>s.split(' ')[0]),!!f.open]),l.load.events,Object.values(l.load.data||{}),l.goals,l.start.replace(/\w+:/g,'')]:l.kind==='split'?[l.uses,l.changes.map(c=>c[1]),l.goals]:l.kind==='math'?l.ask.map(a=>a[2]):l.cards.map(c=>c[0]));assert(!signs.has(sign),at+' is the same problem as '+signs.get(sign));signs.set(sign,at)
+  if(l.kind==='build'){
+   for(const f of l.load.flows){both(f.name,at);for(const s of f.needs){const n=need(s);if(n.verb==='job')assert(l.load.jobs[n.what],at);else if(n.verb==='call')assert(l.load.vendors[n.what],at);else if(n.verb!=='login')assert(l.load.data[n.what],at+' '+s)}}
+   for(const k of [...Object.keys(l.load.data||{}),...Object.keys(l.load.jobs||{})])both(P.nouns[k],at+' '+k);for(const k of Object.keys(l.load.vendors||{}))both(P.vendorNames[k],at)
+   for(const k of l.kit)assert(P.parts[k]&&!P.parts[k].fixed,at)
+   for(const k of l.locked||[])assert(draw(l.start).nodes.some(a=>a.id===k)&&[l.ref,l.alt].every(d=>draw(d).nodes.some(a=>a.id===k)),at+' keeps '+k)
+   const begin=C.build(l,draw(l.start)),ref=C.build(l,draw(l.ref));assert(!begin.pass,at+' starts solved');assert(ref.pass,at+' reference '+JSON.stringify(ref.items.filter(i=>!i.ok)))
+   const other=C.build(l,draw(l.alt));assert(other.pass,at+' alternative '+JSON.stringify(other.items.filter(i=>!i.ok)));assert.notEqual(l.ref,l.alt);alt++
+   // The reference uses only what the learner can reach: what is on the board and what the kit offers.
+   for(const d of [l.ref,l.alt])for(const a of draw(d).nodes)assert(P.parts[a.type].fixed||l.kit.includes(a.type)||draw(l.start).nodes.filter(b=>b.type===a.type).length>=draw(d).nodes.filter(b=>b.type===a.type).length,at+' needs '+a.type)
+   assert((ref.stars|other.stars)&2,at+' second star');if(l.most!==2){const best=room(l,{draw,build:C.build});assert(best&&C.build(l,best.design).stars&4,at+' third star')}
+   if(l.find){assert(K.causes[l.find.why]&&draw(l.start).nodes.some(a=>a.id===l.find.on),at)}
+   for(let i=0;i<3;i++){both(K.clue(l,i,draw(l.start),begin),at+' clue '+i);both(K.clue(l,i,draw(l.ref),ref),at+' clue '+i)}
+   if(begin.gaps.length)both(K.gapText(l,begin.gaps[0]),at)
+   if(l.mode==='Boss')assert(C.traitsOf(draw(l.ref)).length>=2,at+' has decisions to explain')
+   // A copy of the answer with a needed road cut must not pass.
+   const cut=draw(l.ref);cut.links=cut.links.filter(k=>cut.nodes.find(a=>a.id===k[0]).type!=='client');assert(!C.build(l,cut).pass,at+' passes without users')
+  }
+  if(l.kind==='split'){for(const c of l.cards)both(c,at);for(const c of l.changes)both(c[0],at);assert(C.split(l,l.ref).pass&&Math.max(...l.ref)<l.rooms,at);assert(!C.split(l,l.cards.map(()=>0)).pass&&!C.split(l,l.cards.map((_,i)=>i%l.rooms)).pass|| l.ref.every((b,i)=>b===i%l.rooms),at);assert(!C.split(l,[]).ready)}
+  if(l.kind==='brief'){for(const c of l.cards)both(c[0],at);l.bins.forEach(b=>both(b,at));assert(l.bins.every((_,b)=>l.cards.some(c=>c[1]===b)),at);assert(C.brief(l,l.cards.map(c=>c[1])).pass);assert(!C.brief(l,l.cards.map(()=>0)).pass)}
+  if(l.kind==='ask'){for(const c of l.cards){both(c[0],at);both(c[1],at)}assert(l.cards.filter(c=>c[2]).length<=l.budget&&l.cards.length>l.budget,at);assert(C.ask(l,l.cards.map((c,i)=>c[2]?i:-1).filter(i=>i>=0)).pass);assert(!C.ask(l,l.cards.map((_,i)=>i).slice(-l.budget)).pass)}
+  if(l.kind==='math'){for(const q of l.ask){both(q[0],at);both(q[4],at);const near=n=>Math.abs(n-q[2])<=Math.max(.006,Math.abs(q[2])*.005);for(const t of q[4].split('|'))assert(t.replace(/(\d) (?=\d{3})/g,'$1').match(/\d+(\.\d+)?/g).some(n=>near(+n)),at+' shows its result: '+t)}assert(C.math(l,l.ask.map(q=>String(q[2]))).pass);assert(!C.math(l,l.ask.map(q=>String(q[2]*1.5+1))).pass);assert(!C.math(l,l.ask.map(()=>'x')).ready)}
+  if(l.kind!=='build')for(let i=0;i<2;i++)both(K.clue(l,i,null,null),at+' clue')
+ }catch(e){wrong.push(e.message.includes(l.id)?e.message:l.id+': '+e.message)}
+}
+assert.deepEqual(wrong,[])
+// ---- numbers as people write them
+for(const [t,v] of [['1 200',1200],['1,200',1200],['1.200',1200],['0,02',.02],['0.02',.02],['86400',86400],['432 000',432000],['2.78',2.78]])assert.equal(C.read(t),v,t)
+assert(Number.isNaN(C.read('abc'))&&Number.isNaN(C.read(''))&&Number.isNaN(C.read('1;2')));const third=(await L.load(1))[38];assert(C.math(third,['83.333','58,333','6']).pass,'a decimal with three digits')
+// ---- progress: nothing opens without solving, and one hard level does not close the road
+const one1=await L.load(1),s=R.blank();assert(R.open(s,one1[0])&&R.open(s,one1[19])&&!R.open(s,one1[20]));assert.equal(R.missing(s,1,1),16)
+for(let i=0;i<16;i++)assert(R.record(s,one1[i],i%2?1:3,0,1));assert(R.open(s,one1[20])&&!R.open(s,one1[40]));assert.equal(R.next(s,one1).n,17);assert(!R.record(s,one1[0],5,0,2),'only the first time is new');assert.equal(s.levels['w1-001'].s,7);R.record(s,one1[0],0,2,3);assert.equal(s.levels['w1-001'].s,7,'a failure takes nothing away')
+const full=R.blank();for(const l of one1)R.record(full,l,7,0,1);assert(one1.every(l=>R.open(full,l)));assert(R.honours(full,one1).filter(h=>h.done).length===7,'every title can be reached')
+for(const bad of [null,5,[],{levels:5,album:{},guess:null},{levels:{x:{s:7},'w1-001':'a','w1-002':{s:99}},album:[null,{id:'<b>',name:{},design:{nodes:[{id:'s',type:'service'}]}}]}]){const c=R.clean(bad);assert(Array.isArray(c.album)&&c.guess.all===0);for(const k in c.levels)assert(/^w1-002$/.test(k)&&c.levels[k].s<=7);R.honours(c,one1)}
+assert.deepEqual(R.numbers({read:-5,write:'x',job:1e9,gb:''}),{read:0,write:5,job:500,file:0,gb:10})
+const heavy=R.clean({...full,album:Array.from({length:50},(_,i)=>({id:'a'+i,name:'n'.repeat(500),notes:'x'.repeat(9000),design:draw(one1[99].ref)}))});assert.equal(heavy.album.length,R.albumLimit);assert(JSON.stringify(heavy).length<250000,'the album fits in the account')
+// ---- words and sums
+for(let h=0;h<6;h++)for(const k of K.events)both(K.say(h,k),K.names[h]+' '+k);for(const t of Object.values(C.traits))for(const x of t)both(x.includes('|')?x:x+'|'+x,'trait');for(const c of Object.values(K.causes))both(c,'cause')
+for(const x of [...M.steps.flat(),...M.model])both(x,'method');for(const [n,f,when,inputs,calc] of M.sums){both(n,'sum');both(f,'sum');both(when,'sum');assert(Number.isFinite(calc(...inputs.map(i=>i[1]))),n)}
+for(const [n,u] of Object.values(M.sources))assert(!u||/^https:\/\//.test(u),n)
+assert.equal(L.worlds.length,15);for(const w of L.worlds){both(w.name,'world');both(w.learn,'world');assert(fs.existsSync(dir+w.art),w.art)}for(const p of Object.values(L.picture))assert(fs.existsSync(dir+p))
+// ---- the save key is allowed on both sides and the gate has its door
+const sync=fs.readFileSync(dir+'sync.js','utf8');assert(sync.includes('|era-v1|'));assert(fs.readFileSync(dir+'detective.js','utf8').includes("#era"));assert(/#architecture'\)go\(12/.test(fs.readFileSync(dir+'app.js','utf8')))
+console.log(count+' levels in '+L.built.length+' of 15 worlds: references, '+alt+' alternatives, starts, stars, clues, words and progress ok')
+})().catch(e=>{console.error(e);process.exitCode=1})

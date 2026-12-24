@@ -1,0 +1,26 @@
+// The fifteen worlds and the loader of their levels. A world has levels only when its file exists and passes tests/era.cjs.
+export const total=100,bands=[[1,20],[21,40],[41,60],[61,80],[81,95],[96,100]]
+export const bandNames=['First steps|Primeros pasos','On your own|Por tu cuenta','Under limits|Con límites','Find and repair|Encontrar y reparar','Survive and evolve|Sobrevivir y evolucionar','The bosses|Los jefes']
+export const worlds=[
+['The Valley of First Questions|El valle de las primeras preguntas','Engineering thinking, requirements and decomposition|Pensamiento de ingeniería, requisitos y descomposición','world-3-place.webp'],
+['The Workshop of Pieces|El taller de las piezas','Components, modularity, SOLID, UML and contracts|Componentes, modularidad, SOLID, UML y contratos','world-12-place.webp'],
+['The Castle of Layers|El castillo de las capas','Monoliths, layered, hexagonal and clean architecture|Monolitos, arquitectura en capas, hexagonal y limpia','world-5-place.webp'],
+['The Harbour of Messages|El puerto de los mensajes','Networks, DNS, HTTP, APIs and gateways|Redes, DNS, HTTP, API y puertas de entrada','world-7-place.webp'],
+['The Library of Memory|La biblioteca de la memoria','Data modelling, SQL, NoSQL and storage|Modelado de datos, SQL, NoSQL y almacenamiento','world-6-place.webp'],
+['The Crystal Shortcut|El atajo de cristal','Caches, indexes, CDN and performance|Cachés, índices, CDN y rendimiento','world-4-place.webp'],
+['The Night Post|El correo nocturno','Queues, events and messaging|Colas, eventos y mensajería','world-2-place.webp'],
+['The Mirror of Two Hands|El espejo de las dos manos','Concurrency, transactions and consistency|Concurrencia, transacciones y consistencia','world-9-place.webp'],
+['The Free Towns|Los pueblos libres','Microservices, domains, sagas and integration|Microservicios, dominios, sagas e integración','world-1-place.webp'],
+['The Hundred Gates|Las cien puertas','Load balancing, scaling and partitioning|Balanceo, escalado y particiones','world-10-place.webp'],
+['The Fortress That Falls Up|La fortaleza que se levanta','Resilience, replication and recovery|Resiliencia, replicación y recuperación','world-8-place.webp'],
+['The Red Seal|El sello rojo','Security, identity and permissions|Seguridad, identidad y permisos','world-13-place.webp'],
+['The Floating Yards|Los astilleros flotantes','Containers, Kubernetes, cloud and observability|Contenedores, Kubernetes, nube y observabilidad','tale-nova-2.webp'],
+['The Evening City|La ciudad del anochecer','Distributed systems at production scale|Sistemas distribuidos a escala de producción','world-11-place.webp'],
+['The World Without Edges|El mundo sin bordes','Global architecture and legendary projects|Arquitectura global y proyectos legendarios','tale-vesper-2.webp']
+].map(([name,learn,art],i)=>({n:i+1,name,learn,art}))
+const files={1:()=>import('./era-w1.js')},ready={}
+export const built=Object.keys(files).map(Number)
+export const id=(w,n)=>'w'+w+'-'+String(n).padStart(3,'0')
+export async function load(w){if(!files[w])return [];return ready[w]??=(await files[w]()).levels.map(l=>({...l,id:id(w,l.n),world:w,band:bands.findIndex(b=>l.n<=b[1])}))}
+export const picture={village:'world-3-place.webp',garden:'world-1-place.webp',market:'world-7-place.webp',harbour:'world-7-place.webp',library:'world-6-place.webp',castle:'world-5-place.webp',factory:'world-12-place.webp',forest:'world-2-place.webp',city:'world-11-place.webp',night:'world-2-place.webp',festival:'world-13-place.webp'}
+export const modes={Build:'Build|Construir',Repair:'Repair|Reparar',Survive:'Survive|Sobrevivir',Rescue:'Rescue|Rescatar',Optimize:'Optimize|Optimizar',Defend:'Defend|Defender',Evolve:'Evolve|Evolucionar',Investigate:'Investigate|Investigar',Boss:'Boss battle|Batalla final',Divide:'Divide|Dividir',Clarify:'Clarify|Aclarar',Estimate:'Estimate|Calcular'}
