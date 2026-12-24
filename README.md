@@ -153,7 +153,7 @@ The pattern module has four passes through the 23 GoF patterns and eight compari
 
 ## Language and appearance
 
-The header lets you choose English (default) or Español and a system, light or dark theme. The system setting tracks your device. Both preferences are local to this browser and origin. Changing languages keeps your current session and progress.
+The menu lets you choose English (default) or Español, a system, light or dark theme, and living or still scenery. The system setting tracks your device. These preferences are local to this browser and origin. Changing languages keeps your current session and progress.
 
 Spanish covers navigation, exercise prompts, concept questions, terminal missions and lab controls. Some technical explanations and additional reading tasks still use the English fallback. Code, command output, book names and user notes stay in their original language.
 
@@ -207,6 +207,12 @@ With Node.js 24 run `npm start`. No npm packages are needed. The server accepts 
 - `/#terminal` offers 15 missions and a free practice shell. Try `grep ERROR /var/log/api.log | wc -l` and inspect the command trace. Commands operate on simulated files and services inside the browser. They cannot administer the server.
 
 Keep the accounts volume when redeploying so that progress persists.
+
+## Design system
+
+All colours, type, spacing and motion come from `hosted/public/tokens.css`. The rules are in [docs/design-system.md](docs/design-system.md), and the reasons and measurements are in [docs/design-audit.md](docs/design-audit.md). Open `/catalog.html` on a running server to see the components.
+
+`node --test tests/design.cjs` checks the rules. `npm run visual` compares 26 screens with saved pictures. It needs Edge or Chrome. After a change you intended, save new pictures with `node tests/visual.mjs --write`.
 
 ## Verify
 

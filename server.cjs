@@ -2,8 +2,9 @@
 const http = require('node:http')
 const fs = require('node:fs')
 const path = require('node:path')
+const zlib = require('node:zlib')
 
-const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.mp4': 'video/mp4', '.bin': 'application/octet-stream' }
+const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.mp4': 'video/mp4', '.bin': 'application/octet-stream', '.woff2': 'font/woff2' }
 function createServer(options) {
   const guests = (options?.env ?? process.env).CODEPATH_GUESTS === 'true'
   const auth = require('./auth.cjs')(options)
@@ -14,7 +15,8 @@ function createServer(options) {
     const type = types[path.extname(file.name)]
     if (!file.isFile() || !type) continue
     const body = fs.readFileSync(path.join(directory, file.name))
-    assets.set('/' + file.name, { type, body })
+    // Text travels compressed. The pages themselves do not, because an account is written into them.
+    assets.set('/' + file.name, { type, body, zip: /\.(js|css|svg)$/.test(file.name) ? zlib.gzipSync(body) : null })
   }
   if (!assets.has('/index.html')) throw Error('Missing dist/index.html')
   assets.set('/login', assets.get('/index.html'))
@@ -51,6 +53,13 @@ function createServer(options) {
         body=Buffer.from(body.toString().replace('<head>',`<head><meta name="learner" content="${person.account}">`))
       }
     }else if(!guests&&!person&&entry.type!=='text/plain')return res.writeHead(401).end()
+    if (entry.zip) {
+      res.setHeader('Vary','Accept-Encoding')
+      if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) {
+        body = entry.zip
+        res.setHeader('Content-Encoding','gzip')
+      }
+    }
     res.writeHead(200, {
       'Content-Type': entry.type + (/^model\/|webp$|octet-stream$/.test(entry.type) ? '' : '; charset=utf-8'),
       'Content-Length': body.length,

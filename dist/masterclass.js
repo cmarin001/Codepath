@@ -784,9 +784,6 @@ const masterclass = (() => {
   function banner() {
     return '<div class="mc mc-banner"><p><b>' + tx('Master class', 'Clase magistral') + '</b> ' + tx('These lessons are the drills. The route above teaches each structure, names the pages, and shows the line that is running.', 'Estas lecciones son los ejercicios. La ruta de arriba enseña cada estructura, indica las páginas y muestra la línea que se ejecuta.') + '</p><button type="button" class="primary" onclick="masterclass.open(\'array\')">' + tx('Start with arrays', 'Empezar por arreglos') + '</button></div>'
   }
-  function navButton() {
-    return '<button type="button" class="' + (page === 9 ? 'active' : '') + '" onclick="masterclass.open()">' + icon('spark') + tx('Master class', 'Clase magistral') + '</button>'
-  }
   function audit() {
     const problems = []
     if (classes.length !== 9) problems.push('count')
@@ -806,5 +803,5 @@ const masterclass = (() => {
     }
     return problems
   }
-  return { open, show, halt, move, jump, toggle, setMode, answer, strip, banner, navButton, audit }
+  return { open, show, halt, move, jump, toggle, setMode, answer, strip, banner, audit }
 })()

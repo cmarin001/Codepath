@@ -1,6 +1,8 @@
 // A guided visit with Driver.js. The place is saved, so it can pause, resume and replay.
 const tourGuide=(()=>{
 const T=(en,es)=>preferences.values.language==='es'?es:en
+// On small screens the settings live inside the menu, so the tour points at its button.
+const small=()=>matchMedia('(max-width:960px)').matches
 const stops=()=>[
  [10,'#ttAsk',T('Ask me anything','Pregúntame lo que quieras'),T('This is my corner. Write a question, or what you want to achieve, and I will bring an explanation, a path and good sources. I will not test you here.','Este es mi rincón. Escribe una pregunta o lo que quieres lograr, y te traigo una explicación, un camino y buenas fuentes. Aquí no te haré exámenes.')],
  [11,'.rmStages .rmStage',T('Your map','Tu mapa'),T('Sixteen stages, from thinking without code to running real systems. A lock means something else comes first, and the card tells you what.','Dieciséis etapas, desde pensar sin código hasta operar sistemas reales. Un candado significa que algo va antes, y la tarjeta te dice qué.')],
@@ -12,7 +14,7 @@ const stops=()=>[
  [6,'#tl .tg',T('The terminal','La terminal'),T('A practice Linux machine. Nothing you type here can damage your computer.','Una máquina Linux de práctica. Nada de lo que escribas aquí puede dañar tu computadora.')],
  [5,'main > *',T('Visual labs','Laboratorios visuales'),T('Build an architecture, send messages and break things on purpose. These are models. They show behaviour, not real servers.','Construye una arquitectura, envía mensajes y rompe cosas a propósito. Son modelos. Muestran comportamientos, no servidores reales.')],
  [12,'main > *',T('MOTIFF, the game','MOTIFF, el juego'),T('Our story lives here. You write code to move us through thirteen worlds and face whoever broke them.','Aquí vive nuestra historia. Escribes código para movernos por trece mundos y enfrentar a quien los rompió.')],
- [11,'#preferences',T('Settings','Ajustes'),T('Change language and theme here at any moment. Your progress does not move.','Cambia aquí idioma y tema en cualquier momento. Tu progreso no se mueve.')],
+ [11,small()?'#cpMenu':'#preferences',T('Settings','Ajustes'),small()?T('Open the menu to change language, theme and scenery. Your progress does not move.','Abre el menú para cambiar idioma, tema y paisaje. Tu progreso no se mueve.'):T('Change language, theme and scenery here at any moment. Your progress does not move.','Cambia aquí idioma, tema y paisaje en cualquier momento. Tu progreso no se mueve.')],
  [11,'#rmCta',T('Ready?','¿Todo listo?'),T('This button always takes you to your next step. The tour can be replayed from here.','Este botón siempre te lleva a tu siguiente paso. Desde aquí puedes repetir la visita.')]
 ]
 let drv,quiet=false

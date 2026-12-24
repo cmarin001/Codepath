@@ -16,7 +16,7 @@ function replaceOnce(source, needle, value) {
   return source.replace(needle, () => value)
 }
 function adapt(name) {
-  if (/\.(glb|webp|bin|mp4)$/.test(name)) return readFileSync('hosted/public/' + name)
+  if (/\.(glb|webp|bin|mp4|woff2)$/.test(name)) return readFileSync('hosted/public/' + name)
   let body = read('hosted/public/' + name)
   for (const key of keys[name] || []) {
     body = replaceOnce(body, "'"+key+"'", "(globalThis.accountPrefix||'')+'"+key+"'")

@@ -236,7 +236,7 @@ const ranked=(()=>{
    liveIDE.stop();stopTrace();campaign.clean()
    page=10;choosing=edit
    history.replaceState(null,'','#ranked')
-   document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'))
+   globalThis.cpFrame?.update()
    const s=read(),r=ranks[s.rank]
    main.innerHTML=`<div class="rgPage"><div class="flex between wraptext"><button class="purple" onclick="go(0)">Back to curriculum</button>
      ${s.hero===null?'':`<button class="outline" onclick="ranked.show(${!edit})">${edit?'Back to league':'Switch character'}</button>`}</div>

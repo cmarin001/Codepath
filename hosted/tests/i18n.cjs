@@ -7,7 +7,7 @@ const root = {dataset:{}}
 const system = {matches:true,addEventListener(_,fn){this.change = fn}}
 const context = {
   localStorage:{getItem:k=>store.get(k),setItem:(k,v)=>store.set(k,v)},
-  document:{documentElement:root},matchMedia:()=>system
+  document:{documentElement:root},location:{hash:''},matchMedia:()=>system
 }
 const boot = () => vm.runInNewContext(code('preferences')+'\n;preferences',{...context})
 const prefs = boot()
@@ -76,7 +76,7 @@ console.log('Checked both catalogs, all topic quizzes, examples, study notes, ca
 
 // Switch languages on the same nodes. Keep user-entered data and program output intact.
 const element=(id,account=false)=>({id,nodeType:1,childNodes:[],matches:()=>false,closest:s=>account&&s==='#cpAccount',hasAttribute:()=>false,setAttribute(){},options:[{},{},{}]})
-const controls={language:element('language'),theme:element('theme')}
+const controls={language:element('language'),theme:element('theme'),scenery:element('scenery')}
 const body=element('body')
 const textNode=(data,account=false)=>({data,nodeType:3,isConnected:true,parentElement:element('p',account)})
 const status=textNode('Invitado · Progreso local',true),heading=textNode('Your first program')

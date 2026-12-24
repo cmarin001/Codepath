@@ -1,67 +1,67 @@
 /* The guide: gallery, home, answers and the films. The dashboard behind is dark in both themes, so one palette is enough. */
 body:is(:has(#tt),.driver-active) .studyPal{display:none!important}
-#tt{--ink:#f1f3ee;--soft:#b9c8c3;--paper:#1b2b28;--edge:#40584f;--wash:#243a33;--go:#7fdcb0;color:var(--ink);line-height:1.6;padding-bottom:70px}
+#tt{--ink:var(--color-text-primary);--soft:var(--color-text-secondary);--paper:var(--color-surface-raised);--edge:var(--color-border-subtle);--wash:var(--color-surface-selected);--go:var(--color-status-success);color:var(--ink);line-height:1.6;padding-bottom:70px}
 #tt :is(p,li,label,small,h1,h2,h3,summary,em){color:inherit}
-#tt h1{font-size:clamp(24px,3.4vw,36px);line-height:1.15;letter-spacing:-.025em;margin:4px 0 8px;text-wrap:balance}
-#tt h2{font-size:21px;margin:0 0 4px}#tt h3{font-size:18px;margin:0 0 6px}
-#tt button{font:inherit;font-weight:600;color:inherit;cursor:pointer;border-radius:12px;padding:9px 15px;border:1px solid var(--edge);background:var(--paper);min-height:42px;max-width:100%;white-space:normal;text-align:left}
+#tt h1{font-size:var(--text-3xl);line-height:1.15;letter-spacing:-.025em;margin:4px 0 8px;text-wrap:balance}
+#tt h2{font-size:var(--text-xl);margin:0 0 4px}#tt h3{font-size:var(--text-lg);margin:0 0 6px}
+#tt button{font:inherit;font-weight:600;color:inherit;cursor:pointer;border-radius:var(--radius-lg);padding:9px 15px;border:1px solid var(--edge);background:var(--paper);min-height:42px;max-width:100%;white-space:normal;text-align:left}
 #tt button:hover{border-color:var(--go)}
-#tt button.ttMain{background:#116444;border-color:#2b9468;color:#fff}
-#tt button.ttMain:hover{background:#157a53}
+#tt button.ttMain{background:var(--color-status-success-surface);border-color:var(--color-status-success);color:var(--color-text-primary)}
+#tt button.ttMain:hover{background:var(--color-action-primary)}
 #tt :focus-visible,.tlFilm :focus-visible{outline:3px solid var(--go,#7fdcb0);outline-offset:2px}
-#tt .ttSmall{font-size:14px;color:var(--soft)}
+#tt .ttSmall{font-size:var(--text-sm);color:var(--soft)}
 .ttHide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .ttRow,.ttIdeas,.ttMore,.ttNear{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
 .ttRow{margin-top:14px}
 #tt .ttMore{width:auto;height:auto;justify-content:flex-start;margin:18px 0}
 
 /* Home */
-.ttStage{position:relative;display:grid;grid-template-columns:minmax(220px,40%) 1fr;align-items:end;min-height:460px;border-radius:26px;overflow:hidden;isolation:isolate;border:1px solid var(--edge);background:#0d1518}
+.ttStage{position:relative;display:grid;grid-template-columns:minmax(220px,40%) 1fr;align-items:end;min-height:460px;border-radius:var(--radius-lg);overflow:hidden;isolation:isolate;border:1px solid var(--edge);background:var(--color-surface-sunken)}
 .ttStage:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#0b141500 20%,#0b1415d9 58%,#0b1415f2),var(--scene) left center/cover}
 .ttPal{align-self:end;width:100%;aspect-ratio:1;display:grid;place-items:end center;filter:drop-shadow(0 18px 22px #0008)}
 .ttPal :is(img,canvas){display:block;max-width:100%;height:auto}
 .ttSay{padding:clamp(18px,3vw,36px);align-self:center;min-width:0}
-#tt .ttBubble{position:relative;background:#fffdf6;color:#233630;border-radius:18px;padding:12px 18px;margin:0 0 20px;font-size:17px;width:fit-content}
-.ttBubble b{display:block;font-size:13px;color:#116444}
-.ttBubble:before{content:"";position:absolute;left:-8px;bottom:18px;width:18px;height:18px;background:inherit;transform:rotate(45deg);border-radius:3px}
+#tt .ttBubble{position:relative;background:var(--color-surface-selected);color:var(--color-text-primary);border-radius:var(--radius-lg);padding:12px 18px;margin:0 0 20px;font-size:var(--text-lg);width:fit-content}
+.ttBubble b{display:block;font-size:var(--text-xs);color:var(--color-status-success)}
+.ttBubble:before{content:"";position:absolute;left:-8px;bottom:18px;width:18px;height:18px;background:inherit;transform:rotate(45deg);border-radius:var(--radius-sm)}
 .ttNext>small{font-weight:700;color:var(--go)!important}
 #tt .ttNext p{margin:0 0 10px;max-width:60ch}
-#tt progress{width:100%;height:9px;accent-color:#3fbf8a}
+#tt progress{width:100%;height:9px;accent-color:var(--color-action-primary)}
 #tt .ttNext .ttSmall button{padding:0 4px;min-height:32px;border:0;background:none;text-decoration:underline;font-weight:500}
 
 /* Questions */
-.ttAsk{margin-top:20px;padding:clamp(16px,2.6vw,28px);border-radius:22px;background:var(--paper);border:1px solid var(--edge)}
+.ttAsk{margin-top:20px;padding:clamp(16px,2.6vw,28px);border-radius:var(--radius-lg);background:var(--paper);border:1px solid var(--edge)}
 .ttAsk form{display:flex;gap:10px;margin:14px 0}
-.ttAsk input{flex:1;min-width:0;font:inherit;font-size:17px;color:inherit;background:#101b19;border:1px solid var(--edge);border-radius:14px;padding:12px 16px}
-.ttAsk input::placeholder{color:#a3b5af}
-#tt :is(.ttIdeas,.ttNear) button{font-size:14px;padding:6px 13px;min-height:36px;border-radius:20px;background:var(--wash)}
-#tt .ttNear{font-size:14px;color:var(--soft);margin:14px 0 0}
+.ttAsk input{flex:1;min-width:0;font:inherit;font-size:var(--text-lg);color:inherit;background:var(--color-surface-sunken);border:1px solid var(--edge);border-radius:var(--radius-lg);padding:12px 16px}
+.ttAsk input::placeholder{color:var(--color-text-secondary)}
+#tt :is(.ttIdeas,.ttNear) button{font-size:var(--text-sm);padding:6px 13px;min-height:36px;border-radius:var(--radius-lg);background:var(--wash)}
+#tt .ttNear{font-size:var(--text-sm);color:var(--soft);margin:14px 0 0}
 .ttTurn{margin:18px 0;scroll-margin-top:14px}
-#tt .ttYou{width:fit-content;max-width:85%;margin:0 0 10px auto;background:#116444;color:#fff;border-radius:16px 16px 4px 16px;padding:9px 16px;overflow-wrap:anywhere}
+#tt .ttYou{width:fit-content;max-width:85%;margin:0 0 10px auto;background:var(--color-status-success-surface);color:var(--color-text-primary);border-radius:16px 16px 4px 16px;padding:9px 16px;overflow-wrap:anywhere}
 .ttReply{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}
 .ttReply>div{background:var(--wash);border-radius:4px 18px 18px;padding:14px 18px;min-width:0;overflow-wrap:anywhere}
 .ttReply p{margin:0 0 10px;max-width:70ch}
 #tt .ttLine{font-style:italic;color:var(--soft)}
-#tt .ttTrap{border-left:3px solid #ffb48a;padding-left:12px}
-#tt pre{background:#0f1a18;color:#dcf5e8;border:1px solid var(--edge);border-radius:12px;padding:13px 15px;overflow:auto;font-size:14px;margin:0 0 12px}
+#tt .ttTrap{border-left:3px solid var(--color-text-accent);padding-left:12px}
+#tt pre{background:var(--color-surface-sunken);color:var(--color-status-success);border:1px solid var(--edge);border-radius:var(--radius-lg);padding:13px 15px;overflow:auto;font-size:var(--text-sm);margin:0 0 12px}
 #tt pre code{background:none;color:inherit;padding:0}
 .ttLinks{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:7px}
-#tt .ttLinks a{display:block;color:#d9fbe9;text-decoration:none;border:1px solid var(--edge);border-radius:12px;padding:8px 13px}
+#tt .ttLinks a{display:block;color:var(--color-status-success);text-decoration:none;border:1px solid var(--edge);border-radius:var(--radius-lg);padding:8px 13px}
 #tt .ttLinks a:hover{border-color:var(--go);text-decoration:underline}
-.ttLinks small{display:block;color:var(--soft)!important;font-size:12.5px}
+.ttLinks small{display:block;color:var(--soft)!important;font-size:var(--text-xs)}
 .ttRoad{margin:0 0 10px;padding-left:26px;max-height:290px;overflow:auto}
 #tt .ttRoad small{color:var(--soft)}
 .ttWeb{margin-top:14px;border-top:1px solid var(--edge);padding-top:12px}
 
-.ttSet{border:1px solid var(--edge);border-radius:16px;padding:12px 18px;background:var(--paper)}
+.ttSet{border:1px solid var(--edge);border-radius:var(--radius-lg);padding:12px 18px;background:var(--paper)}
 .ttSet summary{cursor:pointer;font-weight:600}
-.ttSet label{display:grid;gap:4px;margin:12px 0;font-size:15px}
-#tt .ttSet select{font:inherit;color:inherit;background:#101b19;border:1px solid var(--edge);border-radius:10px;padding:9px 12px;max-width:100%}
+.ttSet label{display:grid;gap:4px;margin:12px 0;font-size:var(--text-md)}
+#tt .ttSet select{font:inherit;color:inherit;background:var(--color-surface-sunken);border:1px solid var(--edge);border-radius:var(--radius-md);padding:9px 12px;max-width:100%}
 
 /* Gallery */
-#tt .ttLead{font-size:18px;color:var(--soft);margin:0 0 22px}
+#tt .ttLead{font-size:var(--text-lg);color:var(--soft);margin:0 0 22px}
 .ttCast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#tt .ttCast button{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;padding:0;overflow:hidden;border-radius:22px;isolation:isolate;background:#0d1518}
+#tt .ttCast button{color-scheme:dark;color:var(--color-text-primary);position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:360px;padding:0;overflow:hidden;border-radius:var(--radius-lg);isolation:isolate;background:#0d1518}
 .ttCast button:before{content:"";position:absolute;inset:0;z-index:-2;background:var(--scene) center/cover;transition:transform .8s}
 .ttCast button:is(:hover,:focus-visible):before{transform:scale(1.08)}
 .ttCast img{position:absolute;z-index:-1;left:50%;top:10px;width:min(250px,84%);height:auto;translate:-50%;filter:drop-shadow(0 12px 14px #0009);transition:transform .4s}
@@ -72,7 +72,7 @@ body:is(:has(#tt),.driver-active) .studyPal{display:none!important}
 .ttCast i{font-style:normal;font-size:14px;color:var(--go)}
 
 /* Films */
-.tlFilm{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#05070b!important;color:#fff;overflow:hidden}
+.tlFilm{color-scheme:dark;position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#05070b!important;color:#fff;overflow:hidden}
 .tlFilm [hidden]{display:none!important}body:has(.tlFilm) .studyPal{display:none}
 .tlFilm::backdrop{background:#05070b}
 .tlView{position:absolute;inset:5vh 0 21vh;overflow:hidden}

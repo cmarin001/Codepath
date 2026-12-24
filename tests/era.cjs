@@ -126,6 +126,7 @@ assert.deepEqual(L.outline().map(l=>l.id+l.n+l.world+l.band+l.mode),(await Promi
 // every level page draws, in both languages, on a page that answers anything
 {const any=new Proxy(function(){},{get:(_,k)=>k===Symbol.iterator?function*(){}:k===Symbol.toPrimitive?()=>0:any,set:()=>true,apply:()=>any,construct:()=>any}),keep={}
  for(const k of ['document','location','history','scrollTo','requestAnimationFrame','cancelAnimationFrame','matchMedia','ResizeObserver','localStorage','addEventListener','removeEventListener']){keep[k]=Object.getOwnPropertyDescriptor(globalThis,k);Object.defineProperty(globalThis,k,{value:any,configurable:true,writable:true})}
+ const icons=fs.readFileSync(dir+'icons.js','utf8');globalThis.icon=require('node:vm').runInThisContext('(()=>{'+icons+';return icon})()')
  const page=await load('era.js'),list=[];for(const w of L.built)list.push(...await L.load(w))
  const done={v:1,levels:Object.fromEntries(list.map(l=>[l.id,{s:1,t:1,h:0}])),guess:{good:0,all:0},album:[]}
  for(const es of [0,1])for(const l of list){let html='';globalThis.location={hash:'#era-'+l.id,pathname:'/',search:''}

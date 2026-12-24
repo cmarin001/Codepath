@@ -16,8 +16,8 @@ async function show(){
  rift?.leave()
  const id=location.hash.startsWith('#case-')?location.hash.slice(6):''
  if(!game){
-  main.innerHTML='<section id="dt"><p role="status">'+T('Opening the archive…','Abriendo el archivo…')+'</p></section>'
-  try{game=await import('./detective.js')}catch{main.innerHTML='<section id="dt"><p role="alert">'+T('The archive did not open. Check your connection and reload the page.','El archivo no abrió. Revisa tu conexión y recarga la página.')+'</p></section>';return}
+  main.innerHTML='<section id="dt">'+cpFrame.wait(T('Opening the archive…','Abriendo el archivo…'))+'</section>'
+  try{game=await import('./detective.js')}catch{main.innerHTML='<section id="dt">'+cpFrame.fail(T('The archive did not open.','El archivo no abrió.'))+'</section>';return}
  }
  if(page===12)game.show({root:main,id,T,tr,esc,hero:hero(),load,save})
 }
@@ -26,11 +26,11 @@ const isEra=()=>/^#era(-|$)/.test(location.hash)
 async function design(){
  game?.leave()
  if(!era){
-  main.innerHTML='<section id="er"><p role="status">'+T('Unrolling the plans…','Desplegando los planos…')+'</p></section>'
+  main.innerHTML='<section id="er">'+cpFrame.wait(T('Unrolling the plans…','Desplegando los planos…'))+'</section>'
   try{
    await styles('era.css')
    era=await import('./era.js')
-  }catch{main.innerHTML='<section id="er"><p role="alert">'+T('The gate did not open. Check your connection and reload the page.','La puerta no abrió. Revisa tu conexión y recarga la página.')+'</p></section>';return}
+  }catch{main.innerHTML='<section id="er">'+cpFrame.fail(T('The gate did not open.','La puerta no abrió.'))+'</section>';return}
  }
  if(page!==12||!isEra())return
  const place=(globalThis.accountPrefix||'')+'codepath-era-v1',read=k=>{try{return JSON.parse(store().getItem(k))}catch{return null}}
@@ -51,8 +51,8 @@ const styles=href=>document.querySelector('link[href="'+href+'"]')?null:new Prom
 async function fracture(){
  game?.leave()
  if(!rift){
-  main.innerHTML='<section id="er"><p role="status">'+T('Crossing the crack…','Cruzando la grieta…')+'</p></section>'
-  try{await styles('era.css');await styles('rift.css');rift=await import('./rift.js')}catch{main.innerHTML='<section id="er"><p role="alert">'+T('The gate did not open. Check your connection and reload the page.','La puerta no abrió. Revisa tu conexión y recarga la página.')+'</p></section>';return}
+  main.innerHTML='<section id="er">'+cpFrame.wait(T('Crossing the crack…','Cruzando la grieta…'))+'</section>'
+  try{await styles('era.css');await styles('rift.css');rift=await import('./rift.js')}catch{main.innerHTML='<section id="er">'+cpFrame.fail(T('The gate did not open.','La puerta no abrió.'))+'</section>';return}
  }
  if(page!==12||!isRift())return
  const place=(globalThis.accountPrefix||'')+'codepath-rift-v1'
@@ -63,8 +63,8 @@ const open=()=>journey.proven('logic')||['truth','flow'].every(l=>roadmap.eviden
 async function adventure(){
  game?.leave()
  if(!quest){
-  main.innerHTML='<section id="qs"><p role="status">'+T('Opening MOTIFF…','Abriendo MOTIFF…')+'</p></section>'
-  try{quest=await import('./quest.js')}catch{main.innerHTML='<section id="qs"><p role="alert">'+T('The adventure did not open. Check your connection and reload the page.','La aventura no abrió. Revisa tu conexión y recarga la página.')+'</p></section>';return}
+  main.innerHTML='<section id="qs">'+cpFrame.wait(T('Opening MOTIFF…','Abriendo MOTIFF…'))+'</section>'
+  try{quest=await import('./quest.js')}catch{main.innerHTML='<section id="qs">'+cpFrame.fail(T('The adventure did not open.','La aventura no abrió.'))+'</section>';return}
  }
  if(page===12&&location.hash.startsWith('#motiff'))quest.show({root:main,hub:()=>go(12,'#archive')})
 }
@@ -72,6 +72,8 @@ const invite=()=>open()?'<div class="rmQuest"><b>'+T('Your companion needs your 
 function hash(){
  if(location.hash==='#archive'||location.hash.startsWith('#motiff')||isEra()||isRift()||location.hash.startsWith('#case-')){const h=location.hash;go(12,h);return true}
 }
-return {show,hash,open,invite,leave:()=>{game?.leave();quest?.leave();era?.leave();rift?.leave()},lang:()=>{if(page===12)show()}}
+const record=k=>{try{return JSON.parse(store().getItem((globalThis.accountPrefix||'')+k)||'null')}catch{return null}}
+const solved=k=>Object.values(record('codepath-'+k+'-v1')?.levels||{}).filter(r=>typeof r?.s==='number'?r.s&1:r?.s).length
+return {show,hash,open,invite,record,solved,leave:()=>{game?.leave();quest?.leave();era?.leave();rift?.leave()},lang:()=>{if(page===12)show()}}
 })()
 globalThis.archive=archive

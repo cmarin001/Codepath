@@ -192,7 +192,7 @@ function draw(){
 }
 
 // ---------- answers ----------
-const kinds={video:'▶ Video|▶ Video',official:'📘 Official documentation|📘 Documentación oficial',article:'📄 Article|📄 Artículo',book:'📚 Book|📚 Libro',course:'🎓 Course|🎓 Curso',opensource:'💻 Open source|💻 Código abierto'}
+const kinds={video:'▶ Video|▶ Video',official:'Official documentation|Documentación oficial',article:'Article|Artículo',book:'Book|Libro',course:'Course|Curso',opensource:'Open source|Código abierto'}
 const link=([kind,title,url])=>/^https:\/\//.test(url)?'<li><a href="'+esc(url)+'" target="_blank" rel="noopener noreferrer"><small>'+e(kinds[kind]||kind)+'</small>'+esc(title)+'</a></li>':''
 const links=list=>list.length?'<ul class="ttLinks">'+list.map(link).join('')+'</ul>':''
 function about(name){
@@ -200,7 +200,7 @@ function about(name){
  return x?{...x,title:name+'|'+x.es,refs:x.ref?[x.ref]:[]}:{title:name,what:g[0],use:g[1],trap:g[2],lang:g[8],code:g[9],guide:true,id:library.home[name],links:roadmapSource.topics.find(t=>t[1]===name)?.[2]||[],refs:curriculum.byId[library.home[name]].topics[name]||[]}
 }
 const names=near=>near?.length?'<p class="ttNear">'+T('Close to this: ','Cerca de esto: ')+near.map(n=>button('ask',e(library.extras[n]?n+'|'+library.extras[n].es:n),false,n)).join('')+'</p>':''
-const finder=q=>button('web','🔎 '+T('Search the web','Buscar en la web'),false,q)
+const finder=q=>button('web',''+T('Search the web','Buscar en la web'),false,q)
 const code=x=>x.code?'<pre tabindex="0"><code>'+esc(x.code)+'</code></pre>':''
 function best(list){const pick=k=>list.filter(l=>l[0]===k);return [...pick('official').slice(0,1),...pick('video').slice(0,1),...list.filter(l=>!['official','video'].includes(l[0])).slice(0,1)]}
 function doors(x,name){return '<div class="ttRow">'+(x.guide?button('guide',T('Open the full guide','Abrir la guía completa'),true,name):'')+x.refs.slice(0,2).map(r=>button('ref',T('Practise: ','Practicar: ')+e(roadmap.work(r)),false,r)).join('')+finder(name)+'</div>'}

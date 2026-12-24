@@ -1,19 +1,22 @@
 <!doctype html>
-<html lang=en><head><meta name=viewport content="width=device-width,initial-scale=1"><meta charset=utf-8><script src="preferences.js"></script><title>Codepath · Programming practice</title><link rel=stylesheet href="style.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="ide.css"><link rel="stylesheet" href="realm.css"><link rel="stylesheet" href="dashboard.css"><link rel=stylesheet href="tutor.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="driver.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="detective.css"><link rel="stylesheet" href="quest.css"></head>
+<html lang=en><head><meta name=viewport content="width=device-width,initial-scale=1"><meta charset=utf-8><script src="preferences.js"></script><title>Codepath · Programming practice</title><link rel="stylesheet" href="tokens.css"><link rel=stylesheet href="style.css"><link rel="stylesheet" href="themes.css"><link rel="stylesheet" href="ide.css"><link rel="stylesheet" href="realm.css"><link rel="stylesheet" href="dashboard.css"><link rel=stylesheet href="tutor.css"><link rel="stylesheet" href="reader.css"><link rel="stylesheet" href="driver.css"><link rel="stylesheet" href="journey.css"><link rel="stylesheet" href="detective.css">
+<link rel="stylesheet" href="frame.css"><link rel="stylesheet" href="quest.css"></head>
 <body class="cp-dash">
-<div class="cp-frame flex min-h-dvh w-full">
-<aside class="cp-rail flex shrink-0 flex-col">
-<div class="brand"><svg width="36" height="36" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="round"><path d="M16 4 3 18l13 14M21 4l12 14-12 14M14 22l8-8"/></svg>Codepath</div>
-<div class="cp-season flex items-center gap-3 rounded-2xl"><span class="cp-pip" aria-hidden="true"></span><div><b>Lost Sun</b><small>Kingdoms campaign</small></div></div>
-<nav aria-label="Academy"></nav>
-<div id="preferences" class="cp-prefs" translate="no">
-<select id="language" aria-label="Language" title="Language"><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select>
-<label class="theme-choice"><span aria-hidden="true"></span><select id="theme" aria-label="Theme" title="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
-</div>
+<div class="cp-frame">
+<aside class="cp-rail" id="cpRail" data-open="no">
+<div class="brand"><svg width="32" height="32" viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="4.6" stroke-linejoin="miter"><path d="M16 4 3 18l13 14M21 4l12 14-12 14M14 22l8-8"/></svg>Codepath</div>
+<nav aria-label="All places" translate="no"></nav>
+<div class="cp-foot"><div id="preferences" class="cp-prefs" translate="no">
+<label class="cp-pref"><span aria-hidden="true" data-icon="globe"></span><select id="language" aria-label="Language" title="Language"><option value="en" lang="en">English</option><option value="es" lang="es">Español</option></select></label>
+<label class="cp-pref"><span aria-hidden="true" data-icon="sun"></span><select id="theme" aria-label="Theme" title="Theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select></label>
+<label class="cp-pref"><span aria-hidden="true" data-icon="scene"></span><select id="scenery" aria-label="Scenery" title="Scenery"><option value="living">Living scenery</option><option value="still">Still scenery</option></select></label>
+</div></div>
+<div class="cp-den" aria-hidden="true"></div>
 </aside>
-<div class="cp-stage min-w-0 flex-1">
-<header class="cp-top flex flex-wrap items-center justify-between gap-4">
-<div class="cp-titleblock"><p class="cp-kicker tracking-widest uppercase">Command center</p><strong>Academy dashboard</strong></div>
+<div class="cp-scrim"></div>
+<div class="cp-stage">
+<div class="cp-horizon" aria-hidden="true"></div>
+<header class="cp-top"><p class="cp-crumbs" translate="no"></p>
 <section id="cpAccount" aria-label="Account"><span id="cpSync" role="status">Loading progress…</span></section>
 </header>
 <section class="wrap" id="cpIntro" hidden><article class="card pad">
@@ -31,5 +34,6 @@ println(bags * apples)</pre>
 <main class="wrap"></main>
 </div>
 </div>
+<nav class="cp-tabs" aria-label="Main places" translate="no"></nav>
 <dialog></dialog>
-<template id="cpScripts"><script src=data.js></script><script src=land.js></script><script src=traces.js></script><script src=viewer.js></script><script src=reading.js></script><script src=reader.js></script><script src=missions.js></script><script src=flow-model.js></script><script src=messaging-model.js></script><script src=messaging.js></script><script src=workflow.js></script><script src=architecture.js></script><script src=shell.js></script><script src=terminal.js></script><script src=kotlin.js></script><script src=drills.js></script><script src=companions.js></script><script src=ide.js></script><script src=es.js></script><script src=i18n.js></script><script src=bank.js></script><script src=guide.js></script><script src=topics.js></script><script src=patterns.js></script><script src=course.js></script><script src=ranked.js></script><script src=realm.js></script><script src=masterclass.js></script><script src=tutor.js></script><script src=resources.js></script><script src=curriculum.js></script><script src=mindset.js></script><script src=journey.js></script><script src=guides.js></script><script src=roadmap.js></script><script src=driver.js></script><script src=tour.js></script><script src=archive.js></script><script src=app.js></script></template><script src="sync.js"></script></body></html>
+<template id="cpScripts"><script src=icons.js></script><script src=data.js></script><script src=traces.js></script><script src=viewer.js></script><script src=reading.js></script><script src=reader.js></script><script src=missions.js></script><script src=flow-model.js></script><script src=messaging-model.js></script><script src=messaging.js></script><script src=workflow.js></script><script src=architecture.js></script><script src=shell.js></script><script src=terminal.js></script><script src=kotlin.js></script><script src=drills.js></script><script src=companions.js></script><script src=ide.js></script><script src=es.js></script><script src=i18n.js></script><script src=bank.js></script><script src=guide.js></script><script src=topics.js></script><script src=patterns.js></script><script src=course.js></script><script src=ranked.js></script><script src=realm.js></script><script src=masterclass.js></script><script src=tutor.js></script><script src=resources.js></script><script src=curriculum.js></script><script src=mindset.js></script><script src=journey.js></script><script src=guides.js></script><script src=roadmap.js></script><script src=driver.js></script><script src=tour.js></script><script src=archive.js></script><script src=frame.js></script><script src=app.js></script></template><script src="sync.js"></script></body></html>

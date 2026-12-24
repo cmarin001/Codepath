@@ -17,6 +17,7 @@ function localizedDate(t, clock = false) {
 ;(() => {
   const language = document.getElementById('language')
   const theme = document.getElementById('theme')
+  const scenery = document.getElementById('scenery')
   const source = new WeakMap()
   const skip = 'code,pre,script,style,[translate=no],#listing,#memory,#cells,#tlog,#tcwd,.tkeys,.tsteps article code,#mbody,.mc'
   // Keep the original strings on each node. Switching language never rebuilds
@@ -52,13 +53,17 @@ function localizedDate(t, clock = false) {
     language.options[0].textContent = es ? 'Inglés' : 'English'
     language.options[1].textContent = es ? 'Español' : 'Spanish'
     theme.title = es ? 'Tema' : 'Theme'
+    scenery.title = es ? 'Paisaje' : 'Scenery'
     language.title = es ? 'Idioma' : 'Language'
-    for (const control of [theme, language]) {
+    for (const control of [theme, language, scenery]) {
       control.setAttribute('aria-label', control.title)
       control.value = preferences.values[control.id]
     }
     ;[...theme.options].forEach((o,i) => {
       o.textContent = (es ? ['Sistema','Claro','Oscuro'] : ['System','Light','Dark'])[i]
+    })
+    ;[...scenery.options].forEach((o,i) => {
+      o.textContent = (es ? ['Paisaje vivo','Paisaje quieto'] : ['Living scenery','Still scenery'])[i]
     })
     document.title = es ? 'Codepath · Práctica de programación' : 'Codepath · Programming practice'
     localize(document.body)
@@ -66,6 +71,7 @@ function localizedDate(t, clock = false) {
   }
   language.onchange = () => { preferences.set('language', language.value); refresh() }
   theme.onchange = () => preferences.set('theme', theme.value)
+  scenery.onchange = () => preferences.set('scenery', scenery.value)
   refresh()
   new MutationObserver(changes => {
     if (preferences.values.language !== 'es') return

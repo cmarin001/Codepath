@@ -1418,9 +1418,22 @@ function createStudyPal({read,write,hero,avatar,look=()=>({})}){
    lastInput=Date.now()
    if(!manualSong&&(playful.has(pose)||pose==='cry'||pose==='mope'))clear()
  }
- function screen(){
+ function glass(){
    const vv=window.visualViewport
    return {x:vv?.offsetLeft||0,y:vv?.offsetTop||0,w:vv?.width||innerWidth,h:vv?.height||innerHeight}
+ }
+ // The companion has a place in the frame, so it never stands on the lesson: the foot of the rail, or the horizon of a small screen.
+ const slim=matchMedia('(max-width:960px)')
+ function den(){
+   if(root.parentElement!==document.body)return null
+   const r=document.querySelector(slim.matches?'.cp-horizon':'.cp-den')?.getBoundingClientRect?.()
+   return r?.height?{left:r.left,right:r.right,top:r.top,bottom:r.bottom,height:r.height}:null
+ }
+ function screen(){
+   const v=glass(),d=den()
+   if(!d)return v
+   if(slim.matches)return {x:Math.max(0,d.right-150),y:d.top,w:150,h:d.height-2,closed:true,home:d.right-48}
+   return {...v,h:Math.min(v.h,d.bottom-v.y-9),home:(d.left+d.right)/2,lane:[d.left+58,d.right-58]}
  }
  // Swap the picture for the living animal. Any failure leaves the picture in place.
  async function enter(){
@@ -1434,7 +1447,7 @@ function createStudyPal({read,write,hero,avatar,look=()=>({})}){
      const lib=await import('./pal3d.js')
      if(opening!==who)return
      const next=await lib.open({root,face,who,view:screen,place(x,y,size){
-       const v=screen()
+       const v=glass()
        root.style.transform=`translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0)`
        root.dataset.edge=x+size/2>v.x+v.w/2?'right':'left'
        root.dataset.side=y-v.y>v.y+v.h-y-size?'above':'below'
@@ -1514,8 +1527,8 @@ function createStudyPal({read,write,hero,avatar,look=()=>({})}){
  }
  function position(instant=false){
    const vv=window.visualViewport,w=vv?.width||innerWidth,h=vv?.height||innerHeight
-   const size=mode==='hidden'?38:Math.min(w<600?92:128,Math.floor(h*.27))
-   const x=anchor?Math.max(4,w-size-12):10,y=Math.max(4,Math.min(h-size-12,offset*(h-size)))
+   const home=den(),size=mode==='hidden'?38:home?Math.round(Math.min(slim.matches?84:112,home.height*(slim.matches?.78:.86))):Math.min(w<600?64:128,Math.floor(h*.27))
+   const x=home?slim.matches?home.right-size-8:(home.left+home.right-size)/2:anchor?Math.max(4,w-size-12):10,y=home?home.bottom-size-8:Math.max(4,Math.min(h-size-12,offset*(h-size)))
    root.style.setProperty('--pal-size',size+'px')
    if(stage){root.classList.toggle('palInstant',true);stage.layout(size);return}
    root.dataset.edge=anchor?'right':'left'
@@ -1742,6 +1755,8 @@ function createStudyPal({read,write,hero,avatar,look=()=>({})}){
  new MutationObserver(labels).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
  const resize=()=>{wake();position(true)}
  window.addEventListener('resize',resize)
+ document.addEventListener('cp-frame',()=>position(true))
+ document.addEventListener('scroll',()=>{if(slim.matches&&!stage)position(true)},{passive:true})
  window.visualViewport?.addEventListener('resize',resize)
  window.visualViewport?.addEventListener('scroll',resize)
  reduced.addEventListener('change',()=>{motionAllowed=false;setMode(mode,false)})

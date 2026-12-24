@@ -409,10 +409,11 @@ export async function open({root,face,who,view,place}){
        return hit&&(el.contains(hit)||root.contains(hit))
      }).slice(0,40)
    }
+   if(view().closed)return [floor()]
    const live=boxes.filter(el=>el.isConnected).map(el=>{const r=el.getBoundingClientRect();return {id:el,x0:r.left,x1:r.right,y:r.top}})
    return [...surfaces(live,box(),size),floor()]
  }
- const homeAt=()=>{const b=box();return homeX===null?b.x1-size*(art?.82:.62):b.x0+homeX*(b.x1-b.x0)}
+ const homeAt=()=>{const b=box(),v=view();return homeX===null?v.home??b.x1-size*(art?.82:.62):b.x0+homeX*(b.x1-b.x0)}
  const roaming=()=>time<roamUntil
  function goHome(list,fast){
    if(walker.on==='floor')return walker.go(walker.route(list,'floor',homeAt()),fast)
@@ -462,8 +463,8 @@ export async function open({root,face,who,view,place}){
          if(time>strollAt){strolling=false;returning=true;goHome(list,false)}
        }else if(pose==='idle'&&mood<3&&time>strollAt&&!busy()){
          // A short walk along the ground, now and then up to a card nearby.
-         const b=box(),far=size*(1.5+Math.random()*3),x=clamp(walker.x+(walker.x>(b.x0+b.x1)/2?-far:far),b.x0+size*.5,b.x1-size*.5)
-         const up=Math.random()<.4&&list.filter(s=>s.id!=='floor').map(s=>walker.route(list,s.id)).find(Boolean)
+         const b=box(),lane=view().lane,[l0,l1]=lane&&homeX===null?lane:[b.x0+size*.5,b.x1-size*.5],far=size*(1.5+Math.random()*3),x=clamp(walker.x+(walker.x>(l0+l1)/2?-far:far),Math.min(l0,l1),l1)
+         const up=!lane&&Math.random()<.4&&list.filter(s=>s.id!=='floor').map(s=>walker.route(list,s.id)).find(Boolean)
          strolling=true;walker.go(up||walker.route(list,'floor',x),Math.random()<.25);strollAt=time+7+Math.random()*4
        }
      }

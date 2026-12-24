@@ -247,8 +247,8 @@ function summary(review=false){
 function route(m,i){
  liveIDE.stop();campaign.clean();stopTrace()
  page=9
- history.replaceState(null,'','#module-'+(m+1)+(i===undefined?'':'-'+(i+1)))
- document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('active',!j))
+ history.replaceState(null,'','#module-'+(m+1)+(i===undefined?'':'-'+(i+1)));globalThis.cpFrame?.update()
+
  scrollTo(0,0)
 }
 let prior={},selected={}

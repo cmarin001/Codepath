@@ -22,11 +22,11 @@ export const worlds=[
 ['The Digital Citadel|La ciudadela digital','Campaigns that join everything|Campañas que lo unen todo','rift-city.webp',[12,14,15,19]]
 ].map(([name,learn,art,after],i)=>({n:i+1,name,learn,art,after}))
 export const paths=[
-['base','🧱','Foundations|Fundamentos','What every defender needs first.|Lo primero que necesita quien defiende.',[1,2,3,4,5]],
-['blue','🛡️','Blue Team','Watch, detect, investigate and recover.|Vigilar, detectar, investigar y recuperar.',[1,2,3,10,11,12]],
-['red','🎯','Red Team','Find weak points with permission, and report them.|Encontrar puntos débiles con permiso, e informarlos.',[1,2,3,4,5,6,8,9]],
-['purple','🔮','Purple Team','Use each authorized attack to improve a defense.|Usar cada ataque autorizado para mejorar una defensa.',[1,2,3,4,5,6,7,8,9,10,11,13,14,15]],
-['ai','🧠','AI Security|Seguridad de IA','Test and protect systems that use AI.|Probar y proteger sistemas que usan IA.',[1,16,17,18,19]]
+['base','wall','Foundations|Fundamentos','What every defender needs first.|Lo primero que necesita quien defiende.',[1,2,3,4,5]],
+['blue','shield','Blue Team','Watch, detect, investigate and recover.|Vigilar, detectar, investigar y recuperar.',[1,2,3,10,11,12]],
+['red','target','Red Team','Find weak points with permission, and report them.|Encontrar puntos débiles con permiso, e informarlos.',[1,2,3,4,5,6,8,9]],
+['purple','ring','Purple Team','Use each authorized attack to improve a defense.|Usar cada ataque autorizado para mejorar una defensa.',[1,2,3,4,5,6,7,8,9,10,11,13,14,15]],
+['ai','mind','AI Security|Seguridad de IA','Test and protect systems that use AI.|Probar y proteger sistemas que usan IA.',[1,16,17,18,19]]
 ].map(([id,icon,name,about,worlds])=>({id,icon,name,about,worlds}))
 export const modes={Learn:'Learn|Aprender',Puzzle:'Puzzle|Acertijo',Investigate:'Investigate|Investigar',Rebuild:'Rebuild|Reconstruir',Audit:'Audit|Auditar',Flag:'Flag|Bandera',Defend:'Defend|Defender',Contain:'Contain|Contener',Boss:'Boss|Jefe'}
 // Every chapter has ten levels: its name, where it happens and the sources behind it (see rift-method.js).

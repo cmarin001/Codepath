@@ -1,24 +1,9 @@
 const $=x=>document.querySelector(x),main=$('main'),d=$('dialog'),key=(globalThis.accountPrefix||'')+'codepath-history-v1',state=JSON.parse((globalThis.progressStore||localStorage).getItem(key)||'{}'),day=86400000
-const paths={
-book:'M12 6Q6 2 2 5v15q4-3 10 0 6-3 10 0V5q-4-3-10 1v14',
-review:'M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2',
-progress:'M4 20v-6m6 6V8m6 12V4m5 16H2',
-library:'M4 4v16m5-16v16m4-16v16m3-15 5 14',
-clock:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M12 6v6l4 2',
-bars:'M4 19v-4m6 4V9m6 10V4',
-down:'m6 9 6 6 6-6',up:'m6 15 6-6 6 6',next:'m9 6 6 6-6 6',circle:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0',
-check:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M8 12l3 3 5-6',
-code:'m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16',
-terminal:'m4 5 7 7-7 7M13 19h8',layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',
-close:'M6 6l12 12M6 18 18 6',play:'M6 4v16l13-8z',flag:'M5 22V3l7 1 7-1v10l-7 1-7-1',
-spark:'M12 1q1 10 11 11-10 1-11 11Q11 13 1 12 11 11 12 1'
-}
-function icon(k,w=18){return `<svg aria-hidden="true" width="${w}" height="${w}" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="${k==='play'?'currentColor':'none'}"><path d="${paths[k]}"/></svg>`}
-let page=0,filter='',openSet=new Set(),names=['Curriculum','Review','Progress','Library','Visualizer','Architecture','Terminal','IDE']
+let page=0,filter='',openSet=new Set()
 const record=l=>state[l.i]||{},done=l=>!!record(l).passed,due=l=>record(l).due<=Date.now(),weak=l=>!!record(l).weak,master=l=>record(l).level>=2&&!due(l)&&!weak(l),date=t=>localizedDate(t),byDue=(a,b)=>record(a).due-record(b).due
 function next(){return lessons.find(weak)||lessons.filter(due).sort(byDue)[0]||lessons.find(l=>!done(l))||lessons.slice().sort(byDue)[0]}
 openSet.add(next().m)
-function save(){try{(globalThis.progressStore||localStorage).setItem(key,JSON.stringify(state))}catch{alert(localeText('Storage unavailable. Changes will last only until you reload.'))}}
+function save(){try{(globalThis.progressStore||localStorage).setItem(key,JSON.stringify(state));cpFrame.refresh()}catch{alert(localeText('Storage unavailable. Changes will last only until you reload.'))}}
 function status(l){return weak(l)?'Struggling':due(l)?'Due now':master(l)?'Mastered':done(l)?'Revisit':record(l).started?'In progress':'New'}
 function row(l,detail=false){let active=l===next()&&!detail,s=record(l)
 return `<button class="row ${active?'current':''}" onclick="practice(${l.i})"><span class="flex ${weak(l)?'error':done(l)?'done':''}">${icon(weak(l)||due(l)?'review':done(l)?'check':active?'play':'circle',19)}</span><span class=title>${l.title}${detail?'<br><small>'+status(l)+(s.due&&!due(l)?' · '+date(s.due):'')+' · '+(s.log||[]).length+' attempts'+(s.log?.some(x=>!x.ok)?' · Previously missed':'')+'</small>':''}</span>${l.rubric?icon('flag'):''}<span class="tag ${l.level}">${l.level}</span><span class=meta>${icon('clock',16)} ${l.time} min</span>${icon('next',16)}</button>`}
@@ -26,10 +11,8 @@ function go(n,hash){globalThis.libraryView?.close();history.replaceState(null,''
 function toggle(m){openSet.has(m)?openSet.delete(m):openSet.add(m);render()}
 function render(){liveIDE.stop();campaign.clean();stopTrace();masterclass.halt();if(page===4){drawLab();return}
 let n=next(),count=lessons.filter(done).length,total=lessons.length,ready=lessons.filter(due).sort(byDue),all=openSet.size===modules.length
-$('nav').innerHTML=names.map((name,i)=>i===5?'':`<button class="${(page===8?0:page)===i?'active':''}" onclick="go(${i})">${icon(['book','review','progress','library','code','layers','terminal','code'][i])}${name}${i===1&&ready.length?' ('+ready.length+')':''}</button>`).join('')
-$('nav').insertAdjacentHTML('beforeend', masterclass.navButton())
+cpFrame.nav(ready.length)
 if(page===9){masterclass.show();return}
-$('nav').insertAdjacentHTML('afterbegin','<button translate="no" class="'+(page===11?'active':'')+'" onclick="go(11)">'+icon('flag')+(preferences.values.language==='es'?'Mapa':'Roadmap')+'</button><button onclick="go(10)">✦ Tutor</button><button translate="no" class="'+(page===12?'active':'')+'" onclick="go(12)">'+icon('layers')+(preferences.values.language==='es'?'Archivo':'Archive')+'</button>')
 $('#eraBack')?.remove()
 if(page===12){archive.show();return}
 if(page===11){roadmap.show();return}
@@ -40,7 +23,7 @@ if(page===6){terminalLab.show();return}
 let approved=modules.filter((_,m)=>course.count(m)>=50).length
 let html=`<div class="flex between top"><h1>${['Learning path','Spaced review','Your progress','Reading route'][page]}</h1><div class=overall><div class="flex between"><span>${approved} of 12 modules approved</span><b class=purple>${Math.round(approved/12*100)}%</b></div><progress value="${approved}" max="12"></progress></div></div>`
 if(!page){
-html+=`${masterclass.strip()}<section class=hero><canvas width=320 height=118 aria-hidden=true></canvas><div class=intro><div class="eyebrow flex">${icon('spark',16)} ${weak(n)?'Focused retry':due(n)?'Review due':count===total?'Next review':'Up next'}</div><h2>${n.title}</h2><div class=meta>${modules[n.m]} &nbsp;· ${icon('clock',16)} ${n.time} min &nbsp;· ${icon('bars',17)} ${n.level}</div><button class=primary onclick="practice(${n.i})">${icon('play',16)} ${done(n)?'Review exercise':record(n).started?'Continue exercise':'Start exercise'}</button></div></section>
+html+=`${masterclass.strip()}<section class=hero><div class=intro><div class="eyebrow flex">${icon('spark',16)} ${weak(n)?'Focused retry':due(n)?'Review due':count===total?'Next review':'Up next'}</div><h2>${n.title}</h2><div class=meta>${modules[n.m]} &nbsp;· ${icon('clock',16)} ${n.time} min &nbsp;· ${icon('bars',17)} ${n.level}</div><button class=primary onclick="practice(${n.i})">${icon('play',16)} ${done(n)?'Review exercise':record(n).started?'Continue exercise':'Start exercise'}</button></div></section>
 ${ranked.home()}${bank.banner()}<div class="heading flex between"><h2>Curriculum</h2><button onclick="openSet=new Set(${all?'[]':'modules.keys()'});render()">${all?'Collapse':'Expand'} all ${icon(all?'up':'down',16)}</button></div>`
 modules.forEach((name,m)=>{let list=lessons.filter(l=>l.m===m),k=list.filter(done).length,o=openSet.has(m)
 html+=`<section class=card><button class=module aria-expanded="${o}" onclick="toggle(${m})"><span class=icon>${!m?'<span class=kotlin></span>':icon(['','layers','code','code','clock','layers','layers','library','code','layers','code','code','layers'][m],23)}</span><span>${name}<small>Module ${m+1} · ${course.status(m)}</small></span><span class="right small">${course.count(m)} / 100</span><progress value="${course.count(m)}" max="100"></progress>${icon(o?'up':'down')}</button>${o?course.overview(m)+(m===1?masterclass.banner():'')+guide.moduleIntro(m)+`<h3 class="cpCore">Core lessons · ${k} / ${list.length}</h3>`+list.map(l=>row(l)).join(''):''}</section>`})
@@ -54,7 +37,7 @@ let cats={'Mastered':master,'Struggling':weak,'Revisit':l=>!weak(l)&&done(l)&&!m
 html+='<div class=grid>'+Object.entries(cats).map(([k,f])=>`<button class="card pad ${filter===k?'active':''}" onclick="filter=filter==='${k}'?'':'${k}';render()"><span><b>${lessons.filter(f).length}</b>${k}</span></button>`).join('')+'</div><p class=note>Mastery requires a pass and a successful scheduled recall. Due concepts return to Revisit. Select a category to filter your history.</p><section class=card>'+ (lessons.filter(l=>filter?cats[filter](l):record(l).started).map(l=>row(l,true)).join('')||'<p class=pad>No matching exercises yet.</p>')+'</section>'
 }
 main.innerHTML=html+([1,2].includes(page)?ranked.home()+course.summary(page===1)+bank.banner():'')+'<footer>Check save status above before switching devices.</footer>'
-if(!page)landscape();if(page===3){updateReadingCount();readingList()}
+if(page===3){updateReadingCount();readingList()}
 }
 const esc=x=>String(x??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 function shell(l,body){
@@ -114,9 +97,9 @@ shell(l,`${ok?(globalThis.saga?.reward('core'+i)||''):''}<h3 class="${ok?'done':
 <div class=actions>${!ok||due(n)||!done(n)?`<button class=primary onclick="practice(${ok?n.i:i},true)">${ok?'Next · '+n.title:'Focused retry'}</button>`:''}<button class=outline onclick="d.close()">Close</button></div>`)
 }
 }
-document.querySelector('#language').addEventListener('change',()=>{if(page===10)mentor.show();const map=$('nav button[onclick="go(11)"]');if(map)map.lastChild.data=preferences.values.language==='es'?'Mapa':'Roadmap';roadmap.lang();const box=$('nav button[onclick="go(12)"]');if(box)box.lastChild.data=preferences.values.language==='es'?'Archivo':'Archive';archive.lang()})
+document.querySelector('#language').addEventListener('change',()=>{cpFrame.nav(lessons.filter(due).length);if(page===10)mentor.show();roadmap.lang();archive.lang()})
 render()
-routeToSection();globalThis.saga?.start();window.addEventListener('hashchange',()=>{routeToSection()})
+routeToSection();globalThis.saga?.start();window.addEventListener('hashchange',()=>{routeToSection();cpFrame.update()})
 
 // Architecture has no section of its own any more. Its old addresses open the same thing inside Designing the New Era.
 function routeToSection(){
