@@ -7,6 +7,7 @@ import * as R from './quest-state.js'
 import {plan} from './quest-plan.js'
 import {board} from './quest-board.js'
 import {blocks} from './quest-blocks.js'
+import {foes,foe,boss,place,face} from './quest-foes.js'
 import {reasons} from './quest-trial.js'
 import * as garden from './garden-levels.js'
 import {board as stage} from './garden3d.js'
@@ -42,6 +43,9 @@ const go=h=>{history.pushState(null,'',location.pathname+location.search+'#motif
 function frame(body,cls=''){x.root.innerHTML='<section id="qs" translate="no" class="'+cls+'">'+body+'</section>';$('#qs').addEventListener('click',ev=>{const b=ev.target.closest('[data-go],[data-lesson],[data-hero]');if(!b)return;if(b.dataset.go!==undefined)go(b.dataset.go);if(b.dataset.lesson)roadmap.openUnit(b.dataset.lesson);if(b.dataset.hero){s.hero=+b.dataset.hero;save();const keep=L&&view?.state();show(x);if(keep)view?.restore(keep)}})}
 const heroes=()=>'<div class="qsHeroes" role="group" aria-label="'+T('Companion','Compañero')+'">'+[4,5].map(h=>'<button data-hero="'+h+'" aria-pressed="'+(hero()===h)+'"><img src="pet-'+(h===4?'mango':'limon')+'.webp" alt=""> '+(h===4?T('King Mango','Rey Mango'):T('Grandmaster Limón','Gran maestro Limón'))+'</button>').join('')+'</div>'
 
+// A painted place with the villain that guards it. The words sit on the dark side of the picture.
+const scene=(n,f,words,friend='')=>'<div class="qsScene'+(f.big?' big':'')+'"><img class="qsPlace" src="'+place(n)+'" alt="">'+friend+'<img class="qsFoe" src="'+f.src+'" alt="'+e(f.name)+'"><div class="qsTitle">'+words+'<p class="qsTaunt"><b>'+e(f.name)+':</b> <span>'+e(f.say[0])+'</span></p></div></div>'
+
 // ---- the thirteen worlds
 function map(){
  const total=playable*100,done=worlds.reduce((n,_,i)=>n+(i<playable?R.count(s,i+1):0),0),review=Object.keys(s.concepts).filter(c=>s.concepts[c].review),shown=Object.keys(concepts).filter(c=>R.mastered(s,c))
@@ -50,7 +54,7 @@ function map(){
  '<button class="gdCard" data-go="garden"><img src="'+film.poster+'" alt=""><span><b>'+e(garden.home.name)+'</b><small>'+T('An animated short and three missions. ','Un corto animado y tres misiones. ')+e(garden.home.learn)+'</small></span></button>'+
  (review.length?'<div class="qsNote"><b>'+T('Worth another look','Vale la pena repasar')+'</b><p>'+review.map(c=>e(concepts[c][0])).join(' · ')+'</p></div>':'')+
  '<ol class="qsWorlds">'+worlds.map((w,i)=>{const r=R.world(s,i+1,know),n=r.built?R.count(s,i+1):0
-  return '<li class="'+(r.open?'open':r.built?'shut':'later')+' '+(w.id||'')+'"><'+(r.built?'button data-go="'+(i+1)+'"':'div')+'><span class="qsNum">'+(i+1)+'</span><span><b>'+e(w.name)+'</b><small>'+e(w.learn)+'</small></span><em>'+(r.open?n+' / 100':r.built?'🔒 '+T('Locked','Cerrado'):T('Not built yet','Aún sin construir'))+'</em></'+(r.built?'button':'div')+'></li>'}).join('')+'</ol>')
+  return '<li class="'+(r.open?'open':r.built?'shut':'later')+' '+(w.id||'')+'"><'+(r.built?'button data-go="'+(i+1)+'"':'div')+'><span class="qsView"><img loading="lazy" src="'+place(i+1)+'" alt=""><img loading="lazy" class="qsFoe" src="'+face(i+1,true)+'" alt=""><span class="qsNum">'+(i+1)+'</span></span><span><b>'+e(w.name)+'</b><small>'+e(w.learn)+'</small><small class="qsGuard">'+T('Guarded by ','Lo guarda: ')+e(foes[i].boss[0])+'</small></span><em>'+(r.open?n+' / 100':r.built?'🔒 '+T('Locked','Cerrado'):T('Not built yet','Aún sin construir'))+'</em></'+(r.built?'button':'div')+'></li>'}).join('')+'</ol>')
  $('[data-hub]').onclick=()=>x.hub()
 }
 // ---- the garden: a short film and three missions. Each one opens the next.
@@ -77,11 +81,11 @@ function land(n){
  const w=worlds[n-1],r=R.world(s,n,know)
  if(!r.built)return map()
  const all=levelsOf(n),next=all.find(l=>!s.levels[l.id]?.s&&R.open(s,l,know))
- frame('<nav class="qsTop">'+link('','← '+T('Worlds','Mundos'))+'</nav><p class="qsKick">'+T('World','Mundo')+' '+n+'</p><h1>'+e(w.name)+'</h1><p class="qsLead">'+e(w.learn)+'</p>'+
+ frame('<nav class="qsTop">'+link('','← '+T('Worlds','Mundos'))+'</nav>'+scene(n,{big:true,name:foes[n-1].boss[0],say:foes[n-1].boss.slice(1),src:face(n,true)},'<p class="qsKick">'+T('World','Mundo')+' '+n+'</p><h1>'+e(w.name)+'</h1><p class="qsLead">'+e(w.learn)+'</p>')+
  (r.open?'<p class="qsRow">'+(next?link(next.id,(R.count(s,n)?T('Continue','Continuar'):T('Start','Empezar'))+' · '+next.n+' →','primary'):'<b>'+T('Every open level is solved.','Todos los niveles abiertos están resueltos.')+'</b>')+'</p>':'<div class="qsNote"><b>🔒 '+T('This world is still closed','Este mundo sigue cerrado')+'</b>'+needs(r)+'</div>')+
  bands.map((_,b)=>{const [from,to]=R.range(b),left=r.open?R.band(s,n,b):1
-  return '<section class="qsBand"><h2>'+e(bandNames[b])+' <small>'+from+'–'+to+'</small></h2>'+(r.open&&left?'<p class="qsSmall">🔒 '+T('Opens after '+left+' more solved above.','Se abre con '+left+' más resueltos arriba.')+'</p>':'')+'<ol class="qsLevels">'+all.slice(from-1,to).map(l=>{const k=s.levels[l.id];return '<li><button data-go="'+l.id+'" '+(left?'disabled':'')+' class="'+(k?.s?'done':'')+'" title="'+e(title(l))+'" aria-label="'+l.n+'. '+e(title(l))+'"><b>'+l.n+'</b>'+(l.concept?'<i class="qsNew" title="'+T('New idea','Idea nueva')+'">●</i>':'')+starRow(k)+'</button></li>'}).join('')+'</ol></section>'}).join('')+
- '<p class="qsSmall"><i class="qsNew">●</i> '+T('teaches a new idea','enseña una idea nueva')+' · ★ '+T('works','funciona')+' · ★ '+T('no wasted actions','sin acciones de sobra')+' · ★ '+T('nothing said twice','nada dicho dos veces')+'</p>')
+  return '<section class="qsBand"><h2>'+e(bandNames[b])+' <small>'+from+'–'+to+'</small></h2>'+(r.open&&left?'<p class="qsSmall">🔒 '+T('Opens after '+left+' more solved above.','Se abre con '+left+' más resueltos arriba.')+'</p>':'')+'<ol class="qsLevels">'+all.slice(from-1,to).map(l=>{const k=s.levels[l.id];return '<li><button data-go="'+l.id+'" '+(left?'disabled':'')+' class="'+(k?.s?'done':'')+(boss(l)?' boss':'')+'" title="'+e(title(l))+'" aria-label="'+l.n+'. '+e(title(l))+(boss(l)?' · '+e(foes[n-1].boss[0]):'')+'">'+(boss(l)?'<img loading="lazy" src="'+face(n,true)+'" alt="">':'')+'<b>'+l.n+'</b>'+(l.concept?'<i class="qsNew" title="'+T('New idea','Idea nueva')+'">●</i>':'')+starRow(k)+'</button></li>'}).join('')+'</ol></section>'}).join('')+
+ '<p class="qsSmall"><i class="qsNew">●</i> '+T('teaches a new idea','enseña una idea nueva')+' · ★ '+T('works','funciona')+' · ★ '+T('no wasted actions','sin acciones de sobra')+' · ★ '+T('nothing said twice','nada dicho dos veces')+'</p>','w'+n)
 }
 
 // ---- the words of a level
@@ -162,16 +166,16 @@ function level(l){
  if(drafts[lang()]!==undefined){text=drafts[lang()];try{const t=toBlocks(parse(text,lang()));if(t)tree=t;else if(!l.code)s.mode='code'}catch{if(!l.code)s.mode='code'}}
  else text=print(tree,lang()).text
  const missionText=()=>'<h2>'+T('Your mission','Tu misión')+'</h2>'+mission(l).map(m=>'<p>'+esc(m)+'</p>').join('')+'<p class="qsSmall">'+T('You practise: ','Practicas: ')+l.concepts.map(c=>'<button class="qsIdea" data-idea="'+c+'">'+e(concepts[c][0])+'</button>').join(' ')+'</p>'
- const said=w.say[hero()],voice=said[l.n%said.length]
+ const said=w.say[hero()],voice=said[l.n%said.length],rival=l.garden?null:foe(l),pal='pet-'+(hero()===4?'mango':'limon')+'.webp',heading='<h1>'+l.n+'. '+e(title(l))+'</h1>'
  frame('<nav class="qsTop">'+link(back(l),'← '+e(w.name))+'<span>'+(l.garden?l.n+' / 3':e(bandNames[l.band])+' · '+l.n+' / 100')+' · ≈ '+l.minutes+' min</span>'+starRow(mem)+'<button class="outline" id="qsSound" aria-pressed="'+!!s.sound+'">'+(s.sound?'🔊':'🔇')+' '+T('Sound','Sonido')+'</button></nav>'+
- '<h1>'+l.n+'. '+e(title(l))+'</h1><div class="qsGame"><div class="qsLeft"><div class="qsMaps" id="qsMaps"></div><div id="qsSky" class="qsSky"></div><div id="qsBoard"></div><p class="qsNow" id="qsNow" role="status"></p>'+
+ (rival?scene(l.world,rival,(rival.big?'<p class="qsKick">'+T('Boss level','Nivel del jefe')+'</p>':'')+heading,'<img class="qsPal" src="'+pal+'" alt="">'):heading)+'<div class="qsGame"><div class="qsLeft"><div class="qsMaps" id="qsMaps"></div><div id="qsSky" class="qsSky"></div><div id="qsBoard"></div><p class="qsNow" id="qsNow" role="status"></p>'+
  '<div class="qsPlay"><button class="primary" id="qsRun">▶ '+T('Run','Ejecutar')+'</button><button class="outline" id="qsStep">'+T('One step','Un paso')+' →</button><button class="outline" id="qsBack" aria-label="'+T('One step back','Un paso atrás')+'">←</button><button class="outline" id="qsAgain">⟲ '+T('Restart','Reiniciar')+'</button><label>'+T('Speed','Velocidad')+' <select id="qsSpeed">'+[[.5,T('slow','lenta')],[1,'normal'],[2.5,T('fast','rápida')],[8,T('very fast','muy rápida')]].map(([v,n])=>'<option value="'+v+'" '+(s.speed==v?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
  '<label class="qsTime">'+T('Timeline','Línea de tiempo')+' <input type="range" id="qsTime" min="0" max="0" value="0" disabled><span id="qsCount"></span></label><div id="qsWatch"></div><div id="qsOut" aria-live="polite"></div></div>'+
- '<div class="qsRight"><div class="qsSay"><img src="pet-'+(hero()===4?'mango':'limon')+'.webp" alt=""><p>'+e(voice)+'</p></div><div class="qsMission">'+missionText()+'</div>'+
+ '<div class="qsRight"><div class="qsSay"><img src="'+pal+'" alt=""><p>'+e(voice)+'</p></div><div class="qsMission">'+missionText()+'</div>'+
  '<div class="qsModes" role="group" aria-label="'+T('Editor','Editor')+'">'+(l.code?'<b>'+T('From this world on you write code.','Desde este mundo escribes código.')+'</b>':[['blocks',T('Blocks','Bloques')],['both',T('Blocks and code','Bloques y código')],['code',T('Code','Código')]].map(([m,n])=>'<button data-mode="'+m+'" aria-pressed="'+(s.mode===m)+'">'+n+'</button>').join(''))+'<label>'+T('Language','Lenguaje')+' <select id="qsLang">'+Object.entries(languages).map(([k,n])=>'<option value="'+k+'" '+(k===lang()?'selected':'')+'>'+n+'</option>').join('')+'</select></label></div>'+
  '<div id="qsEdit"></div><div class="qsHints"><h2>'+T('Hints','Pistas')+'</h2><div id="qsHints"></div><button class="outline" id="qsHint"></button></div></div></div>',l.garden?'garden':'w'+l.world)
  const world=()=>rec?pos<0?rec.first:rec.events[pos].world:record(l.places[at],[]).first
- const b=(l.garden?stage:board)($('#qsBoard'),{who:hero()===4?'mango':'limon',es:es(),theme:l.world-1})
+ const b=(l.garden?stage:board)($('#qsBoard'),{who:hero()===4?'mango':'limon',es:es()})
  const keep=()=>{drafts[lang()]=text.slice(0,8000);save()}
  const edited=()=>{halt();rec=null;pos=-1;order=0;judged=false;keep();paint();$('#qsOut').innerHTML=''}
  const halt=()=>{clearTimeout(timer);playing=false;$('#qsRun').innerHTML='▶ '+T('Run','Ejecutar')}
@@ -272,6 +276,12 @@ function level(l){
   playing=true;$('#qsRun').innerHTML='❚❚ '+T('Pause','Pausa');roll()
  }
  // ---- the verdict
+ // The villain laughs at a mistake and falls when the program works.
+ function react(won){
+  if(!rival)return ''
+  const box=$('.qsScene');box.classList.remove('won','lost');void box.offsetWidth;box.classList.add(won?'won':'lost');$('.qsTaunt span').textContent=tr(rival.say[won?2:1])
+  return '<p class="qsRival"><img src="'+rival.src+'" alt=""><span><b>'+e(rival.name)+':</b> '+e(rival.say[won?2:1])+'</span></p>'
+ }
  function why(p){
   const row=text.split('\n')[p.line-1]?.trim(),where=row?T('line ','la línea ')+p.line+' ('+row+')':T('the end','el final')
   const smart=l.world>1&&(p.why==='wall'||p.why==='wet')
@@ -284,7 +294,7 @@ function level(l){
   globalThis.saga?.react?.(result.ok?'win':'retry')
   if(!result.ok){
    beep(170,220);const here=!rec.ok,rule=/^(blocks|nofn|ban|need-.*)$/.test(result.problem.why)&&result.problem.why
-   $('#qsOut').innerHTML='<div class="qsMiss"><b>'+esc(mentor.voice(hero(),'retry'))+'</b>'+(here?why(rec.problem):rule?'<p>'+e(problems[rule])+(rule==='blocks'?' '+result.blocks+' / '+l.most+'.':'')+'</p>':result.order&&result.at===at?'<p>'+T('It works when the tasks take turns like this, but not in another order. The program depends on who goes first.','Funciona cuando las tareas se turnan así, pero no en otro orden. El programa depende de quién va primero.')+'</p><button class="primary" id="qsSee">'+T('See that order','Ver ese orden')+' →</button>':'<p>'+T('It works on this map, but not on map '+(result.at+1)+'. The program assumed something that is not always true.','Funciona en este mapa, pero no en el mapa '+(result.at+1)+'. El programa supuso algo que no siempre es cierto.')+'</p><button class="primary" id="qsSee">'+T('See map '+(result.at+1),'Ver el mapa '+(result.at+1))+' →</button>')+
+   $('#qsOut').innerHTML='<div class="qsMiss"><b>'+esc(mentor.voice(hero(),'retry'))+'</b>'+react(false)+(here?why(rec.problem):rule?'<p>'+e(problems[rule])+(rule==='blocks'?' '+result.blocks+' / '+l.most+'.':'')+'</p>':result.order&&result.at===at?'<p>'+T('It works when the tasks take turns like this, but not in another order. The program depends on who goes first.','Funciona cuando las tareas se turnan así, pero no en otro orden. El programa depende de quién va primero.')+'</p><button class="primary" id="qsSee">'+T('See that order','Ver ese orden')+' →</button>':'<p>'+T('It works on this map, but not on map '+(result.at+1)+'. The program assumed something that is not always true.','Funciona en este mapa, pero no en el mapa '+(result.at+1)+'. El programa supuso algo que no siempre es cierto.')+'</p><button class="primary" id="qsSee">'+T('See map '+(result.at+1),'Ver el mapa '+(result.at+1))+' →</button>')+
    (r.t>=3&&!r.s?'<p class="qsRow">'+T('Stuck? The lesson explains this idea.','¿Atascado? La lección explica esta idea.')+' <button class="outline" data-lesson="'+(l.world>6?lesson(l):l.world===6?'l:1':l.world===5?'n:state':l.world>1&&l.concepts.some(c=>['and','or','not'].includes(c))?'n:truth':'n:flow')+'">'+T('Open the lesson','Abrir la lección')+'</button> '+T('Your program stays saved here.','Tu programa queda guardado aquí.')+'</p>':'')+'</div>'
    $('#qsOut').scrollIntoView({block:'nearest'})
    if($('#qsSee'))$('#qsSee').onclick=()=>{at=result.at;order=result.order||0;maps();rec=null;run()}
@@ -294,7 +304,7 @@ function level(l){
   $('.qsTop .qsStars').outerHTML=starRow(r)
   const next=l.garden?garden.levels()[l.n]:levelsOf(l.world)[l.n],nextWorld=!l.garden&&!next&&worlds[l.world]&&R.world(s,l.world+1,know).open,proof=l.band===5?proofs[l.world-1][l.n-96]:null
   const row=(ok,a,bad)=>'<li class="'+(ok?'ok':'')+'">'+(ok?'★':'☆')+' '+a+(ok?'':' '+bad)+'</li>'
-  $('#qsOut').innerHTML='<div class="qsWin"><b>'+esc(mentor.voice(hero(),'win'))+'</b><ul>'+row(true,T('It works'+(l.places.length>1?' on all '+l.places.length+' maps':''),'Funciona'+(l.places.length>1?' en los '+l.places.length+' mapas':'')),'')+
+  $('#qsOut').innerHTML='<div class="qsWin"><b>'+esc(mentor.voice(hero(),'win'))+'</b>'+react(true)+'<ul>'+row(true,T('It works'+(l.places.length>1?' on all '+l.places.length+' maps':''),'Funciona'+(l.places.length>1?' en los '+l.places.length+' mapas':'')),'')+
    row(got.efficient,T('No wasted actions','Sin acciones de sobra'),'· '+result.actions+' → '+l.par.actions)+row(got.clear,T('Nothing said twice','Nada dicho dos veces'),'· '+result.blocks+' → '+l.par.blocks+' '+T('instructions','instrucciones'))+'</ul><p><b>'+T('Why it works. ','Por qué funciona. ')+'</b>'+e(families[l.family][3])+'</p>'+
    (saved?'':'<p>'+T('It could not be saved on this device.','No se pudo guardar en este dispositivo.')+'</p>')+(proof?'<div id="qsProof"></div>':'')+(l.world===13?'<div class="qsTell"><label for="qsTold"><b>'+T('In your own words: why does it work on every map?','Con tus palabras: ¿por qué funciona en todos los mapas?')+'</b></label><textarea id="qsTold" maxlength="600">'+esc(s.said[l.id])+'</textarea><button class="outline" id="qsTellGo">'+T('Save and compare','Guardar y comparar')+'</button><div id="qsModel" role="status"></div></div>':'')+
    '<details><summary>'+T('Compare with another solution','Comparar con otra solución')+'</summary><pre>'+colour(print(l.ref,lang()).text,lang())+'</pre><p>'+compare(result)+'</p></details><p class="qsRow">'+(next&&(l.garden||R.open(s,next,know))?link(next.id,T('Next level','Siguiente nivel')+' →','primary'):nextWorld?link(l.world+1,T('Next world','Siguiente mundo')+' →','primary'):link(back(l),l.garden?T('Back to the garden','Volver al jardín'):T('Back to the world','Volver al mundo'),'primary'))+'</p></div>'

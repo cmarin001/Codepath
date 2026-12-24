@@ -1,6 +1,6 @@
 // One command for the whole 3D pipeline. Windows, Linux and macOS.
 //   node art/studio/studio.mjs <step> [name] [--force]
-// steps: assets  review  motion  export  validate  film  serve  all
+// steps: assets  review  motion  strides  worlds  export  validate  film  serve  all
 // Every job remembers what it was made from. When nothing changed it is skipped, and an interrupted film continues at the next frame.
 import {createHash} from 'node:crypto'
 import {spawnSync,spawn,execFile} from 'node:child_process'
@@ -52,6 +52,25 @@ const reviewKit=()=>job('review kit',[own('kit.py'),own('sets.py'),own('lib.py')
 // Four moments of every movement in one sheet per animal.
 async function motion(){
  await together(actors,w=>job('motion '+w,[...source(w),own('review.py'),own('lib.py')],[join(sheets,'motion-'+w+'.webp')],async()=>{const d=join(cache,'motion',w),names=Object.keys((await audit(w)).clips),poses=Object.fromEntries(names.map(n=>[n,[.1,.35,.6,.85]]));rmSync(d,{recursive:true,force:true});await run(['-b',scene(w),'-P',own('review.py'),'--',w,d,'poses','26000'],{POSES:JSON.stringify(poses)});sheet(pictures(d),8,220,220,join(sheets,'motion-'+w+'.webp'));return names.length+' movements'}))
+}
+// How each animal moves on the page: its Blender body with the whole coat, filmed and painted, all moments in one picture.
+async function strides(){
+ const paints=['strides.py','strides.json','lib.py'].map(own)
+ await together(['mango','limon','nova','ember','moss','vesper'],async w=>{
+  const from=w==='vesper'?[pets('owl.py'),pets('quadruped.py'),pets('gear.py')]:[...source(w),pets('locks.py')],body=join(cache,'stride-'+w+'.blend'),d=join(cache,'strides',w),out=join(pub,'pet-'+w+'-moves.webp')
+  await job('body '+w,from,[body],()=>run(['-b','--factory-startup','-P',from[0],'--',w,join(cache,'stride-'+w+'.glb')],{BLEND:body}).then(()=>''))
+  await job('strides '+w,[...from,...paints],[out],async()=>{rmSync(d,{recursive:true,force:true});await run(['-b',body,'-P',own('strides.py'),'--',w,d]);tool('ffmpeg',['-v','error','-y','-i',join(d,'%02d.png'),'-vf','format=rgba,premultiply=inplace=1,scale=400:400:flags=area,tile=6x6:color=0x00000000,unpremultiply=inplace=1','-frames:v','1','-c:v','libwebp','-quality','84',out]);return statSync(out).size+' bytes'})
+ })
+}
+// The thirteen worlds of the coding adventure: a place, a villain, its helper and the pieces of the board.
+const small=(from,out,filter,q)=>tool('ffmpeg',['-v','error','-y','-i',from,'-vf',filter,'-frames:v','1','-c:v','libwebp','-quality',String(q),out])
+async function worlds(){
+ const d=join(cache,'worlds'),all=Array.from({length:13},(_,i)=>i+1),no=n=>String(n).padStart(2,'0'),code=['worlds.py','villains.py','places.py','lib.py','kit.py'].map(own),clean='format=rgba,premultiply=inplace=1,',back=',unpremultiply=inplace=1'
+ await together(['place','boss','minion','tiles'],kind=>job('worlds '+kind,code,all.map(n=>join(pub,'world-'+n+'-'+kind+'.webp')),async()=>{
+  await run(['-b','--factory-startup','-P',own('worlds.py'),'--',kind,d,'all'])
+  let size=0;for(const n of all){const out=join(pub,'world-'+n+'-'+kind+'.webp')
+   if(kind==='tiles')small(join(d,'tile-'+no(n)+'-%d.png'),out,clean+'tile=5x1:color=0x00000000'+back,82);else small(join(d,kind+'-'+no(n)+'.png'),out,kind==='place'?'scale=1600:-1':clean+'scale='+(kind==='boss'?600:360)+':-1:flags=area'+back,kind==='place'?80:86);size+=statSync(out).size}
+  return size+' bytes'}))
 }
 async function audit(w){const f=join(cache,'audit-'+w+'.json');await job('audit '+w,[...source(w),own('audit.py')],[f],()=>run(['-b',scene(w),'-P',own('audit.py'),'--',f]).then(()=>''));return JSON.parse(readFileSync(f))}
 function exports(){for(const [from,to] of [...actors.map(w=>[made(w),'pet-'+w+'.glb']),[join(cache,'garden-kit.glb'),'garden-kit.glb']]){if(only&&!to.includes(only))continue;copyFileSync(from,join(pub,to));console.log('> '+to+' '+statSync(from).size+' bytes')}console.log('  Now run: npm run sync:site')}
@@ -106,9 +125,9 @@ async function film(){
   writeFileSync(join(pub,'garden-film.js'),'// Written by art/studio/studio.mjs from shots.json. Change the shots there.\nexport const film='+JSON.stringify({src:'garden-intro.mp4',poster:'garden-intro.webp',seconds:+total.toFixed(2),title:S.title})+',captions=[\n '+lines.map(l=>JSON.stringify(l)).join(',\n ')+'\n]\n')
   sheet(S.shots.flatMap(s=>[.2,.55,.88].map(u=>jpg(when[s.id]+s.seconds*u))),6,320,180,join(sheets,'film.webp'));return statSync(join(pub,'garden-intro.mp4')).size+' bytes, '+total.toFixed(1)+' s'})
 }
-const steps={assets,review,motion,export:exports,validate,film,
+const steps={assets,review,motion,strides,worlds,export:exports,validate,film,
  // Proves the playable part and then opens it.
  serve(){const r=spawnSync(process.execPath,['--test','hosted/tests/garden.cjs'],{cwd:root,stdio:'inherit'});if(r.status)process.exit(r.status);console.log('Open http://localhost:8080/#motiff-garden (or the address of APP_ORIGIN)');spawn(process.platform==='win32'?'npm.cmd':'npm',['start'],{cwd:root,stdio:'inherit',shell:process.platform==='win32'})},
- async all(){await assets();await review();await motion();exports();await film();await validate()}}
+ async all(){await assets();await review();await motion();await strides();await worlds();exports();await film();await validate()}}
 if(!steps[step]){console.log('Steps: '+Object.keys(steps).join(', ')+'\nExample: node art/studio/studio.mjs assets mouse --force');process.exitCode=step==='help'?0:1}
 else try{await steps[step]()}catch(e){console.error(e.message);process.exitCode=1}

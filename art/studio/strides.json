@@ -1,0 +1,11 @@
+{
+  "moves": {"walk": 12, "run": 12, "crouch": 3, "jump": 3, "fall": 3, "land": 3},
+  "look": {
+    "mango":  {"plush": 0.62, "legs": 0.28, "coat": ["#ffcb9c", "#f6a468", "#fffaf4", "#ffb070", "#d8713c"]},
+    "limon":  {"plush": 0.55, "legs": 0.29, "coat": ["#ffb858", "#f99a34", "#ffe0a6", "#ee9438", "#c25a18"]},
+    "nova":   {"plush": 0.58, "legs": 0.29, "coat": ["#c3c5d0", "#9a9cab", "#fdf8f3", "#9a9cab", "#5c5c6c"]},
+    "ember":  {"plush": 0.58, "legs": 0.32, "coat": ["#fb9630", "#e26e18", "#fdebd0", "#33282c", "#33282c"], "light": 0.1},
+    "moss":   {"plush": 0.65, "legs": 0.10, "coat": ["#fbe2c0", "#fbe2c0", "#fbe2c0", "#352c34", "#352c34"], "light": 0.25},
+    "vesper": {"plush": 0.9, "legs": 0, "coat": ["#d6934a", "#a45c2a", "#f9e2b8", "#8a4a22", "#8a4a22"]}
+  }
+}

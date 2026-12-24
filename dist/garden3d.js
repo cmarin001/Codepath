@@ -18,7 +18,7 @@ async function pieces(){
 export function board(box,{who,es,small=false}){
  const T=(a,b)=>es?b:a,still=matchMedia('(prefers-reduced-motion: reduce)').matches
  box.className='gdBox';box.innerHTML='<div class="gdFlat"></div><div class="gdStage" hidden></div>'
- const map=flat(box.firstChild,{who,es,theme:0,small:true}),stage=box.lastChild;box.firstChild.classList.remove('small')
+ const map=flat(box.firstChild,{who,es,small:true}),stage=box.lastChild;box.firstChild.classList.remove('small')
  let alive=true,view=null,last=null
  pieces().then(async p=>{if(!alive)return;const v=await scene(p.E,p.kit,stage,{who,T,still});if(!alive)return v.stop();view=v;box.classList.add('live');stage.hidden=false;view.size();if(last)view.draw(...last)}).catch(e=>{console.warn('The garden stays flat:',e.message)})
  return {

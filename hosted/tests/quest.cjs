@@ -122,6 +122,10 @@ for(const [id,c] of Object.entries(X.concepts)){text(c[0],id);text(c[1],id);text
 for(const x of [X.parts,X.extra,X.problems,X.notes,X.amounts])for(const [k,v] of Object.entries(x))text(v,k)
 for(const x of X.worlds){text(x.name,'world');text(x.learn,'world');for(const h of [4,5])x.say?.[h].forEach(t=>text(t,'say'))}
 assert(X.proofs.every(w=>w.length===5&&w.every(q=>q.length===4)))
+// ---- the villains: every world has a boss and a helper with their pictures, and the boss closes each group
+const F=await load('quest-foes.js');assert.equal(F.foes.length,X.worlds.length)
+F.foes.forEach((f,i)=>{for(const k of ['boss','minion']){assert.equal(f[k].length,4);f[k].forEach(t=>text(t,'villain '+(i+1)))}for(const k of ['boss','minion','place','tiles'])assert(fs.existsSync(dir+'world-'+(i+1)+'-'+k+'.webp'),'picture '+k+' '+(i+1))})
+assert.deepEqual(Q.levelsOf(1).filter(F.boss).map(l=>l.n),[20,40,60,80,95,100]);assert(F.foe(Q.levelsOf(3)[19]).src==='world-3-boss.webp'&&F.foe(Q.levelsOf(3)[18]).src==='world-3-minion.webp')
 // ---- opening worlds, groups and review
 const R=await load('quest-state.js'),yes=()=>true,s=R.blank(),win=(w,from,to)=>{for(let n=from;n<=to;n++)s.levels[R.id(w,n)]={s:1,t:1,h:0}}
 assert.deepEqual(R.world(s,1,()=>false),{open:false,built:true,need:['n:truth','n:flow'],before:0});assert.deepEqual(R.world(s,1,x=>x==='n:truth').need,['n:flow']);assert.deepEqual(R.world(s,5,x=>x[0]==='n').need,['l:0']);assert.deepEqual(R.world(s,6,()=>false).need,['n:truth','n:flow','n:state','l:1']);assert(R.world(s,1,yes).open);assert(!R.world(s,2,yes).open);assert(!R.world(s,Q.playable+1,yes).built)

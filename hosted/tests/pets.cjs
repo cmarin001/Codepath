@@ -42,6 +42,11 @@ const file=__dirname+'/../public/'
      if(rig.fold[3])for(let i=1;i<5;i++){const t=i/5,y=e.close[0]+(e.close[1]-e.close[0])*t+e.close[2]*4*t*(1-t);assert(y>e.up[i]&&y<e.low[i]+2,who+' lid '+i)}
    }
  }
+ // Each companion has one picture with every moment of its steps, in the order the studio films them.
+ const page=readFileSync(file+'pal3d.js','utf8'),order=JSON.parse(page.match(/export const strides=(\{.*?\})/)[1].replace(/(\w+):/g,'"$1":'))
+ assert.equal(Object.values(order).reduce((a,b)=>a+b),36)
+ const studio=__dirname+'/../art/studio/strides.json';if(require('node:fs').existsSync(studio))assert.deepEqual(Object.entries(order),Object.entries(JSON.parse(readFileSync(studio,'utf8')).moves))
+ for(const who of Object.keys(rigs)){const b=readFileSync(file+'pet-'+who+'-moves.webp');assert.equal(b.toString('latin1',8,12),'WEBP');assert.deepEqual([b.readUIntLE(24,3)+1,b.readUIntLE(27,3)+1],[2400,2400],who)}
  // Every model carries each movement and accessory the page asks for.
  const extra={ember:['sniff','dig'],moss:['munch','roll']}
  for(const who of ['ember','moss','vesper','nova','mango','limon']){

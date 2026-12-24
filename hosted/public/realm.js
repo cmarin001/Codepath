@@ -1767,24 +1767,8 @@ globalThis.saga=(()=>{
  const coin=n=>`<b class="gold">◈ ${n}</b>`
  const btn=(label,action,cls='')=>`<button class="${cls}" onclick="saga.${action}">${label}</button>`
  const portrait=(h,trial)=>petPortrait(h,outfit(h,trial))
- function foe(n){
-   const c=ladder.leagues[n][1]
-   const sigils=[
-    'M9 99 26 88 10 60 25 70 14 43 32 57 42 75ZM141 99 124 88 140 60 125 70 136 43 118 57 108 75Z',
-    'M38 59Q42 -2 75 5Q108 -2 112 59ZM24 54H126V62H24Z',
-    'M12 49 32 14 75 24 118 14 138 49 75 39Z',
-    'M18 57 37 20 54 58 75 4 96 58 113 20 132 57 75 38Z',
-    'M35 49 24 7 59 30 75 2 91 30 126 7 115 49Z',
-    'M20 70H6V45H32V60H118V45H144V70H130V83H20Z',
-    'M75 49Q-8 -20 30 39Q-8 5 31 68ZM75 49Q158 -20 120 39Q158 5 119 68Z',
-    'M20 41 75 3 130 41 75 62Z',
-    'M27 53 39 10 75 29 111 10 123 53Z',
-    'M14 96Q-3 16 75 32Q153 16 136 96L110 64 75 46 40 64Z',
-    'M30 48 39 5 57 31 87 1 85 31 115 12 111 48Z',
-    'M8 47 9 8 43 32 52 2 75 30 98 2 107 32 141 8 142 47 75 35Z'
-   ]
-   return `<svg class="foe" viewBox="0 0 150 150" aria-label="${bosses[n][0]}" role="img"><g stroke="${c}" stroke-width="3" fill="#191233"><path d="M8 142Q11 96 48 94L13 76 36 69 13 18 59 49 75 18 91 49 137 18 114 69 137 76 102 94Q139 96 142 142Z"/><path d="${sigils[n]}" fill="#432f61"/><path d="M40 62 75 38 110 62 100 99 75 119 50 99Z" fill="#372450"/><path d="M49 68 69 76 61 82ZM101 68 81 76 89 82Z" fill="${c}"/><path d="M65 99 75 89 85 99" fill="none"/><path fill="${c}" d="M75 7 84 29 75 49 66 29Z"/>${Array.from({length:n+1},(_,i)=>`<circle cx="${75+56*Math.cos(Math.PI*i/12)}" cy="${73-55*Math.sin(Math.PI*i/12)}" r="2"/>`).join('')}</g></svg>`
- }
+ // The villains guard the worlds of the coding adventure too. These are their pictures, in the order of the tale.
+ const foe=n=>`<img class="foe" src="world-${[2,3,7,9,5,12,1,4,8,6,11,13][n]}-boss.webp" alt="${bosses[n][0]}">`
  // Replay uses the light earned at that point in the story.
  function sky(stage,motif){
    const p=stage/12

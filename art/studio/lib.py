@@ -11,6 +11,10 @@ def srgb(h):
 # The same coats the browser uses (natural and plush in pal3d.js).
 COATS = {'mango': (['#ffbe80', '#ee793c', '#fffaf4', '#ff9a52', '#a6391b'], (.88, 1, 0, .82), .116),
          'limon': (['#ff9540', '#ea6418', '#ffe3bd', '#df7a26', '#a43609'], (.88, 1, 0, .94), .108),
+         'nova': (['#aaaec0', '#777b8e', '#faf4f1', '#777b8e', '#3f4051'], (.85, 1, 0, .88), .102),
+         'ember': (['#ee6d1f', '#c2480f', '#fdebd0', '#2c2024', '#2c2024'], (.85, 1, 1, 0), .092),
+         'moss': (['#f7d6ac', '#f7d6ac', '#f7d6ac', '#2c2325', '#2c2325'], (0, 0, 1, 0), .080),
+         'vesper': (['#c07a35', '#84441c', '#f6dcae', '#6a3215', '#6e3516'], (.9, 1, 1, .85), .042),
          'mouse': (['#a08a7a', '#7c675a', '#f6e9dc', '#6b564b', '#5c483f'], (.85, 1, 0, .25), .050)}
 
 def coat_rgb(who, mask):
@@ -65,7 +69,7 @@ def under_material(who, o):
 class Fur:
     """Strands grown from a skinned mesh. Roots keep their place on the skin, so the coat follows every pose without swimming."""
     STEPS = 6
-    def __init__(self, o, who, count, seed=1, mat=None, thick=.0021, short=0):
+    def __init__(self, o, who, count, seed=1, mat=None, thick=.0021, short=0, plush=1, face=0):
         rng = np.random.default_rng(seed); me = o.data; self.o = o; me.calc_loop_triangles()
         nt = len(me.loop_triangles); tri = np.empty(nt*3, 'i'); me.loop_triangles.foreach_get('vertices', tri); tri = tri.reshape(-1, 3)
         loops = np.empty(nt*3, 'i'); me.loop_triangles.foreach_get('loops', loops); loops = loops.reshape(-1, 3)
@@ -74,6 +78,7 @@ class Fur:
         if short: uv[:, 0] = short
         mask = np.empty(len(me.vertices)*4, 'f'); me.attributes['Coat'].data.foreach_get('color', mask); mask = mask.reshape(-1, 4)
         p = co[tri]; area = np.linalg.norm(np.cross(p[:, 1]-p[:, 0], p[:, 2]-p[:, 0]), axis=1); area *= (uv[loops, 0].mean(1) > .02)
+        area *= 1 + face*np.clip((.45 - uv[loops, 0].mean(1))/.2, 0, 1)      # short hair needs more strands to hide the skin
         pick = rng.choice(nt, count, p=area/area.sum()); b = rng.random((count, 2)); f = b.sum(1) > 1; b[f] = 1 - b[f]; w = np.c_[1 - b.sum(1), b]
         self.tri, self.w = tri[pick], w.astype('f'); length = (uv[loops[pick], 0] * w).sum(1); shade = (uv[loops[pick], 1] * w).sum(1)
         root = (p[pick] * w[..., None]).sum(1); self.rest = self.frames(co)
@@ -86,7 +91,7 @@ class Fur:
             if c.type == 'MESH' and c.name.startswith('gear_') and not c.hide_render:
                 q = np.empty(len(c.data.vertices)*3, 'f'); c.data.vertices.foreach_get('co', q); q = q.reshape(-1, 3)[::3]
                 near = np.concatenate([np.sqrt(((part[:, None] - q[None])**2).sum(2).min(1)) for part in np.array_split(root, max(1, count // 4000))]); length = length * (.18 + .82*np.clip((near - .045)/.05, 0, 1))
-        s = np.linspace(0, 1, self.STEPS)[None, :, None]; L = (np.maximum(length, .03) * COATS[who][2] * 1.12 * tall)[:, None, None]
+        s = np.linspace(0, 1, self.STEPS)[None, :, None]; L = (np.maximum(length, .03) * COATS[who][2] * plush * 1.12 * tall)[:, None, None]
         comb = np.array([0, .42, -.62])
         shape = (normal[:, None] + (comb + lean)[:, None] * s**1.5) * s * L + (centre - root)[:, None] * .55 * s**2 * np.minimum(1, L/.05)
         self.local = np.einsum('nij,nsj->nsi', np.linalg.inv(self.rest), shape).astype('f')      # offsets in the skin's own frame
@@ -103,17 +108,20 @@ class Fur:
         pos = (co[self.tri] * self.w[..., None]).sum(1)[:, None] + np.einsum('nij,nsj->nsi', self.frames(co), self.local)
         self.cu.attributes['position'].data.foreach_set('vector', pos.astype('f').ravel()); self.cu.update_tag(); self.h.matrix_world = self.o.matrix_world
 
-def grow(who, objects, count, thick=.0021):
+def grow(who, objects, count, thick=.0021, mat=None, plush=1, face=0):
     """Fur for every painted part, shared out by how much hair it can hold."""
-    mat = fur_material(who); out = []
+    mat = mat or fur_material(who); out = []
     for o in objects:
         big = o.name.startswith('body'); lid = o.name.startswith('lid')      # velvet in the colour of the cheek, so a closed eye looks like the rest of the face
         if lid: o.data.attributes['Coat'].data.foreach_set('color', np.tile([.7, 0, 0, 0], len(o.data.vertices)).astype('f'))
         under_material(who, o)
-        out.append(Fur(o, who, count if big else count // (9 if lid else 26), seed=len(out)+1, mat=mat, thick=thick*(.6 if lid else 1), short=.05 if lid else 0))
+        tuft = o.name.startswith('tuft')
+        if not lid and not tuft and max(q.uv[0] for q in o.data.uv_layers['Fur'].data) < .02: continue      # wing feathers and scales are not hairy
+        out.append(Fur(o, who, count if big else count // (2 if o.name == 'headSkin' else 9 if lid else 26), seed=len(out)+1, mat=mat, thick=thick*(.6 if lid else 1), short=.05 if lid else .9 if tuft else 0, plush=plush, face=face))
     return out
 
-IRIS = {'mango': ('#0d3a2a', '#3f9a58', '#c6ed84'), 'limon': ('#052f27', '#1f9d68', '#57efae'), 'mouse': ('#0a0605', '#1c100c', '#4a2a1c')}
+IRIS = {'nova': ('#4a1d06', '#c47a22', '#ffce57'), 'ember': ('#451a0a', '#b8641c', '#ffae3b'), 'moss': ('#1e0e0a', '#5f3318', '#c2773b'), 'vesper': ('#5a2806', '#cf8a20', '#ffd958'),
+        'mango': ('#0d3a2a', '#3f9a58', '#c6ed84'), 'limon': ('#052f27', '#1f9d68', '#57efae'), 'mouse': ('#0a0605', '#1c100c', '#4a2a1c')}
 def eyes(who, pupil=1):
     """Depth for the eye: dark rim, fibres, light low in the iris and a wet surface. pupil widens the slit in the dark."""
     m, t, b = nodes('iris'); N = t.nodes.new; L = t.links.new

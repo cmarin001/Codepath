@@ -249,5 +249,6 @@ if PREVIEW:
     preview.sheet(rig, PREVIEW, NAME, CLIPS)
 else:
     for name, sec, fn in CLIPS: rig.clip(name, sec, fn, 1 if sec <= .8 else 2)
+    if os.environ.get('BLEND'): bpy.ops.wm.save_as_mainfile(filepath=os.environ['BLEND'], compress=True)      # the editable source
     export(OUT)
     print('EXPORTED', OUT, os.path.getsize(OUT), 'verts', sum(len(o.data.vertices) for o in bpy.data.objects if o.type == 'MESH'))

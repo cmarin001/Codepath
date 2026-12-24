@@ -366,12 +366,32 @@ const tricks=['spin','five','beg']
 
 // The portrait itself, for animals that have a rig for it. Without it the 3D body does everything.
 const paint=who=>import('./painting.js').then(m=>m.living(who)).catch(()=>null)
+// How it moves: the Blender body filmed with its whole coat and the finish of the portrait (art/studio/strides.py).
+// Every moment is a tile of one picture, in this order.
+export const strides={walk:12,run:12,crouch:3,jump:3,fall:3,land:3}
+// One tile: its pixels, how many body units it spans, and where the animal stands in it.
+const TILE=400,SPAN=2.3,FOOT=[.562,.825]
+async function filmed(who){
+ const sheet=await createImageBitmap(await(await fetch(new URL('pet-'+who+'-moves.webp',import.meta.url))).blob())
+ const canvas=document.createElement('canvas'),g=canvas.getContext('2d');canvas.width=canvas.height=TILE;canvas.className='palPainting palStride';canvas.setAttribute('aria-hidden','true')
+ let shade=1
+ return {canvas,
+   size(px){const w=px/1.2*SPAN;Object.assign(canvas.style,{width:w+'px',height:w+'px',left:`calc(50% - ${w*FOOT[0]}px)`,bottom:-w*(1-FOOT[1])+'px',transformOrigin:FOOT[0]*100+'% 50%'})},
+   draw(clip,u,dir,dt){
+     let n=Math.min(strides[clip]-1,Math.floor(u*strides[clip]));for(const k in strides){if(k===clip)break;n+=strides[k]}
+     g.clearRect(0,0,TILE,TILE);shade+=((clip==='jump'||clip==='fall'?0:1)-shade)*Math.min(1,dt*18)
+     g.save();g.translate(TILE*(FOOT[0]-.05),TILE*FOOT[1]);g.scale(1,.13);g.globalAlpha=.26*shade;const s=g.createRadialGradient(0,0,0,0,0,TILE*.27);s.addColorStop(0,'#1b1230');s.addColorStop(1,'transparent');g.fillStyle=s;g.fillRect(-TILE/2,-TILE/2,TILE,TILE);g.restore()
+     g.drawImage(sheet,n%6*TILE,Math.floor(n/6)*TILE,TILE,TILE,0,0,TILE,TILE);canvas.style.transform=dir<0?'scaleX(-1)':''
+   },
+   dispose(){sheet.close()}
+ }
+}
 const moods={idle:'rest',tip:'rest',type:'type',think:'think',run:'think',trace:'think',tilt:'think',win:'happy',play:'happy',five:'happy',leap:'happy',signal:'happy',retry:'rest',cry:'rest',mope:'rest',doze:'doze',watch:'rest',perch:'rest'}
 
 export async function open({root,face,who,view,place}){
  const [pet,art]=await Promise.all([animal(who),paint(who)])
  face.append(pet.canvas);if(art)face.append(art.canvas)
- let dressed=false,shownArt=0,napAt=70,pointer=null
+ let dressed=false,shownArt=0,film=null,asked=false,shownFilm=0,gait=0,napAt=70,pointer=null
  let size=100,mode='paused',pose='idle',mood=0,roamUntil=0,nextMove=0,homeX=null,boxes=[],scanned=0,last=0,frame=0,yaw=-.6,restClip='sit',restUntil=0,perform=null,alive=true,time=0,rested=0,shown=0,spin=0,strollAt=art?16:5
  const walker=createWalker(size)
  const box=()=>{const v=view();return {x0:v.x,x1:v.x+v.w,y0:v.y,y1:v.y+v.h}}
@@ -468,11 +488,19 @@ export async function open({root,face,who,view,place}){
    pet.toy(s==='stand'?pet.clip==='bat'?'bat':'rest':null,time,pose==='hunt'?19:18)
    root.dataset.roam=roaming()||returning||walker.busy()&&s!=='held'?'on':'off'
    place(walker.x-size/2,walker.y-size,size)
-   // Settled, he is the painting. The 3D body takes over to walk, to climb and for tricks, or when he wears something.
+   // Settled, it is the painting. On the move it is the filmed body. The live 3D body does the tricks, and wears the clothes.
+   if(mode==='free'&&!asked){asked=true;filmed(who).then(f=>{if(!alive)return f.dispose();film=f;f.size(size);f.canvas.style.opacity=0;face.append(f.canvas)},()=>{})}
+   const moves=!film||!art||dressed||mode==='paused'||s==='stand'?null:s==='walk'?walker.quick?'run':'walk':s==='held'?'fall':s
+   if(moves){
+     // Steps follow the distance, so the paws do not slide. The body is seen a little from the front, which shortens each step.
+     gait=(gait+dt*(moves==='walk'?walker.speed/(size/1.2)/.471:moves==='run'?walker.speed/(size/1.2)/1.566:1.2))%1
+     film.draw(moves,moves==='walk'||moves==='run'||moves==='fall'?gait:clamp(walker.clock/walker.span,0,.999),walker.dir,dt)
+   }
+   shownFilm=mode==='paused'?0:clamp(shownFilm+(moves?dt:-dt)*10,0,1);if(film)film.canvas.style.opacity=shownFilm
    const settled=art&&!dressed&&(s==='stand'||mode==='paused')&&!(roaming()&&perform)&&(moods[pose]||mood>=3)
    shownArt=mode==='paused'?+!!settled:clamp(shownArt+(settled?dt:-dt)*7,0,1)
    if(art){
-     art.canvas.style.opacity=shownArt;pet.canvas.style.opacity=1-shownArt
+     art.canvas.style.opacity=shownArt;pet.canvas.style.opacity=moves||shownFilm&&settled?0:1-Math.max(shownArt,shownFilm)
      const sad=mood>=3||pose==='retry'||pose==='cry'||pose==='mope'
      if(time>napAt+14||pose!=='idle')napAt=time+70+Math.random()*60
      if(shownArt){
@@ -480,7 +508,7 @@ export async function open({root,face,who,view,place}){
        else art.draw(dt,moods[pose]==='rest'&&time>napAt&&!busy()?'doze':moods[pose]||'rest',sad,pointer&&now-pointer.at<2500?{x:clamp((pointer.x-walker.x)/size/3,-1,1),y:clamp((pointer.y-walker.y+size*.8)/size/3,-1,1)}:null)
      }
    }
-   if(shownArt<1)pet.draw(mode==='paused'?0:dt)
+   if(shownArt<1&&!moves)pet.draw(mode==='paused'?0:dt)
    else pet.draw(dt,false)
    if(mode==='free')frame=requestAnimationFrame(tick)
  }
@@ -498,7 +526,7 @@ export async function open({root,face,who,view,place}){
    layout(px){
      const first=size!==px
      size=px;walker.resize(px)
-     if(first){pet.size(px);if(art){const w=px*1.42;art.size(w,.9);art.canvas.style.left=`calc(50% - ${w/2}px)`}}
+     if(first){pet.size(px);film?.size(px);if(art){const w=px*1.42;art.size(w,.9);art.canvas.style.left=`calc(50% - ${w/2}px)`}}
      if(!walker.x&&!walker.y)walker.put(homeAt(),floor())
      else if(walker.on==='floor'&&!walker.plan&&walker.state==='stand')walker.put(homeAt(),floor())
      scanned=0;wake()
@@ -538,7 +566,7 @@ export async function open({root,face,who,view,place}){
      returning=true;strolling=false;wake()
    },
    debug:()=>({x:walker.x,y:walker.y,state:walker.state,on:walker.on==='floor'?'floor':walker.on?.className||walker.on?.tagName||null,clip:pet.clip,painting:shownArt,list:scan(0).length}),
-   close(){alive=false;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});removeEventListener('pointermove',seen);art?.dispose();pet.dispose()}
+   close(){alive=false;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});removeEventListener('pointermove',seen);art?.dispose();film?.dispose();pet.dispose()}
  }
 }
 

@@ -12,7 +12,7 @@ export const rigs={
   tail:[60,340,375,425],edge:[470,90,.28,1],puff:[230,400,130,540,520,110,110,430,120],paws:[602,672,62,708,652,58],
   hair:[330,250,560,300],ruff:[330,360,60,655,370,50],line:[.29,.11,.08],fold:[24,6,1,0],gaze:1,glee:.55,
   // Each eye: centre and radii of the iris, then the first x, the step and the edges of the upper and lower lid.
-  // close: where two lids meet, as the y of both corners and the sag between them.
+  // close: where two lids meet, as the y of both corners and the sag between them. lean: how far to the side the lid finds clean fur.
   eyes:[{iris:[490.5,227,22.5,20],x:459,step:13.6,up:[213,205,203,206,217,250],low:[213,239,247.5,249.5,247,251]},
         {iris:[602.5,238.5,18,19.5],x:582,step:8.8,up:[256,227,219,217,221,229],low:[257,255,258.5,257.5,250,231]}]
  },
@@ -47,7 +47,7 @@ export const rigs={
   tail:[330,150,9e3,9e4],edge:[540,100,0,.35],puff:[300,440,140,520,430,120,230,480,120],paws:[365,725,45,480,712,45],
   hair:[300,220,600,330],ruff:[340,300,50,610,340,50],line:[.16,.06,.03],fold:[9,1,1,1],gaze:.9,
   eyes:[{iris:[422,203,18,16],x:398.5,step:9.8,up:[194.5,184.5,182.5,184.5,191,201],low:[208.5,219.5,223,221.5,215,208.5],close:[203,205,8]},
-        {iris:[514.5,169,18,17],x:491.5,step:9.6,up:[167,153,148,146.5,148.5,161],low:[185,189.5,191,190,186,172],close:[178,168,8]}]
+        {iris:[514.5,169,18,17],lean:24,x:491.5,step:9.6,up:[167,153,148,146.5,148.5,161],low:[185,189.5,191,190,186,172],close:[178,168,8]}]
  },
  nova:{
   head:[460,180,150,135],neck:[430,300],muzzle:[530,205],bend:[-2,-1,390,270],
@@ -88,7 +88,7 @@ void main(){
 }`
 const fragment=`#version 300 es
 precision highp float;in vec2 p;out vec4 colour;uniform sampler2D calm,sad;uniform float mood;uniform vec2 gaze;uniform float shut;
-uniform vec4 iris[2];uniform vec2 span[2];uniform float up[12],low[12];uniform vec3 ink;uniform vec4 fold;uniform vec3 close[2];
+uniform vec4 iris[2];uniform vec2 span[2];uniform float up[12],low[12];uniform vec3 ink;uniform vec4 fold;uniform vec3 close[2];uniform vec2 lean;
 float edge(float v[12],int o,float k){float i=clamp(floor(k),0.,4.),f=clamp(k-i,0.,1.);int a=o+int(i);
  float p0=v[max(a-1,o)],p1=v[a],p2=v[a+1],p3=v[min(a+2,o+5)];return p1+.5*f*(p2-p0+f*(2.*p0-5.*p1+4.*p2-p3+f*(3.*(p1-p2)+p3-p0)));}
 void main(){
@@ -103,7 +103,7 @@ void main(){
    if(fold.w>0.&&p.y>=max(lid,rise)&&p.y<foot)at=vec2(p.x,foot-(foot-p.y)*(fold.x+mix(3.,-fold.y,smoothstep(.8,1.,shut)))/(foot-rise));
    // The lid is the fur above the eye, drawn down without a seam.
    float from=u-fold.x,to=u-fold.y*smoothstep(0.,.15,shut);
-   if(p.y>from&&p.y<lid)at=vec2(p.x,from+(p.y-from)*(to-from)/(lid-from));
+   if(p.y>from&&p.y<lid){float far=lean[i]*smoothstep(from,u,p.y)*(1.-.2*k);at=vec2(p.x+far,from+(p.y-from)*(to-from)/(lid-from));if(far!=0.)at.y+=edge(up,i*6,k+far/span[i].y)-u;}
    line=max(line,smoothstep((2.6*ends+.4)*fold.z,1.2*ends*fold.z,abs(p.y-lid))*smoothstep(0.,.12,shut));
   }
  }
@@ -136,7 +136,7 @@ export async function living(who,file=name=>new URL(name,import.meta.url).href){
  gl.uniform1i(spots.calm,0);gl.uniform1i(spots.sad,1);for(const n of ['head','bend','earLx','earR','tail','edge'])gl.uniform4fv(u(n),rig[n]);gl.uniform4fv(u('hairy'),rig.hair)
  for(const n of ['neck','muzzle','earL'])gl.uniform2fv(u(n),rig[n]);for(const n of ['puff','paws','ruff'])gl.uniform3fv(u(n),rig[n]);gl.uniform4fv(u('fold'),rig.fold);gl.uniform3fv(u('ink'),rig.line)
  gl.uniform4fv(u('iris'),rig.eyes.flatMap(e=>e.iris));gl.uniform2fv(u('span'),rig.eyes.flatMap(e=>[e.x,e.step]))
- gl.uniform3fv(u('close'),rig.eyes.flatMap(e=>e.close||[0,0,0]));gl.uniform1fv(u('up'),rig.eyes.flatMap(e=>e.up));gl.uniform1fv(u('low'),rig.eyes.flatMap(e=>e.low))
+ gl.uniform3fv(u('close'),rig.eyes.flatMap(e=>e.close||[0,0,0]));gl.uniform2fv(u('lean'),rig.eyes.map(e=>e.lean||0));gl.uniform1fv(u('up'),rig.eyes.flatMap(e=>e.up));gl.uniform1fv(u('low'),rig.eyes.flatMap(e=>e.low))
  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA)
 
  const still={yaw:0,pitch:0,roll:0,sink:0,breath:0,tail:0,squash:0,hop:0,left:0,right:0,sway:0,wind:0,pawL:0,pawR:0,gx:0,gy:0,shut:0,mood:0}

@@ -11,6 +11,7 @@ Needs Blender 5, FFmpeg and Node. The first run also needs `npm --prefix art/stu
 | `node art/studio/studio.mjs assets` | Builds Mango, Limón, the mouse and the garden pieces, and saves the editable `.blend` files |
 | `… review` | Renders the reference sheets and the construction stages |
 | `… motion` | Renders four moments of every movement |
+| `… strides` | Films the walk, run and jump of the six companions for the site |
 | `… export` | Copies the GLB files to `hosted/public`. Run `npm run sync:site` afterwards |
 | `… validate` | Checks movements, joints, glTF rules, sizes and triangles, and writes [measurements.json](measurements.json) |
 | `… film` | Renders the backgrounds, draws every frame, makes the sound and cuts the film, its poster and its subtitles. Needs Edge or Chrome |
@@ -29,7 +30,8 @@ Add a name (`mango`, `limon`, `mouse` or `kit`) to do only that one, and `--forc
 | `art/studio/lib.py` | Fur strands, eyes, lights and camera |
 | `art/studio/audit.py`, `review.py`, `sets.py` | Measuring and photographing |
 | `art/studio/shots.json`, `film.py`, `anime.js`, `sound.py` | The film: shot list, Blender backgrounds, drawing and sound |
-| `hosted/public/painting.js` | Brings the six painted portraits to life on the site, and Mango's in the film. Each animal has a rig: eyes, ears, tail and paws measured on its portrait |
+| `hosted/public/painting.js` | Brings the six painted portraits to life on the site, and Mango's in the film. Each animal has a rig: eyes, ears, tail and paws measured on its portrait. |
+| `art/studio/strides.py`, `strides.json` | Films the steps of the six companions for the site (`pet-*-moves.webp`): the skeleton and clips of `art/pets`, strand fur in the colours of the portrait, longer legs and a painter's filter. Run `studio.mjs strides` |
 | `art/studio/relief.py` | The same painting as a relief in Blender. A finished test, not used by the film |
 | `art/studio/blend/` | Editable Blender files. The detailed film set is rebuilt into `art/studio/.cache` |
 
@@ -74,7 +76,7 @@ The mood of the film follows the reference video of the brief: warm light agains
 
 **First film ([rounds](iterations-film.webp))**, now replaced. One row per round. The first was too dark: Mango's face was black in the last shot. The second had a brighter garden, but his ears were cut off and the hills looked like bright bands. The third has a moon, a full view of his head, and the lantern beside him.
 
-**The film now: *The Sixth Note*** ([contact sheet](film.webp)). The user rejected the modelled cat because he did not look like his portrait. The new film is a 63-second anime short in 12 shots. Mango's close shots use the portrait itself. Blender renders the places, a painterly filter turns them into brushwork, and `anime.js` draws the rest.
+**The film now: *The Sixth Note*** ([contact sheet](film.webp)). The user rejected the modelled cat because he did not look like his portrait. The new film is a 63-second anime short in 12 shots. Mango and his five friends are their portraits, alive. Blender renders the places, a painterly filter turns them into brushwork, and `anime.js` draws the rest.
 
 The story uses the lore of the game: Veyr erased the last line of history, and the song of Mango's mother stops before its sixth note. A mouse runs past with the missing piece. Mango follows, and asks the player to write the code.
 
@@ -103,9 +105,24 @@ The film and the game use the same mouse, garden and pieces. The film is a video
 
 ## Known defects
 
-- Mango is painted only in the pose of his portrait. In the leap across the moon he is a silhouette of the 3D body, and on the site he changes to that body when he walks, jumps or wears clothes.
-- The other five companions follow the same rule. Their 3D bodies have the colours of their portraits, but not Mango's long painted coat.
+- The portrait rests in its painted pose, so a walk starts and ends with a quick dissolve between the painting and the filmed body.
+- The steps are seen from one side only, and mirrored to go the other way. Tricks, the piano and clothes still use the live 3D bodies. In the leap across the moon Mango is a silhouette of his 3D body.
+- A walking body cut from the portrait in strips was tried and rejected by the user: it had no real shoulders, hips or knees.
+- The 3D bodies of the other five have the colours of their portraits, but not Mango's long painted coat.
 - The mouse of the film is the 3D model with a painterly filter, not a painting.
 - `pet-mango.glb` is 3.26 MB and over its budget, so `validate` reports one problem.
 - The sheets of Mango's iterations, stages and movements show his model before the long coat.
 - The sound was measured (-14.8 LUFS, no clipping), but nobody has judged it by ear.
+
+## The thirteen worlds of the coding adventure
+
+`node art/studio/studio.mjs worlds` paints four pictures per world and saves them as `hosted/public/world-<n>-<kind>.webp`:
+
+- `place`: the scene behind the title of the world and of each of its levels (`places.py`).
+- `boss`: who guards the world and the last level of each group: 20, 40, 60, 80, 95 and 100 (`villains.py`).
+- `minion`: the helper that stands on every other level (`villains.py`).
+- `tiles`: three walls and two pieces of road for the board (`blocks` and `road` in `places.py`).
+
+`worlds.py` holds the light, the air and the painted finish. Names and lines, in English and Spanish, are in `hosted/public/quest-foes.js`. The story campaign uses the same boss pictures.
+
+The villains change nothing in the rules: levels, stars and saved progress stay as they were.
