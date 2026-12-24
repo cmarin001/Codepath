@@ -416,6 +416,7 @@ details.motiffPrayer summary{cursor:pointer;color:#ffdb91;font-weight:700;font-s
 /* Living animals. The canvas is larger than the button so tails and leaps are never cropped. */
 .palCanvas{display:block;pointer-events:none}
 .studyPal .palCanvas{position:absolute;max-width:none}
+.studyPal .palPainting{position:absolute;bottom:0;max-width:none;pointer-events:none}
 .studyPal.pal3d :is(.palActor,.palShadow,.palToy){display:none}
 .studyPal.pal3d,.studyPal.pal3d .palFace{transition:none}
 .studyPal.pal3d[data-roam=on] .palToggle{opacity:0;pointer-events:none}

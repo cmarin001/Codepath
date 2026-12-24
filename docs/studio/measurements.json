@@ -1,268 +1,277 @@
 {
  "mango": {
-  "height": 1.196,
+  "height": 1.234,
   "clips": {
    "bat": {
     "seconds": 1.58,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 65,
-    "joint_max": 87,
-    "loop_jump_deg": 0.06
+    "joint_min": 73,
+    "joint_max": 84,
+    "loop_jump_deg": 0.04
    },
    "beg": {
     "seconds": 4,
-    "deepest": -0.115,
-    "highest_low": -0.061,
+    "deepest": -0.098,
+    "highest_low": -0.044,
     "reach_gap": 0,
-    "joint_min": 35,
-    "joint_max": 152,
-    "loop_jump_deg": 0.06
+    "joint_min": 33,
+    "joint_max": 118,
+    "loop_jump_deg": 0.04
    },
    "climb": {
     "seconds": 1.17,
-    "deepest": -0.145,
-    "highest_low": -0.115,
+    "deepest": -0.13,
+    "highest_low": -0.1,
     "reach_gap": 0,
-    "joint_min": 76,
-    "joint_max": 163,
+    "joint_min": 83,
+    "joint_max": 158,
     "loop_jump_deg": 0.04
    },
    "crouch": {
     "seconds": 0.79,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 49,
-    "joint_max": 159
+    "joint_min": 57,
+    "joint_max": 161
    },
    "drink": {
     "seconds": 2,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 60,
-    "joint_max": 83,
-    "loop_jump_deg": 0.06
+    "joint_min": 63,
+    "joint_max": 90,
+    "loop_jump_deg": 0.04
    },
    "eat": {
     "seconds": 2,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 60,
-    "joint_max": 83,
-    "loop_jump_deg": 0.04
+    "joint_min": 63,
+    "joint_max": 90,
+    "loop_jump_deg": 0.06
    },
    "fall": {
     "seconds": 0.79,
-    "deepest": -0.003,
-    "highest_low": 0,
+    "deepest": -0.004,
+    "highest_low": -0.002,
     "reach_gap": 0,
-    "joint_min": 56,
-    "joint_max": 127,
+    "joint_min": 64,
+    "joint_max": 129,
     "loop_jump_deg": 0.04
    },
    "greet": {
     "seconds": 2,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 87,
-    "joint_max": 159,
-    "loop_jump_deg": 0.06
+    "joint_min": 92,
+    "joint_max": 161,
+    "loop_jump_deg": 0.04
    },
    "groom": {
     "seconds": 4,
-    "deepest": -0.08,
-    "highest_low": -0.08,
+    "deepest": -0.061,
+    "highest_low": -0.061,
     "reach_gap": 0,
     "joint_min": 17,
-    "joint_max": 153,
-    "loop_jump_deg": 0.06
+    "joint_max": 118,
+    "loop_jump_deg": 0.04
    },
    "idle": {
     "seconds": 6,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 100,
-    "joint_max": 150,
-    "loop_jump_deg": 0.06
+    "joint_min": 106,
+    "joint_max": 153,
+    "loop_jump_deg": 0.04
    },
    "jump": {
     "seconds": 0.71,
-    "deepest": -0.011,
-    "highest_low": 0.016,
+    "deepest": -0.012,
+    "highest_low": 0.015,
     "reach_gap": 0,
-    "joint_min": 50,
+    "joint_min": 58,
     "joint_max": 180
    },
    "land": {
     "seconds": 0.58,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 41,
-    "joint_max": 159
+    "joint_min": 50,
+    "joint_max": 161
+   },
+   "lounge": {
+    "seconds": 6,
+    "deepest": -0.014,
+    "highest_low": -0.014,
+    "reach_gap": 0,
+    "joint_min": 35,
+    "joint_max": 92,
+    "loop_jump_deg": 0.04
    },
    "piano": {
     "seconds": 2,
-    "deepest": -0.08,
-    "highest_low": -0.08,
+    "deepest": -0.061,
+    "highest_low": -0.061,
     "reach_gap": 0,
-    "joint_min": 47,
-    "joint_max": 72,
-    "loop_jump_deg": 0.06
+    "joint_min": 38,
+    "joint_max": 52,
+    "loop_jump_deg": 0.04
    },
    "play": {
     "seconds": 2,
-    "deepest": -0.08,
-    "highest_low": -0.08,
+    "deepest": -0.061,
+    "highest_low": -0.061,
     "reach_gap": 0,
-    "joint_min": 41,
+    "joint_min": 25,
     "joint_max": 180,
-    "loop_jump_deg": 0.06
+    "loop_jump_deg": 0.04
    },
    "pounce": {
     "seconds": 1,
-    "deepest": -0.011,
-    "highest_low": 0.201,
+    "deepest": -0.012,
+    "highest_low": 0.236,
     "reach_gap": 0,
-    "joint_min": 50,
+    "joint_min": 58,
     "joint_max": 180
    },
    "run": {
     "seconds": 0.5,
     "deepest": -0.051,
-    "highest_low": 0.014,
-    "reach_gap": 0.043,
-    "joint_min": 33,
+    "highest_low": 0.013,
+    "reach_gap": 0.035,
+    "joint_min": 42,
     "joint_max": 180,
     "loop_jump_deg": 0.06,
-    "speed": 3.238,
-    "slide": 0.093
+    "speed": 3.239,
+    "slide": 0.037
    },
    "sad": {
     "seconds": 4,
-    "deepest": -0.08,
-    "highest_low": -0.08,
+    "deepest": -0.061,
+    "highest_low": -0.061,
     "reach_gap": 0,
-    "joint_min": 47,
-    "joint_max": 133,
-    "loop_jump_deg": 0.06
+    "joint_min": 46,
+    "joint_max": 108,
+    "loop_jump_deg": 0.04
    },
    "scratch": {
     "seconds": 1.42,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 56,
+    "joint_min": 63,
     "joint_max": 180,
     "loop_jump_deg": 0.06
    },
    "sit": {
     "seconds": 6,
-    "deepest": -0.08,
-    "highest_low": -0.08,
+    "deepest": -0.061,
+    "highest_low": -0.061,
     "reach_gap": 0,
-    "joint_min": 47,
-    "joint_max": 150,
-    "loop_jump_deg": 0.06
+    "joint_min": 46,
+    "joint_max": 117,
+    "loop_jump_deg": 0.04
    },
    "sleep": {
     "seconds": 4,
-    "deepest": -0.03,
+    "deepest": -0.031,
     "highest_low": -0.03,
     "reach_gap": 0,
-    "joint_min": 58,
-    "joint_max": 108,
-    "loop_jump_deg": 0.13
+    "joint_min": 52,
+    "joint_max": 99,
+    "loop_jump_deg": 0.19
    },
    "sneak": {
     "seconds": 1.58,
     "deepest": -0.035,
-    "highest_low": -0.011,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 47,
-    "joint_max": 81,
-    "loop_jump_deg": 0.06,
+    "joint_min": 56,
+    "joint_max": 84,
+    "loop_jump_deg": 0.04,
     "speed": 0.222,
-    "slide": 0.06
+    "slide": 0.062
    },
    "sniff": {
     "seconds": 3,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
-    "joint_min": 62,
-    "joint_max": 159,
-    "loop_jump_deg": 0.06
+    "joint_min": 66,
+    "joint_max": 161,
+    "loop_jump_deg": 0.04
    },
    "stretch": {
     "seconds": 3,
-    "deepest": -0.011,
-    "highest_low": -0.011,
+    "deepest": -0.012,
+    "highest_low": -0.012,
     "reach_gap": 0,
     "joint_min": 105,
-    "joint_max": 159,
-    "loop_jump_deg": 0.06
+    "joint_max": 161,
+    "loop_jump_deg": 0.04
    },
    "think": {
     "seconds": 2.5,
-    "deepest": -0.08,
-    "highest_low": -0.08,
+    "deepest": -0.061,
+    "highest_low": -0.061,
     "reach_gap": 0,
-    "joint_min": 47,
-    "joint_max": 146,
-    "loop_jump_deg": 0
+    "joint_min": 46,
+    "joint_max": 115,
+    "loop_jump_deg": 0.04
    },
    "turn": {
     "seconds": 1.58,
-    "deepest": -0.011,
-    "highest_low": -0.009,
-    "reach_gap": 0.068,
-    "joint_min": 71,
+    "deepest": -0.012,
+    "highest_low": -0.01,
+    "reach_gap": 0.059,
+    "joint_min": 78,
     "joint_max": 180,
-    "loop_jump_deg": 0.06
+    "loop_jump_deg": 0.2
    },
    "type": {
     "seconds": 2,
-    "deepest": -0.035,
-    "highest_low": -0.035,
+    "deepest": -0.036,
+    "highest_low": -0.036,
     "reach_gap": 0,
-    "joint_min": 38,
-    "joint_max": 86,
-    "loop_jump_deg": 0.04
+    "joint_min": 32,
+    "joint_max": 81,
+    "loop_jump_deg": 0.06
    },
    "wake": {
     "seconds": 3.58,
-    "deepest": -0.08,
-    "highest_low": -0.023,
+    "deepest": -0.061,
+    "highest_low": -0.022,
     "reach_gap": 0,
-    "joint_min": 46,
-    "joint_max": 148
+    "joint_min": 45,
+    "joint_max": 115
    },
    "walk": {
     "seconds": 1,
     "deepest": -0.035,
-    "highest_low": -0.011,
-    "reach_gap": 0.007,
-    "joint_min": 72,
+    "highest_low": -0.012,
+    "reach_gap": 0.002,
+    "joint_min": 79,
     "joint_max": 180,
-    "loop_jump_deg": 0.06,
+    "loop_jump_deg": 0.04,
     "speed": 0.531,
-    "slide": 0.096
+    "slide": 0.113
    },
    "win": {
     "seconds": 1.17,
-    "deepest": -0.011,
-    "highest_low": 0.13,
+    "deepest": -0.012,
+    "highest_low": 0.126,
     "reach_gap": 0,
-    "joint_min": 68,
+    "joint_min": 75,
     "joint_max": 180,
-    "loop_jump_deg": 0.06
+    "loop_jump_deg": 0.04
    }
   }
  },
@@ -595,14 +604,14 @@
   }
  },
  "pet-mango.glb": {
-  "bytes": 2414980,
-  "triangles": 53170,
-  "vertices": 27930,
-  "animations": 29,
-  "materials": 13,
+  "bytes": 3262148,
+  "triangles": 72272,
+  "vertices": 57711,
+  "animations": 30,
+  "materials": 15,
   "textures": 0,
   "errors": 0,
-  "warnings": 41
+  "warnings": 227
  },
  "pet-limon.glb": {
   "bytes": 2365588,

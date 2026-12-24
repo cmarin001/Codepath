@@ -111,7 +111,7 @@ Programs run in the page on a runner for the part of each language that the leve
 
 ### The Mouse in the Moonlit Garden
 
-Open `/#motiff-garden`. A 30-second film leads into three missions in 3D, where the mouse reacts to the learner's program. Each mission has four maps, and **+ New garden** grows more. It is open from the start, and saves to the same progress as the worlds.
+Open `/#motiff-garden`. A one-minute anime short, *The Sixth Note*, leads into three missions in 3D, where the mouse reacts to the learner's program. Each mission has four maps, and **+ New garden** grows more. It is open from the start, and saves to the same progress as the worlds.
 
 Every animal, garden piece, film frame and sound is made by scripts. One command rebuilds them, on Windows or Linux, and skips what did not change:
 

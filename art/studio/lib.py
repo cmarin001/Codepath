@@ -77,7 +77,7 @@ class Fur:
         pick = rng.choice(nt, count, p=area/area.sum()); b = rng.random((count, 2)); f = b.sum(1) > 1; b[f] = 1 - b[f]; w = np.c_[1 - b.sum(1), b]
         self.tri, self.w = tri[pick], w.astype('f'); length = (uv[loops[pick], 0] * w).sum(1); shade = (uv[loops[pick], 1] * w).sum(1)
         root = (p[pick] * w[..., None]).sum(1); self.rest = self.frames(co)
-        nrm = np.empty(len(me.vertices)*3, 'f'); me.vertices.foreach_get('normal', nrm); nrm = nrm.reshape(-1, 3); normal = (nrm[self.tri] * w[..., None]).sum(1); normal /= np.linalg.norm(normal, axis=1)[:, None]
+        nrm = np.empty(len(me.vertices)*3, 'f'); me.vertices.foreach_get('normal', nrm); nrm = nrm.reshape(-1, 3); nrm = -nrm if short and ((co - co.mean(0))*nrm).sum() < 0 else nrm; normal = (nrm[self.tri] * w[..., None]).sum(1); normal /= np.linalg.norm(normal, axis=1)[:, None]
         # Neighbouring hairs lean together into locks: each follows the nearest of a few guides.
         fine = 26 * max(1, (.7/co[:, 2].max())**.8); cell = np.floor(root * fine + .35*np.sin(root[:, [1, 2, 0]] * fine * 1.54)); key = (cell * [73856093, 19349663, 83492791]).sum(1).astype('i8'); _, lock = np.unique(key, return_inverse=True)
         lean = rng.normal(0, .20, (lock.max()+1, 3))[lock] + rng.normal(0, .07, (count, 3)); tall = (.74 + .26*rng.random(lock.max()+1))[lock] * (.72 + .28*rng.random(count))
@@ -108,9 +108,9 @@ def grow(who, objects, count, thick=.0021):
     mat = fur_material(who); out = []
     for o in objects:
         big = o.name.startswith('body'); lid = o.name.startswith('lid')      # velvet in the colour of the cheek, so a closed eye looks like the rest of the face
-        if lid: o.data.attributes['Coat'].data.foreach_set('color', np.tile([1, 0, .25, .22], len(o.data.vertices)).astype('f'))
+        if lid: o.data.attributes['Coat'].data.foreach_set('color', np.tile([.7, 0, 0, 0], len(o.data.vertices)).astype('f'))
         under_material(who, o)
-        out.append(Fur(o, who, count if big else count // (9 if lid else 26), seed=len(out)+1, mat=mat, thick=thick*(.6 if lid else 1), short=.10 if lid else 0))
+        out.append(Fur(o, who, count if big else count // (9 if lid else 26), seed=len(out)+1, mat=mat, thick=thick*(.6 if lid else 1), short=.05 if lid else 0))
     return out
 
 IRIS = {'mango': ('#0d3a2a', '#3f9a58', '#c6ed84'), 'limon': ('#052f27', '#1f9d68', '#57efae'), 'mouse': ('#0a0605', '#1c100c', '#4a2a1c')}
@@ -155,11 +155,15 @@ def face(parts):
         mid = sum((v.co - c for v in p.data.vertices), Vector()).normalized(); side = mid.cross(Vector((0, 0, 1))).normalized()
         def wide(v, c=c, side=side): d = v - c; r = d.length; return c + (d + side*d.dot(side)*1.15).normalized()*r
         key(p, 'wide', wide)
-    for l in get('lid'):      # a fine dark line along the edge of the lid
-        n = 24; ring = [v.co.copy() for v in l.data.vertices][-n:]; c = sum(ring, Vector())/n; v, f = [], []
+    for l in get('lid'):      # wide enough to close from every side, with a dark line that shows when it is shut
+        ball = min(get('eyeDark'), key=lambda e: (sum((v.co for v in e.data.vertices), Vector())/len(e.data.vertices) - sum((v.co for v in l.data.vertices), Vector())/len(l.data.vertices)).length); c = sum((v.co for v in ball.data.vertices), Vector())/len(ball.data.vertices); pole = (l.data.vertices[0].co - c).normalized()
+        for v in l.data.vertices:
+            d = v.co - c; a = pole.angle(d)
+            if a > .01: v.co = c + Matrix.Rotation(a*.15, 3, pole.cross(d).normalized()) @ d
+        arc = [l.data.vertices[1 + 4*24 + k % 24].co.copy() for k in range(12, 25)]; n = len(arc); v, f = [], []      # the lower half of one ring: a resting smile of an eye
         for k in range(n):
-            t = (ring[(k+1) % n] - ring[k-1]).normalized(); a = (ring[k] - c).normalized(); b = t.cross(a); v += [ring[k] + a*.0045*math.cos(q*1.2566) + b*.0045*math.sin(q*1.2566) for q in range(5)]
-        for k in range(n): f += [(k*5+q, k*5+(q+1) % 5, ((k+1) % n)*5+(q+1) % 5, ((k+1) % n)*5+q) for q in range(5)]
+            t = (arc[min(n-1, k+1)] - arc[max(0, k-1)]).normalized(); a = (arc[k] - c).normalized(); b = t.cross(a); thick = .0085*(.35 + .65*math.sin(math.pi*k/(n-1))); v += [arc[k] + a*.019 + a*thick*math.cos(q*1.0472) + b*thick*math.sin(q*1.0472) for q in range(6)]
+        for k in range(n-1): f += [(k*6+q, k*6+(q+1) % 6, (k+1)*6+(q+1) % 6, (k+1)*6+q) for q in range(6)]
         like(l, 'lash', v, f, dark)
     for m in get('mouth'):
         w = max(abs(v.co.x) for v in m.data.vertices)

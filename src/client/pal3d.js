@@ -98,7 +98,7 @@ export function createWalker(size,floorId='floor'){
 /* ---------- coats: palettes for the masks painted in Blender ---------- */
 // base, patches, underside, points, stripes, then the strength of each mask
 const natural={
- mango:['#ffbe80','#ee793c','#fffaf4','#ff9a52','#a6391b',.88,1,0,.82],
+ mango:['#ffc58d','#f59a57','#fffdfb','#ff9a52','#cf5a2a',.88,1,0,.95],
  limon:['#ff9737','#ed6615','#ffdf9b','#df7a26','#a43609',.88,1,0,.94],
  nova:['#b3c0cf','#7d90a6','#f8fafc','#7d90a6','#46566d',.85,1,0,.88],
  ember:['#f08a3e','#c85a1e','#fff7ea','#2c2024','#2c2024',.85,1,1,0],
@@ -112,7 +112,7 @@ const plush={mango:.116,limon:.108,nova:.102,ember:.092,moss:.080,vesper:.042,mo
 const grain={mouse:3.2}
 // Darker beneath the lid, with light reflected in the lower iris.
 const irisTones={
- mango:['#154c3a','#c6ed84'],limon:['#074237','#57efae'],nova:['#75310b','#ffce57'],
+ mango:['#3f8a45','#c9ee8c'],limon:['#074237','#57efae'],nova:['#75310b','#ffce57'],
  ember:['#622610','#ffae3b'],moss:['#371b15','#c2773b'],vesper:['#813d0b','#ffd958']
 }
 // Keyed by position in the market list.
@@ -140,6 +140,25 @@ function coat(E,who,look){
 }
 
 /* ---------- the animal ---------- */
+// Light as an illustrator paints it: a soft edge between light and shade, shade that stays colourful
+// (lilac on white, rust on orange), and a golden line where the sun catches the coat. It needs no lamps.
+const painted=(E,opt={})=>{
+ const m=new E.MeshLambertMaterial({vertexColors:true,side:opt.leaf?E.DoubleSide:0,...opt.color?{color:opt.color,vertexColors:false}:{}})
+ m.onBeforeCompile=s=>{
+   if(opt.leaf)s.vertexShader='attribute float press;attribute vec3 _root;\n'+s.vertexShader.replace('#include <begin_vertex>','vec3 transformed=mix(_root,position,vec3(press));')
+   s.fragmentShader=s.fragmentShader.replace('#include <opaque_fragment>',`
+    vec3 n=normalize(vNormal);${opt.leaf?'':'if(!gl_FrontFacing)n=-n;'}
+    float key=dot(n,normalize(vec3(-.52,.70,.50))),lit=smoothstep(-.10,.42,key),deep=smoothstep(-.05,-.65,key);
+    vec3 c=diffuseColor.rgb;float warm=smoothstep(.04,.40,c.r-c.b);
+    vec3 shade=c*mix(vec3(.66,.60,.80),vec3(.80,.47,.36),warm);
+    c=mix(shade,c*mix(vec3(1.),vec3(1.05,1.03,.96),warm),lit);c=mix(c,shade*vec3(.80,.72,.84),deep*.7);
+    float rim=pow(1.-clamp(abs(n.z),0.,1.),2.6)*smoothstep(-.1,.6,dot(n,normalize(vec3(-.65,.72,-.1))));
+    c+=vec3(1.,.66,.28)*rim*.55;outgoingLight=c;
+    #include <opaque_fragment>`)
+ }
+ m.customProgramCacheKey=()=>'painted'+!!opt.leaf+!!opt.color
+ return m
+}
 let engine
 const load=()=>engine??=import('./three-engine.js')
 const files=new Map()
@@ -173,8 +192,9 @@ export async function animal(who,host){
  const shadow=new E.Mesh(new E.PlaneGeometry(1,1.9),new E.MeshBasicMaterial({map:new E.CanvasTexture(disc),transparent:true,depthWrite:false}))
  shadow.rotation.x=-Math.PI/2;shadow.position.y=.004;turn.add(shadow)
 
- const skins=[],gear=new Map(),props=[],shells=host?.shells||(innerWidth<700?12:22),fine=grain[who]||1
  const meshes=[];model.traverse(o=>{if(o.isMesh)meshes.push(o)})
+ const locks=!!meshes.find(o=>o.material.name==='locks')
+ const skins=[],gear=new Map(),props=[],shells=host?.shells||(innerWidth<700?12:22),fine=grain[who]||1
  for(const o of meshes){
    o.frustumCulled=false
    // Held only during its own movement, such as the bamboo in 'munch'.
@@ -207,14 +227,15 @@ export async function animal(who,host){
      o.material=new E.MeshStandardMaterial({vertexColors:true,roughness:.22})
    }
    if(host)o.castShadow=true
-   if(o.material.name!=='fur')continue
+   if(locks&&!host&&/^(pink|coral|cream)$/.test(o.material.name))o.material=painted(E,{color:o.material.color})
+   if(o.material.name!=='fur'&&o.material.name!=='locks')continue
    const mask=o.geometry.attributes.color,pigment=new E.BufferAttribute(new Float32Array(mask.count*3),3)
    o.geometry.setAttribute('color',pigment)
    const press=new E.BufferAttribute(new Float32Array(mask.count).fill(1),1)
    o.geometry.setAttribute('press',press)
-   skins.push({mask,pigment,shade:o.geometry.attributes.uv,press,at:o.geometry.attributes.position})
-   o.material=new E.MeshStandardMaterial({vertexColors:true,roughness:.95})
-   const hairy=mask.count>2500
+   skins.push({mask,pigment,shade:o.geometry.attributes.uv,press,at:o.geometry.attributes._root||o.geometry.attributes.position,tip:o.geometry.attributes._root&&o.geometry.attributes.position})
+   o.material=locks&&!host?painted(E,{leaf:o.material.name==='locks'}):new E.MeshStandardMaterial({vertexColors:true,roughness:.95,side:o.material.name==='locks'?E.DoubleSide:0})
+   const hairy=mask.count>2500&&!locks
    for(let i=1;hairy&&i<=shells;i++){
      const h=i/shells,layer=o.clone()
      layer.material=new E.MeshStandardMaterial({vertexColors:true,roughness:1})
@@ -241,9 +262,11 @@ export async function animal(who,host){
    if(!flat.has(id)){
      const cloth=[]
      for(const {geometry} of gear.get(id)||[]){const p=geometry.attributes.position;for(let i=0;i<p.count;i++)cloth.push(p.getX(i),p.getY(i),p.getZ(i))}
-     flat.set(id,skins.map(({at})=>Float32Array.from({length:at.count},(_,i)=>{
-       const x=at.getX(i),y=at.getY(i),z=at.getZ(i);let near=1
-       for(let k=0;k<cloth.length;k+=3){const a=cloth[k]-x,b=cloth[k+1]-y,c=cloth[k+2]-z,d=a*a+b*b+c*c;if(d<near)near=d}
+     flat.set(id,skins.map(({at,tip})=>Float32Array.from({length:at.count},(_,i)=>{
+       const x=at.getX(i),y=at.getY(i),z=at.getZ(i);let near=1,above=0
+       for(let k=0;k<cloth.length;k+=3){const a=cloth[k]-x,b=cloth[k+1]-y,c=cloth[k+2]-z,d=a*a+b*b+c*c;if(d<near){near=d;above=b<-.01}}
+       if(above&&locks&&(id===-1||id>5&&id<9))return 1     // long hair falls over a collar
+       if(tip){const x=tip.getX(i),y=tip.getY(i),z=tip.getZ(i);for(let k=0;k<cloth.length;k+=3)near=Math.min(near,(cloth[k]-x)**2+(cloth[k+1]-y)**2+(cloth[k+2]-z)**2);return clamp((Math.sqrt(near)-.05)/.06,.03,1)}
        return .22+.78*clamp((Math.sqrt(near)-.062)/.045,0,1)
      })))
    }
@@ -314,7 +337,7 @@ export async function animal(who,host){
        p.rotation.y=state==='bat'&&k!==14?t*2:0
      }
    },
-   draw(dt){for(const [clip,o] of props)o.visible=pet.clip===clip;mixer.update(dt);renderer?.render(scene,camera)},
+   draw(dt,visible=true){for(const [clip,o] of props)o.visible=pet.clip===clip;mixer.update(dt);if(visible)renderer?.render(scene,camera)},
    dispose(){
      mixer.stopAllAction()
      turn.traverse(o=>{o.geometry?.dispose();o.material?.dispose?.()});turn.removeFromParent()
@@ -341,10 +364,15 @@ const poses={idle:'sit',type:'type',think:'think',run:'think',trace:'think',walk
 // Little surprises mixed into every outing.
 const tricks=['spin','five','beg']
 
+// The portrait itself, for animals that have a rig for it. Without it the 3D body does everything.
+const paint=who=>import('./painting.js').then(m=>m.living(who)).catch(()=>null)
+const moods={idle:'rest',tip:'rest',type:'type',think:'think',run:'think',trace:'think',tilt:'think',win:'happy',play:'happy',five:'happy',leap:'happy',signal:'happy',retry:'rest',cry:'rest',mope:'rest',doze:'doze',watch:'rest',perch:'rest'}
+
 export async function open({root,face,who,view,place}){
- const pet=await animal(who)
- face.append(pet.canvas)
- let size=100,mode='paused',pose='idle',mood=0,roamUntil=0,nextMove=0,homeX=null,boxes=[],scanned=0,last=0,frame=0,yaw=-.6,restClip='sit',restUntil=0,perform=null,alive=true,time=0,rested=0,shown=0,spin=0,strollAt=8
+ const [pet,art]=await Promise.all([animal(who),paint(who)])
+ face.append(pet.canvas);if(art)face.append(art.canvas)
+ let dressed=false,shownArt=0,napAt=70,pointer=null
+ let size=100,mode='paused',pose='idle',mood=0,roamUntil=0,nextMove=0,homeX=null,boxes=[],scanned=0,last=0,frame=0,yaw=-.6,restClip='sit',restUntil=0,perform=null,alive=true,time=0,rested=0,shown=0,spin=0,strollAt=art?16:5
  const walker=createWalker(size)
  const box=()=>{const v=view();return {x0:v.x,x1:v.x+v.w,y0:v.y,y1:v.y+v.h}}
  const floor=()=>{const b=box();return {id:'floor',x0:b.x0,x1:b.x1,y:b.y1-3}}
@@ -364,7 +392,7 @@ export async function open({root,face,who,view,place}){
    const live=boxes.filter(el=>el.isConnected).map(el=>{const r=el.getBoundingClientRect();return {id:el,x0:r.left,x1:r.right,y:r.top}})
    return [...surfaces(live,box(),size),floor()]
  }
- const homeAt=()=>{const b=box();return homeX===null?b.x1-size*.62:b.x0+homeX*(b.x1-b.x0)}
+ const homeAt=()=>{const b=box();return homeX===null?b.x1-size*(art?.82:.62):b.x0+homeX*(b.x1-b.x0)}
  const roaming=()=>time<roamUntil
  function goHome(list,fast){
    if(walker.on==='floor')return walker.go(walker.route(list,'floor',homeAt()),fast)
@@ -380,8 +408,8 @@ export async function open({root,face,who,view,place}){
  function rest(){
    if(mood>=3)return 'sad'
    if(time>restUntil){
-     restClip=['sit','groom','sit','beg','idle','sit','play','stretch','sit','turn','sleep'][rested++%11]
-     restUntil=time+pet.length(restClip)*(restClip==='sleep'?14:restClip==='sit'?3:1)
+     restClip=['lounge','groom','sit','beg','idle','lounge','play','stretch','sit','turn','sleep'][rested++%11]
+     restUntil=time+pet.length(restClip)*(restClip==='sleep'?14:restClip==='sit'||restClip==='lounge'?3:1)
    }
    return restClip
  }
@@ -407,7 +435,7 @@ export async function open({root,face,who,view,place}){
            else{perform=null;nextMove=time+.01;wander(list)}
          }
        }else if(returning){
-         if(walker.on==='floor'&&Math.abs(walker.x-homeAt())<size*.3){returning=false;strollAt=time+9+Math.random()*10}
+         if(walker.on==='floor'&&Math.abs(walker.x-homeAt())<size*.3){returning=false;strollAt=time+(art?22:5)+Math.random()*(art?20:7)}
          else goHome(list,!strolling)
        }else if(strolling){
          // Look around where the walk ended, then go back.
@@ -440,13 +468,28 @@ export async function open({root,face,who,view,place}){
    pet.toy(s==='stand'?pet.clip==='bat'?'bat':'rest':null,time,pose==='hunt'?19:18)
    root.dataset.roam=roaming()||returning||walker.busy()&&s!=='held'?'on':'off'
    place(walker.x-size/2,walker.y-size,size)
-   pet.draw(mode==='paused'?0:dt)
+   // Settled, he is the painting. The 3D body takes over to walk, to climb and for tricks, or when he wears something.
+   const settled=art&&!dressed&&(s==='stand'||mode==='paused')&&!(roaming()&&perform)&&(moods[pose]||mood>=3)
+   shownArt=mode==='paused'?+!!settled:clamp(shownArt+(settled?dt:-dt)*7,0,1)
+   if(art){
+     art.canvas.style.opacity=shownArt;pet.canvas.style.opacity=1-shownArt
+     const sad=mood>=3||pose==='retry'||pose==='cry'||pose==='mope'
+     if(time>napAt+14||pose!=='idle')napAt=time+70+Math.random()*60
+     if(shownArt){
+       if(mode==='paused')art.still(+sad)
+       else art.draw(dt,moods[pose]==='rest'&&time>napAt&&!busy()?'doze':moods[pose]||'rest',sad,pointer&&now-pointer.at<2500?{x:clamp((pointer.x-walker.x)/size/3,-1,1),y:clamp((pointer.y-walker.y+size*.8)/size/3,-1,1)}:null)
+     }
+   }
+   if(shownArt<1)pet.draw(mode==='paused'?0:dt)
+   else pet.draw(dt,false)
    if(mode==='free')frame=requestAnimationFrame(tick)
  }
  let returning=false,strolling=false
  // Stay still while the learner writes, uses the companion or watches a film.
  const busy=()=>root.matches(':hover,:focus-within')||/^(INPUT|TEXTAREA|SELECT|VIDEO)$/.test(document.activeElement?.tagName||'')||!!document.activeElement?.isContentEditable
  const wake=()=>{if(alive&&!frame){last=performance.now();frame=requestAnimationFrame(tick)}}
+ const seen=e=>{pointer={x:e.clientX,y:e.clientY,at:performance.now()}}
+ if(art)addEventListener('pointermove',seen,{passive:true})
  document.addEventListener('visibilitychange',wake)
  const scrolled=()=>{if(mode==='paused')wake()}
  document.addEventListener('scroll',scrolled,{capture:true,passive:true})
@@ -454,12 +497,13 @@ export async function open({root,face,who,view,place}){
    who,
    layout(px){
      const first=size!==px
-     size=px;walker.resize(px);if(first)pet.size(px)
+     size=px;walker.resize(px)
+     if(first){pet.size(px);if(art){const w=px*1.42;art.size(w,.9);art.canvas.style.left=`calc(50% - ${w/2}px)`}}
      if(!walker.x&&!walker.y)walker.put(homeAt(),floor())
      else if(walker.on==='floor'&&!walker.plan&&walker.state==='stand')walker.put(homeAt(),floor())
      scanned=0;wake()
    },
-   look(v){pet.dress(v);wake()},
+   look(v){pet.dress(v);dressed=Object.values(v).some(Boolean);wake()},
    pose(kind,level){
      pose=kind;mood=level;restUntil=0;wake()
    },
@@ -493,8 +537,8 @@ export async function open({root,face,who,view,place}){
      homeX=clamp((((rect.left+rect.right)/2>mid?rect.left-size:rect.right+size)-b.x0)/(b.x1-b.x0),.05,.95)
      returning=true;strolling=false;wake()
    },
-   debug:()=>({x:walker.x,y:walker.y,state:walker.state,on:walker.on==='floor'?'floor':walker.on?.className||walker.on?.tagName||null,clip:pet.clip,list:scan(0).length}),
-   close(){alive=false;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});pet.dispose()}
+   debug:()=>({x:walker.x,y:walker.y,state:walker.state,on:walker.on==='floor'?'floor':walker.on?.className||walker.on?.tagName||null,clip:pet.clip,painting:shownArt,list:scan(0).length}),
+   close(){alive=false;cancelAnimationFrame(frame);document.removeEventListener('visibilitychange',wake);document.removeEventListener('scroll',scrolled,{capture:true});removeEventListener('pointermove',seen);art?.dispose();pet.dispose()}
  }
 }
 

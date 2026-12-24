@@ -32,8 +32,8 @@ const dir=[__dirname+'/../dist/',__dirname+'/../public/'].find(d=>fs.existsSync(
  const clips=f=>glb(f).animations.map(x=>x.name);for(const n of ['idle','scurry','alert','nibble','startle','bow'])assert(clips('pet-mouse.glb').includes(n),'mouse '+n)
  for(const who of ['mango','limon'])for(const n of ['walk','run','sneak','jump','eat','drink','greet','bat','sit','win','sad','pounce','climb','wake','groom','stretch','sleep','beg'])assert(clips('pet-'+who+'.glb').includes(n),who+' '+n)
  // The film is a real one, it can start before it is whole, and its words cover it in both languages.
- const {film,captions}=await load('garden-film.js'),mp4=fs.readFileSync(dir+film.src);assert.equal(mp4.toString('latin1',4,8),'ftyp');assert(mp4.indexOf('moov')<mp4.indexOf('mdat'));assert(mp4.length<6e6)
+ const {film,captions}=await load('garden-film.js'),mp4=fs.readFileSync(dir+film.src);assert.equal(mp4.toString('latin1',4,8),'ftyp');assert(mp4.indexOf('moov')<mp4.indexOf('mdat'));assert(mp4.length<16e6)
  const at=mp4.indexOf('mvhd');assert(Math.abs(mp4.readUInt32BE(at+20)/mp4.readUInt32BE(at+16)-film.seconds)<.3,'length of the film');assert(film.seconds>20)
- assert.equal(captions.length,7);captions.forEach((c,i)=>{assert(c.en&&c.es&&c.en!==c.es&&c.from<c.to&&c.to<=film.seconds&&(!i||c.from>=captions[i-1].to));assert(!/\{/.test(c.en+c.es))})
+ assert(captions.length>=12);captions.forEach((c,i)=>{assert(c.en&&c.es&&c.en!==c.es&&c.from<c.to&&c.to<=film.seconds&&(!i||c.from>=captions[i-1].to));assert(!/\{/.test(c.en+c.es))})
  console.log('The garden passed: rules, 300 new maps, models and film.')
 })().catch(e=>{console.error(e);process.exitCode=1})

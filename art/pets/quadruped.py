@@ -179,7 +179,7 @@ def stage(name, who=None):
     STAGES.append(name); folder = os.environ.get('STAGE_DIR')
     if not folder: return
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'studio')); import lib
-    sc = lib.renderer(420, 420, 24); had = set(bpy.data.objects); top = max((v.co.z for v in bpy.data.objects['body'].data.vertices)); k = top/1.35
+    sc = lib.renderer(420, 420, 24); had = set(bpy.data.objects); vs = [v.co for v in bpy.data.objects['body'].data.vertices]; k = max(max(v.z for v in vs)/1.35, (max(v.y for v in vs) - min(v.y for v in vs))/1.25 if who == 'mouse' or not who else 0)
     lib.world((.42, .46, .56), .55); lib.light('AREA', 'k1', (-3*k, -4*k, 4.5*k), 420*k*k, (1, .93, .84), 2.4*k, (0, 0, .5*k)); lib.light('AREA', 'k2', (4*k, -2.5*k, 2*k), 110*k*k, (.75, .84, 1), 3*k, (0, 0, .5*k)); c = lib.camera(70); lib.aim(c, (2.9*k, -3.7*k, 1.8*k), (0, .06*k, .6*k))
     hidden = [o for o in bpy.data.objects if o.name.startswith(('gear_', 'prop_')) and o.name != 'gear_-1' and not o.hide_render]
     for o in hidden: o.hide_render = True
@@ -256,9 +256,34 @@ class Rig:
         o.animation_data.action = None
         return act
 
+def pack(path):
+    """Normals, weights, colours and uv in one or two bytes instead of four. Half the download, no visible change."""
+    import json, struct
+    import numpy as np
+    raw = open(path, 'rb').read(); n = struct.unpack('<I', raw[12:16])[0]; g = json.loads(raw[20:20+n]); data = raw[28+n:]; wide = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+    views = [data[v.get('byteOffset', 0):v.get('byteOffset', 0) + v['byteLength']] for v in g['bufferViews']]; done = set()
+    for m in g['meshes']:
+        for p in m['primitives']:
+            for name, i in p['attributes'].items():
+                a = g['accessors'][i]; kind = {'NORMAL': (5120, 'b', 127), 'WEIGHTS_0': (5121, 'B', 255), 'COLOR_0': (5121, 'B', 255), 'TEXCOORD_0': (5123, '<H', 65535)}.get(name)
+                if not kind or i in done: continue
+                done.add(i); v = g['bufferViews'][a['bufferView']]; assert not v.get('byteStride') and not a.get('byteOffset'), 'expected one tight view per attribute'
+                k = wide[a['type']]; q = np.frombuffer(views[a['bufferView']], '<f4' if a['componentType'] == 5126 else '<u2').reshape(-1, k).astype('f8') / (1 if a['componentType'] == 5126 else 65535)
+                if name == 'TEXCOORD_0' and (q.min() < 0 or q.max() > 1): continue
+                q = np.rint(q * kind[2])
+                if name == 'WEIGHTS_0': q[np.arange(len(q)), q.argmax(1)] += 255 - q.sum(1)      # still adds up to one
+                out = q.astype(kind[1])
+                if name == 'NORMAL': out = np.pad(out, ((0, 0), (0, 1))); v['byteStride'] = 4
+                views[a['bufferView']] = out.tobytes(); a['componentType'] = kind[0]; a['normalized'] = True; a.pop('min', 0); a.pop('max', 0)
+    body = b''
+    for v, d in zip(g['bufferViews'], views): body += bytes(-len(body) % 4); v['byteOffset'] = len(body); v['byteLength'] = len(d); body += d
+    body += bytes(-len(body) % 4); g['buffers'] = [{'byteLength': len(body)}]
+    for key in ('extensionsUsed', 'extensionsRequired'): g[key] = sorted({*g.get(key, []), 'KHR_mesh_quantization'})
+    head = json.dumps(g, separators=(',', ':')).encode(); head += b' ' * (-len(head) % 4)
+    with open(path, 'wb') as f: f.write(struct.pack('<4sIIII', b'glTF', 2, 28 + len(head) + len(body), len(head), 0x4E4F534A) + head + struct.pack('<II', len(body), 0x004E4942) + body)
 def export(path, step=2):
     bpy.ops.object.select_all(action='SELECT')
     bpy.ops.export_scene.gltf(filepath=path, export_format='GLB', use_selection=True,
         export_animation_mode='NLA_TRACKS', export_force_sampling=True, export_def_bones=True,
         export_frame_step=step, export_vertex_color='ACTIVE', export_yup=True, export_skins=True,
-        export_optimize_animation_size=True, export_materials='EXPORT', export_apply=False)
+        export_optimize_animation_size=True, export_attributes=True, export_materials='EXPORT', export_apply=False)

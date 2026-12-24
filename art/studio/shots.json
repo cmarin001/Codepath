@@ -1,52 +1,723 @@
 {
- "id": "moonlit-garden-intro",
- "title": {"en": "The Mouse in the Moonlit Garden", "es": "El ratón en el jardín bajo la luna"},
- "fps": 24, "size": [1280, 720], "samples": 40,
- "garden": ["##.######", "##....###", "#####.###", "##f...###", "##.######", "##.....W#", "#######.#"],
+ "id": "the-sixth-note",
+ "title": {
+  "en": "The Sixth Note",
+  "es": "La sexta nota"
+ },
+ "fps": 24,
+ "size": [
+  1280,
+  720
+ ],
+ "garden": [
+  "##.######",
+  "##....###",
+  "#####.###",
+  "##f...###",
+  "##.######",
+  "##.....W#",
+  "#######.#"
+ ],
  "shots": [
-  {"id": "s1", "scene": "garden", "seconds": 4.5, "objective": "Show where the story happens: one warm house in a quiet night.", "emotion": "calm",
-   "camera": [[0, [9.4, -10.2, 4.6], [2.2, 4, 5.0], 30], [4.5, [6.6, -5.6, 1.9], [3.7, 1.6, 1.75], 34]], "focus": "target",
-   "mouse": {"at": [[0, 5.6, -1.5], [2.0, 5.6, -1.5], [4.0, 3.3, -1.45], [4.5, 3.2, -0.6]], "clips": [[0, "alert"], [2.0, "scurry"]]},
-   "caption": {"en": "At the edge of the garden there is a small house.", "es": "En el borde del jardín hay una casa pequeña."}, "sound": [["wind", 0], ["crickets", 0], ["music", 0], ["patter", 2.1]]},
-  {"id": "s2", "scene": "room", "seconds": 4, "objective": "Introduce Mango asleep beside the fire. One ear hears something first.", "emotion": "warm",
-   "lights": [[1.9, -2.6, 2.0, 46, [1, 0.80, 0.60], 1.6, -0.6, 0.0, 0.5]],
-   "camera": [[0, [2.3, -3.3, 1.75], [-0.95, 0.9, 0.80], 36], [4, [1.05, -1.95, 1.05], [-0.85, 0.2, 0.46], 40]], "focus": "mango",
-   "mango": {"at": [[0, -1.3, 0.5]], "turn": -0.45, "lift": 0.13, "clips": [[0, "sleep"]], "ears": 0, "twitch": 3.1, "smile": 0.6},
-   "caption": {"en": "By the fire, {hero} was fast asleep.", "es": "Junto al fuego, {hero} dormía profundamente."}, "sound": [["fire", 0], ["squeak", 3.0]]},
-  {"id": "s3", "scene": "room", "seconds": 4.5, "objective": "A mouse comes for a crumb, and checks that nobody has seen him.", "emotion": "curious",
-   "lights": [[1.9, -2.6, 1.1, 22, [1, 0.82, 0.62], 0.9, 0.8, -0.9, 0.2]],
-   "camera": [[0, [1.32, -2.25, 0.34], [0.52, -0.6, 0.27], 50], [4.5, [1.18, -1.98, 0.27], [0.60, -0.7, 0.25], 54]], "focus": "mouse",
-   "mango": {"at": [[0, -1.3, 0.5]], "turn": -0.45, "lift": 0.13, "clips": [[0, "sleep"]]},
-   "mouse": {"at": [[0, 2.3, -0.5], [1.1, 0.80, -0.92], [4.5, 0.80, -0.92]], "turn": 0.25, "clips": [[0, "scurry"], [1.1, "nibble"]], "holds": [1.25, 9], "look": [[1.5, null], [2.6, "mango"], [3.7, null]]},
-   "caption": {"en": "Then a very small visitor came for a crumb.", "es": "Entonces llegó un visitante muy pequeño por una migaja."}, "sound": [["fire", 0], ["patter", 0], ["nibble", 1.4]]},
-  {"id": "s4", "scene": "room", "seconds": 3.4, "objective": "The sound wakes his curiosity, not his hunger.", "emotion": "surprise",
-   "lights": [[1.1, -1.7, 1.2, 20, [1, 0.80, 0.60], 0.9, -0.5, 0.0, 0.5]],
-   "camera": [[0, [0.75, -1.25, 0.62], [-0.60, 0.06, 0.50], 58], [3.4, [0.55, -1.10, 0.62], [-0.58, 0.02, 0.58], 60]], "focus": "mango",
-   "mango": {"at": [[0, -1.3, 0.5]], "turn": -0.45, "lift": 0.13, "clips": [[0, "sleep"]], "lids": [[0, 1], [0.9, 1], [1.25, 0.45], [1.7, 0.45], [2.0, 0]], "wide": [[0, 0], [1.9, 0], [2.6, 1.15]], "ears": 0, "twitch": 0.5, "look": [[1.1, null], [1.3, [0.8, -0.9, 0.2]]], "smile": [[0, 0.5], [2.2, 0.5], [2.9, 1.0]]},
-   "caption": {"en": "{hero} opened one eye. Then the other.", "es": "{hero} abrió un ojo. Luego, el otro."}, "sound": [["fire", 0], ["nibble", 0], ["chime", 2.0]]},
-  {"id": "s5", "scene": "room", "seconds": 4.2, "objective": "They meet, nose to nose. He is curious, not cruel.", "emotion": "wonder",
-   "lights": [[0.2, -3.4, 1.5, 46, [1, 0.82, 0.64], 1.2, 0.1, -0.7, 0.4]],
-   "camera": [[0, [0.25, -3.1, 0.62], [0.10, -0.6, 0.46], 44], [4.2, [0.22, -2.7, 0.52], [0.14, -0.6, 0.42], 46]], "focus": "mouse",
-   "mango": {"at": [[0, -0.95, -0.75]], "turn": 1.45, "clips": [[0, "sniff"]], "wide": 1.1, "look": [[0, "mouse"]], "smile": 0.7, "gape": [[0, 0], [2.4, 0], [2.7, 0.7], [3.3, 0]], "blink": [0.8, 3.6]},
-   "mouse": {"at": [[0, 0.62, -0.78]], "turn": -1.35, "clips": [[0, "nibble"], [1.3, "alert"], [2.7, "startle"]], "holds": [0, 2.7], "look": [[0, null], [1.4, "mango"]]},
-   "caption": {"en": "For a moment, nobody moved.", "es": "Por un momento, nadie se movió."}, "sound": [["fire", 0], ["squeak", 2.7]]},
-  {"id": "s6", "scene": "room", "seconds": 2.8, "objective": "The mouse runs out through the little door. He follows.", "emotion": "chase",
-   "lights": [[-1.4, -3.6, 2.2, 60, [1, 0.80, 0.60], 1.4, -2.2, -1.0, 0.5]],
-   "camera": [[0, [0.6, -2.6, 0.42], [-1.6, -0.95, 0.55], 30], [2.8, [-0.6, -2.5, 0.50], [-3.2, -1.05, 0.62], 32]], "focus": "target",
-   "mango": {"at": [[0, 1.9, -0.9], [0.6, 1.0, -0.95], [2.1, -2.70, -1.15], [2.8, -2.75, -1.15]], "clips": [[0, "run"], [2.1, "sniff"]], "wide": 1},
-   "mouse": {"at": [[0, 0.3, -1.0], [1.3, -4.3, -1.15], [2.8, -9, -1.15]], "clips": [[0, "scurry"]]},
-   "caption": {"en": "Then the mouse ran. Where was it going in such a hurry?", "es": "Entonces el ratón corrió. ¿A dónde iba con tanta prisa?"}, "sound": [["fire", 0], ["patter", 0], ["squeak", 0.1], ["paws", 0.4]]},
-  {"id": "s7", "scene": "garden", "seconds": 4.8, "objective": "Reveal the maze that the learner will solve with code.", "emotion": "wonder",
-   "lights": [[1.9, -0.2, 2.2, 40, [1, 0.70, 0.40], 0.6, 3.2, -1.4, 0.8]],
-   "camera": [[0, [2.85, 0.35, 1.25], [3.5, -3.0, 0.75], 28], [4.8, [2.5, 0.15, 3.5], [4.7, -4.6, 0.1], 25]], "focus": "target",
-   "mango": {"at": [[0, 3.2, -0.4], [1.5, 3.25, -1.45], [4.8, 3.25, -1.45]], "clips": [[0, "walk"], [1.5, "idle"]], "look": [[0, "mouse"]]},
-   "mouse": {"at": [[0, 3.2, -1.6], [2.0, 8.0, -1.6], [3.2, 8.0, -4.8], [4.8, 3.6, -4.8]], "clips": [[0, "scurry"]]},
-   "caption": {"en": "Outside, the garden had become a maze of hedges and lanterns.", "es": "Afuera, el jardín se había vuelto un laberinto de setos y faroles."}, "sound": [["wind", 0], ["crickets", 0], ["patter", 0.2]]},
-  {"id": "s8", "scene": "garden", "seconds": 4.8, "objective": "Hand the story to the learner: the next step needs a program.", "emotion": "determination",
-   "lights": [[6.2, -2.6, 1.3, 20, [1, 0.78, 0.55], 1.0, 4.5, -1.55, 0.8], [6.0, -1.3, 0.12, 12, [1, 0.80, 0.62], 1.0, 4.5, -1.55, 0.7], [2.6, -0.4, 2.4, 60, [0.50, 0.68, 1], 0.9, 4.4, -1.6, 0.9]],
-   "camera": [[0, [7.1, -2.15, 0.55], [4.75, -1.55, 0.72], 34], [4.8, [6.35, -2.0, 0.80], [4.45, -1.55, 0.86], 40]], "focus": "mango",
-   "mango": {"at": [[0, 3.5, -1.55], [1.8, 4.35, -1.6], [4.8, 4.35, -1.6]], "turn": 1.2, "clips": [[0, "walk"], [1.8, "idle"]], "wide": 1.1, "look": [[0, "mouse"], [2.9, "camera"]], "smile": [[0, 0.4], [2.9, 0.4], [3.6, 1.15]], "blink": [2.7, 4.2]},
-   "mouse": {"at": [[0, 6.1, -1.75], [1.4, 6.1, -1.75], [2.4, 7.9, -2.3], [3.1, 8.0, -5.0], [4.8, 8, -9]], "turn": -1.7, "clips": [[0, "alert"], [0.9, "startle"], [1.4, "scurry"]]},
-   "caption": {"en": "{hero} can follow it. Your code shows the way.", "es": "{hero} puede seguirlo. Tu código le muestra el camino."}, "sound": [["wind", 0], ["crickets", 0], ["squeak", 0.95], ["patter", 1.4], ["chime", 3.2]]}
+  {
+   "id": "line",
+   "seconds": 6,
+   "objective": "What was lost: every story ends with someone coming home.",
+   "caption": [
+    {
+     "en": "Every story has a last line. The one where everybody comes home.",
+     "es": "Toda historia tiene una última línea. Esa en la que todos vuelven a casa."
+    }
+   ],
+   "sound": [
+    [
+     "dawn",
+     0
+    ],
+    [
+     "write",
+     0.5
+    ]
+   ]
+  },
+  {
+   "id": "veyr",
+   "seconds": 5.5,
+   "objective": "Who took it.",
+   "caption": [
+    {
+     "en": "One night, Veyr erased it.",
+     "es": "Una noche, Veyr la borró."
+    },
+    {
+     "en": "Twelve kingdoms woke up without a future.",
+     "es": "Doce reinos despertaron sin futuro."
+    }
+   ],
+   "sound": [
+    [
+     "dread",
+     0
+    ],
+    [
+     "ink",
+     1.7
+    ],
+    [
+     "hit",
+     3.05
+    ],
+    [
+     "lamps",
+     3.2
+    ]
+   ]
+  },
+  {
+   "id": "cottage",
+   "seconds": 4.2,
+   "objective": "Go from the whole world to one house.",
+   "caption": [
+    {
+     "en": "But in the smallest house, someone still remembered a song.",
+     "es": "Pero en la casa más pequeña, alguien todavía recordaba una canción."
+    }
+   ],
+   "sound": [
+    [
+     "wind",
+     0
+    ],
+    [
+     "crickets",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "fire",
+   "seconds": 6.5,
+   "objective": "What Mango is missing.",
+   "caption": [
+    {
+     "en": "It was his mother’s lullaby. Five notes…",
+     "es": "Era la canción de cuna de su mamá. Cinco notas…"
+    },
+    {
+     "en": "…and then nothing. Somebody had cut the sixth.",
+     "es": "…y después nada. Alguien había cortado la sexta."
+    }
+   ],
+   "sound": [
+    [
+     "fire",
+     0
+    ],
+    [
+     "song",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "taps",
+   "seconds": 4.5,
+   "objective": "The world answers.",
+   "caption": [
+    {
+     "en": "Then, three taps. An old signal: “I’m here.”",
+     "es": "Entonces, tres golpecitos. Una vieja señal: «Aquí estoy»."
+    },
+    {
+     "en": "The mouse was carrying a scrap of the last line.",
+     "es": "El ratón llevaba un pedazo de la última línea."
+    }
+   ],
+   "sound": [
+    [
+     "tap",
+     0.75
+    ],
+    [
+     "tap",
+     1.17
+    ],
+    [
+     "tap",
+     1.59
+    ],
+    [
+     "shine",
+     2.5
+    ]
+   ]
+  },
+  {
+   "id": "eyes",
+   "seconds": 2.4,
+   "objective": "He decides.",
+   "caption": [
+    {
+     "en": "",
+     "es": ""
+    }
+   ],
+   "sound": [
+    [
+     "rise",
+     0
+    ],
+    [
+     "hit",
+     0.7
+    ]
+   ]
+  },
+  {
+   "id": "dash",
+   "seconds": 2.2,
+   "objective": "The chase begins.",
+   "caption": [
+    {
+     "en": "It ran.",
+     "es": "Salió corriendo."
+    }
+   ],
+   "sound": [
+    [
+     "whoosh",
+     0
+    ],
+    [
+     "patter",
+     0
+    ],
+    [
+     "drums",
+     0
+    ]
+   ]
+  },
+  {
+   "id": "moon",
+   "seconds": 4,
+   "objective": "He follows, as himself: free and fast.",
+   "caption": [
+    {
+     "en": "And Mango went after it, into the garden.",
+     "es": "Y Mango salió tras él, hacia el jardín."
+    }
+   ],
+   "sound": [
+    [
+     "drums",
+     0
+    ],
+    [
+     "patter",
+     0
+    ],
+    [
+     "whoosh",
+     2.1
+    ]
+   ]
+  },
+  {
+   "id": "maze",
+   "seconds": 4.5,
+   "objective": "Why a fixed route is not enough.",
+   "caption": [
+    {
+     "en": "The garden changes every night.",
+     "es": "El jardín cambia cada noche."
+    },
+    {
+     "en": "Nobody can learn the way by heart.",
+     "es": "Nadie puede aprenderse el camino de memoria."
+    }
+   ],
+   "sound": [
+    [
+     "wind",
+     0
+    ],
+    [
+     "shine",
+     0.3
+    ],
+    [
+     "hit",
+     2.55
+    ]
+   ]
+  },
+  {
+   "id": "six",
+   "seconds": 6,
+   "objective": "He is not alone, and one place is still empty.",
+   "caption": [
+    {
+     "en": "Far away, five travelers lit their lamps. Each one keeps a note.",
+     "es": "Lejos, cinco viajeros encendieron sus lámparas. Cada uno guarda una nota."
+    },
+    {
+     "en": "The sixth place is empty.",
+     "es": "El sexto lugar está vacío."
+    }
+   ],
+   "sound": [
+    [
+     "panels",
+     0.35
+    ]
+   ]
+  },
+  {
+   "id": "you",
+   "seconds": 8.5,
+   "objective": "Hand the story to the learner.",
+   "caption": [
+    {
+     "en": "Mango can run, jump and keep quiet. But he can’t see the way.",
+     "es": "Mango sabe correr, saltar y guardar silencio. Pero no ve el camino."
+    },
+    {
+     "en": "He needs someone to tell him what to do when things change.",
+     "es": "Necesita a alguien que le diga qué hacer cuando todo cambia."
+    },
+    {
+     "en": "He needs you.",
+     "es": "Te necesita a ti."
+    }
+   ],
+   "sound": [
+    [
+     "crickets",
+     0
+    ],
+    [
+     "pad",
+     0
+    ],
+    [
+     "type",
+     4.5
+    ],
+    [
+     "key",
+     7.75
+    ]
+   ]
+  },
+  {
+   "id": "note",
+   "seconds": 9,
+   "objective": "The sixth note sounds. The last line is still open.",
+   "caption": [
+    {
+     "en": "",
+     "es": ""
+    },
+    {
+     "en": "The last line is still blank.",
+     "es": "La última línea sigue en blanco."
+    },
+    {
+     "en": "Write it.",
+     "es": "Escríbela."
+    }
+   ],
+   "sound": [
+    [
+     "sixth",
+     0
+    ],
+    [
+     "dawn",
+     2.5
+    ]
+   ]
+  }
+ ],
+ "plates": [
+  {
+   "id": "room",
+   "scene": "room",
+   "seconds": 1,
+   "fstop": 5.6,
+   "bowl": false,
+   "exposure": 0,
+   "lights": [
+    [
+     -2.4,
+     -2.2,
+     2.4,
+     60,
+     [
+      1,
+      0.72,
+      0.45
+     ],
+     1.2,
+     0.1,
+     -0.3,
+     0.2
+    ]
+   ],
+   "camera": [
+    [
+     0,
+     [
+      0.62,
+      -4.0,
+      1.2
+     ],
+     [
+      -0.45,
+      0.2,
+      0.86
+     ],
+     33
+    ]
+   ]
+  },
+  {
+   "id": "door",
+   "scene": "room",
+   "seconds": 0.041666666666666664,
+   "camera": [
+    [
+     0,
+     [
+      0.4,
+      -2.9,
+      0.62
+     ],
+     [
+      -3.1,
+      -0.9,
+      0.7
+     ],
+     34
+    ]
+   ],
+   "exposure": -0.5,
+   "fstop": 5.6,
+   "bowl": false
+  },
+  {
+   "id": "cottage",
+   "scene": "garden",
+   "seconds": 0.041666666666666664,
+   "camera": [
+    [
+     0,
+     [
+      8.1,
+      -8.2,
+      3.2
+     ],
+     [
+      2.6,
+      3.2,
+      3.6
+     ],
+     27
+    ]
+   ],
+   "fstop": 11,
+   "exposure": 0.5
+  },
+  {
+   "id": "maze",
+   "scene": "garden",
+   "seconds": 0.041666666666666664,
+   "camera": [
+    [
+     0,
+     [
+      2.6,
+      0.2,
+      7.4
+     ],
+     [
+      5.2,
+      -4.4,
+      0
+     ],
+     24
+    ]
+   ],
+   "fstop": 11,
+   "exposure": 0.75
+  },
+  {
+   "id": "gate",
+   "scene": "garden",
+   "seconds": 0.041666666666666664,
+   "camera": [
+    [
+     0,
+     [
+      7.1,
+      -2.15,
+      0.62
+     ],
+     [
+      4.6,
+      -1.58,
+      0.92
+     ],
+     32
+    ]
+   ],
+   "exposure": 0.6,
+   "fstop": 1.8
+  },
+  {
+   "id": "mouseRun",
+   "scene": "blank",
+   "seconds": 0.6,
+   "fstop": 16,
+   "exposure": 0.2,
+   "lights": [
+    [
+     0,
+     1.4,
+     0.9,
+     40,
+     [
+      0.6,
+      0.75,
+      1
+     ],
+     0.5,
+     0,
+     0,
+     0.15
+    ],
+    [
+     -1.2,
+     -1.2,
+     0.8,
+     16,
+     [
+      1,
+      0.75,
+      0.5
+     ],
+     0.6,
+     0,
+     0,
+     0.15
+    ]
+   ],
+   "camera": [
+    [
+     0,
+     [
+      -0.9,
+      -2.6,
+      0.32
+     ],
+     [
+      -0.9,
+      0,
+      0.2
+     ],
+     50
+    ],
+    [
+     0.6,
+     [
+      0.9,
+      -2.6,
+      0.32
+     ],
+     [
+      0.9,
+      0,
+      0.2
+     ],
+     50
+    ]
+   ],
+   "mouse": {
+    "at": [
+     [
+      0,
+      -0.9,
+      0
+     ],
+     [
+      0.6,
+      0.9,
+      0
+     ]
+    ],
+    "clips": [
+     [
+      0,
+      "scurry"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "mouseUp",
+   "scene": "blank",
+   "seconds": 1.5,
+   "fstop": 16,
+   "exposure": 0.2,
+   "lights": [
+    [
+     -0.5,
+     1.3,
+     1.0,
+     40,
+     [
+      0.6,
+      0.75,
+      1
+     ],
+     0.5,
+     0,
+     0,
+     0.3
+    ],
+    [
+     1.0,
+     -1.5,
+     0.7,
+     14,
+     [
+      1,
+      0.75,
+      0.5
+     ],
+     0.6,
+     0,
+     0,
+     0.3
+    ]
+   ],
+   "camera": [
+    [
+     0,
+     [
+      0.1,
+      -2.2,
+      0.4
+     ],
+     [
+      0,
+      0,
+      0.32
+     ],
+     62
+    ]
+   ],
+   "mouse": {
+    "at": [
+     [
+      0,
+      0,
+      0
+     ]
+    ],
+    "turn": 0.55,
+    "clips": [
+     [
+      0,
+      "nibble"
+     ]
+    ],
+    "look": [
+     [
+      0,
+      null
+     ],
+     [
+      0.7,
+      "camera"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "catRun",
+   "scene": "blank",
+   "seconds": 1.0,
+   "fstop": 16,
+   "exposure": 0,
+   "lights": [
+    [
+     0,
+     1.4,
+     1.4,
+     60,
+     [
+      0.6,
+      0.75,
+      1
+     ],
+     0.6,
+     0,
+     0,
+     0.5
+    ]
+   ],
+   "camera": [
+    [
+     0,
+     [
+      -0.5,
+      -5.6,
+      0.75
+     ],
+     [
+      -0.5,
+      0,
+      0.7
+     ],
+     44
+    ],
+    [
+     1,
+     [
+      0.5,
+      -5.6,
+      0.75
+     ],
+     [
+      0.5,
+      0,
+      0.7
+     ],
+     44
+    ]
+   ],
+   "mango": {
+    "at": [
+     [
+      0,
+      -0.5,
+      0
+     ],
+     [
+      1,
+      0.5,
+      0
+     ]
+    ],
+    "clips": [
+     [
+      0,
+      "pounce"
+     ]
+    ]
+   }
+  }
  ]
 }

@@ -5,7 +5,8 @@
 import {createHash} from 'node:crypto'
 import {spawnSync,spawn,execFile} from 'node:child_process'
 import {existsSync,mkdirSync,readFileSync,writeFileSync,copyFileSync,readdirSync,statSync,rmSync} from 'node:fs'
-import {join,dirname} from 'node:path'
+import {join,dirname,resolve,sep} from 'node:path'
+import {createServer} from 'node:http'
 import {fileURLToPath} from 'node:url'
 import {createRequire} from 'node:module'
 const here=dirname(fileURLToPath(import.meta.url)),root=join(here,'../..'),cache=join(here,'.cache'),blend=join(here,'blend'),pub=join(root,'hosted/public'),sheets=join(root,'docs/studio')
@@ -23,7 +24,7 @@ async function run(args,env={}){
  if(bad||/Traceback \(most recent call last\)/.test(text))throw Error('Blender failed:\n'+text.split('\n').filter(l=>!/^\s*$/.test(l)).slice(-25).join('\n'));return text
 }
 const tool=(cmd,args)=>{const r=spawnSync(cmd,args,{encoding:'utf8'});if(r.error)throw Error(cmd+' was not found. Install FFmpeg.');if(r.status)throw Error(cmd+': '+r.stderr.slice(-900));return r.stdout}
-const hash=files=>{const h=createHash('sha256');for(const f of files)h.update(readFileSync(f,/\.(glb|blend|webp)$/.test(f)?undefined:'utf8').toString().replaceAll('\r\n','\n'));return h.digest('hex')}
+const hash=files=>{const h=createHash('sha256');for(const f of files)h.update(readFileSync(f,/\.(glb|blend|webp|png)$/.test(f)?undefined:'utf8').toString().replaceAll('\r\n','\n'));return h.digest('hex')}
 const book=join(cache,'done.json'),load=()=>existsSync(book)?JSON.parse(readFileSync(book)):{},done=load()
 async function job(name,inputs,outputs,work){
  if(only&&!name.split(' ').includes(only))return
@@ -69,28 +70,45 @@ async function validate(){
  }
  writeFileSync(join(sheets,'measurements.json'),JSON.stringify(report,null,1)+'\n');if(bad)process.exitCode=1;console.log(bad?bad+' problems':'  Everything is inside its limits')
 }
+// The film is drawn by anime.html in a browser without a window. Three pages share the frames.
+function browser(){
+ const list=[process.env.BROWSER,'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe','C:/Program Files/Google/Chrome/Application/chrome.exe','/Applications/Google Chrome.app/Contents/MacOS/Google Chrome','/usr/bin/google-chrome','/usr/bin/chromium','/usr/bin/chromium-browser','/snap/bin/chromium'].filter(Boolean)
+ const found=list.find(existsSync);if(!found)throw Error('Chrome, Chromium or Edge was not found. Set BROWSER to its path.');return found
+}
+async function draw(frames,count){
+ rmSync(frames,{recursive:true,force:true});mkdirSync(frames,{recursive:true});const kinds={js:'text/javascript',html:'text/html',json:'application/json',png:'image/png',webp:'image/webp'};let got=0,finish,fail
+ const all=new Promise((a,b)=>{finish=a;fail=b}),server=createServer((q,r)=>{
+  const path=decodeURIComponent(q.url.split('?')[0])
+  if(q.method==='POST'){const parts=[];q.on('data',d=>parts.push(d));q.on('end',()=>{r.end();const n=Number(path.slice(7));if(path.startsWith('/frame/')&&Number.isInteger(n)&&n<count){writeFileSync(join(frames,String(n).padStart(5,'0')+'.jpg'),Buffer.concat(parts));if(++got%200===0)console.log('  '+got+' of '+count+' frames');if(got===count)finish()}else if(path==='/error')fail(Error('The film page stopped: '+Buffer.concat(parts)))});return}
+  const file=resolve(root,'.'+path);if(!file.startsWith(resolve(root)+sep)||!existsSync(file)||!statSync(file).isFile())return r.writeHead(404).end();r.writeHead(200,{'content-type':kinds[file.split('.').pop()]||'application/octet-stream'}).end(readFileSync(file))
+ })
+ await new Promise(ok=>server.listen(0,'127.0.0.1',ok));const at='http://127.0.0.1:'+server.address().port+'/art/studio/anime.html?film=',homes=[0,1,2].map(k=>join(cache,'browser'+k))
+ const pages=homes.map((home,k)=>spawn(browser(),['--headless=new','--no-first-run','--mute-audio','--disable-extensions','--user-data-dir='+home,at+k],{stdio:'ignore'}));pages.forEach(p=>p.on('error',fail));const late=setTimeout(()=>fail(Error('The film page took more than 20 minutes.')),12e5)
+ try{await all}finally{clearTimeout(late);pages.forEach(p=>p.kill());server.close();server.closeAllConnections()}
+}
 async function film(){
- const S=JSON.parse(readFileSync(own('shots.json'),'utf8')),stage=join(cache,'actors'),frames=join(cache,'frames');mkdirSync(stage,{recursive:true})
+ const S=JSON.parse(readFileSync(own('shots.json'),'utf8')),stage=join(cache,'actors'),plates=join(cache,'plates'),frames=join(cache,'frames');for(const d of [stage,plates])mkdirSync(d,{recursive:true})
  for(const w of ['mango','mouse'])if(existsSync(scene(w)))copyFileSync(scene(w),join(stage,w+'.blend'))
  const speeds={};for(const w of ['mango','mouse'])speeds[w]=Object.fromEntries(Object.entries((await audit(w)).clips).map(([k,v])=>[k,v.speed||0]));writeFileSync(join(stage,'clips.json'),JSON.stringify(speeds))
- for(const s of S.shots){
-  // A shot is filmed again only when its own lines, the pieces, the animals or the director change.
-  const mine=join(cache,'shot-'+s.id+'.json');writeFileSync(mine,JSON.stringify([s,S.size,S.fps,S.samples,S.garden]))
-  const from=[mine,own('film.py'),own('lib.py'),own('kit.py'),...source('mango'),...source('mouse')]
-  await job('shot '+s.id,from,[join(frames,s.id+'_'+String(Math.round(s.seconds*S.fps)-1).padStart(4,'0')+'.png')],()=>{const mark=join(frames,s.id+'.from'),now=hash(from);mkdirSync(frames,{recursive:true});if(force||existsSync(mark)&&readFileSync(mark,'utf8')!==now)for(const f of readdirSync(frames))if(f.startsWith(s.id+'_'))rmSync(join(frames,f));writeFileSync(mark,now);return run(['-b',kitBlend,'-P',own('film.py'),'--',stage,frames,s.id]).then(()=>'')})
- }
- await job('cut',[own('shots.json'),own('sound.py'),own('studio.mjs')],[join(pub,'garden-intro.mp4'),join(pub,'garden-intro.webp'),join(pub,'garden-film.js')],async()=>{
-  const wav=join(cache,'film.wav'),total=S.shots.reduce((n,s)=>n+s.seconds,0),k=S.shots.length;await run(['-b','--factory-startup','-P',own('sound.py'),'--',wav])
-  // Lights bleed a little, as through a lens, and the first and last moments fade.
-  tool('ffmpeg',['-v','error','-y',...S.shots.flatMap(s=>['-framerate',S.fps,'-i',join(frames,s.id+'_%04d.png')]),'-i',wav,'-filter_complex',S.shots.map((_,i)=>`[${i}:v]`).join('')+`concat=n=${k}:v=1:a=0,format=gbrp,split[a][b];[b]colorlevels=rimin=.55:gimin=.5:bimin=.5,gblur=sigma=16[c];[a][c]blend=all_mode=screen:all_opacity=.42,fade=t=in:d=.8,fade=t=out:st=${total-1}:d=1,format=yuv420p[v]`,'-map','[v]','-map',k+':a','-c:v','libx264','-preset','slow','-crf','23','-c:a','aac','-b:a','96k','-movflags','+faststart','-shortest',join(pub,'garden-intro.mp4')])
-  tool('ffmpeg',['-v','error','-y','-i',join(frames,'s7_0112.png'),'-vf','scale=960:-1','-quality','80',join(pub,'garden-intro.webp')])
-  let at=0;const lines=S.shots.map(s=>{const c={from:at+.15,to:at+s.seconds-.1,...Object.fromEntries(Object.entries(s.caption).map(([l,t])=>[l,t.replaceAll('{hero}','Mango')]))};at+=s.seconds;return c})
-  writeFileSync(join(pub,'garden-film.js'),'// Written by art/studio/studio.mjs from shots.json. Change the shots there.\nexport const film='+JSON.stringify({src:'garden-intro.mp4',poster:'garden-intro.webp',seconds:total})+',captions=[\n '+lines.map(l=>JSON.stringify(l)).join(',\n ')+'\n]\n')
-  sheet(S.shots.flatMap(s=>[.12,.5,.9].map(u=>join(frames,s.id+'_'+String(Math.round(s.seconds*S.fps*u)).padStart(4,'0')+'.png'))),6,320,180,join(sheets,'film.webp'));return statSync(join(pub,'garden-intro.mp4')).size+' bytes, '+total+' s'})
+ // The places and the running animals come from Blender, one frame of every two, as in drawn films.
+ await together(S.plates.map(p=>p.id),async id=>{
+  const p=S.plates.find(p=>p.id===id),mine=join(cache,'plate-'+id+'.json'),last=(Math.ceil(Math.round(p.seconds*S.fps)/2)-1)*2;writeFileSync(mine,JSON.stringify([p,S.size,S.fps,S.garden]))
+  await job('plate '+id,[mine,own('film.py'),own('lib.py'),own('kit.py'),...(p.mango?source('mango'):[]),...(p.mouse?source('mouse'):[])],[join(plates,id+'_'+String(last).padStart(4,'0')+'.png')],()=>{for(const f of readdirSync(plates))if(f.startsWith(id+'_'))rmSync(join(plates,f));return run(['-b',kitBlend,'-P',own('film.py'),'--',stage,plates,id,'0','2','60000'],{QUICK:'1.25'}).then(()=>'')})
+ })
+ const portraits=['pet-mango','pet-mango-sad'];await job('portraits',portraits.map(n=>join(pub,n+'.webp')),portraits.map(n=>join(plates,n+'.png')),()=>{for(const n of portraits)tool('ffmpeg',['-v','error','-y','-i',join(pub,n+'.webp'),'-filter_complex','format=rgba,split[a][b];[b]alphaextract,scale=1536:1536:flags=lanczos[m];[a]format=rgb24,xbr=2[c];[c][m]alphamerge','-frames:v','1',join(plates,n+'.png')])})
+ const total=S.shots.reduce((n,s)=>n+s.seconds,0),count=Math.round(total*S.fps),pictures=readdirSync(plates).filter(f=>f.endsWith('.png')).map(f=>join(plates,f))
+ await job('drawings',[own('shots.json'),own('anime.js'),own('anime.html'),join(pub,'painting.js'),...pictures],[join(frames,String(count-1).padStart(5,'0')+'.jpg')],()=>draw(frames,count))
+ await job('cut',[own('shots.json'),own('sound.py'),own('studio.mjs'),own('anime.js'),join(pub,'painting.js'),...pictures],[join(pub,'garden-intro.mp4'),join(pub,'garden-intro.webp'),join(pub,'garden-film.js')],async()=>{
+  const wav=join(cache,'film.wav');await run(['-b','--factory-startup','-P',own('sound.py'),'--',wav])
+  tool('ffmpeg',['-v','error','-y','-framerate',S.fps,'-i',join(frames,'%05d.jpg'),'-i',wav,'-af','volume=-2.5dB','-c:v','libx264','-preset','slow','-crf','23','-pix_fmt','yuv420p','-c:a','aac','-b:a','144k','-movflags','+faststart','-shortest',join(pub,'garden-intro.mp4')])
+  let at=0;const lines=[],when={};for(const s of S.shots){when[s.id]=at;const words=s.caption,size=c=>c.en.length+14,sum=words.reduce((n,c)=>n+size(c),0);let from=at;for(const c of words){const to=from+s.seconds*size(c)/sum;if(c.en)lines.push({from:+(from+.1).toFixed(2),to:+(to-.05).toFixed(2),...c});from=to}at+=s.seconds}
+  const jpg=t=>join(frames,String(Math.round(t*S.fps)).padStart(5,'0')+'.jpg');tool('ffmpeg',['-v','error','-y','-i',jpg(when.note+7),'-vf','scale=960:-1','-quality','82',join(pub,'garden-intro.webp')])
+  writeFileSync(join(pub,'garden-film.js'),'// Written by art/studio/studio.mjs from shots.json. Change the shots there.\nexport const film='+JSON.stringify({src:'garden-intro.mp4',poster:'garden-intro.webp',seconds:+total.toFixed(2),title:S.title})+',captions=[\n '+lines.map(l=>JSON.stringify(l)).join(',\n ')+'\n]\n')
+  sheet(S.shots.flatMap(s=>[.2,.55,.88].map(u=>jpg(when[s.id]+s.seconds*u))),6,320,180,join(sheets,'film.webp'));return statSync(join(pub,'garden-intro.mp4')).size+' bytes, '+total.toFixed(1)+' s'})
 }
 const steps={assets,review,motion,export:exports,validate,film,
  // Proves the playable part and then opens it.
- serve(){const r=spawnSync(process.execPath,['--test','hosted/tests/garden.cjs'],{cwd:root,stdio:'inherit'});if(r.status)process.exit(r.status);console.log('Open http://localhost:4173/#motiff-garden (or the address of APP_ORIGIN)');spawn(process.platform==='win32'?'npm.cmd':'npm',['start'],{cwd:root,stdio:'inherit',shell:process.platform==='win32'})},
+ serve(){const r=spawnSync(process.execPath,['--test','hosted/tests/garden.cjs'],{cwd:root,stdio:'inherit'});if(r.status)process.exit(r.status);console.log('Open http://localhost:8080/#motiff-garden (or the address of APP_ORIGIN)');spawn(process.platform==='win32'?'npm.cmd':'npm',['start'],{cwd:root,stdio:'inherit',shell:process.platform==='win32'})},
  async all(){await assets();await review();await motion();exports();await film();await validate()}}
 if(!steps[step]){console.log('Steps: '+Object.keys(steps).join(', ')+'\nExample: node art/studio/studio.mjs assets mouse --force');process.exitCode=step==='help'?0:1}
 else try{await steps[step]()}catch(e){console.error(e.message);process.exitCode=1}

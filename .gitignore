@@ -12,3 +12,4 @@ __pycache__/
 
 # 3D studio: rendered frames and heavy film scenes are rebuilt, not stored
 art/studio/.cache/
+*.blend1

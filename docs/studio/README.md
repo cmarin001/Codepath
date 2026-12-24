@@ -13,11 +13,11 @@ Needs Blender 5, FFmpeg and Node. The first run also needs `npm --prefix art/stu
 | `… motion` | Renders four moments of every movement |
 | `… export` | Copies the GLB files to `hosted/public`. Run `npm run sync:site` afterwards |
 | `… validate` | Checks movements, joints, glTF rules, sizes and triangles, and writes [measurements.json](measurements.json) |
-| `… film` | Renders the shots, makes the sound and cuts the film, its poster and its subtitles |
+| `… film` | Renders the backgrounds, draws every frame, makes the sound and cuts the film, its poster and its subtitles. Needs Edge or Chrome |
 | `… serve` | Runs the test of the garden and starts the site |
 | `… all` | Everything except `serve` |
 
-Add a name (`mango`, `limon`, `mouse`, `kit`, or a shot such as `s4`) to do only that one, and `--force` to repeat it. A step whose inputs did not change is skipped. An interrupted film continues at the next frame.
+Add a name (`mango`, `limon`, `mouse` or `kit`) to do only that one, and `--force` to repeat it. A step whose inputs did not change is skipped.
 
 ## Files
 
@@ -28,7 +28,9 @@ Add a name (`mango`, `limon`, `mouse`, `kit`, or a shot such as `s4`) to do only
 | `art/studio/kit.py` | The 18 garden pieces and the room of the film |
 | `art/studio/lib.py` | Fur strands, eyes, lights and camera |
 | `art/studio/audit.py`, `review.py`, `sets.py` | Measuring and photographing |
-| `art/studio/shots.json`, `film.py`, `sound.py` | The film: shot list, director and sound |
+| `art/studio/shots.json`, `film.py`, `anime.js`, `sound.py` | The film: shot list, Blender backgrounds, drawing and sound |
+| `hosted/public/painting.js` | Brings the painted Mango to life, on the site and in the film |
+| `art/studio/relief.py` | The same painting as a relief in Blender. A finished test, not used by the film |
 | `art/studio/blend/` | Editable Blender files. The detailed film set is rebuilt into `art/studio/.cache` |
 
 One script makes both versions of each piece. The film version has strands of fur and separate leaves. The game version has fewer triangles, shell fur, and soft shadows stored in the colour of its vertices, so it needs no texture files.
@@ -70,7 +72,11 @@ The mood of the film follows the reference video of the brief: warm light agains
 
 **[Garden](iterations-kit.webp)**. First pass above, second below. The door of the burrow was a flat hole and is now a small porch. The mushrooms had lost their spots. The yarn was a hollow net and is now a full ball.
 
-**[Film](iterations-film.webp)**. One row per round. The first was too dark: Mango's face was black in the last shot. The second had a brighter garden, but his ears were cut off and the hills looked like bright bands. The third has a moon, a full view of his head, and the lantern beside him. Contact sheet of the finished film: [film.webp](film.webp).
+**First film ([rounds](iterations-film.webp))**, now replaced. One row per round. The first was too dark: Mango's face was black in the last shot. The second had a brighter garden, but his ears were cut off and the hills looked like bright bands. The third has a moon, a full view of his head, and the lantern beside him.
+
+**The film now: *The Sixth Note*** ([contact sheet](film.webp)). The user rejected the modelled cat because he did not look like his portrait. The new film is a 63-second anime short in 12 shots. Mango's close shots use the portrait itself. Blender renders the places, a painterly filter turns them into brushwork, and `anime.js` draws the rest.
+
+The story uses the lore of the game: Veyr erased the last line of history, and the song of Mango's mother stops before its sixth note. A mouse runs past with the missing piece. Mango follows, and asks the player to write the code.
 
 ## Movements
 
@@ -82,7 +88,7 @@ The names of the brief map like this: chase is `run`, investigate is `sniff`, ce
 
 ## One set of rules, two ways of seeing
 
-The film and the game use the same animals and pieces. The film is a video: nothing in it can be played. The game is the simulation in `quest-world.js`, which `garden3d.js` only draws.
+The film and the game use the same mouse, garden and pieces. The film is a video: nothing in it can be played. The game is the simulation in `quest-world.js`, which `garden3d.js` only draws.
 
 - The mouse reads the state of the game on every step. When the cat is two squares away or less, he runs along the shortest way to his door and waits again. In the third mission he hears normal steps, sees movement while he looks up, and runs home.
 - The prints he leaves are squares of the simulation, so the program can ask about them.
@@ -95,3 +101,10 @@ The film and the game use the same animals and pieces. The film is a video: noth
 - **Own skeleton in place of Rigify.** It has only the bones the page moves, and it is the same for both cats.
 - **Licences.** Blender (GPL, its output is ours), FFmpeg (LGPL/GPL, used as a program), three.js (MIT), glTF validator (Apache-2.0, not shipped with the site).
 
+## Known defects
+
+- Mango is painted only in the pose of his portrait. In the leap across the moon he is a silhouette of the 3D body, and on the site he changes to that body when he walks, jumps or wears clothes.
+- The mouse of the film is the 3D model with a painterly filter, not a painting.
+- `pet-mango.glb` is 3.26 MB and over its budget, so `validate` reports one problem.
+- The sheets of Mango's iterations, stages and movements show his model before the long coat.
+- The sound was measured (-14.8 LUFS, no clipping), but nobody has judged it by ear.
