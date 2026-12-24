@@ -1,6 +1,6 @@
 // One command for the whole 3D pipeline. Windows, Linux and macOS.
 //   node art/studio/studio.mjs <step> [name] [--force]
-// steps: assets  review  motion  strides  worlds  export  validate  film  serve  all
+// steps: assets  review  motion  strides  worlds  tales  export  validate  film  serve  all
 // Every job remembers what it was made from. When nothing changed it is skipped, and an interrupted film continues at the next frame.
 import {createHash} from 'node:crypto'
 import {spawnSync,spawn,execFile} from 'node:child_process'
@@ -72,6 +72,11 @@ async function worlds(){
    if(kind==='tiles')small(join(d,'tile-'+no(n)+'-%d.png'),out,clean+'tile=5x1:color=0x00000000'+back,82);else small(join(d,kind+'-'+no(n)+'.png'),out,kind==='place'?'scale=1600:-1':clean+'scale='+(kind==='boss'?600:360)+':-1:flags=area'+back,kind==='place'?80:86);size+=statSync(out).size}
   return size+' bytes'}))
 }
+// Two scenes from the life of each companion, for the films of the tutor. A name after the step paints only that one.
+async function tales(){
+ const d=join(cache,'tales'),code=['worlds.py','tales.py','places.py','lib.py','kit.py'].map(own)
+ await together(['ember','moss','vesper','nova','mango','limon'].filter(w=>!only||w===only),w=>{const out=[1,2].map(k=>join(pub,'tale-'+w+'-'+k+'.webp'));return job('tales '+w,code,out,async()=>{await run(['-b','--factory-startup','-P',own('worlds.py'),'--','tale',d,w]);out.forEach((f,i)=>small(join(d,'tale-'+w+'-'+(i+1)+'.png'),f,'scale=1600:-1',80));return out.reduce((n,f)=>n+statSync(f).size,0)+' bytes'})})
+}
 async function audit(w){const f=join(cache,'audit-'+w+'.json');await job('audit '+w,[...source(w),own('audit.py')],[f],()=>run(['-b',scene(w),'-P',own('audit.py'),'--',f]).then(()=>''));return JSON.parse(readFileSync(f))}
 function exports(){for(const [from,to] of [...actors.map(w=>[made(w),'pet-'+w+'.glb']),[join(cache,'garden-kit.glb'),'garden-kit.glb']]){if(only&&!to.includes(only))continue;copyFileSync(from,join(pub,to));console.log('> '+to+' '+statSync(from).size+' bytes')}console.log('  Now run: npm run sync:site')}
 // Limits the browser can carry. A model that passes them needs a reason, not a new limit.
@@ -125,9 +130,9 @@ async function film(){
   writeFileSync(join(pub,'garden-film.js'),'// Written by art/studio/studio.mjs from shots.json. Change the shots there.\nexport const film='+JSON.stringify({src:'garden-intro.mp4',poster:'garden-intro.webp',seconds:+total.toFixed(2),title:S.title})+',captions=[\n '+lines.map(l=>JSON.stringify(l)).join(',\n ')+'\n]\n')
   sheet(S.shots.flatMap(s=>[.2,.55,.88].map(u=>jpg(when[s.id]+s.seconds*u))),6,320,180,join(sheets,'film.webp'));return statSync(join(pub,'garden-intro.mp4')).size+' bytes, '+total.toFixed(1)+' s'})
 }
-const steps={assets,review,motion,strides,worlds,export:exports,validate,film,
+const steps={assets,review,motion,strides,worlds,tales,export:exports,validate,film,
  // Proves the playable part and then opens it.
  serve(){const r=spawnSync(process.execPath,['--test','hosted/tests/garden.cjs'],{cwd:root,stdio:'inherit'});if(r.status)process.exit(r.status);console.log('Open http://localhost:8080/#motiff-garden (or the address of APP_ORIGIN)');spawn(process.platform==='win32'?'npm.cmd':'npm',['start'],{cwd:root,stdio:'inherit',shell:process.platform==='win32'})},
- async all(){await assets();await review();await motion();await strides();await worlds();exports();await film();await validate()}}
+ async all(){await assets();await review();await motion();await strides();await worlds();await tales();exports();await film();await validate()}}
 if(!steps[step]){console.log('Steps: '+Object.keys(steps).join(', ')+'\nExample: node art/studio/studio.mjs assets mouse --force');process.exitCode=step==='help'?0:1}
 else try{await steps[step]()}catch(e){console.error(e.message);process.exitCode=1}

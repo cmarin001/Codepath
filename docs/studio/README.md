@@ -125,4 +125,12 @@ The film and the game use the same mouse, garden and pieces. The film is a video
 
 `worlds.py` holds the light, the air and the painted finish. Names and lines, in English and Spanish, are in `hosted/public/quest-foes.js`. The story campaign uses the same boss pictures.
 
+## The lives of the companions
+
+`node art/studio/studio.mjs tales` paints two scenes for each of the six companions (`tales.py`) and saves them as `hosted/public/tale-<name>-<1|2>.webp`. Add a name, such as `tales ember`, to paint one companion.
+
+The films themselves run in the page. `hosted/public/tutor-tales.js` holds the shots, the words in English and Spanish, the camera, the weather and the music box. Changing a sentence needs no render. Keep the last shot of each film as the reason that companion guides the learner: the test checks it.
+
+## Notes on the villains
+
 The villains change nothing in the rules: levels, stars and saved progress stay as they were.

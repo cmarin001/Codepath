@@ -103,6 +103,14 @@ The test generates all 1,200 night files and runs a sample from every chapter on
 
 To update PGlite, bundle `export {PGlite} from '@electric-sql/pglite'` with esbuild (`--bundle --minify --format=esm`), replace the two top-level imports of `fs` and `path` with empty variables, and gzip `pglite.wasm`, `initdb.wasm` and `pglite.data` as `pglite-engine.bin`, `pglite-init.bin` and `pglite-files.bin`.
 
+## The tutor
+
+Open `/#tutor`. The learner meets six companions, watches a one-minute film about the life of each, and chooses one. That companion then gives the tour, always shows the exact next step, and answers questions in English or Spanish. It does not quiz.
+
+Answers come from the site itself: 892 topic guides, 17 extra answers and the roadmap. `hosted/public/tutor-answers.js` finds them with plain rules, so there is no language model, no key and no cost. A sentence such as “I want to build an API” becomes a goal with its own path. When there is no answer the companion says so. **Search the web** sends the question to Wikipedia and Stack Overflow, only when the learner presses it.
+
+To add an answer, add an entry to `extras` and a phrase to `direct` in that file, then a question to `tests/tutor.cjs`.
+
 ## MOTIFF: the coding adventure
 
 Open `/#motiff`. Learners write programs with blocks, Kotlin, Java or Rust, and Mango or Limón follows them. The first world opens after passing the lessons on logic and control flow. All 13 worlds are playable (1,300 levels). See the [design and status](docs/superpowers/specs/2026-12-23-motiff-adventure-design.md) and the [level report](docs/quest-levels.md).

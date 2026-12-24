@@ -1630,7 +1630,7 @@ function createStudyPal({read,write,hero,avatar,look=()=>({})}){
    frame=requestAnimationFrame(()=>{frame=0;sync()})
  }
  function idle(){
-   if(document.querySelector?.('#bookReader')||document.querySelector?.('#mt:not([data-session=lesson])')||!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<quietMs)return
+   if(document.querySelector?.('#bookReader')||document.querySelector?.('#tt')||!moving()||pose!=='idle'||root.matches(':hover')||root.querySelector(':focus-visible')||Date.now()-lastInput<quietMs)return
    if(mood>=4){if(!cried)act('cry');return}
    if(mood===3){if(!cried)act('mope');return}
    const list=antics[identity]||antics[4]
