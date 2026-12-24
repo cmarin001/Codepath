@@ -20,10 +20,10 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | World 12, security, identity and permissions | 100 levels: 34 seals, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
 | World 13, containers, Kubernetes, cloud and observability | 100 levels: 34 in the yard, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
 | World 14, distributed systems at production scale | 100 levels: 34 in the city, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
+| World 15, global architecture and legendary projects | 100 levels: 34 in the world, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
 | Crossed steps, `#era-cross` | Six free scenes. The learner plays the steps of two people in any order, chooses protections and tries every order. The same engine judges the levels |
-| World 15 | **Not built.** They are on the map, marked as planned |
 
-**1,400 of 1,500 levels exist.**
+**1,500 of 1,500 levels exist.**
 
 | World | Building | Divisions of duties | Sorting | Steps in order | Calculations | Interviews |
 |---|---|---|---|---|---|---|
@@ -41,10 +41,11 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | 12 The Red Seal (and 34 seals, 4 to cross steps) | 30 | 4 | 8 | 7 | 10 | 3 |
 | 13 Floating Yards (and 34 in the yard, 4 to cross steps) | 30 | 4 | 8 | 7 | 10 | 3 |
 | 14 Evening City (and 34 in the city, 4 to cross steps) | 30 | 4 | 8 | 7 | 10 | 3 |
+| 15 World Without Edges (and 34 in the world, 4 to cross steps) | 30 | 4 | 8 | 7 | 10 | 3 |
 
 A world counts only when its file passes `tests/era.cjs`.
 
-Not built yet: several regions in the building simulator (worlds 14 and 15). The ten founding missions have been rewritten as campaign levels of worlds 6 to 11, and the originals still open inside the gate.
+Not built: regions in the building simulator. There, a flow can say how far away its people live (`far`), and the choice of regions is played in the `globe` levels. The ten founding missions have been rewritten as campaign levels of worlds 6 to 11, and the originals still open inside the gate.
 
 ## What existed before
 
@@ -61,13 +62,14 @@ Architecture has no section, menu entry or page of its own. Everything opens ins
 | `era-design.js` | Short notation for a design, and automatic layout |
 | `era-sim.js` | The simulation |
 | `era-check.js` | Judges answers, gives stars, names the trade-offs of a design |
-| `era-levels.js`, `era-w1.js` to `era-w14.js` | Worlds, and their authored levels |
+| `era-levels.js`, `era-w1.js` to `era-w15.js` | Worlds, and their authored levels |
 | `era-cross.js` | Tries every order in which the steps of several people can mix |
 | `era-deal.js` | The dealer: shares invented rows among doors with nine rules (turns, weights, chance, two choices, least work, ranges, hash, ring, list) and counts load, disk, doors visited and data moved |
 | `era-drill.js` | The drill: recovery plans against disasters, retry storms second by second, and votes among copies. Its rules are shown on the board |
 | `era-seal.js` | The seal: permission cards, the life of a session, passwords under attack, and doors between rooms. Every case is tried and its rules are shown on the board |
 | `era-yard.js` | The yard: container images, launches, copies on machines, automatic growth and alarms. Its rules are shown on the board |
 | `era-city.js` | The city: slow tails, labels of versions, gossip, late events and stores on disk. It uses the board of the yard (`crew`) |
+| `era-globe.js` | The world: copies on several continents, day and night, laws about data, films near the people and open lines. It uses the board of the yard (`crew`) |
 | `era-state.js` | Progress, opening of groups, titles, album |
 | `era-talk.js` | What the six companions say, and the clues |
 | `era-method.js` | Eight steps, formulas, limits of the model, sources |
@@ -140,6 +142,16 @@ World 14 adds `city` levels, judged by `era-city.js` and drawn by the board of t
 - `shelf`: pages, files by levels or files that pile up. Writes, reads, disk and memory.
 
 The numbers are simplified from published work (see the sources of each level). The rumour uses averages, and a real one may need a few rounds more. Nothing here runs a cluster.
+
+## The world
+
+World 15 adds `globe` levels, judged by `era-globe.js` and drawn by the board of the yard.
+
+- `map`: cities with copies, who accepts changes and where people read. Trips are rounded values close to published ones.
+- `sun`: the load follows the local evening. Every city falls at every hour, and only machines that were already on help.
+- `law`: data that may not leave a country. A game about design, not legal advice.
+- `film`: boxes near the people, part of the catalogue, qualities. The popularity curve is a teaching value.
+- `chat`: open lines, heartbeats, groups and the wave after a machine falls.
 
 ## What the map loads
 
