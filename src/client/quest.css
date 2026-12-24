@@ -15,7 +15,7 @@
 #qs .qsWorlds li>*{display:grid;grid-template-columns:46px minmax(0,1fr) auto;gap:14px;align-items:center;text-align:left;width:100%;padding:12px 15px;border-radius:var(--radius-lg);border:1px solid var(--edge);background:var(--paper)}
 .qsWorlds b,.qsWorlds small{display:block}.qsWorlds em{font-style:normal;font-size:var(--text-sm)}.qsWorlds .later>*{border-style:dashed!important;opacity:.75}
 .qsNum{width:44px;height:44px;border-radius:var(--radius-lg);display:grid;place-items:center;font-weight:800;background:var(--wash)}
-.gardens .qsNum{background:#2f7d46}.forest .qsNum{background:#1f5a6b}.valley .qsNum{background:#9a5f24}.caves .qsNum{background:#4c4a70}.kingdom .qsNum{background:#365a96}.library .qsNum{background:#8a4632}.guild .qsNum{background:#8d6a12}.fortress .qsNum{background:#5a6270}.temple .qsNum{background:#1f6f6a}.labyrinth .qsNum{background:#6b4a86}.city .qsNum{background:#a04a4f}.realm .qsNum{background:#2a6580}.trial .qsNum{background:#8a2f4c}
+.gardens .qsNum{background:#2f7d46}.forest .qsNum{background:#1f5a6b}.valley .qsNum{background:#9a5f24}.caves .qsNum{background:#4c4a70}.kingdom .qsNum,.keys .qsNum{background:#365a96}.library .qsNum{background:#8a4632}.guild .qsNum{background:#8d6a12}.fortress .qsNum{background:#5a6270}.temple .qsNum{background:#1f6f6a}.labyrinth .qsNum{background:#6b4a86}.city .qsNum{background:#a04a4f}.realm .qsNum{background:#2a6580}.trial .qsNum{background:#8a2f4c}
 .qsBand{margin:22px 0}.qsLevels{list-style:none;padding:0;margin:8px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(76px,1fr));gap:8px}
 #qs .qsLevels button{width:100%;position:relative;padding:7px 3px;display:grid;justify-items:center;line-height:1.25}#qs .qsLevels .done{background:var(--color-status-success-surface);border-color:var(--color-border-default)}
 .qsNew{color:var(--warn);font-style:normal;font-size:var(--text-xs)}.qsLevels .qsNew{position:absolute;right:7px;top:3px}
@@ -84,6 +84,7 @@
 #qs.w11{--tiles:url(world-11-tiles.webp);--ground:#3b2a2c;--road:#ded6c8}
 #qs.w12{--tiles:url(world-12-tiles.webp);--ground:#16303f;--road:#d3dcdf}
 #qs.w13{--tiles:url(world-13-tiles.webp);--ground:#3a1526;--road:#efe2c4}
+#qs.w14{--tiles:url(world-14-tiles.webp);--ground:#1a2350;--road:#ccd5ec}
 #qs.w9{--tiles:url(world-9-tiles.webp);--ground:#123a3a;--road:#e9e4d4}
 #qs.w6{--tiles:url(world-6-tiles.webp);--ground:#4a2b1c;--road:#d9bd8c}
 .qsInside{margin:6px 0!important;color:var(--warn)!important;font-size:var(--text-md)}#qs #qsWords .qsShape{background:var(--wash)}

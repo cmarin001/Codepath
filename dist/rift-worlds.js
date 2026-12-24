@@ -29,7 +29,7 @@ export const paths=[
 ['ai','mind','AI Security|Seguridad de IA','Test and protect systems that use AI.|Probar y proteger sistemas que usan IA.',[1,16,17,18,19]]
 ].map(([id,icon,name,about,worlds])=>({id,icon,name,about,worlds}))
 export const modes={Learn:'Learn|Aprender',Puzzle:'Puzzle|Acertijo',Investigate:'Investigate|Investigar',Rebuild:'Rebuild|Reconstruir',Audit:'Audit|Auditar',Flag:'Flag|Bandera',Defend:'Defend|Defender',Contain:'Contain|Contener',Boss:'Boss|Jefe'}
-// Every chapter has ten levels: its name, where it happens and the sources behind it (see rift-method.js).
+// Worlds 2 and 3 are open with their first chapters. Every chapter has ten levels: its name, where it happens and the sources behind it (see rift-method.js).
 export const chapters={1:[
 ['The dark outpost|El puesto a oscuras','rift-watch.webp',['csf','man']],
 ['Secrets|Los secretos','rift-vault.webp',['cia','acl','openssl']],
@@ -41,9 +41,16 @@ export const chapters={1:[
 ['Choose with little|Elegir con poco','rift-command.webp',['risk','cvss','kev']],
 ['Layers|Las capas','rift-watch.webp',['csf','zero','nft']],
 ['The fall of the first watchtower|La caída de la primera torre','rift-city.webp',['ir','attack','genai']]
+],2:[
+['People, folders and services|Personas, carpetas y servicios','world-12-place.webp',['man','fhs','systemd']],
+['Work that does itself|Trabajo que se hace solo','world-1-place.webp',['shell','man','apk','sshd']]
+],3:[
+['The seven floors|Los siete pisos','world-7-place.webp',['osi','rfc9293','rfc4632']],
+['Names, roads and doors|Nombres, caminos y puertas','world-4-place.webp',['rfc1034','rfc9110','rfc2131','nft']]
 ]}
-export const files={1:async()=>{const [a,b]=await Promise.all([import('./rift-w1.js'),import('./rift-w1b.js')]);return [...a.first,...b.second]}}
+export const files={1:async()=>{const [a,b]=await Promise.all([import('./rift-w1.js'),import('./rift-w1b.js')]);return [...a.first,...b.second]},2:async()=>(await import('./rift-w2.js')).levels,3:async()=>(await import('./rift-w3.js')).levels}
 export const built=Object.keys(files).map(Number),total=2000
+export const size=w=>chapters[w].length*10
 export const id=(w,n)=>'w'+w+'-'+String(n).padStart(3,'0')
 const ready={}
 export const load=async w=>ready[w]??=(await files[w]()).map((r,i)=>({id:id(w,i+1),world:w,n:i+1,band:Math.floor(i/10),mode:r[0],kind:r[1],title:r[2],story:r[3],learn:r[4],data:r[5],hard:1+Math.floor(i/34),min:r[5].min||(r[1]==='lab'?10:5)}))

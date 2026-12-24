@@ -9,7 +9,7 @@ export const pass=40
 // know(unit) says whether the learner passed that roadmap lesson, such as n:truth or l:0. Reading it is not enough: the lesson has its own checks.
 export function world(s,n,know){
  if(n>playable)return {open:false,built:false,need:[]}
- const need=worlds[n-1].needs.filter(l=>!know(l)),before=n>1?Math.max(0,pass-solved(s,n-1)):0
+ const need=worlds[n-1].needs.filter(l=>!know(l)),before=n>1?Math.max(0,pass-solved(s,worlds[n-1].after||n-1)):0
  return {open:!need.length&&!before,built:true,need,before}
 }
 export const range=band=>{const from=bands.slice(0,band).reduce((a,b)=>a+b,0)+1;return [from,from+bands[band]-1]}

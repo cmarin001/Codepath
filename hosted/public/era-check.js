@@ -5,6 +5,7 @@ import {verdict} from './era-deal.js'
 import {verdict as rehearse} from './era-drill.js'
 import {verdict as sailed} from './era-yard.js'
 import {verdict as lit} from './era-city.js'
+import {verdict as joined} from './era-globe.js'
 import {verdict as sealed} from './era-seal.js'
 import {gaps,simulate,single} from './era-sim.js'
 const num=(x,d=0)=>x.toLocaleString('en-US',{maximumFractionDigits:d})
@@ -90,7 +91,9 @@ export function seal(level,answer){const v=sealed(level.scene,answer);return {re
 export function yard(level,answer){const v=sailed(level.scene,answer);return {ready:true,items:v.items,pass:v.pass,stars:v.pass?1:0}}
 // The city: slow tails, versions, news between machines, late events and stores on disk.
 export function city(level,answer){const v=lit(level.scene,answer);return {ready:true,items:v.items,pass:v.pass,stars:v.pass?1:0}}
-export const check=(level,answer,o)=>({deal:share,drill,seal,yard,city,build,split,brief,ask,math,order,race})[level.kind](level,answer,o)
+// The world: copies on several continents, the turn of the day, laws about data, films near the people and open lines.
+export function globe(level,answer){const v=joined(level.scene,answer);return {ready:true,items:v.items,pass:v.pass,stars:v.pass?1:0}}
+export const check=(level,answer,o)=>({deal:share,drill,seal,yard,city,globe,build,split,brief,ask,math,order,race})[level.kind](level,answer,o)
 
 // What a design gains and what it pays. Used by the bosses, the notes of a decision and the comparison.
 export const traits={

@@ -196,7 +196,7 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
     const sees=['balancer','gateway','dns'].includes(a.type),well=sees?go.filter(b=>alive[b.id]||down[b.id]?.since<2):go,use=well.length?well:go
     if(!use.length)return step(0,0,0)
     const rest=rate*share*(1-hit),tail=either(use.map(b=>{link(a,b,rest/use.length);return [1/use.length,enter(b,f,rest/use.length)]}))
-    const far=a.type==='cdn'?step((load.far||40)-10):step(0)
+    const far=a.type==='cdn'?step((f.far||load.far||40)-10):step(0)
     return then(pre,either([[hit,step(5)],[(1-hit)*share,then(far,tail)],[(1-hit)*(1-share),step(1,0,0)]].filter(w=>w[0]>0)))
    }
    const scaleOut=()=>1
@@ -206,7 +206,7 @@ export function simulate(input,load,{events=load.events||[],seconds=load.seconds
     if(from)now[from.id].rate+=rate
     cur=f.id;trace[cur]={}
     let ways=go.length?either(go.map(b=>{link(from,b,rate);return [1,enter(b,f,rate)]})):step(0,0,0)
-    ways=then(step(cdn?10:load.far||40),ways)
+    ways=then(step(cdn?10:f.far||load.far||40),ways)
     flows[f.id]={in:rate,ways,ok:Math.min(1,okOf(ways)),road:go.length>0};cur=null;for(const id in trace[f.id])trace[f.id][id]/=Math.max(rate,1e-9)
    }
    // Jobs leave the queue at the speed of the workers behind it.

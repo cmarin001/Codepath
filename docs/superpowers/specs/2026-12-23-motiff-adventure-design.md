@@ -62,5 +62,6 @@ Progress is saved under `codepath-quest-v1` with the rest of the learner's accou
 3. **Done:** worlds 7 to 9 (300 levels): lists, sets and maps read from boards; classes, objects and interfaces; lambdas with filter, map, fold and functions that receive functions.
 4. **Done:** worlds 10 and 11 (200 levels): search, sorting, recursion, graphs, dynamic programming and labyrinths without a map; eleven design patterns, some of them with objects that move the hero. Not done: several characters on the board.
 5. **Done:** worlds 12 and 13 (200 levels): tasks, shared counters, locks, queues, waiting and deadlocks, with two animals on the board; final trials that chain ideas of the other worlds, with written reasoning.
+6. **Done:** world 14, “The Observatory of Twelve Keys” (100 levels): two pointers, sliding window, fast and slow, prefix sums, stack, queue, heap, trees, union find, intervals, backtracking and dynamic programming. The shapes live in `quest-keys.js` and its words in `quest-words14.js`.
 
 Not done from the brief: links to ranked play and custom input values for a map. The written explanations are not graded.

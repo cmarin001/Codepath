@@ -4,16 +4,16 @@ const read=f=>fs.readFileSync(root+f,'utf8')
 const store=new Map(),preferences={values:{language:'en'}}
 const context=vm.createContext({preferences,console,setTimeout,clearTimeout,setInterval,clearInterval,document:{querySelector:()=>null,addEventListener(){}},
  localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}})
-vm.runInContext('const $=()=>null,main={},d={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','curriculum.js','mindset.js','journey.js','guides.js'].map(read).join('\n;')+
+vm.runInContext('const $=()=>null,main={},d={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js'].map(read).join('\n;')+
  '\n;globalThis.X={curriculum,journey,journeyLessons,roadmapSource,liveIDE,lessons,course,guides}',context)
 const {curriculum:C,journey:J,journeyLessons:L,roadmapSource:R,liveIDE,lessons,course,guides:G}=context.X
 
 // ---- every roadmap topic has a home, and every reference points to something real
 const labels=new Set(R.topics.map(t=>t[1])),mapped=new Set(C.modules.flatMap(m=>Object.keys(m.topics)))
 assert.equal(R.topics.length,labels.size,'a topic appears once however many roadmaps list it')
-assert.deepEqual([...R.roads.map(x=>x[1])],['backend','system-design','java','kotlin','backend-performance-best-practices','computer-science','software-design-architecture','api-design','typescript','nodejs','shell-bash','design-system'])
+assert.deepEqual([...R.roads.map(x=>x[1])],['backend','system-design','java','kotlin','backend-performance-best-practices','computer-science','software-design-architecture','api-design','typescript','nodejs','shell-bash','design-system',''])
 for(const [key] of R.roads)assert(R.topics.filter(t=>t[3].includes(key)).length>=40,key)
-assert.equal(R.topics.find(t=>t[1]==='Circuit Breaker')[3],'bs')
+assert.equal(R.topics.find(t=>t[1]==='Circuit Breaker')[3],'bsx')
 for(const [,label,links] of R.topics)assert(links.length,label+' needs a verified link')
 assert.deepEqual([...labels].filter(x=>!mapped.has(x)),[]);assert.deepEqual([...mapped].filter(x=>!labels.has(x)),[])
 for(const m of C.modules){

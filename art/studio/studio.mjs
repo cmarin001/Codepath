@@ -62,10 +62,10 @@ async function strides(){
   await job('strides '+w,[...from,...paints],[out],async()=>{rmSync(d,{recursive:true,force:true});await run(['-b',body,'-P',own('strides.py'),'--',w,d]);tool('ffmpeg',['-v','error','-y','-i',join(d,'%02d.png'),'-vf','format=rgba,premultiply=inplace=1,scale=400:400:flags=area,tile=6x6:color=0x00000000,unpremultiply=inplace=1','-frames:v','1','-c:v','libwebp','-quality','84',out]);return statSync(out).size+' bytes'})
  })
 }
-// The thirteen worlds of the coding adventure: a place, a villain, its helper and the pieces of the board.
+// The fourteen worlds of the coding adventure: a place, a villain, its helper and the pieces of the board.
 const small=(from,out,filter,q)=>tool('ffmpeg',['-v','error','-y','-i',from,'-vf',filter,'-frames:v','1','-c:v','libwebp','-quality',String(q),out])
 async function worlds(){
- const d=join(cache,'worlds'),all=Array.from({length:13},(_,i)=>i+1),no=n=>String(n).padStart(2,'0'),code=['worlds.py','villains.py','places.py','lib.py','kit.py'].map(own),clean='format=rgba,premultiply=inplace=1,',back=',unpremultiply=inplace=1'
+ const d=join(cache,'worlds'),all=Array.from({length:14},(_,i)=>i+1),no=n=>String(n).padStart(2,'0'),code=['worlds.py','villains.py','places.py','lib.py','kit.py'].map(own),clean='format=rgba,premultiply=inplace=1,',back=',unpremultiply=inplace=1'
  await together(['place','boss','minion','tiles'],kind=>job('worlds '+kind,code,all.map(n=>join(pub,'world-'+n+'-'+kind+'.webp')),async()=>{
   await run(['-b','--factory-startup','-P',own('worlds.py'),'--',kind,d,'all'])
   let size=0;for(const n of all){const out=join(pub,'world-'+n+'-'+kind+'.webp')

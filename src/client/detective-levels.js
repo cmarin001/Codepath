@@ -1,6 +1,7 @@
 // Night shift. IDs and the seeded shuffle are part of the saved-game format.
 // Each volume has 100 distinct ordered combinations of three witness questions.
 import {cases} from './detective-cases.js'
+import {repairs,repair,extras} from './detective-repairs.js'
 
 export const size=100
 export const volumes=[
@@ -51,7 +52,8 @@ export const volumes=[
  ['vault','The index of names|El índice de nombres','Final review|Repaso final',
   'Elias has found the index behind the vault clock. Someone removed a line that connects a name to its story.|Elias encontró el índice detrás del reloj. Alguien quitó una línea que vincula un nombre con su historia.',
   'Elias stitches the line back into the index. The page turns freely again.|Elias cose la línea al índice. La página vuelve a girar libremente.',
-  'Index leaves|Hojas del índice','running ctediff both lead joinedcte partition']
+  'Index leaves|Hojas del índice','running ctediff both lead joinedcte partition'],
+ ...repairs
 ].map(([scene,title,skill,problem,ending,ledger,keys])=>({room:cases.find(c=>c.scene===scene),title,skill,problem,ending,ledger,keys:keys.split(' ')}))
 export const total=size*volumes.length
 export const levelId=n=>'level-'+n
@@ -202,11 +204,11 @@ export function level(n){
  const suspects=shuffle(roster.slice(0,4),rng),[lead,...cleared]=shuffle(suspects,rng)
  const crew=suspects.map(p=>p.name+' #'+p.badge).join(', ')
  const steps=[rollCall(n,watch,sector,crew)],clues=[],logs=[],receipts=[],reasons=new Map()
- const dialect=chapter===10?'oracle':'sql'
+ const dialect=chapter===10?'oracle':'sql',write=chapter>11
  const record=String(n).padStart(4,'0')
  // One distinct owner per file. This permutation does not affect the evidence shuffle.
  const ownerId=(n-1)*613%(people.length*surnames.length)
- const owner=people[ownerId%people.length]+' '+surnames[Math.floor(ownerId/people.length)]
+ const owner=people[ownerId%people.length]+' '+surnames[Math.floor(ownerId/people.length)]+(n>people.length*surnames.length?' '+surnames[n%surnames.length]:'')
  const insert=(table,rows)=>{
   const values=shuffle(rows,rng).map(r=>'('+r.join(', ')+')')
   const prefix='insert into '+table+' values '
@@ -218,13 +220,13 @@ export function level(n){
  for(const [j,key] of keys.entries()){
   const [spot,label]=locations[j],person=cleared[j],gate=n*10+j+1
   const base=10+rng(80),start=1+rng(35),mark='Z'+(10+rng(89))
-  const task=witness(key,{gate,base,start,mark})
+  const place={gate,base,start,mark},task=write?repair(key,place):witness(key,place)
   const others=shuffle(suspects.filter(p=>p!==person),rng)
   const group=[...others,person]
   // Each measure has its own ranking. Only the measure used in this
   // witness's question is guaranteed to point to the alibi.
   const byTime=['first','last','range','either','signed','identity','minimum','pairs','span','timedcte','intersect','union'].includes(key)
-  const byTag=['like','prefix','suffix','slice','null','missing','joined','conditional','absent','except','minus','exists','both','gapcte','nvl','substr'].includes(key)
+  const byTag=['like','prefix','suffix','slice','null','missing','joined','conditional','absent','except','minus','exists','both','gapcte','nvl','substr','put','fix','orphan'].includes(key)
   const byCount=['count','distinct','having','receipt','rollup','subtotal','rownum','partition','correlated','spread'].includes(key)
   const untied=byTime||byTag
   const amountOrder=untied||byCount?shuffle(group,rng):group
@@ -252,16 +254,19 @@ export function level(n){
   const twist=key==='except'||key==='minus'
    ?'update logs set ticket=ticket+2000000 where gate='+gate+' and note is null'
    :'update logs set badge=case badge when '+person.badge+' then '+lead.badge+' when '+lead.badge+' then '+person.badge+' else badge end where gate='+gate
-  steps.push({...task,found:evidence,twist})
+  // Tickets move too, so an order that names a ticket instead of asking for it fails.
+  // The readings at gates 7 and 8 catch the order that forgets its gate.
+  const moved=write?';'+['logs','receipts'].map(t=>'update '+t+' set ticket=ticket+5000000 where ticket between '+gate*100+' and '+(gate*100+99)).join(';')+";insert into logs values (4999999, 7, 5, 1400, 999, 'Z', null), (4999998, 8, 5, 0, 3, 'Z', 'signed')":''
+  steps.push({...task,found:evidence,twist:twist+moved})
  }
  const seed=[
   'create table roster(badge integer primary key, name varchar(32), watch varchar(16), sector integer);',
   'create table logs(ticket integer primary key, gate integer, badge integer, minute_no integer, units integer, tag varchar(16), note varchar(16));',
   'create table receipts(ticket integer primary key, token varchar(20));',
-  insert('roster',rows),insert('logs',logs),insert('receipts',receipts)
+  insert('roster',rows),insert('logs',logs),insert('receipts',receipts),extras[chapter-12]||''
  ].join('\n')
  return {
-  id:levelId(n),level:n,dialect,scene:v.room.scene,where:v.room.where,learn:v.skill,seed,steps,clues,
+  id:levelId(n),level:n,dialect,write,scene:v.room.scene,where:v.room.where,learn:v.skill,seed,steps,clues,
   title:dual(part(v.title,0)+' · '+owner,part(v.title,1)+' · '+owner),
   gain:owner,
   intro:[['SOL',v.problem],['',dual('File '+record+' · '+owner+' · Sector '+sector+' · '+watch,'Ficha '+record+' · '+owner+' · Sector '+sector+' · '+watch)],['pet',methods[(n-1)%methods.length]],

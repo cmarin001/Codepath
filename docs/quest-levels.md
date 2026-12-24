@@ -1,8 +1,8 @@
 # MOTIFF adventure: level report
 
-Written by `node scripts/quest-report.mjs`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6, 7 to 9, 10 to 11 and 12 to 13: `a2cc2526ee4adc8d 93ded46de150ff35 935c1325488602f8 1b06fb519b94ea65 312b1a7edba3478f`.
+Written by `node scripts/quest-report.mjs`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6, 7 to 9, 10 to 11, 12 to 13, and world 14: `a2cc2526ee4adc8d 93ded46de150ff35 935c1325488602f8 1b06fb519b94ea65 312b1a7edba3478f 3a8766e722c1f023`.
 
-**1300 playable, validated levels in 13 of 13 worlds.** That is the whole goal of 1,300.
+**1400 playable, validated levels in 14 of 14 worlds.** The plan was 1,300; world 14 came later.
 
 | World | Name | Levels | Different exercises | Different programs | Maps | Repair levels | Copied route rejected |
 |---|---|---|---|---|---|---|---|
@@ -19,6 +19,7 @@ Written by `node scripts/quest-report.mjs`. Fingerprints of the level definition
 | 11 | The City of Patterns | 100 | 100 | 97 | 400 | 15 | 100 |
 | 12 | The Realm of Concurrency | 100 | 100 | 98 | 395 | 15 | 100 |
 | 13 | The Sovereign’s Trial | 100 | 100 | 100 | 397 | 14 | 100 |
+| 14 | The Observatory of Twelve Keys | 100 | 100 | 100 | 400 | 17 | 100 |
 
 What each check means:
 
@@ -34,5 +35,6 @@ What each check means:
 - **Patterns.** Every level of world 11 needs an interface with at least two classes. 64 also check the shape of the pattern: a class that keeps or wraps another object, a function that creates them, or states that answer the next one. Whether the design is good is not measured.
 - **Concurrency.** Every level of world 12 needs a task. Programs with tasks run in 8 orders of turns on every map, always the same ones. 58 levels have a time limit that the same work done one after the other does not meet. 44 have two animals. This finds the usual races and deadlocks, but eight orders are not a proof that none exists.
 - **The Sovereign's Trial.** The levels of world 13 chain ideas of the other worlds. The answer of each one is worked out apart from the program. The written explanation is compared by the learner with a model. Nobody grades it.
+- **The twelve keys.** World 14 has twelve patterns: two pointers, sliding window, fast and slow, prefix sum, stack, queue, heap, tree, union find, intervals, backtracking and dynamic programming. The answer of each level is worked out by separate code. 21 levels count every look at the list, so a program that reads it again and again does not pass.
 
 The full list is in [quest-levels.json](quest-levels.json).

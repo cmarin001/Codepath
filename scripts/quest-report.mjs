@@ -19,13 +19,13 @@ for(let w=1;w<=playable;w++){
  }
  worldRows.push(`| ${w} | ${en(worlds[w-1].name)} | ${all.length} | ${new Set(all.map(l=>l.shape)).size} | ${new Set(all.map(l=>write(l.start||l.ref,'kotlin').text.replace(/Left|Right/g,'').replace(/\d+/g,'n'))).size} | ${all.reduce((n,l)=>n+l.places.length,0)} | ${broken} | ${w>1?copied:'not applicable'} |`)
 }
-const print=[[1,2,3],[4,5,6],[7,8,9],[10,11],[12,13]].map(w=>createHash('sha256').update(JSON.stringify(w.map(levelsOf))).digest('hex').slice(0,16)).join(' ')
+const print=[[1,2,3],[4,5,6],[7,8,9],[10,11],[12,13],[14]].map(w=>createHash('sha256').update(JSON.stringify(w.map(levelsOf))).digest('hex').slice(0,16)).join(' ')
 fs.writeFileSync('docs/quest-levels.json',JSON.stringify({version,fingerprint:print,levels:rows},null,0).replaceAll('},{','},\n{')+'\n')
 fs.writeFileSync('docs/quest-levels.md',`# MOTIFF adventure: level report
 
-Written by \`node scripts/quest-report.mjs\`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6, 7 to 9, 10 to 11 and 12 to 13: \`${print}\`.
+Written by \`node scripts/quest-report.mjs\`. Fingerprints of the level definitions, for worlds 1 to 3, 4 to 6, 7 to 9, 10 to 11, 12 to 13, and world 14: \`${print}\`.
 
-**${rows.length} playable, validated levels in ${playable} of 13 worlds.** That is the whole goal of 1,300.
+**${rows.length} playable, validated levels in ${playable} of ${worlds.length} worlds.** The plan was 1,300; world 14 came later.
 
 | World | Name | Levels | Different exercises | Different programs | Maps | Repair levels | Copied route rejected |
 |---|---|---|---|---|---|---|---|
@@ -45,6 +45,7 @@ What each check means:
 - **Patterns.** Every level of world 11 needs an interface with at least two classes. ${levelsOf(11).filter(l=>l.need.length>1).length} also check the shape of the pattern: a class that keeps or wraps another object, a function that creates them, or states that answer the next one. Whether the design is good is not measured.
 - **Concurrency.** Every level of world 12 needs a task. Programs with tasks run in ${turns} orders of turns on every map, always the same ones. ${levelsOf(12).filter(l=>l.places[0].time).length} levels have a time limit that the same work done one after the other does not meet. ${levelsOf(12).filter(l=>l.places[0].friend).length} have two animals. This finds the usual races and deadlocks, but eight orders are not a proof that none exists.
 - **The Sovereign's Trial.** The levels of world 13 chain ideas of the other worlds. The answer of each one is worked out apart from the program. The written explanation is compared by the learner with a model. Nobody grades it.
+- **The twelve keys.** World 14 has twelve patterns: two pointers, sliding window, fast and slow, prefix sum, stack, queue, heap, tree, union find, intervals, backtracking and dynamic programming. The answer of each level is worked out by separate code. ${levelsOf(14).filter(l=>l.looks).length} levels count every look at the list, so a program that reads it again and again does not pass.
 
 The full list is in [quest-levels.json](quest-levels.json).
 `)

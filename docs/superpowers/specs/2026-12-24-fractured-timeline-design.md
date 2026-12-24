@@ -11,16 +11,20 @@ A cybersecurity academy inside the Archive (`#rift`). The Great Boss breaks time
 | 3. Complete first world | Done, 100 levels |
 | 4. Blue, Red and Purple campaigns | Paths are on the map; no levels |
 | 5. AI laboratory | Not started. World 1 has one mission with a simulated assistant, without a model |
-| 6. Expansion to 2,000 levels | 100 of 2,000 |
+| 6. Expansion to 2,000 levels | 140 of 2,000 |
 | 7. Joint bosses, portfolio, mastery | Portfolio and mastery rule done; "The Fall of the Digital Citadel" not started |
 | 8. Verification of the deployment | Tested on a local server only |
 
 | Worlds | Levels working | Levels planned |
 |---|---|---|
 | 1 Principles, ethics, authorized work, threat modeling | 100 (58 laboratories, 42 boards) | 100 |
-| 2 to 20 | 0 | 1,900 |
+| 2 Linux | 20 (15 laboratories, 5 boards) | 100 |
+| 3 Networks | 20 (11 laboratories, 9 boards) | 100 |
+| 4 to 20 | 0 | 1,700 |
 
-Roadmap: all 295 topics of roadmap.sh/cyber-security and 59 of roadmap.sh/ai-red-teaming are listed (public data of November 2026). 80 have levels today; many of those only begin here and continue in a later world. `tests/rift.cjs` prints both counts.
+Worlds 2 and 3 are open with two chapters each. The training computer has no systemd, SSH server, address translation or VPN driver. Those four are practised with settings files, tables and boards, and the page says when no machine is running.
+
+Roadmap: all 295 topics of roadmap.sh/cyber-security and 59 of roadmap.sh/ai-red-teaming are listed (public data of November 2026). 111 have levels today; many of those only begin here and continue in a later world. `tests/rift.cjs` prints both counts.
 
 ## Three kinds of practice
 
@@ -37,7 +41,7 @@ Roadmap: all 295 topics of roadmap.sh/cyber-security and 59 of roadmap.sh/ai-red
 | `rift-board.js` | Boards: sort, pick, order, plan, map |
 | `rift-check.js` | Judges every level. Pure |
 | `rift-state.js` | Progress, stars, titles. Pure |
-| `rift-worlds.js`, `rift-w1.js`, `rift-w1b.js` | Worlds, paths, chapters and levels |
+| `rift-worlds.js`, `rift-w1.js`, `rift-w1b.js`, `rift-w2.js`, `rift-w3.js` | Worlds, paths, chapters and levels |
 | `rift-tools.js` | A card for each command, with an example that runs on practice files |
 | `rift-road.js`, `rift-method.js` | Roadmap topics; sources and outside laboratories |
 | `rift-talk.js` | Words of the companions and the film. `tutor-tales.js` plays it |
@@ -58,7 +62,7 @@ The machine and its judge run in the learner's browser, so nobody else's data is
 
 ## Add a world
 
-1. Write `rift-wN.js` with 100 levels in the form explained at the top of `rift-w1.js`.
+1. Write `rift-wN.js` with one or more chapters of ten levels, in the form explained at the top of `rift-w1.js`.
 2. Add it to `files` and `chapters` in `rift-worlds.js`, and its levels to `rift-road.js`.
 3. Add new commands to `rift-tools.js`; put new programs in `range/build.sh`.
 4. Add the file to the lists in `scripts/build.mjs` and `tests/server.cjs`.

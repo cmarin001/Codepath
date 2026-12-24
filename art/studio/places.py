@@ -1,4 +1,4 @@
-"""The thirteen places of MOTIFF, each a stage seen from its road, and the pieces its board is paved with.
+"""The fourteen places of MOTIFF, each a stage seen from its road, and the pieces its board is paved with.
 A place is about 40 units deep: the road runs from the camera (y = -8) towards +Y. A tile fills one unit."""
 from villains import *
 G = {}      # pieces of the garden are built once and copied
@@ -188,11 +188,33 @@ def trial():
     for _ in range(420): t = g.random()**.6; s = g.uniform(.1, .5)*(.4 + t); q.box((s, s, s), 'matte', mix_hex('#8a4a5a', '#fffaf0', t), at(g.uniform(-9, 9)*(1.2 - .4*t), 14 + 24*t, g.uniform(.2, 9.5), rx=g.random()*t, rz=g.random()*t), 0)
     for _ in range(40): page(q, at(g.uniform(-3.2, 3.2), g.uniform(2, 24), g.uniform(2.2, 6.6), rx=g.uniform(-1, 1), ry=g.uniform(-1, 1), rz=g.uniform(-1, 1)), .36, .48, 0 if g.random() < .6 else 5)
     q.done(); lamps([(s*2.4, 1 + 5*k, 3.4) for s in (-1, 1) for k in range(4)], '#ffb080', 90); lamps([(0, 34, 6)], '#fff6e8', 2600, 5)
-PLACE = [gardens, forest, valley, caves, kingdom, library, guild, fortress, temple, labyrinth, city, engine, trial]
+def observatory():
+    g = R(14); f = Piece('floor'); n = 72; f.box((40, 60, .1), 'matte', '#2a3468', at(0, 18, -.12), 0)
+    for k, (a, b, c) in enumerate(((0, 1.2, '#e6b04a'), (1.2, 3.4, '#4a5a98'), (3.4, 3.6, '#e6b04a'), (3.6, 6.4, '#38478a'), (6.4, 6.7, '#e6b04a'), (6.7, 11, '#2f3c78'))):      # a floor drawn like a map of the sky
+        v = [(cos(TAU*j/n)*r, 9 + sin(TAU*j/n)*r, 0) for r in (a, b) for j in range(n)]; f.add(v, [(j, (j+1) % n, n + (j+1) % n, n + j) for j in range(n)], 'metal' if c == '#e6b04a' else 'matte', c, at(z=.001*k), False)
+    for i in range(12): a = TAU*i/12; [f.box((.05, 2.6, .012), 'metal', '#e6b04a', at(cos(a)*5, 9 + sin(a)*5, .012, rz=a - pi/2), 0)]; star(f, at(cos(a)*8.6, 9 + sin(a)*8.6, .03, rx=-pi/2), .42, '#ffe6a0')
+    f.box((2.0, 14, .02), 'cloth', '#5a2f6e', at(0, -3.2, .02), 0); [f.box((.08, 14, .03), 'metal', '#e6b04a', at(s*.96, -3.2, .025), 0) for s in (-1, 1)]; f.done(); p = Piece('hall')
+    for s in (-1, 1):      # twelve doors, and a key drawn on each
+        for k in range(6):
+            x, y = s*(5.2 + .75*min(k, 3) - .55*max(0, k - 3)), 1.2 + 3.1*k; m = at(x, y, 0, rz=-s*(1.15 - .13*k)); column(p, m @ at(-1.15, .1, 0), .20, 4.3, '#8f9ccc', '#e6b04a'); p.box((1.7, .30, 3.5), 'matte', '#46558f', m @ at(0, .25, 1.75), .04); p.box((1.15, .16, 2.5), 'wood', '#6b3f28', m @ at(0, .06, 1.25), .06)
+            p.lathe([(.42, -.05), (.52, 0), (.42, .05)], 'metal', '#e6b04a', m @ at(0, .02, 3.0, rx=pi/2), 32); p.ball((.40, .05, .40), 'glow', '#ffc772' if k % 2 else '#9fd8ff', m @ at(0, .04, 3.0), vary=0); key(p, m @ at(0, -.10, 2.15), 1.1, '#f0c868'); p.box((2.6, .5, .3), 'matte', '#8f9ccc', m @ at(0, .2, 4.4), .04)
+    for k in range(3): p.lathe([(3.4 - .7*k, .3*k), (3.4 - .7*k, .3*k + .28), (.01, .3*k + .3)], 'matte', '#7f8cc0', at(0, 13.5, 0), 64)
+    p.lathe([(.9, .9), (.55, 1.2), (.45, 2.6), (.8, 2.9), (.01, 2.95)], 'metal', '#8a6a3a', at(0, 13.5, 0), 40); t = at(0, 13.5, 3.9, rx=.0) @ at(ry=.0) @ at(rx=-.0) @ at(ry=.62) @ at(rx=-.25)      # the great telescope looks through the open roof
+    p.lathe([(.001, -2.6), (.34, -2.6), (.40, -2.4), (.40, -1.2), (.62, -1.1), (.62, 1.4), (.88, 1.6), (.88, 4.4), (1.02, 4.6), (1.02, 4.9), (.90, 4.9), (.86, 4.5)], 'metal', '#dba548', t, 56); [p.lathe([(r, z), (r + .09, z + .07), (r, z + .14)], 'metal', '#f6d58a', t, 56) for r, z in ((.40, -2.2), (.62, -.2), (.88, 2.2), (.88, 3.8), (1.02, 4.7))]; p.ball((.88, .88, .16), 'glow', '#a8e4ff', t @ at(z=4.75), vary=0)
+    for r, a, b in ((.95, .2, 0), (1.05, 1.2, .5), (1.15, .7, -1.0)): p.lathe([(r, -.03), (r + .05, 0), (r, .03)], 'metal', '#f0c868', at(-3.1, 6.6, 2.6, rx=a, ry=b), 56)      # a sphere of rings
+    p.ball(.34, 'glow', '#ffd257', at(-3.1, 6.6, 2.6), vary=0); p.lathe([(.6, 0), (.5, .15), (.12, .3), (.10, 1.4), (.2, 1.5)], 'metal', '#8a6a3a', at(-3.1, 6.6, 0), 32); p.box((1.7, 1.1, .12), 'wood', '#7a4a30', at(3.0, 5.4, 1.05), .03); [p.box((.12, .12, 1), 'wood', '#5a3420', at(3.0 + x*.7, 5.4 + y*.4, .5), .02) for x in (-1, 1) for y in (-1, 1)]
+    for i in range(5): page(p, at(2.5 + .25*i, 5.2 + .1*(i % 2), 1.13 + .01*i, rx=-pi/2, rz=.3*i), .34, .46, 5)
+    p.ball(.30, 'glazed', '#3f6fb0', at(3.55, 5.5, 1.50)); p.lathe([(.34, -.02), (.37, 0), (.34, .02)], 'metal', '#e6b04a', at(3.55, 5.5, 1.50, rx=1.2), 40)
+    for i in range(15): a = pi*i/14; b = [.18 + .11*abs(i - 7)/7]*10; [p.tube([(cos(a)*12, 21 + 1.5*sin(a), -.2)] + [(cos(a)*12*c_, 21 + 1.5*sin(a), 4.2 + 9.5*s_) for c_, s_ in [(cos(u), sin(u)) for u in [pi/2*j/8*(.62 if 5 < i < 9 else 1) for j in range(9)]]], b, 'metal', '#5a6aa8')]      # ribs of the dome
+    p.done(); q = Piece('orb')
+    for _ in range(260): x, z = g.uniform(-26, 26), g.uniform(3.5, 19); star(q, at(x, 40, z, ry=g.random()), g.choice((.05, .07, .10, .17)), g.choice(['#ffffff', '#ffe6a0', '#a8d0ff']))
+    for pts in ([(-9, 9), (-7.4, 11), (-5.2, 10.4), (-3.8, 12.4), (-1.6, 12)], [(4.8, 14), (6.8, 12.4), (9, 13.2), (10.4, 10.6), (7.6, 9.4), (6.8, 12.4)]): strokes(q, [(x, 39, z) for x, z in pts], .035, '#8fb8ff'); [star(q, at(x, 38.8, z), .34, '#fff0b8') for x, z in pts]
+    q.done(); orb(11.5, 41, 15.5, 1.5, '#ffeec0'); lamps([(s*3.4, 1.5 + 3.4*k, 3.0) for s in (-1, 1) for k in range(5)], '#ffc080', 120); lamps([(0, 8, 6.5), (0, 20, 8)], '#9fb8ff', 700, 5); lamps([(0, -3, 4.5)], '#ffd8a8', 260, 3)
+PLACE = [gardens, forest, valley, caves, kingdom, library, guild, fortress, temple, labyrinth, city, engine, trial, observatory]
 # sky from the horizon up, how thick the air is, sun: direction, strength and colour, light of the sky
 AIR = [(('#ffe9c0', '#a8d8f0', '#4f9ad8'), .5, (-.6, -.5, .8), 3.4, '#ffe6b8', .9), (('#b8d8c0', '#4f8f88', '#1f4a50'), .8, (.5, .5, .8), 2.2, '#d8ffd8', .7), (('#ffe9b8', '#b8d8dc', '#5f9fc8'), .45, (-.7, -.5, .6), 3.0, '#ffe0b0', .9), (('#3a5a80', '#26284a', '#14142a'), .55, (.2, .3, 1), .5, '#a0a8ff', .5), (('#ffe8d0', '#a8c4f0', '#5f86d0'), .5, (-.6, -.5, .7), 3.4, '#ffe9c8', .9),
  (('#ffd8a0', '#8a5030', '#3a2018'), .5, (0, .6, .7), .8, '#ffd0a0', .5), (('#ffe6b0', '#9fdcd0', '#3f9aa0'), .5, (.7, -.3, .6), 3.2, '#ffe0a8', .9), (('#dfe9f8', '#8fb0dc', '#4a6aa8'), .6, (-.5, -.4, .8), 2.8, '#eaf2ff', .9), (('#f8fff4', '#a8e4dc', '#5fb8c0'), .5, (-.7, -.2, .7), 2.3, '#ffe9c0', .55), (('#d8a8d0', '#6a4a96', '#2a1c4a'), .6, (.6, .4, .7), 1.6, '#d8c0ff', .7),
- (('#ffb070', '#c0506a', '#4a2a50'), .6, (-.6, .6, .35), 2.4, '#ffa060', .7), (('#ffe0b0', '#7ab0c0', '#2f6478'), .55, (.5, -.4, .8), 2.4, '#ffe0b0', .8), (('#fff8ec', '#e8a8a0', '#6a2a48'), .6, (0, .7, .7), 1.8, '#ffe8d0', .7)]
+ (('#ffb070', '#c0506a', '#4a2a50'), .6, (-.6, .6, .35), 2.4, '#ffa060', .7), (('#ffe0b0', '#7ab0c0', '#2f6478'), .55, (.5, -.4, .8), 2.4, '#ffe0b0', .8), (('#fff8ec', '#e8a8a0', '#6a2a48'), .6, (0, .7, .7), 1.8, '#ffe8d0', .7), (('#6a70c0', '#2c3478', '#141a48'), .30, (-.4, -.5, .8), 1.3, '#c8d4ff', .75)]
 
 # ---------- what the board is paved with ----------
 def road(colour, seed, joint=None):
@@ -229,10 +251,15 @@ def blocks(n, k):
     elif n == 11:
         c, r_ = (('#e0b088', '#a8434a'), ('#cf9a7a', '#7a3f58'), ('#ecc8a0', '#c0663a'))[k]; p.box((.92, .92, .20), 'matte', c, at(z=.10), .02); v = [(-.50, -.50, .18), (.50, -.50, .18), (.50, .50, .18), (-.50, .50, .18), (-.28, 0, .56), (.28, 0, .56)]; p.add(v, [(0, 1, 5, 4), (2, 3, 4, 5), (1, 2, 5), (3, 0, 4)], 'cloth', r_, smooth=False, vary=.3); [p.box((.98 - .15*j, .03, .02), 'cloth', mix_hex(r_, '#2a1518', .4), at(0, -.44 + .11*j, .23 + .083*j, rx=.65), .005) for j in range(4)]; p.box((.14, .14, .34), 'matte', '#8a6a60', at(.22, .16, .50), .01); p.ball(.05, 'glow', '#ff8a2a', at(.22, .16, .68), level=2, vary=0); p.box((.14, .10, .14), 'glow', '#ffd070', at(-.14, -.28, .36), .01, vary=0)
     elif n == 12: plinth(p, '#3f6b7d', .20, 'metal'); [p.ball(.035, 'metal', '#8fa3ad', at(x, y, .21), level=2) for x in (-.40, .40) for y in (-.40, .40)]; [gear(p, at(x, y, z, rx=pi/2), r, .10, c, int(8 + r*16)) for x, y, z, r, c in (((0, 0, .30, .36, '#e0a850'),), ((-.16, .14, .28, .25, '#a8bcc6'), (.20, -.18, .33, .20, '#e0a850')), ((0, 0, .28, .38, '#a8bcc6'), (0, 0, .40, .18, '#c9703a')))[k]]
+    elif n == 14:
+        h = plinth(p, '#46558f', .20); p.lathe([(.44, h), (.46, h + .02), (.44, h + .04)], 'metal', '#e6b04a', segs=40)
+        if k == 0: [p.lathe([(r, -.02), (r + .035, 0), (r, .02)], 'metal', '#f0c868', at(0, 0, .46, rx=a, ry=b), 40) for r, a, b in ((.22, .3, 0), (.245, 1.3, .5), (.27, .8, -1.0))]; p.ball(.10, 'glow', '#ffd257', at(0, 0, .46), vary=0); p.lathe([(.16, .2), (.05, .26), (.05, .34)], 'metal', '#8a6a3a')
+        elif k == 1: t = at(0, 0, .50, rz=.7) @ at(rx=1.0); p.lathe([(.001, -.34), (.07, -.34), (.09, -.05), (.13, 0), (.13, .30), (.16, .33), (.16, .40), (.001, .38)], 'metal', '#dba548', t, 32); p.ball((.13, .13, .03), 'glow', '#a8e4ff', t @ at(z=.40), vary=0); [p.tube([(0, 0, .46), (cos(a)*.28, sin(a)*.28, .2)], .028, 'wood', '#7a4a30') for a in (.5, 2.6, 4.7)]
+        else: p.lathe([(.001, .20), (.24, .20), (.27, .26), (.27, .54), (.18, .66), (.18, .70)], 'glazed', '#5f7ac8', segs=40); p.lathe([(.18, .69), (.21, .70), (.21, .75), (.001, .76)], 'metal', '#e6b04a', segs=32); [star(p, at(sin(a)*.275, -cos(a)*.275, z, rz=a), .075, '#ffe08a') for a, z in ((0, .42), (-.7, .34), (.7, .47), (1.4, .32), (-1.4, .46))]
     else:
         plinth(p, '#8a3a50', .22); p.box((.84, .84, .05), 'metal', '#e8bc54', at(z=.24), .02); p.box((.72, .72, .06), 'cloth', '#a8304a', at(z=.26), .05)
         if k == 1: p.lathe([(.20, .30), (.22, .33), (.21, .40)], 'metal', '#f3cc62'); spikes(p, .40, .20, 7, .16, 'metal', '#f3cc62', .035, .15)
         elif k == 2: [p.box((s,)*3, 'matte', c, at(g.uniform(-.26, .26), g.uniform(-.24, .24), .32 + .10*i, rz=g.random()), .008) for i, (s, c) in enumerate(((.20, '#fff6ea'), (.15, '#f0d8d0'), (.11, '#ffffff'), (.08, '#ffffff')))]
         else: crystal(p, at(0, 0, .26), .13, .30, '#ff5a78', .5)
     return p
-PAVING = ['#ead9a8', '#b9b59a', '#f3dfae', '#a9a2c0', '#efdfc0', '#e0c79a', '#e8d2a4', '#d6d0c2', '#f4efe2', '#dcd2e8', '#e4d8c8', '#d5dfe2', '#f2e2cc']
+PAVING = ['#ead9a8', '#b9b59a', '#f3dfae', '#a9a2c0', '#efdfc0', '#e0c79a', '#e8d2a4', '#d6d0c2', '#f4efe2', '#dcd2e8', '#e4d8c8', '#d5dfe2', '#f2e2cc', '#c9d2ea']

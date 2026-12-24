@@ -1,5 +1,5 @@
-// The fifteen worlds and the loader of their levels. A world has levels only when its file exists and passes tests/era.cjs.
-export const total=100,bands=[[1,20],[21,40],[41,60],[61,80],[81,95],[96,100]]
+// The sixteen worlds and the loader of their levels. A world has levels only when its file exists and passes tests/era.cjs.
+export const total=100,size=w=>plan[w].length,bands=[[1,20],[21,40],[41,60],[61,80],[81,95],[96,100]]
 export const bandNames=['First steps|Primeros pasos','On your own|Por tu cuenta','Under limits|Con límites','Find and repair|Encontrar y reparar','Survive and evolve|Sobrevivir y evolucionar','The bosses|Los jefes']
 export const worlds=[
 ['The Valley of First Questions|El valle de las primeras preguntas','Engineering thinking, requirements and decomposition|Pensamiento de ingeniería, requisitos y descomposición','world-3-place.webp'],
@@ -16,9 +16,10 @@ export const worlds=[
 ['The Red Seal|El sello rojo','Security, identity and permissions|Seguridad, identidad y permisos','world-13-place.webp'],
 ['The Floating Yards|Los astilleros flotantes','Containers, Kubernetes, cloud and observability|Contenedores, Kubernetes, nube y observabilidad','tale-nova-2.webp'],
 ['The Evening City|La ciudad del anochecer','Distributed systems at production scale|Sistemas distribuidos a escala de producción','world-11-place.webp'],
-['The World Without Edges|El mundo sin bordes','Global architecture and legendary projects|Arquitectura global y proyectos legendarios','tale-vesper-2.webp']
+['The World Without Edges|El mundo sin bordes','Global architecture and legendary projects|Arquitectura global y proyectos legendarios','tale-vesper-2.webp'],
+['The Street of Open Counters|La calle de las ventanillas','APIs and microservices, one idea at a time|API y microservicios, una idea a la vez','world-14-place.webp']
 ].map(([name,learn,art],i)=>({n:i+1,name,learn,art}))
-const files={1:()=>import('./era-w1.js'),2:()=>import('./era-w2.js'),3:()=>import('./era-w3.js'),4:()=>import('./era-w4.js'),5:()=>import('./era-w5.js'),6:()=>import('./era-w6.js'),7:()=>import('./era-w7.js'),8:()=>import('./era-w8.js'),9:()=>import('./era-w9.js'),10:()=>import('./era-w10.js'),11:()=>import('./era-w11.js'),12:()=>import('./era-w12.js'),13:()=>import('./era-w13.js'),14:()=>import('./era-w14.js')},ready={}
+const files={1:()=>import('./era-w1.js'),2:()=>import('./era-w2.js'),3:()=>import('./era-w3.js'),4:()=>import('./era-w4.js'),5:()=>import('./era-w5.js'),6:()=>import('./era-w6.js'),7:()=>import('./era-w7.js'),8:()=>import('./era-w8.js'),9:()=>import('./era-w9.js'),10:()=>import('./era-w10.js'),11:()=>import('./era-w11.js'),12:()=>import('./era-w12.js'),13:()=>import('./era-w13.js'),14:()=>import('./era-w14.js'),15:()=>import('./era-w15.js'),16:()=>import('./era-w16.js')},ready={}
 export const built=Object.keys(files).map(Number)
 // The mode of each level, one letter per level, so that the map does not load every world. The calibrator writes these lines and tests/era.cjs compares them.
 const plan={
@@ -36,10 +37,12 @@ const plan={
 12:'ag0gbgcg0aga5gdgb1g0g91gbcg6ag5gd7gabgc0ga4gb2gc92ga6gb2gdg0g1ag4cgb3g96ga1gabd3g6cg5bg2ag2c9b288888',
 13:'ah2hbhch0aha0hdhb2h0h91hbch6ah6hd7habhc2ha6hb4hc92ha2hb6hdh0h1ah4chb3h96ha1habd3h6ch5bh2ah2c9b288888',
 14:'ai6ibici0aia0idib2i0i91ibci6ai6id7iabic2ia6ib4ic92ia2ib6idi0i1ai4cib3i96ia1iabd3i6ci5bi2ai2c9b288888',
+15:'aj6jbjcj0aja0jdjb2j0j91jbcj6aj6jd7jabjc2ja4jb0jc93ja2jb6jdj0j1aj4cjb3j96ja1jabd3j6cj5bj2aj2c9b288888',
+16:'aaaacaca0cabbaaacca9a0bccaa558',
 }
 export const code=mode=>Object.keys(modes).indexOf(mode).toString(36)
 export const outline=()=>built.flatMap(w=>[...plan[w]].map((c,i)=>({n:i+1,id:id(w,i+1),world:w,band:bands.findIndex(b=>i<b[1]),mode:Object.keys(modes)[parseInt(c,36)]})))
 export const id=(w,n)=>'w'+w+'-'+String(n).padStart(3,'0')
 export async function load(w){if(!files[w])return [];return ready[w]??=(await files[w]()).levels.map(l=>({...l,id:id(w,l.n),world:w,band:bands.findIndex(b=>l.n<=b[1])}))}
 export const picture={village:'world-3-place.webp',garden:'world-1-place.webp',market:'world-7-place.webp',harbour:'world-7-place.webp',library:'world-6-place.webp',castle:'world-5-place.webp',factory:'world-12-place.webp',forest:'world-2-place.webp',city:'world-11-place.webp',night:'world-2-place.webp',festival:'world-13-place.webp'}
-export const modes={Build:'Build|Construir',Repair:'Repair|Reparar',Survive:'Survive|Sobrevivir',Rescue:'Rescue|Rescatar',Optimize:'Optimize|Optimizar',Defend:'Defend|Defender',Evolve:'Evolve|Evolucionar',Investigate:'Investigate|Investigar',Boss:'Boss battle|Batalla final',Divide:'Divide|Dividir',Clarify:'Clarify|Aclarar',Estimate:'Estimate|Calcular',Order:'Put in order|Ordenar',Cross:'Cross the steps|Cruzar los pasos',Deal:'Deal|Repartir',Drill:'Drill|Simulacro',Seal:'Seal|Sellar',Yard:'Set sail|Zarpar',City:'Light the city|Encender la ciudad'}
+export const modes={Build:'Build|Construir',Repair:'Repair|Reparar',Survive:'Survive|Sobrevivir',Rescue:'Rescue|Rescatar',Optimize:'Optimize|Optimizar',Defend:'Defend|Defender',Evolve:'Evolve|Evolucionar',Investigate:'Investigate|Investigar',Boss:'Boss battle|Batalla final',Divide:'Divide|Dividir',Clarify:'Clarify|Aclarar',Estimate:'Estimate|Calcular',Order:'Put in order|Ordenar',Cross:'Cross the steps|Cruzar los pasos',Deal:'Deal|Repartir',Drill:'Drill|Simulacro',Seal:'Seal|Sellar',Yard:'Set sail|Zarpar',City:'Light the city|Encender la ciudad',Globe:'Join the world|Unir el mundo'}
