@@ -2,7 +2,7 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),{pathToFileURL}=require('node:url')
 const dir=[__dirname+'/../dist/',__dirname+'/../public/'].find(d=>fs.existsSync(d+'era-sim.js')),load=f=>import(pathToFileURL(dir+f).href)
 ;(async()=>{
-const P=await load('era-parts.js'),{draw,layout}=await load('era-design.js'),{simulate,single,gaps,need}=await load('era-sim.js'),C=await load('era-check.js'),L=await load('era-levels.js'),R=await load('era-state.js'),K=await load('era-talk.js'),M=await load('era-method.js'),X=await load('era-cross.js'),{room}=await import(pathToFileURL(__dirname+'/era-room.mjs').href)
+const P=await load('era-parts.js'),{draw,layout}=await load('era-design.js'),{simulate,single,gaps,need}=await load('era-sim.js'),C=await load('era-check.js'),L=await load('era-levels.js'),R=await load('era-state.js'),K=await load('era-talk.js'),M=await load('era-method.js'),X=await load('era-cross.js'),E=await load('era-deal.js'),{room}=await import(pathToFileURL(__dirname+'/era-room.mjs').href)
 const both=(t,where)=>{assert.equal(typeof t,'string',where);const [en,es,more]=t.split('|');assert(en&&es&&!more,where+': two languages in “'+t+'”');assert(!/undefined|NaN/.test(t),where)}
 // ---- registry
 for(const [k,p] of Object.entries(P.parts)){both(p.name.includes('|')?p.name:p.name+'|'+p.name,k);both(p.duty,k);assert(P.icons[p.icon]&&P.groups[p.group],k);for(const to of p.to)assert(P.parts[to],k+' → '+to);for(const q of Object.values(p.props))both(q.label,k);assert(P.cost({type:k,props:P.defaults(k)})>=0,k)}
@@ -18,6 +18,12 @@ assert(Math.abs(r1.ok-2/3)<.02&&r3.ok>.97&&r3.ticks[5].flows.a.ok>.999,'copies s
 assert.equal(r1.ticks[25].flows.a.ok,1,'and the system comes back')
 const pile={flows:[{id:'a',rps:20,cpu:1,needs:['job x']}],jobs:{x:{cpu:100}},seconds:50},q=simulate(draw('u:client s:service m:queue w:worker | u>s>m>w'),pile);assert(Math.abs(q.left-50*(20-9.5))<20,'a queue grows by arrivals minus work done: '+q.left)
 const trace=simulate(one,shop).ticks[9].flows.a.trace;assert(trace.s>8&&trace.q>=4)
+// ---- the dealer, against numbers that can be counted by hand
+{const cols={k:{name:'K|K',many:400}},s={rps:100,rows:400,cols,how:Object.keys(E.hows),by:['k'],doors:[1,4],gb:40,bear:30},loads=how=>E.deal(s,{how,by:'k',doors:4}).doors.map(d=>d.load)
+assert.deepEqual(loads('turns'),[25,25,25,25],'turns are equal');for(const how of Object.keys(E.hows))assert(Math.abs(loads(how).reduce((a,b)=>a+b)-100)<1e-6&&Math.abs(E.deal(s,{how,by:'k',doors:4}).doors.reduce((a,d)=>a+d.gb,0)-40)<1e-6,how+' loses nothing')
+const move=(how,x)=>E.deal({...s,rows:8000,cols:{k:{name:'K|K',many:4000}},...x},{how,by:'k',doors:4}).move;assert(Math.abs(move('hash')-80)<4,'mod n moves four of five');assert(Math.abs(move('ring')-20)<6,'the ring moves one of five');assert(move('table')<21&&move('range')<21)
+const hot={...s,cols:{k:{name:'K|K',list:[['A|A',60],['B|B',20],['C|C',20]]}},rows:3000};assert(Math.max(...E.deal(hot,{how:'table',by:'k',doors:4}).doors.map(d=>d.load))>55,'a hot key cannot be shared');assert(Math.max(...E.deal({...hot,salt:[1,8]},{how:'table',by:'k',doors:4,salt:8}).doors.map(d=>d.load))<30,'a cut key can')
+assert.deepEqual(E.deal({...s,power:[3,1],doors:[2]},{how:'weigh',doors:2}).doors.map(d=>d.load),[75,25]);for(const bad of [null,5,{how:'<b>',by:'__proto__',doors:1e9,salt:-1}])assert.equal(E.tidy(s,bad).doors,1)}
 // ---- hostile or old designs
 for(const bad of [null,1,'x',[],{},{nodes:1},{nodes:[null,{id:'a b',type:'sql'},{id:'x',type:'constructor'},{id:'x',type:'__proto__'},{id:'ok',type:'service',props:{copies:1e9,size:'<b>',timeout:'9e99'},x:1e9,y:-5,name:'<img src=x onerror=1>'}],links:[['ok','ok'],['ok','no'],5,null]}]){const d=P.clean(bad);assert(d.nodes.every(a=>P.parts[a.type]&&/^\w+$/.test(a.id)));assert.equal(d.links.length,0);simulate(d,shop)}
 {const a=P.clean({nodes:[{id:'s',type:'service',props:{copies:1e9,size:'<b>'}}]}).nodes[0];assert.equal(a.props.copies,40);assert.equal(a.props.size,'S')}
@@ -38,7 +44,7 @@ for(const w of L.built){
   for(const lang of [0,1]){const t=l.title.split('|')[lang]+lang,s=l.story.split('|')[lang];assert(!titles.has(t)&&!stories.has(s),at+' repeats words');titles.add(t);stories.add(s)}
   const rel=M.related(l);assert(rel.src.length&&rel.src.every(k=>M.sources[k]),at)
   // What makes two levels different is the problem, not the names in it.
-  const sign=JSON.stringify(l.kind==='build'?[l.load.flows.map(f=>[f.rps,f.cpu,f.needs.map(s=>s.split(' ')[0]),!!f.open]),l.load.events,Object.values(l.load.data||{}),l.goals,l.start.replace(/\w+:/g,'')]:l.kind==='split'?[l.uses,l.changes.map(c=>c[1]),l.goals]:l.kind==='order'?l.cards.map(c=>c[0]):l.kind==='math'?l.ask.map(a=>a[2]):l.kind==='race'?[l.scene.task,l.scene.run.map(p=>p.map(c=>c.slice(0,2))),l.scene.rule]:l.cards.map(c=>c[0]));assert(!signs.has(sign),at+' is the same problem as '+signs.get(sign));signs.set(sign,at)
+  const sign=JSON.stringify(l.kind==='build'?[l.load.flows.map(f=>[f.rps,f.cpu,f.needs.map(s=>s.split(' ')[0]),!!f.open]),l.load.events,Object.values(l.load.data||{}),l.goals,l.start.replace(/\w+:/g,'')]:l.kind==='split'?[l.uses,l.changes.map(c=>c[1]),l.goals]:l.kind==='order'?l.cards.map(c=>c[0]):l.kind==='math'?l.ask.map(a=>a[2]):l.kind==='deal'?l.scene:l.kind==='race'?[l.scene.task,l.scene.run.map(p=>p.map(c=>c.slice(0,2))),l.scene.rule]:l.cards.map(c=>c[0]));assert(!signs.has(sign),at+' is the same problem as '+signs.get(sign));signs.set(sign,at)
   if(l.kind==='build'){
    for(const f of l.load.flows){both(f.name,at);for(const s of f.needs){const n=need(s);if(n.verb==='job')assert(l.load.jobs[n.what],at);else if(n.verb==='call')assert(l.load.vendors[n.what],at);else if(n.verb!=='login')assert(l.load.data[n.what],at+' '+s)}}
    for(const k of [...Object.keys(l.load.data||{}),...Object.keys(l.load.jobs||{})])both(P.nouns[k],at+' '+k);for(const k of Object.keys(l.load.vendors||{}))both(P.vendorNames[k],at)
@@ -70,6 +76,10 @@ for(const w of L.built){
   if(l.kind==='brief'){for(const c of l.cards)both(c[0],at);l.bins.forEach(b=>both(b.includes('|')?b:b+'|'+b,at));assert(l.bins.every((_,b)=>l.cards.some(c=>c[1]===b)),at);assert(C.brief(l,l.cards.map(c=>c[1])).pass);assert(!C.brief(l,l.cards.map(()=>0)).pass)}
   if(l.kind==='ask'){for(const c of l.cards){both(c[0],at);both(c[1],at)}assert(l.cards.filter(c=>c[2]).length<=l.budget&&l.cards.length>l.budget,at);assert(C.ask(l,l.cards.map((c,i)=>c[2]?i:-1).filter(i=>i>=0)).pass);assert(!C.ask(l,l.cards.map((_,i)=>i).slice(-l.budget)).pass)}
   if(l.kind==='math'){for(const q of l.ask){both(q[0],at);both(q[4],at);const near=n=>Math.abs(n-q[2])<=Math.max(.006,Math.abs(q[2])*.005);for(const t of q[4].split('|'))assert(t.replace(/(\d) (?=\d{3})/g,'$1').match(/\d+(\.\d+)?/g).some(n=>near(+n)),at+' shows its result: '+t)}assert(C.math(l,l.ask.map(q=>String(q[2]))).pass);assert(!C.math(l,l.ask.map(q=>String(q[2]*1.5+1))).pass);assert(!C.math(l,l.ask.map(()=>'x')).ready)}
+  if(l.kind==='deal'){const s=l.scene,all=E.choices(s),good=all.filter(c=>E.verdict(s,c).pass)
+   for(const c of Object.values(s.cols)){both(c.name,at);for(const v of c.list||[])both(v[0].includes('|')?v[0]:v[0]+'|'+v[0],at);assert(!c.of||s.cols[c.of],at)}for(const q of s.asks||[]){both(q.name,at);for(const k of q.col.split('+'))assert(s.cols[k],at)}for(const b of s.by||[])for(const k of b.split('+'))assert(s.cols[k],at)
+   assert.deepEqual(E.tidy(s,l.ref),{by:null,salt:1,...l.ref},at+' reference is one of the choices');assert(C.check(l,l.ref).pass,at+' reference '+JSON.stringify(C.check(l,l.ref).items));assert(!E.verdict(s,s.start).pass,at+' starts solved')
+   assert(good.length<=Math.max(1,all.length/2),at+' too many roads '+good.length+'/'+all.length);assert.deepEqual(E.deal(s,l.ref),E.deal({...s},l.ref),at+' always the same')}
   if(l.kind==='race'){
    const c=l.scene,g=Object.keys(c.guards||{});scene(c,at)
    if(c.task==='break'){const r=X.every(c,c.on);assert(r.good&&r.way,at+' has good and bad orders');assert(C.race(l,r.way).pass&&!C.race(l,r.way.slice(0,-1)).ready,at)}

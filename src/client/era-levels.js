@@ -18,7 +18,7 @@ export const worlds=[
 ['The Evening City|La ciudad del anochecer','Distributed systems at production scale|Sistemas distribuidos a escala de producción','world-11-place.webp'],
 ['The World Without Edges|El mundo sin bordes','Global architecture and legendary projects|Arquitectura global y proyectos legendarios','tale-vesper-2.webp']
 ].map(([name,learn,art],i)=>({n:i+1,name,learn,art}))
-const files={1:()=>import('./era-w1.js'),2:()=>import('./era-w2.js'),3:()=>import('./era-w3.js'),4:()=>import('./era-w4.js'),5:()=>import('./era-w5.js'),6:()=>import('./era-w6.js'),7:()=>import('./era-w7.js'),8:()=>import('./era-w8.js'),9:()=>import('./era-w9.js')},ready={}
+const files={1:()=>import('./era-w1.js'),2:()=>import('./era-w2.js'),3:()=>import('./era-w3.js'),4:()=>import('./era-w4.js'),5:()=>import('./era-w5.js'),6:()=>import('./era-w6.js'),7:()=>import('./era-w7.js'),8:()=>import('./era-w8.js'),9:()=>import('./era-w9.js'),10:()=>import('./era-w10.js')},ready={}
 export const built=Object.keys(files).map(Number)
 // The mode of each level, one letter per level, so that the map does not load every world. The calibrator writes these lines and tests/era.cjs compares them.
 const plan={
@@ -31,10 +31,11 @@ const plan={
 7:'abc0ab0c1ba1cab1ac90ab4ca2ba1cb79a4cb2a0a6cb7a1c2b90ab2a7ca3a4bc691c2a2ba7cb96caa4c2a7b0ca93ba088888',
 8:'dadb0dcada1db9da4dcd9dbda0dadc2dbda1d9dc4dbadadc2dbda0d9db3aad7dcbdad7adbd1cdbda6da2dbad5cbda6b88898',
 9:'a9c0ba09acadb91a0c90aa9dbc19d243a9bcda9a4d09abdc690aa5d9bc12ad719bdcaa97cd1b9ad36a92ca5db9cd9a688898',
+10:'ae0bec4ea2eb3ae0ceb0e4a2eb0dec1ea5be29e0b4ea3ce0a1ebd6ea09e27e4cb5ea3de6b97ea0c2e6a5bed4c2ea69e88888',
 }
 export const code=mode=>Object.keys(modes).indexOf(mode).toString(36)
 export const outline=()=>built.flatMap(w=>[...plan[w]].map((c,i)=>({n:i+1,id:id(w,i+1),world:w,band:bands.findIndex(b=>i<b[1]),mode:Object.keys(modes)[parseInt(c,36)]})))
 export const id=(w,n)=>'w'+w+'-'+String(n).padStart(3,'0')
 export async function load(w){if(!files[w])return [];return ready[w]??=(await files[w]()).levels.map(l=>({...l,id:id(w,l.n),world:w,band:bands.findIndex(b=>l.n<=b[1])}))}
 export const picture={village:'world-3-place.webp',garden:'world-1-place.webp',market:'world-7-place.webp',harbour:'world-7-place.webp',library:'world-6-place.webp',castle:'world-5-place.webp',factory:'world-12-place.webp',forest:'world-2-place.webp',city:'world-11-place.webp',night:'world-2-place.webp',festival:'world-13-place.webp'}
-export const modes={Build:'Build|Construir',Repair:'Repair|Reparar',Survive:'Survive|Sobrevivir',Rescue:'Rescue|Rescatar',Optimize:'Optimize|Optimizar',Defend:'Defend|Defender',Evolve:'Evolve|Evolucionar',Investigate:'Investigate|Investigar',Boss:'Boss battle|Batalla final',Divide:'Divide|Dividir',Clarify:'Clarify|Aclarar',Estimate:'Estimate|Calcular',Order:'Put in order|Ordenar',Cross:'Cross the steps|Cruzar los pasos'}
+export const modes={Build:'Build|Construir',Repair:'Repair|Reparar',Survive:'Survive|Sobrevivir',Rescue:'Rescue|Rescatar',Optimize:'Optimize|Optimizar',Defend:'Defend|Defender',Evolve:'Evolve|Evolucionar',Investigate:'Investigate|Investigar',Boss:'Boss battle|Batalla final',Divide:'Divide|Dividir',Clarify:'Clarify|Aclarar',Estimate:'Estimate|Calcular',Order:'Put in order|Ordenar',Cross:'Cross the steps|Cruzar los pasos',Deal:'Deal|Repartir'}
