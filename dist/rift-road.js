@@ -1,40 +1,40 @@
 // The real nodes of roadmap.sh/cyber-security (d44ece, 20 November 2026) and roadmap.sh/ai-red-teaming (e4e603, 21 November 2026), read from their public data.
-// One line per section: name, the world that teaches it, and its nodes. In a node, @5 changes the world, @0 means outside Codepath and #7,60 lists levels that already teach it.
+// One line per section: name, the world that teaches it, and its nodes. In a node, @5 changes the world, @0 means outside Codepath and #7,60 lists levels of world 1 that already teach it, and 3:5 is level 5 of world 3.
 export const pages={cyber:['Cyber Security','https://roadmap.sh/cyber-security'],ai:['AI Red Teaming','https://roadmap.sh/ai-red-teaming']}
 const raw={cyber:[
-['Fundamental IT Skills|Habilidades básicas de TI',2,'Computer Hardware Components;Connection Types and their function@3;NFC@3;Bluetooth@3;WiFi@3;Infrared@3;OS-Independent Troubleshooting;Understand Basics of Popular Suites;MS Office Suite;iCloud;Google Suite;Basics of Computer Networking@3'],
+['Fundamental IT Skills|Habilidades básicas de TI',2,'Computer Hardware Components;Connection Types and their function@3;NFC@3;Bluetooth@3;WiFi@3;Infrared@3;OS-Independent Troubleshooting#3:2;Understand Basics of Popular Suites;MS Office Suite;iCloud;Google Suite;Basics of Computer Networking@3#3:1,3:3'],
 ['CTFs (Capture the Flag)',0,'HackTheBox;TryHackMe;VulnHub;picoCTF;pwn.college'],
 ['Certifications|Certificaciones',0,'CompTIA A+;CompTIA Linux+;CompTIA Network+;CCNA;CompTIA Security+;CEH;CISA;CISM;GSEC;GPEN;GWAPT;GIAC;OSCP;CREST;CISSP'],
-['Operating Systems|Sistemas operativos',2,'Windows;Linux#1,2,20;MacOS;Installation and Configuration;Different Versions and Differences;Navigating using GUI and CLI#1,2;Understand Permissions#11,12,13;Installing Software and Applications;Performing CRUD on Files#1,5;Troubleshooting#31,32,33;Common Commands#1,2,6,7'],
-['Networking Knowledge|Redes',3,'Understand the OSI Model;Common Protocols and their Uses;Common Ports and their Uses#9,45;SSL and TLS Basics@4;Basics of NAS and SAN'],
-['IP Terminology|Vocabulario de IP',3,'Basics of Subnetting;Public vs Private IP Addresses;localhost#33;loopback#33;CIDR;subnet mask;default gateway'],
-['Understand the Terminology|Vocabulario de redes',3,'VLAN;DMZ#87;ARP;VM@13;DHCP;DNS;NAT;IP;Router;Switch;VPN;MAN;LAN;WAN;WLAN'],
-['Functions of each|Función de cada servicio',3,'DHCP;DNS;NTP;IPAM'],
+['Operating Systems|Sistemas operativos',2,'Windows;Linux#1,2,20,2:2;MacOS;Installation and Configuration;Different Versions and Differences;Navigating using GUI and CLI#1,2;Understand Permissions#11,12,13,2:4,2:5;Installing Software and Applications#2:18;Performing CRUD on Files#1,5,2:14;Troubleshooting#31,32,33,2:3,2:6,2:8;Common Commands#1,2,6,7,2:11,2:12,2:13'],
+['Networking Knowledge|Redes',3,'Understand the OSI Model#3:1,3:2;Common Protocols and their Uses#3:4,3:11,3:13;Common Ports and their Uses#9,45,3:5;SSL and TLS Basics@4;Basics of NAS and SAN'],
+['IP Terminology|Vocabulario de IP',3,'Basics of Subnetting#3:7,3:8;Public vs Private IP Addresses#3:6,3:18;localhost#33;loopback#33;CIDR#3:7,3:8;subnet mask#3:7,3:9;default gateway#3:16,3:17'],
+['Understand the Terminology|Vocabulario de redes',3,'VLAN;DMZ#87;ARP;VM@13;DHCP#3:15,3:16;DNS#3:11,3:12;NAT#3:18;IP#3:6;Router#3:17;Switch;VPN#3:20;MAN;LAN;WAN;WLAN'],
+['Functions of each|Función de cada servicio',3,'DHCP#3:15,3:16;DNS#3:11,3:12;NTP;IPAM'],
 ['Network Topologies|Topologías de red',3,'Star;Ring;Mesh;Bus'],
-['Network Protocols|Protocolos de red',3,'SSH@5;RDP@5;FTP;SFTP;HTTP / HTTPS@6;SSL / TLS@4'],
+['Network Protocols|Protocolos de red',3,'SSH@5#2:19;RDP@5;FTP;SFTP;HTTP / HTTPS@6#3:13,3:14;SSL / TLS@4#3:14'],
 ['Basics of Virtualization|Virtualización',13,'VMWare;VirtualBox;esxi;proxmox;Hypervisor;GuestOS;HostOS;VM'],
-['Troubleshooting Tools|Herramientas de diagnóstico',3,'nslookup;iptables#83;Packet Sniffers#59;ipconfig;netstat#9;Port Scanners#45;ping;dig;arp;Protocol Analyzers#59;nmap@8;route;tcpdump#59;tracert'],
+['Troubleshooting Tools|Herramientas de diagnóstico',3,'nslookup#3:11;iptables#83,3:19;Packet Sniffers#59,3:5;ipconfig;netstat#9,2:8,3:10;Port Scanners#45;ping#3:6,3:9;dig;arp;Protocol Analyzers#59,3:5;nmap@8;route#3:17;tcpdump#59,3:5;tracert#3:17'],
 ['Authentication Methodologies|Métodos de autenticación',5,'Kerberos;LDAP;SSO;Certificates@4;Local Auth;RADIUS'],
-['Security Skills and Knowledge|Seguridad: habilidades y conocimientos',1,'Core Concepts of Zero Trust#88;Roles of Compliance and Auditors@19#79;Understand the Definition of Risk#71,72;Understand Backups and Resiliency#35,36,37;Cyber Kill Chain#54;MFA & 2FA@5;Honeypots@11;Operating System Hardening@2#81,83;Understand Concept of Isolation#87,89;Basics of IDS and IPS@10#85;Authentication vs Authorization@5;Blue / Red / Purple Teams@15;False Negative / False Positive#84;True Negative / True Positive#84;Basics of Threat Intel, OSINT@11;Understand Handshakes@3;Understand CIA Triad#8,29,100;Privilege Escalation@8#81,86;Web Based Attacks and OWASP10@6;Learn how Malware works and Types@12;Understand Common Hacking Tools@8;Understand Common Exploit Frameworks@8;Understand Concept of Defense in Depth#82,90;Understand Concept of Runbooks#91;Understand Basics of Forensics@12#93;Basics and Concepts of Threat Hunting@11;Basics of Vulnerability Management@9#73,75;Basics of Reverse Engineering@12;Penetration Testing Rules of Engagement#41,42,43;Perimiter vs DMZ vs Segmentation#87'],
+['Security Skills and Knowledge|Seguridad: habilidades y conocimientos',1,'Core Concepts of Zero Trust#88;Roles of Compliance and Auditors@19#79;Understand the Definition of Risk#71,72;Understand Backups and Resiliency#35,36,37;Cyber Kill Chain#54;MFA & 2FA@5;Honeypots@11;Operating System Hardening@2#81,83,2:9,2:19;Understand Concept of Isolation#87,89;Basics of IDS and IPS@10#85;Authentication vs Authorization@5;Blue / Red / Purple Teams@15;False Negative / False Positive#84;True Negative / True Positive#84;Basics of Threat Intel, OSINT@11;Understand Handshakes@3#3:5;Understand CIA Triad#8,29,100;Privilege Escalation@8#81,86;Web Based Attacks and OWASP10@6;Learn how Malware works and Types@12;Understand Common Hacking Tools@8;Understand Common Exploit Frameworks@8;Understand Concept of Defense in Depth#82,90;Understand Concept of Runbooks#91;Understand Basics of Forensics@12#93;Basics and Concepts of Threat Hunting@11;Basics of Vulnerability Management@9#73,75;Basics of Reverse Engineering@12;Penetration Testing Rules of Engagement#41,42,43;Perimiter vs DMZ vs Segmentation#87'],
 ['Basics of Cryptography|Criptografía básica',4,'Salting;Hashing#21,22,23;Key Exchange;PKI;Private vs Public Keys#17;Obfuscation#16'],
 ['Attack Types and Differences|Tipos de ataque',1,'Phishing#52;Whishing#53;Whaling#53;Smishing#53;Spam vs Spim;Shoulder Surfing#53;Dumpster Diving#53;Tailgating#53;Zero day@9;Social Engineering#52,53;Reconnaissance@8#54;Impersonation#52;Watering Hole Attack@11;Drive by Attack@6;Typo Squatting#52;Brute Force vs Password Spray@5#55'],
 ['Common Attacks|Ataques comunes',3,'DoS vs DDoS;MITM;Evil Twin;DNS Poisoning;Spoofing;Deauth Attack;VLAN Hopping;Rogue Access Point;Buffer Overflow@7;Memory Leak@7;XSS@6;SQL Injection@6;CSRF@6;Replay Attack@4;Pass the Hash@5;Directory Traversal@6'],
-['Tools for Incident Response and Discovery|Herramientas de respuesta e investigación',12,'nslookup@3;dig@3;curl#33,43;ipconfig@3;hping@3;ping@3;arp@3;cat#1;dd;head;tail;grep#7,10;wireshark@3;winhex;memdump;FTK Imager;autopsy;nmap@8;tracert@3'],
+['Tools for Incident Response and Discovery|Herramientas de respuesta e investigación',12,'nslookup@3#3:11;dig@3;curl#33,43,3:13;ipconfig@3;hping@3;ping@3#3:6;arp@3;cat#1;dd;head;tail;grep#7,10,2:11;wireshark@3;winhex;memdump;FTK Imager;autopsy;nmap@8;tracert@3#3:17'],
 ['Understand Frameworks|Marcos de análisis',11,'ATT&CK@1#57;Kill Chain@1#54;Diamond Model'],
 ['Understand Common Standards|Estándares comunes',19,'ISO;NIST@1;RMF;CIS;CSF@1#82'],
 ['Common Distros for hacking|Distribuciones comunes',8,'ParrotOS;Kali Linux'],
 ['Using tools for Unintended Purposes|Herramientas usadas para otro fin',8,'LOLBAS;GTFOBINS#86;WADCOMS'],
 ['Understand the following|Centralizar y automatizar',10,'SIEM;SOAR'],
 ['Learn how to find and use these logs|Encontrar y usar registros',10,'Event Logs;syslogs#7,60;netflow;Packet Captures@3#59;Firewall Logs#90'],
-['Understand Hardening Concepts|Fortalecer sistemas',10,'MAC-based;NAC-based;Port Blocking#83;Group Policy@2;ACLs@2#19;Sinkholes;Patching@9#76;Jump Server@5;Endpoint Security'],
-['Secure vs Unsecure Protocols|Protocolos seguros e inseguros',4,'FTP vs SFTP;SSL vs TLS;IPSEC;DNSSEC;LDAPS;SRTP;S/MIME'],
+['Understand Hardening Concepts|Fortalecer sistemas',10,'MAC-based;NAC-based;Port Blocking#83,3:19;Group Policy@2;ACLs@2#19,2:5;Sinkholes;Patching@9#76;Jump Server@5;Endpoint Security'],
+['Secure vs Unsecure Protocols|Protocolos seguros e inseguros',4,'FTP vs SFTP;SSL vs TLS#3:14;IPSEC;DNSSEC;LDAPS;SRTP;S/MIME'],
 ['Understand the following Terms|Defensas y sus nombres',10,'Antivirus;Antimalware;EDR;DLP;Firewall & Nextgen Firewall;HIPS;NIDS;NIPS;Host Based Firewall#83;Sandboxing@12;ACL#19;EAP vs PEAP@3;WPA vs WPA2 vs WPA3 vs WEP@3;WPS@3'],
 ['Understand Common Tools|Servicios de análisis',12,'VirusTotal;Joe Sandbox;any.run;urlvoid;urlscan;WHOIS'],
 ['Understand the Incident Response Process|Respuesta a incidentes',12,'Preparation#91;Identification#92,94,95;Containment#96,97;Eradication#96,98;Recovery#37,98;Lessons Learned#99'],
 ['Understand Threat Classification|Clasificar amenazas',11,'Zero Day@9;Known vs Unknown;APT'],
 ['Understand Audience|Hablar con cada público',1,'Stakeholders#99;HR;Legal#42;Compliance@19;Management#80,99'],
 ['Cloud Skills and Knowledge|Nube',13,'Understand the Concept of Security in the Cloud;Understand the differences between cloud and on-premises;Understand the concept of Infrastructure as Code@14;Understand the Concept of Serverless;Understand the basics and general flow of deploying in the cloud;SaaS;PaaS;IaaS;Private;Public;Hybrid;AWS;GCP;Azure;S3;Dropbox;Box;OneDrive;Google Drive;iCloud'],
-['Programming Skills|Programación',7,'Python;Go;JavaScript;C++;Bash@2;Power Shell@2']
+['Programming Skills|Programación',7,'Python;Go;JavaScript;C++;Bash@2#2:15,2:20;Power Shell@2']
 ],ai:[
 ['Introduction|Introducción',16,'AI Security Fundamentals;Why Red Team AI Systems?;Ethical Considerations@1#41,42,46;Role of Red Teams@1#44'],
 ['AI / ML Fundamentals|Fundamentos de IA y ML',16,'Supervised Learning;Unsupervised Learning;Reinforcement Learning;Neural Networks;Generative Models;Large Language Models;Prompt Engineering@17'],
@@ -52,5 +52,5 @@ const raw={cyber:[
 ['Certifications|Certificaciones',0,'Specialized Courses;Industry Credentials'],
 ['Future Directions|Lo que viene',19,'Emerging Threats;Advanced Techniques;Research Opportunities;Industry Standards']
 ]}
-const node=(t,world)=>{const m=/^(.*?)(?:@(\d+))?(?:#([\d,]+))?$/.exec(t);return {name:m[1],world:m[2]===undefined?world:+m[2],levels:m[3]?m[3].split(',').map(Number):[]}}
+const node=(t,world)=>{const m=/^(.*?)(?:@(\d+))?(?:#([\d,:]+))?$/.exec(t);return {name:m[1],world:m[2]===undefined?world:+m[2],levels:m[3]?m[3].split(',').map(q=>q.includes(':')?q.split(':').map(Number):[1,+q]):[]}}
 export const road=Object.fromEntries(Object.entries(raw).map(([k,g])=>[k,g.map(([name,world,list])=>({name,world,nodes:list.split(';').map(t=>node(t,world))}))]))

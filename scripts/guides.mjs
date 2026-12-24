@@ -39,7 +39,7 @@ export function parse(){
 }
 if(process.argv[1]===fileURLToPath(import.meta.url)){
   const guides=parse(),{runInNewContext}=await import('node:vm')
-  const topics=runInNewContext(readFileSync('hosted/public/resources.js','utf8')+';roadmapSource').topics.map(t=>t[1]),names=new Set(guides.map(g=>g.name))
+  const topics=runInNewContext(readFileSync('hosted/public/resources.js','utf8')+readFileSync('hosted/public/concepts.js','utf8')+';roadmapSource').topics.map(t=>t[1]),names=new Set(guides.map(g=>g.name))
   const missing=topics.filter(t=>!names.has(t)),extra=[...names].filter(n=>!topics.includes(n))
   if(extra.length)throw Error('Guides without a topic: '+extra.join(', '))
   if(process.argv.includes('--list')){console.log(guides.length+' guides, '+missing.length+' missing: '+missing.join(' ; '));process.exit()}

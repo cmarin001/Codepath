@@ -2,6 +2,7 @@
 // Every villain: name, then what it says at the start, when the program fails and when it is beaten. English|Español.
 import {range} from './quest-state.js'
 import {bands} from './quest-levels.js'
+import {foe as miser} from './quest-words14.js'
 export const foes=[
  {boss:['The Thorn Empress|La Emperatriz de las Espinas','My garden grows in perfect order. Does your program?|Mi jardín crece en perfecto orden. ¿Y tu programa?','One step out of place, and my roses hold you.|Un paso fuera de lugar y mis rosas te atrapan.','Every step in its place. My thorns let you pass.|Cada paso en su lugar. Mis espinas te dejan pasar.'],
   minion:['Snapbud|Capullo Mordedor','Snap! This path is mine.|¡Ñam! Este camino es mío.','Snap! Wrong step.|¡Ñam! Paso equivocado.','Oh. I have nothing left to bite.|Oh. Ya no me queda nada que morder.']},
@@ -28,7 +29,8 @@ export const foes=[
  {boss:['The Pale Mechanist|El Mecánico Pálido','Six hands, one gear. Who goes first?|Seis manos, un engranaje. ¿Quién va primero?','Two hands reached at once, and the clock stopped.|Dos manos llegaron a la vez y el reloj se detuvo.','Every hand waited its turn. Time moves again.|Cada mano esperó su turno. El tiempo vuelve a andar.'],
   minion:['Wind-up Mouse|Ratón de Cuerda','Tick! I am faster than your lock.|¡Tic! Soy más rápido que tu candado.','Tock! We both took it.|¡Tac! Lo tomamos los dos.','You waited for me. My spring is done.|Me esperaste. Se me acabó la cuerda.']},
  {boss:['Veyr the Unwriter|Veyr, el que borra la historia','I erased twelve lands. Tell me why yours should stay.|Borré doce tierras. Dime por qué la tuya debe quedar.','It almost works. “Almost” is easy to erase.|Casi funciona. «Casi» es fácil de borrar.','You know why it works. That I cannot erase.|Sabes por qué funciona. Eso no lo puedo borrar.'],
-  minion:['Blank Page|Página en Blanco','There was a story here. It is gone.|Aquí había una historia. Ya no está.','Rub, rub. Try again.|Borra que borra. Inténtalo otra vez.','You wrote on me. It feels good.|Escribiste en mí. Se siente bien.']}
+  minion:['Blank Page|Página en Blanco','There was a story here. It is gone.|Aquí había una historia. Ya no está.','Rub, rub. Try again.|Borra que borra. Inténtalo otra vez.','You wrote on me. It feels good.|Escribiste en mí. Se siente bien.']},
+ miser
 ]
 // The last level of each group is guarded by the boss, and the others by its helper.
 export const boss=l=>bands.some((_,b)=>range(b)[1]===l.n)

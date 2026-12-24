@@ -37,7 +37,7 @@ export function show(ctx){
 }
 export function leave(){garden.exit();player?.stop();player=null;view?.stop?.();view=null;for(const b of extras.splice(0))b.stop()}
 const extras=[]
-// The world a level belongs to. The garden stands beside the thirteen.
+// The world a level belongs to. The garden stands beside them.
 const realm=l=>l.garden?garden.home:worlds[l.world-1],back=l=>l.garden?'garden':l.world
 const go=h=>{history.pushState(null,'',location.pathname+location.search+'#motiff'+(h?'-'+h:''));show(x);scrollTo(0,0)}
 function frame(body,cls=''){x.root.innerHTML='<section id="qs" translate="no" class="'+cls+'">'+body+'</section>';$('#qs').addEventListener('click',ev=>{const b=ev.target.closest('[data-go],[data-lesson],[data-hero]');if(!b)return;if(b.dataset.go!==undefined)go(b.dataset.go);if(b.dataset.lesson)roadmap.openUnit(b.dataset.lesson);if(b.dataset.hero){s.hero=+b.dataset.hero;save();const keep=L&&view?.state();show(x);if(keep)view?.restore(keep)}})}
@@ -46,7 +46,7 @@ const heroes=()=>'<div class="qsHeroes" role="group" aria-label="'+T('Companion'
 // A painted place with the villain that guards it. The words sit on the dark side of the picture.
 const scene=(n,f,words,friend='')=>'<div class="qsScene'+(f.big?' big':'')+'"><img class="qsPlace" src="'+place(n)+'" alt="">'+friend+'<img class="qsFoe" src="'+f.src+'" alt="'+e(f.name)+'"><div class="qsTitle">'+words+'<p class="qsTaunt"><b>'+e(f.name)+':</b> <span>'+e(f.say[0])+'</span></p></div></div>'
 
-// ---- the thirteen worlds
+// ---- the worlds
 function map(){
  const total=playable*100,done=worlds.reduce((n,_,i)=>n+(i<playable?R.count(s,i+1):0),0),review=Object.keys(s.concepts).filter(c=>s.concepts[c].review),shown=Object.keys(concepts).filter(c=>R.mastered(s,c))
  frame('<nav class="qsTop"><button class="outline" data-hub>← '+T('Archive','Archivo')+'</button></nav><p class="qsKick">MOTIFF</p><h1>'+T('The Coding Adventure','La aventura del código')+'</h1><p class="qsLead">'+T('Write programs and '+heroName()+' follows them, step by step. What you learn on the roadmap becomes something you can do here.','Escribe programas y '+heroName()+' los sigue, paso a paso. Lo que aprendes en el mapa se vuelve algo que puedes hacer aquí.')+'</p>'+heroes()+
@@ -136,7 +136,7 @@ function teach(id,done){
 }
 
 // Where the roadmap explains the idea of a level from world 7 on.
-const lesson=l=>['','','','','','','l:4','l:9','l:11','l:7','l:20','l:14','l:13'][l.world-1].replace(/.*/,u=>({set:'l:5',map:'l:5',stack:'l:6',face:'l:10',many:'l:10',compose2:'l:10',hof:'l:12',lamvalue:'l:12',observer:'l:21',lock:'l:18',atomic:'l:18',deadlock:'l:19',await:'l:15'})[l.concepts.find(c=>['set','map','stack','face','many','compose2','hof','lamvalue','observer','deadlock','lock','atomic','await'].includes(c))]||u)
+const lesson=l=>['','','','','','','l:4','l:9','l:11','l:7','l:20','l:14','l:13','l:7'][l.world-1].replace(/.*/,u=>({set:'l:5',map:'l:5',stack:'l:6',face:'l:10',many:'l:10',compose2:'l:10',hof:'l:12',lamvalue:'l:12',observer:'l:21',lock:'l:18',atomic:'l:18',deadlock:'l:19',await:'l:15'})[l.concepts.find(c=>['set','map','stack','face','many','compose2','hof','lamvalue','observer','deadlock','lock','atomic','await'].includes(c))]||u)
 // Words that follow a dot, by world. The first ones appear as buttons while the learner writes.
 const after={kotlin:[['size','add','removeAt','contains','containsKey','getOrDefault','isEmpty','isNotEmpty','remove'],['filter','map','sum','count','any','all','none','fold','maxOrNull','minOrNull']],java:[['size','get','add','remove','contains','containsKey','getOrDefault','put','isEmpty'],['stream','filter','map','mapToInt','toList','sum','count','anyMatch','allMatch','noneMatch','reduce']],rust:[['len','push','remove','contains','contains_key','get','insert','is_empty','unwrap_or'],['iter','copied','filter','map','collect','sum','count','any','all','fold']]}
 
@@ -154,7 +154,7 @@ const opens='runBlocking(Dispatchers.Default) {\n    launch {\n        ',kits=[
  [l=>l.concepts.includes('set'),()=>'val seen = mutableSetOf<Int>()'],
  [l=>l.need?.includes('face'),()=>'interface Rule {\n    fun apply(n: Int): Int\n}\n\nclass Twice : Rule {\n    override fun apply(n: Int): Int = n * 2\n}'],
  [l=>l.need?.includes('class'),()=>'class Purse {\n    private var coins = 0\n\n    fun add(n: Int) {\n        coins += n\n    }\n}'],
- [l=>l.fn||l.need?.includes('recur')||l.concepts.includes('await')||l.world===13,()=>'fun find(n: Int): Int {\n    if (n == 0) {\n        return 0\n    }\n    return 1 + find(n - 1)\n}']]
+ [l=>l.fn||l.need?.includes('recur')||l.concepts.includes('await')||l.world>12,()=>'fun find(n: Int): Int {\n    if (n == 0) {\n        return 0\n    }\n    return 1 + find(n - 1)\n}']]
 export const kit=(l,lang)=>kits.filter(k=>k[0](l)).map(k=>print(parse(k[1](l),'kotlin'),lang).text)
 
 // ---- one level

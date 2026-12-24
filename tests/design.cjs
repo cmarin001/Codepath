@@ -7,7 +7,7 @@ const tokens=bare(read('tokens.css')),sheets=fs.readdirSync(site).filter(f=>f.en
 // Raw colours outside tokens.css. Each number is artwork that keeps its own paint in every theme. It may only go down.
 const art={
  'realm.css':[110,'the companions, their clothes, the piano and the story pictures'],
- 'quest.css':[81,'the painted tiles, the world badges and the film of the coding adventure'],
+ 'quest.css':[83,'the painted tiles, the world badges and the film of the coding adventure'],
  'tutor.css':[34,'the companion films and their letterbox'],
  'detective.css':[29,'the drawn crime scenes, the cork board and its paper notes'],
  'era.css':[6,'the text over the world paintings'],

@@ -7,7 +7,7 @@ const names=['ember','moss','vesper','nova','mango','limon']
 const T=(...a)=>x.T(...a),e=s=>x.esc(x.tr(s)),still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches
 const file=()=>state.cases[c.id]??={clues:[],sql:[]}
 const closed=id=>!!state.cases[id]?.closed
-// Render one volume at a time. The other 1,100 cases need neither DOM nodes nor databases.
+// Render one volume at a time. The other cases need neither DOM nodes nor databases.
 const cleared=n=>closed(levelId(n))||!!state.cases[levelId(n)]?.before
 function nightProgress(){
  let solved=0,first
@@ -21,7 +21,7 @@ function nightProgress(){
 }
 function nightCard(){
  const {solved,resume}=nightProgress()
- return '<section class="dtDispatch" aria-labelledby="dtShift"><div><p class="dtKick">'+T('SQL detective · Night shift','Detective SQL · Turno de noche')+'</p><h2 id="dtShift">'+T('1,200 investigations','1.200 investigaciones')+'</h2>'+
+ return '<section class="dtDispatch" aria-labelledby="dtShift"><div><p class="dtKick">'+T('SQL detective · Night shift','Detective SQL · Turno de noche')+'</p><h2 id="dtShift">'+T('1,500 investigations','1.500 investigaciones')+'</h2>'+
  '<p>'+T('Four suspects. Three alibis. Use the records to find the missing page.','Cuatro sospechosos. Tres coartadas. Usa los registros para recuperar la página.')+'</p>'+
  meter(solved,total)+'</div><div class="dtLaunch">'+(resume?'<button class="primary" data-case="'+levelId(resume)+'">'+T('Play level ','Jugar nivel ')+resume+' →</button>':'')+
  '<button data-case="levels">'+T('Browse levels','Ver niveles')+'</button></div></section>'
@@ -35,7 +35,7 @@ function levelMap(){
  x.root.innerHTML='<section id="dt" class="dtMap" translate="no"><div class="dtHub">'+
  '<div class="dtTop"><button data-case="">← '+T('Archive','Archivo')+'</button><span>'+T('SQL detective · Night shift','Detective SQL · Turno de noche')+'</span></div>'+
  '<h1>'+T('The night registers','Los registros de la noche')+'</h1>'+
- '<p class="dtLead">'+(solved===total?T('All twelve registers are whole again. At 3:17, Elias opens the doors for the morning shift. Every name is still there.','Los doce registros están completos. A las 3:17, Elias abre las puertas para el turno de la mañana. Siguen todos los nombres.'):T('Choose any file. Each level has three clues, four SQL questions and one accusation.','Elige cualquier ficha. Cada nivel tiene tres pistas, cuatro preguntas SQL y una acusación.'))+'</p>'+
+ '<p class="dtLead">'+(solved===total?T('All fifteen registers are whole again. At 3:17, Elias opens the doors for the morning shift. Every name is still there.','Los quince registros están completos. A las 3:17, Elias abre las puertas para el turno de la mañana. Siguen todos los nombres.'):T('Choose any file. Each level has three clues, four SQL questions and one accusation.','Elige cualquier ficha. Cada nivel tiene tres pistas, cuatro preguntas SQL y una acusación.'))+'</p>'+
  meter(solved,total)+'<div class="dtJump">'+(resume?'<button class="primary" data-case="'+levelId(resume)+'">'+T('Continue at level ','Seguir en el nivel ')+resume+' →</button>':'')+
  '<form><label for="dtJump">'+T('Jump to level','Ir al nivel')+'</label><input id="dtJump" type="number" min="1" max="'+total+'" inputmode="numeric" required placeholder="1–'+total+'"><button>'+T('Open','Abrir')+'</button></form></div>'+
  '<label for="dtVolume">'+T('Chapter','Capítulo')+'</label><select id="dtVolume">'+volumes.map((v,i)=>'<option value="'+i+'">'+(i+1)+' · '+e(v.title)+' ('+(i*size+1)+'–'+((i+1)*size)+')</option>').join('')+'</select>'+
@@ -131,7 +131,7 @@ function hub(){
  nightCard()+
  '<h2>'+T('Case files','Expedientes')+'</h2><ol class="dtCases">'+cases.map((k,i)=>{const done=closed(k.id),now=k===next,started=!!state.cases[k.id],lock=!done&&!now&&!started
   return '<li class="'+(done?'done':now?'now':'')+'"><button data-case="'+k.id+'"><span class="dtNo">'+(i+1)+'</span><span><b>'+e(k.title)+'</b><small>'+e(k.where)+'</small><small class="dtLearn">'+e(k.learn)+'</small></span><em>'+(done?'✓ '+e(k.gain):now?T('Investigate →','Investigar →'):started?T('Continue →','Continuar →'):lock?T('Later in the story','Más adelante en la historia'):'')+'</em></button></li>'}).join('')+'</ol>'+
- '<p class="dtSmall">'+T('Cases 1 to 5 use SQL that runs on a real PostgreSQL inside your browser. Cases 6 and 7 use Oracle syntax. The first time it downloads about 6 MB. You can open any case, but the story goes in order.','Los casos 1 a 5 usan SQL que corre en un PostgreSQL real dentro de tu navegador. Los casos 6 y 7 usan la sintaxis de Oracle. La primera vez descarga unos 6 MB. Puedes abrir cualquier caso, pero la historia va en orden.')+'</p></div></section>'
+ '<p class="dtSmall">'+T('Most cases use SQL that runs on a real PostgreSQL inside your browser. Cases 6, 7 and 10 use Oracle syntax. The first time it downloads about 6 MB. You can open any case, but the story goes in order.','La mayoría de los casos usan SQL que corre en un PostgreSQL real dentro de tu navegador. Los casos 6, 7 y 10 usan la sintaxis de Oracle. La primera vez descarga unos 6 MB. Puedes abrir cualquier caso, pero la historia va en orden.')+'</p></div></section>'
  bindCases()
  import('./scenery.js').then(m=>x.root.querySelectorAll('[data-scene]').forEach((c,i)=>setTimeout(()=>m.gate(c,c.closest('[data-gate]').dataset.gate,c.dataset.scene,archive.record),30*i+30)),()=>{})
 }
@@ -181,6 +181,13 @@ function look(){
  })
 }
 const said={
+ guest:['There should be eight people, and the last one is Elias at table 3 with one plate.|Debería haber ocho personas, y la última es Elias, en la mesa 3 y con un plato.'],moved:['Somebody is at the wrong table. Restore the data and look at your WHERE.|Alguien quedó en la mesa equivocada. Restaura los datos y mira tu WHERE.'],
+ only:['The list is not right. Either an R-0 is left or someone who does eat is missing. You can restore the data.|La lista no quedó bien. O sobra un R-0 o falta alguien que sí come. Puedes restaurar los datos.'],shelf:['The loaves do not add up: 9 in store and 5 in window. Restore the data and try again.|Los panes no cuadran: 9 en store y 5 en window. Restaura los datos e inténtalo otra vez.'],
+ people:['I tried to write a person with only an id and a name, and something failed. Look at the columns and the default date.|Intenté escribir a una persona solo con id y nombre, y algo falló. Revisa las columnas y la fecha por defecto.'],twice:['Two people can have the same id. The primary key is missing.|Dos personas pueden tener el mismo id. Falta la clave primaria.'],
+ noname:['I could write a person without a name. Not in this house.|Pude escribir a una persona sin nombre. En esta casa no.'],letters:['I could not write a letter for a person who exists. Look at the columns.|No pude escribir una carta para una persona que existe. Revisa las columnas.'],orphan:['I wrote a letter for person 99, who does not exist, and nothing stopped me.|Escribí una carta para la persona 99, que no existe, y nada me detuvo.'],
+ index:['I can’t find the index letters_person on person_id.|No encuentro el índice letters_person sobre person_id.'],waiting:['With three people and two letters for Rosa, waiting should show Adela and Teo.|Con tres personas y dos cartas para Rosa, waiting debería mostrar a Adela y a Teo.'],reader:['The role reader must be able to read waiting and nothing else.|El rol reader debe poder leer waiting y nada más.'],
+ program:['The program is not right yet: seven turns, in alphabetical order, each one once. If you ran it twice, restore the data.|El programa todavía no está bien: siete turnos, en orden alfabético, cada uno una vez. Si lo ejecutaste dos veces, restaura los datos.'],rings:['Only the two rows with 0 should change: Rosa 1 and Hugo 3.|Solo deben cambiar las dos filas con 0: Rosa 1 y Hugo 3.'],effort:['Effort should end at the first sum of 10 or more, with that name included. If you ran it twice, restore the data.|Effort debe terminar en la primera suma de 10 o más, con ese nombre incluido. Si lo ejecutaste dos veces, restaura los datos.'],
+ change:['The order ran, but the records are not as they should be. Did it touch too much, or too little?|La orden funcionó, pero los registros no quedaron como deben. ¿Tocó de más o de menos?'],tool:['It works, but this question asks for the tool in its text. Try it with that one.|Funciona, pero esta pregunta pide la herramienta que nombra. Inténtalo con ella.'],
  more:['Too many rows. Some condition is missing.|Sobran filas. Falta alguna condición.'],fewer:['Some rows are missing. A condition may be too strict.|Faltan filas. Quizá una condición es demasiado estricta.'],
  order:['The right rows in another order. Look at ORDER BY.|Las filas correctas en otro orden. Mira ORDER BY.'],values:['The number of rows is right, but the values are not the ones I asked for. Check the columns.|El número de filas está bien, pero los valores no son los que pedí. Revisa las columnas.'],
  luck:['That matches today’s data, but it would fail if a new row arrived. Ask the tables instead of writing the answer.|Eso coincide con los datos de hoy, pero fallaría si llegara una fila nueva. Pregunta a las tablas en vez de escribir la respuesta.'],
@@ -193,13 +200,13 @@ const said={
  welcome:['welcome should restore the name and leave one row welcome in history.|welcome debe restaurar el nombre y dejar una fila welcome en history.'],elias:['File 1 does not have his full name yet. Read the letter again.|El expediente 1 aún no tiene su nombre completo. Lee otra vez la carta.']}
 const problems={routine:['I expected a header, IS, BEGIN and END.|Esperaba una cabecera, IS, BEGIN y END.'],return:['A function says RETURN and its type in the header. A procedure does not.|Una función dice RETURN y su tipo en la cabecera. Un procedimiento no.'],end:['One BEGIN, IF or LOOP has no END.|A algún BEGIN, IF o LOOP le falta su END.'],package:['I could not read that package. This page understands functions and procedures inside it.|No pude leer ese paquete. Esta página entiende funciones y procedimientos dentro de él.']}
 function table(t){
- return '<div class="dtWide" tabindex="0"><table><thead><tr>'+t.fields.map(f=>'<th>'+x.esc(f)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(v=>'<td>'+(v===null?'<i>null</i>':x.esc(typeof v==='object'?JSON.stringify(v):v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="dtSmall">'+t.total+' '+(t.total===1?T('row','fila'):T('rows','filas'))+(t.total>t.rows.length?' · '+T('showing the first 200','se muestran las primeras 200'):'')+'</p>'
+ return (t.after?'<p class="dtSmall">'+T('After your order:','Después de tu orden:')+'</p>':'')+'<div class="dtWide" tabindex="0"><table><thead><tr>'+t.fields.map(f=>'<th>'+x.esc(f)+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr>'+r.map(v=>'<td>'+(v===null?'<i>null</i>':x.esc(typeof v==='object'?JSON.stringify(v):v))+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="dtSmall">'+t.total+' '+(t.total===1?T('row','fila'):T('rows','filas'))+(t.total>t.rows.length?' · '+T('showing the first 200','se muestran las primeras 200'):'')+'</p>'
 }
 function ask(){
  const f=file(),i=f.sql.length,s=c.steps[i],panel=$('#dtPanel'),id=c.id+':'+i
  panel.innerHTML='<p class="dtKick">'+T('Question','Pregunta')+' '+(i+1)+' / '+c.steps.length+'</p><p class="dtAsk">'+e(s.ask)+'</p><details class="dtTables"><summary>'+T('Tables of this case','Tablas de este caso')+'</summary><div id="dtTables">…</div></details>'+
  '<label for="dtSql">'+(c.dialect==='oracle'?'Oracle SQL':'SQL')+'</label><textarea id="dtSql" maxlength="20000" spellcheck="false" autocapitalize="off" autocomplete="off" rows="'+Math.min(16,Math.max(6,(drafts[id]??s.starter??'').split('\n').length+1))+'"></textarea>'+
- '<div class="dtActs"><button class="primary" id="dtRun">▶ '+T('Run','Ejecutar')+'</button><button class="outline" id="dtHint">'+T('Hint','Pista')+'</button><button class="outline" id="dtReset">'+T('Restore the data','Restaurar los datos')+'</button><small>Ctrl + Enter</small></div>'+
+ '<div class="dtActs"><button class="primary" id="dtRun">▶ '+T('Run','Ejecutar')+'</button><button class="outline" id="dtHint">'+T('Hint','Pista')+'</button><button class="outline" id="dtReset">'+T('Restore the data','Restaurar los datos')+'</button><small>Ctrl + Enter</small></div>'+(c.write&&i?'<p class="dtSmall">'+T('Every try starts from the original records. You can make mistakes.','Cada intento parte de los registros originales. Puedes equivocarte.')+'</p>':'')+
  '<div id="dtOut" role="status"></div><div id="dtHints"></div>'+(c.dialect==='oracle'?real():'')
  const area=$('#dtSql'),out=$('#dtOut'),mine=visit;area.value=drafts[id]??s.starter??''
  area.oninput=()=>{drafts[id]=area.value}
@@ -218,10 +225,11 @@ function ask(){
   if(area.readOnly)return
   busy=true;$('#dtRun').disabled=true;out.innerHTML='<p>'+(db?.at===c.id?T('Running…','Ejecutando…'):wait)+'</p>'
   try{
-   const d=await open(),r=await d.call('run',sql)
+   const d=await open(),r=await d.call('run',sql,c.write?{sees:s.sees,then:s.then}:undefined)
    if(mine!==visit)return
    if(r.error){
     misses++;const known=r.error.match(/^oracle:(\w+)/)
+    if(r.error==='noCommit'){out.innerHTML='<p class="dtMiss">'+T('Leave out BEGIN, COMMIT and ROLLBACK here. Each try is undone by itself, so the records stay safe. SAVEPOINT does work.','Aquí no uses BEGIN, COMMIT ni ROLLBACK. Cada intento se deshace solo, así los registros quedan a salvo. SAVEPOINT sí funciona.')+'</p>';return}
     if(r.error==='queryOnly'){out.innerHTML='<p class="dtMiss">'+T('Use a single SELECT or WITH query. The night registers are read-only.','Usa una sola consulta SELECT o WITH. Los registros de la noche son de solo lectura.')+'</p>';return}
     out.innerHTML='<div class="dtBad"><b>'+T('The database answers:','La base responde:')+'</b><pre>'+(known?e(problems[known[1]][0]):x.esc(r.error+(r.hint?'\n'+r.hint:'')))+'</pre></div>';globalThis.saga?.react?.('retry');return
    }

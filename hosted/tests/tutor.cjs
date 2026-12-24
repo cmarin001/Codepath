@@ -10,7 +10,7 @@ function site(language='en',old){
  let hero=null
  const c=vm.createContext({console,preferences,main,page:10,setTimeout,clearTimeout,setInterval,clearInterval,scrollTo(){},scrollY:0,matchMedia:()=>({matches:true}),document:{querySelector:()=>null,addEventListener(){}},localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)},
   ranked:{player:()=>({hero}),select:(id,quiet,stay)=>{assert(quiet&&stay);hero=id}},go:n=>calls.push('go '+n)})
- vm.runInContext('const $=()=>null,d={},esc=s=>String(s).replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[x]));'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','curriculum.js','mindset.js','journey.js','guides.js'].map(read).join('\n;')+
+ vm.runInContext('const $=()=>null,d={},esc=s=>String(s).replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",\'"\':"&quot;"}[x]));'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js'].map(read).join('\n;')+
  `\n;const real=()=>Object.assign(u=>({passed:done.has(u)}),{proven:()=>false,challenges:()=>0}),done=new Set()
  const roadmap={evidence:real,unitName:u=>u,openModule:id=>calls.push('open '+id),current:()=>curriculum.route(mentor.profile(),real())},calls=[]
  const tourGuide={start:()=>calls.push('tour')};`+read('tutor.js')+'\n;globalThis.X={mentor,curriculum,journey,journeyLessons,lessons,roadmapSource,done,calls}',c)

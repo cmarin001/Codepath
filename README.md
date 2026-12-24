@@ -83,35 +83,40 @@ Add a preview folder as a third argument to render stills instead. Market items 
 
 ## Designing the New Era
 
-A system design game inside the Archive (`#era`). The learner draws a system with real components, runs a deterministic simulation and repairs what fails. All 15 worlds have 100 levels each. World 8 and the page `#era-cross` use a second engine (`era-cross.js`) that tries every order in which the steps of several people can mix. World 10 adds a third engine (`era-deal.js`) that shares requests and data among doors and counts what each one receives. World 11 adds a fourth (`era-drill.js`) that rehearses disasters, retry storms and votes among copies. World 12 adds a fifth (`era-seal.js`) that tests permissions, sessions, passwords and the doors between rooms. World 13 adds a sixth (`era-yard.js`) for container images, launches, machines, automatic growth and alarms. World 14 adds a seventh (`era-city.js`) for slow tails, versions, gossip, late events and stores on disk. World 15 adds an eighth (`era-globe.js`) for several continents. It also has a free laboratory and an album of designs. Architecture has no section of its own: its first missions and laboratories open here.
+A system design game inside the Archive (`#era`). The learner draws a system with real components, runs a deterministic simulation and repairs what fails. Worlds 1 to 15 have 100 levels each, and world 16 (APIs and microservices) is open with its first 30. World 8 and the page `#era-cross` use a second engine (`era-cross.js`) that tries every order in which the steps of several people can mix. World 10 adds a third engine (`era-deal.js`) that shares requests and data among doors and counts what each one receives. World 11 adds a fourth (`era-drill.js`) that rehearses disasters, retry storms and votes among copies. World 12 adds a fifth (`era-seal.js`) that tests permissions, sessions, passwords and the doors between rooms. World 13 adds a sixth (`era-yard.js`) for container images, launches, machines, automatic growth and alarms. World 14 adds a seventh (`era-city.js`) for slow tails, versions, gossip, late events and stores on disk. World 15 adds an eighth (`era-globe.js`) for several continents. It also has a free laboratory and an album of designs. Architecture has no section of its own: its first missions and laboratories open here.
 
 Model, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-23-new-era-design.md). Check it with `node tests/era.cjs`.
 
 ## The Fractured Timeline
 
-A cybersecurity academy inside the Archive (`#rift`). Missions run on a real Linux inside the browser tab, without a network card or disk: see the [training computer](range/README.md). World 1 has 100 levels; worlds 2 to 20 are planned.
+A cybersecurity academy inside the Archive (`#rift`). Missions run on a real Linux inside the browser tab, without a network card or disk: see the [training computer](range/README.md). World 1 has 100 levels. Worlds 2 (Linux) and 3 (networks) are open with their first 20 each. Worlds 4 to 20 are planned.
 
-Coverage, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-24-fractured-timeline-design.md). Check it with `node tests/rift.cjs`, `node range/play.mjs 1 all 6` and `node range/tools.mjs`.
+Coverage, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-24-fractured-timeline-design.md). Check it with `node tests/rift.cjs`, `node range/play.mjs 1 all 6` (also with `2` and `3`) and `node range/tools.mjs`.
+
+## Core concepts
+
+`hosted/public/concepts.js` lists 85 core concepts in seven groups: data structures and algorithms, system design, SQL, APIs, microservices, computer networks and Linux. Each line names its roadmap topics and the game levels that practise it. The roadmap and the topic guides show those levels as buttons. `node tests/concepts.cjs` fails if a concept has no topic, no source or no level that exists.
 
 ## The Erased Archive
 
-Open `/#archive` for the seven original SQL story cases. Night shift adds 1,200 playable investigations across 12 chapters. Browse them at `/#case-levels` or open a file directly, for example `/#case-level-1200`. Any level is available from the start.
+Open `/#archive` for ten SQL story cases. Night shift adds 1,500 playable investigations across 15 chapters. Browse them at `/#case-levels` or open a file directly, for example `/#case-level-1200`. Any level is available from the start.
 
-Each night file has four suspects, three clues and four read-only SQL questions. Identify the duty roster and establish three alibis before making an accusation. The generator combines chapter-specific question templates with a stable set of people and readings for each file. Chapter 11 uses the Oracle translator. The level browser tracks closed cases and lets you resume unfinished ones. Replaying keeps your completion credit.
+Each night file has four suspects, three clues and four SQL questions. In chapters 13 and 14 the questions change data or tables, inside a transaction that is always undone. Identify the duty roster and establish three alibis before making an accusation. The generator combines chapter-specific question templates with a stable set of people and readings for each file. Chapter 11 uses the Oracle translator, and chapter 15 its cursors. The level browser tracks closed cases and lets you resume unfinished ones. Replaying keeps your completion credit.
 
 | File in `hosted/public` | Holds |
 |---|---|
 | `detective-cases.js` | Story, clues, data, questions and answers. Every text is `English\|Español`. |
 | `detective-levels.js` | Night shift chapters, seeded evidence, witness questions and alternate data for answer checks |
+| `detective-repairs.js` | Chapters 13 to 15: changing data, looking after a database, cursors |
 | `detective-scenes.js` | One drawing per case and the position of its clues |
 | `detective.js`, `detective.css` | Screens and animations |
 | `detective-db.js` | The database worker and the answer checker |
-| `detective-oracle.js` | Oracle syntax translated to PostgreSQL for cases 6 and 7 |
+| `detective-oracle.js` | Oracle syntax translated to PostgreSQL for cases 6, 7 and 10 |
 | `pglite.js`, `pglite-*.bin` | PostgreSQL for the browser: PGlite 0.6.4 (Apache-2.0), loaded only when a case opens |
 
 Answers are checked by their result. A question is asked again on slightly different data, so a typed constant does not pass. Run `node tests/detective.cjs` after editing a case. It solves every question on the real engine.
 
-The test generates all 1,200 night files and runs a sample from every chapter on PostgreSQL. Set `CODEPATH_ALL_LEVELS=1` to run all 4,800 night questions and check each against a copied result. Keep level IDs and generation order stable because the saved proofs refer to those IDs.
+The test generates all 1,500 night files and runs a sample from every chapter on PostgreSQL. Set `CODEPATH_ALL_LEVELS=1` to run every night question and check each against a copied result. Keep level IDs and generation order stable because the saved proofs refer to those IDs.
 
 To update PGlite, bundle `export {PGlite} from '@electric-sql/pglite'` with esbuild (`--bundle --minify --format=esm`), replace the two top-level imports of `fs` and `path` with empty variables, and gzip `pglite.wasm`, `initdb.wasm` and `pglite.data` as `pglite-engine.bin`, `pglite-init.bin` and `pglite-files.bin`.
 
@@ -119,13 +124,13 @@ To update PGlite, bundle `export {PGlite} from '@electric-sql/pglite'` with esbu
 
 Open `/#tutor`. The learner meets six companions, watches a one-minute film about the life of each, and chooses one. That companion then gives the tour, always shows the exact next step, and answers questions in English or Spanish. It does not quiz.
 
-Answers come from the site itself: 892 topic guides, 17 extra answers and the roadmap. `hosted/public/tutor-answers.js` finds them with plain rules, so there is no language model, no key and no cost. A sentence such as “I want to build an API” becomes a goal with its own path. When there is no answer the companion says so. **Search the web** sends the question to Wikipedia and Stack Overflow, only when the learner presses it.
+Answers come from the site itself: 932 topic guides, 17 extra answers and the roadmap. `hosted/public/tutor-answers.js` finds them with plain rules, so there is no language model, no key and no cost. A sentence such as “I want to build an API” becomes a goal with its own path. When there is no answer the companion says so. **Search the web** sends the question to Wikipedia and Stack Overflow, only when the learner presses it.
 
 To add an answer, add an entry to `extras` and a phrase to `direct` in that file, then a question to `tests/tutor.cjs`.
 
 ## MOTIFF: the coding adventure
 
-Open `/#motiff`. Learners write programs with blocks, Kotlin, Java or Rust, and Mango or Limón follows them. The first world opens after passing the lessons on logic and control flow. All 13 worlds are playable (1,300 levels). See the [design and status](docs/superpowers/specs/2026-12-23-motiff-adventure-design.md) and the [level report](docs/quest-levels.md).
+Open `/#motiff`. Learners write programs with blocks, Kotlin, Java or Rust, and Mango or Limón follows them. The first world opens after passing the lessons on logic and control flow. All 14 worlds are playable (1,400 levels). World 14 practises the twelve patterns that most algorithm problems use. See the [design and status](docs/superpowers/specs/2026-12-23-motiff-adventure-design.md) and the [level report](docs/quest-levels.md).
 
 Programs run in the page on a runner for the part of each language that the levels teach. `node tests/quest.cjs` checks every level, shared among four processes. `node hosted/tests/quest-real.mjs` compares the runner with the real Kotlin and Java compilers. After changing levels, run `node scripts/quest-report.mjs` and update the fingerprints in the test.
 

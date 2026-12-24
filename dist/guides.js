@@ -42,6 +42,7 @@ function draw(){
  '<div class="jyHelp"><b>'+T('Common mistake','Error común')+'</b><p>'+e(trap)+'</p></div>'+
  h(now.passed&&(now.due||now.weak)?T('Do you still remember?','¿Aún lo recuerdas?'):T('Check yourself','Compruébalo'))+'<div class="jyCheck"></div>'+
  (refs.length?h(T('Practise in Codepath','Practica en Codepath'))+(locked?'<p class="jySmall">'+T('These open when you finish the modules before them.','Se abren al terminar los módulos anteriores.')+'</p>':'')+'<p>'+refs.map(x=>'<button class="outline" data-ref="'+x+'" '+(locked?'disabled':'')+'>'+e(roadmap.work(x))+'</button>').join(' ')+'</p>':'')+
+ (coreConcepts.play(at).length?h(T('Play it','Juégalo'))+'<p class="jySmall">'+T('A level that is still closed shows what it needs first.','Un nivel que sigue cerrado muestra qué necesita antes.')+'</p><p>'+coreConcepts.play(at).map(x=>'<button class="outline" data-play="'+x+'">'+e(coreConcepts.label(x))+'</button>').join(' ')+'</p>':'')+
  h(T('Read more','Para leer más'))+journey.links(['topic:'+at])+
  '<div class="jyFoot">'+step(all[i-1],true)+step(all[i+1])+'</div></article></div></section>'
  const box=main.querySelector('.jyCheck'),opts=[[right,why],[a,retry],[b,retry]],name=at
@@ -56,6 +57,7 @@ function draw(){
   if('map' in b.dataset)return roadmap.reveal(at)
   if(b.dataset.guide)return show(b.dataset.guide)
   if(b.dataset.ref)return roadmap.openRef(b.dataset.ref)
+  if(b.dataset.play)return go(12,'#'+b.dataset.play)
  }
 }
 return {show,evidence,answer,all,active:()=>at,close:()=>{at=null},lang:()=>{if(page===11&&at&&data)draw()}}

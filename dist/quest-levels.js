@@ -9,6 +9,7 @@ import {algos,plan10} from './quest-algo.js'
 import {patterns,plan11} from './quest-patterns.js'
 import {pair,plan12,squads} from './quest-team.js'
 import {plan13,trials} from './quest-trial.js'
+import {keys,plan14} from './quest-keys.js'
 import {changes,every} from './quest-types.js'
 import {concepts,families,worlds,proofs} from './quest-text.js'
 export const version=1
@@ -126,7 +127,7 @@ function trip(g,turns,things,most=3){ // a road with things on it, in order
  let r=g.chance(.2)?side(g):'';parts.forEach((p,i)=>r+=(i?side(g):'')+p+spots[i]);return r+'W'
 }
 const make={
- ...later,...crafts,...algos,...patterns,...squads,...trials,
+ ...later,...crafts,...algos,...patterns,...squads,...trials,...keys,
  fountain:(g,p)=>seq(g,trip(g,p.n??g.int(2,4),'')),
  snack:(g,p)=>seq(g,trip(g,p.n??g.int(1,3),'E'.repeat(p.k||1))),
  puddle:(g,p)=>seq(g,trip(g,p.n??g.int(1,3),'J'.repeat(p.k||1))),
@@ -180,7 +181,7 @@ const plan=[
   [['debug',10,{of:g=>g.pick([()=>make.count(g,{}),()=>make.until(g,{}),()=>make.counts(g,{}),()=>make.sense(g,{kind:g.pick(['puddle','food','both']),s:side(g)}),()=>make.decide(g,{from:[['clear','seek'],['wait','clear']]})])()}],['sense',5,{kind:'snake'}],['decide',5,{from:[['clear','puddle'],['seek','side'],['clear','fork'],['wait','three']]}]],
   [['sense',4,{kind:'hop'}],['sense',4,{kind:'feast'}],['decide',3,{from:[['clear','food','clear'],['seek','puddle'],['wait','side']]}],['debug',4,{of:g=>make.sense(g,{kind:g.pick(['snake','feast','hop']),s:side(g)})}]],
   [['sense',5,{kind:'feast'}]]],
- ...plans,...plans7,plan10,plan11,plan12,plan13
+ ...plans,...plans7,plan10,plan11,plan12,plan13,plan14
 ]
 export const bands=[20,20,20,20,15,5]
 
@@ -221,6 +222,8 @@ function one(world,n,band,[family,,settings,concept],made){
   Object.assign(level,{concept:concept||'',concepts:conceptsOf(raw,family,kinds,names),allow,forms,most:world===3?total+1:late?total+(raw.slack||(world===4&&kinds.has('if')?3:world===5?2:1)):0,start,bug,rule:raw.rule||null,parts:world===1?[]:family==='sense'?[p.kind]:raw.parts||[],repair:!!raw.repair,ban:raw.ban||(world>4?Object.keys(api).filter(a=>api[a][0]!=='do'&&!names.has(a)&&(a!=='readList'||world>6)):[]),shape:key,minutes:[2,3,5,7,9,12][band],code:world>4||undefined,fn:raw.fn,need:raw.need,notes:late?raw.notes||[]:undefined})
   if(raw.flat&&unrolled(raw.tree)<=level.most||raw.inline&&inlined(raw.tree)<=level.most)continue
   const good=trial(level,raw.tree);if(!good.ok)continue
+  // The limit of looks comes from the reference: half a lap to spare, so one whole lap more does not fit.
+  if(raw.tight&&!raw.repair){const cost=places.map(q=>record(q,raw.tree,'kotlin',{keep:false}).world.looks||0),laps=places.map(q=>Object.values(q.signs).filter(Array.isArray).at(-1).length);level.looks=Math.max(...cost)+(Math.min(...laps)>>1);level.notes.push(['looks',String(level.looks)])}
   level.par={actions:good.actions,blocks:total}
   // A fixed route copied from one place must not pass a level about choosing or repeating.
   if(world>1){const only=solve(places[0],allow.filter(a=>api[a][0]==='do'));if(!only||trial(level,route(places[0],only)).ok)continue}

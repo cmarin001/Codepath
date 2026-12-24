@@ -23,7 +23,9 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | World 15, global architecture and legendary projects | 100 levels: 34 in the world, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
 | Crossed steps, `#era-cross` | Six free scenes. The learner plays the steps of two people in any order, chooses protections and tries every order. The same engine judges the levels |
 
-**1,500 of 1,500 levels exist.**
+| World 16, APIs and microservices | Open with 30 levels: 13 to classify, 7 to put in order, 4 to build, 3 to calculate, 1 to divide, 1 to ask and a boss. It names the core concepts that had no level under their own name |
+
+**1,530 levels exist.** Worlds 1 to 15 have 100 each.
 
 | World | Building | Divisions of duties | Sorting | Steps in order | Calculations | Interviews |
 |---|---|---|---|---|---|---|
@@ -62,7 +64,7 @@ Architecture has no section, menu entry or page of its own. Everything opens ins
 | `era-design.js` | Short notation for a design, and automatic layout |
 | `era-sim.js` | The simulation |
 | `era-check.js` | Judges answers, gives stars, names the trade-offs of a design |
-| `era-levels.js`, `era-w1.js` to `era-w15.js` | Worlds, and their authored levels |
+| `era-levels.js`, `era-w1.js` to `era-w16.js` | Worlds, and their authored levels |
 | `era-cross.js` | Tries every order in which the steps of several people can mix |
 | `era-deal.js` | The dealer: shares invented rows among doors with nine rules (turns, weights, chance, two choices, least work, ranges, hash, ring, list) and counts load, disk, doors visited and data moved |
 | `era-drill.js` | The drill: recovery plans against disasters, retry storms second by second, and votes among copies. Its rules are shown on the board |

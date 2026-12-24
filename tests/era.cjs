@@ -94,7 +94,7 @@ function scene(c,at){
  for(const s of X.scenes){for(const t of [s.name,s.story,s.look])both(t,'scene');scene(s,s.name);const g=Object.keys(s.guards),sets=Array.from({length:2**g.length},(_,b)=>g.filter((_,i)=>b>>i&1));assert(X.every(s).way&&sets.some(on=>!X.every(s,on).way),s.name)}}
 const Yard=Y;let count=0,alt=0;const wrong=[];const signs=new Map(),titles=new Set(),stories=new Set()
 for(const w of L.built){
- const list=await L.load(w);assert.equal(list.length,L.total,'world '+w);assert.deepEqual(list.map(l=>l.n),Array.from({length:100},(_,i)=>i+1))
+ const list=await L.load(w);assert.equal(list.length,L.size(w),'world '+w);assert(w===16?list.length===30:list.length===L.total);assert.deepEqual(list.map(l=>l.n),Array.from({length:L.size(w)},(_,i)=>i+1))
  for(const l of list)try{
   const at=l.id;count++;for(const k of ['title','story','hint','why'])both(l[k],at+' '+k);assert(L.modes[l.mode]&&L.picture[l.place],at)
   for(const lang of [0,1]){const t=l.title.split('|')[lang]+lang,s=l.story.split('|')[lang];assert(!titles.has(t)&&!stories.has(s),at+' repeats words');titles.add(t);stories.add(s)}
@@ -178,7 +178,7 @@ const heavy=R.clean({...full,album:Array.from({length:50},(_,i)=>({id:'a'+i,name
 for(let h=0;h<6;h++)for(const k of K.events)both(K.say(h,k),K.names[h]+' '+k);for(const t of Object.values(C.traits))for(const x of t)both(x.includes('|')?x:x+'|'+x,'trait');for(const c of Object.values(K.causes))both(c,'cause')
 for(const x of [...M.steps.flat(),...M.model])both(x,'method');for(const [n,f,when,inputs,calc] of M.sums){both(n,'sum');both(f,'sum');both(when,'sum');assert(Number.isFinite(calc(...inputs.map(i=>i[1]))),n)}
 for(const [n,u] of Object.values(M.sources))assert(!u||/^https:\/\//.test(u),n)
-assert.equal(L.worlds.length,15);for(const w of L.worlds){both(w.name,'world');both(w.learn,'world');assert(fs.existsSync(dir+w.art),w.art)}for(const p of Object.values(L.picture))assert(fs.existsSync(dir+p))
+assert.equal(L.worlds.length,16);for(const w of L.worlds){both(w.name,'world');both(w.learn,'world');assert(fs.existsSync(dir+w.art),w.art)}for(const p of Object.values(L.picture))assert(fs.existsSync(dir+p))
 // ---- the save key is allowed on both sides and the gate has its door
 const sync=fs.readFileSync(dir+'sync.js','utf8');assert(sync.includes('|era-v1|'));assert(fs.readFileSync(dir+'detective.js','utf8').includes("#era"));{const app=fs.readFileSync(dir+'app.js','utf8');for(const [a,b] of [['architecture','era'],['founding','era-founders'],['workflow','era-flow'],['messages','era-messages']])assert(app.includes("'#"+a+"':'#"+b+"'"),a);assert(!/go\(5\)|page===5/.test(['app.js','archive.js','realm.js','roadmap.js','terminal.js'].map(f=>fs.readFileSync(dir+f,'utf8')).join('')),'architecture has no page of its own')}
 assert.deepEqual(L.outline().map(l=>l.id+l.n+l.world+l.band+l.mode),(await Promise.all(L.built.map(L.load))).flat().map(l=>l.id+l.n+l.world+l.band+l.mode),'the plan of the worlds is up to date')
@@ -193,5 +193,5 @@ assert.deepEqual(L.outline().map(l=>l.id+l.n+l.world+l.band+l.mode),(await Promi
   await page.show({root,hero:0,T:(a,b)=>es?b:a,tr:t=>String(t).split('|')[es]??String(t),esc:String,load:()=>structuredClone(done),save:()=>true})
   assert.ok(html.includes(l.title.split('|')[es]),l.id+' does not draw');assert.ok(!/undefined|NaN|\[object/.test(html),l.id+' draws a missing value')}
  for(const k in keep)keep[k]?Object.defineProperty(globalThis,k,keep[k]):delete globalThis[k]}
-console.log(count+' levels in '+L.built.length+' of 15 worlds: references, '+alt+' alternatives, starts, stars, clues, words and progress ok')
+console.log(count+' levels in '+L.built.length+' of 16 worlds: references, '+alt+' alternatives, starts, stars, clues, words and progress ok')
 })().catch(e=>{console.error(e);process.exitCode=1})

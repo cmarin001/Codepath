@@ -6,7 +6,7 @@ Minigames tied to the topics, all inside one big game. The first is an SQL inves
 
 ## Story
 
-It follows the ending of the companion story. Names keep disappearing at 3:17 with a stamp, R-0. Six cases point to a program, `close_empty_files`, written by Aldous Marr. The seventh gives Veyr his own name back.
+It follows the ending of the companion story. Names keep disappearing at 3:17 with a stamp, R-0. Six cases point to a program, `close_empty_files`, written by Aldous Marr. The seventh gives Veyr his own name back. Three later cases repair the damage: they change data, look after the database and use Oracle cursors.
 
 ## Database: approaches considered
 

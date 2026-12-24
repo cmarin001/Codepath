@@ -1,6 +1,17 @@
 // Where the lessons come from, where to practise outside Codepath, and the promises of the laboratory.
 export const sources={
 csf:['NIST Cybersecurity Framework 2.0','https://www.nist.gov/cyberframework','The functions of a security program: govern, identify, protect, detect, respond, recover|Las funciones de un programa de seguridad: gobernar, identificar, proteger, detectar, responder y recuperar'],
+fhs:['Filesystem Hierarchy Standard 3.0','https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html','What each folder is for|Para qué sirve cada carpeta'],
+systemd:['systemd.unit(5)','https://man7.org/linux/man-pages/man5/systemd.unit.5.html','How a service is described|Cómo se describe un servicio'],
+shell:['bash(1)','https://man7.org/linux/man-pages/man1/bash.1.html','Pipes, redirections and scripts|Tuberías, redirecciones y scripts'],
+apk:['Alpine Wiki: Alpine Package Keeper','https://wiki.alpinelinux.org/wiki/Alpine_Package_Keeper','The package manager of this machine|El gestor de paquetes de esta máquina'],
+sshd:['sshd_config(5)','https://man.openbsd.org/sshd_config','The settings of an SSH server|La configuración de un servidor SSH'],
+osi:['Cloudflare: What is the OSI model?|Cloudflare: ¿Qué es el modelo OSI?','https://www.cloudflare.com/learning/ddos/glossary/open-systems-interconnection-model-osi/','The seven layers|Las siete capas'],
+rfc9293:['RFC 9293','https://www.rfc-editor.org/rfc/rfc9293','TCP and its three greetings|TCP y sus tres saludos'],
+rfc4632:['RFC 4632','https://www.rfc-editor.org/rfc/rfc4632','CIDR: how networks are divided|CIDR: cómo se dividen las redes'],
+rfc1034:['RFC 1034','https://www.rfc-editor.org/rfc/rfc1034','The idea behind DNS|La idea detrás de DNS'],
+rfc9110:['RFC 9110','https://www.rfc-editor.org/rfc/rfc9110','HTTP: methods, codes and headers|HTTP: métodos, códigos y cabeceras'],
+rfc2131:['RFC 2131','https://www.rfc-editor.org/rfc/rfc2131','DHCP: how an address is lent|DHCP: cómo se presta una dirección'],
 cia:['NIST SP 800-12 Rev. 1','https://csrc.nist.gov/pubs/sp/800/12/r1/final','Confidentiality, integrity and availability|Confidencialidad, integridad y disponibilidad'],
 man:['Linux man-pages','https://man7.org/linux/man-pages/','What each command does|Qué hace cada comando'],
 acl:['acl(5)','https://man7.org/linux/man-pages/man5/acl.5.html','Access lists for files|Listas de acceso para archivos'],

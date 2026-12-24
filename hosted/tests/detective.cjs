@@ -59,9 +59,9 @@ assert.equal((await say('select name from files where id = 101')).tables[0].rows
 assert.match((await db.run('drop package public')).error,/oracle:package/)
 // Generate every level on each run. Set CODEPATH_ALL_LEVELS=1 for the full database playthrough.
 const {level,levelId,total,size,volumes}=await load('detective-levels.js')
-assert.equal(total,1200)
+assert.equal(total,1500)
 assert.equal(volumes.length*size,total)
-for(const n of [0,-1,1201,1.5,NaN,'1'])assert.equal(level(n),undefined)
+for(const n of [0,-1,1501,1.5,NaN,'1'])assert.equal(level(n),undefined)
 const signatures=new Set(),owners=new Set()
 let played=0
 for(let n=1;n<=total;n++){
@@ -87,10 +87,23 @@ for(let n=1;n<=total;n++){
   assert((await db.run('with stolen as (delete from roster returning *) select * from stolen')).error)
   assert((await db.run('select 1; select 2')).error)
  }
+ if(n===1201){
+  assert.equal((await db.run('delete from logs; commit')).error,'noCommit');assert.equal((await db.run('/* a */ rollback')).error,'noCommit')
+  const kept=await db.run('savepoint a; delete from logs; rollback to savepoint a; select count(*) from logs');assert(Number(kept.tables[0].rows[0][0])>30)
+  assert(!(await db.run('delete from logs')).error);assert(Number((await db.run('select count(*) from logs')).tables[0].rows[0][0])>30,'each try starts again')
+ }
  for(const [i,s] of c.steps.entries()){
   const msg=where+' '+s.answer
-  const result=await db.run(s.answer)
+  const result=await db.run(s.answer,s)
   assert(!result.error,msg+' '+result.error)
+  // Orders: what they leave behind counts, and a different order does not.
+  if('sees' in s){
+   both(s.hints[0].includes('|')?s.hints[0]:'a|b',msg);assert.equal(await db.check(s,s.answer),'',msg)
+   assert(await db.check(s,'select 1'),msg+' is solved by nothing');if(s.starter)assert(await db.check(s,s.starter),msg+' is solved by its starter')
+   if(s.sees&&!s.then)assert(result.tables.at(-1).after,msg)
+   for(const [from,to] of [[/ and (?:units|minute_no|note|not) [^;]*$/,''],[/gate = \d+/,'gate > 0'],[/ not null/,''],[/ primary key/,''],[/(token|sector|minute_no|badge)\)$/,'ticket)'],[/ default .*/,''],[/^(create (?:unique )?index \w+) on (\w+).*/,'$1 on $2 (ticket)'],[/>= 0|1440|< 1000/,'< 7'],[/^grant (\w+)/,'grant all'],[/sum/,'max'],[/desc/,'asc'],[/current of c/,'gate > 0']])if(from.test(s.answer)&&s.answer.replace(from,to)!==s.answer)assert(await db.check(s,s.answer.replace(from,to)),msg+' accepts '+s.answer.replace(from,to))
+   continue
+  }
   const rows=result.tables[0].rows
   assert(rows.length>0,msg)
   if(i===0)assert.deepEqual(rows.map(([badge,name])=>name+' #'+badge).sort(),c.accuse.options.map(([name])=>name).sort(),msg)

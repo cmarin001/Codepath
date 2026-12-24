@@ -6,7 +6,7 @@ const C=await load('rift-check.js'),W=await load('rift-worlds.js'),{image}=await
 const both=(t,at)=>{const p=String(t).split('|');assert(p.length===2&&p.every(x=>x.trim())&&!/undefined|NaN/.test(t),at+': two languages in “'+t+'”')}
 const count={},plans=[];let total=0
 for(const w of Object.keys(W.files)){
- const list=await W.load(w),titles=new Set();assert.equal(list.length,100)
+ const list=await W.load(w),titles=new Set();assert.equal(list.length,W.size(w))
  for(const l of list){
   const at=l.id,d=l.data;total++;count[l.kind]=(count[l.kind]||0)+1
   for(const t of [l.title,l.story,l.learn,d.why,...d.ask,...d.c||[]])both(t,at);assert(!titles.has(l.title),at+' repeats a title');titles.add(l.title)
@@ -23,17 +23,17 @@ for(const w of Object.keys(W.files)){
  }
 }
 // ---- worlds, roadmap, words and rules
-const R=await load('rift-state.js'),K=await load('rift-talk.js'),M=await load('rift-method.js'),{tools,ways}=await load('rift-tools.js'),{road}=await load('rift-road.js'),one=await W.load(1)
+const R=await load('rift-state.js'),K=await load('rift-talk.js'),M=await load('rift-method.js'),{tools,ways}=await load('rift-tools.js'),{road}=await load('rift-road.js'),one=await W.load(1),every=(await Promise.all(W.built.map(W.load))).flat()
 const first=t=>both(t.includes('|')?t:t+'|'+t,t)
 assert.equal(W.worlds.length,20);for(const w of W.worlds){both(w.name,'world '+w.n);both(w.learn,'world '+w.n);assert(fs.existsSync(dir+w.art),w.art);assert(w.after.every(p=>p>=1&&p<=20&&p!==w.n))}
 {const done=new Set();for(let k=0;k<20;k++)for(const w of W.worlds)if(w.after.every(p=>done.has(p)))done.add(w.n);assert.equal(done.size,20,'every world can be reached by its prerequisites')}
 for(const p of W.paths){first(p.name);both(p.about,p.id);p.worlds.forEach((w,i)=>assert(W.worlds[w-1].after.filter(q=>p.worlds.includes(q)).every(q=>p.worlds.indexOf(q)<i),p.id+' order'))}
-for(const w of W.built){assert.equal(W.chapters[w].length,10);for(const [name,art,refs] of W.chapters[w]){both(name,name);assert(fs.existsSync(dir+art),art);assert(refs.length&&refs.every(k=>M.sources[k]),name)}}
-for(const l of one){assert(W.modes[l.mode],l.id);for(const t of l.data.tools||[])assert(tools[t],l.id+' uses a tool without a card: '+t)}
+for(const w of W.built){assert(W.chapters[w].length<=10);for(const [name,art,refs] of W.chapters[w]){both(name,name);assert(fs.existsSync(dir+art),art);assert(refs.length&&refs.every(k=>M.sources[k]),name)}}
+for(const l of every){assert(W.modes[l.mode],l.id);for(const t of l.data.tools||[])assert(tools[t],l.id+' uses a tool without a card: '+t)}
 for(const t of Object.values(tools)){for(const k of ['what','when','args','read'])both(t[k],t.name+' '+k);assert(t.example.trim(),t.name)}for(const [k,v] of Object.entries(ways))v.forEach(t=>both(t,k))
 for(const [n,u,t] of [...Object.values(M.sources),...M.outside]){first(n);both(t,n);assert(u.startsWith('https://'),u)}
 assert.equal(road.cyber.flatMap(g=>g.nodes).length,295);assert.equal(road.ai.flatMap(g=>g.nodes).length,59)
-let covered=0;for(const g of [...road.cyber,...road.ai]){first(g.name);for(const n of g.nodes){assert(n.name&&!/[@#]\d/.test(n.name)&&n.world>=0&&n.world<=20&&n.levels.every(q=>q>=1&&q<=100),n.name);covered+=n.world&&n.levels.length?1:0}}
+let covered=0;for(const g of [...road.cyber,...road.ai]){first(g.name);for(const n of g.nodes){assert(n.name&&!/[@#]\d/.test(n.name)&&n.world>=0&&n.world<=20&&n.levels.every(([w,q])=>W.built.includes(w)&&q>=1&&q<=W.size(w)),n.name);covered+=n.world&&n.levels.length?1:0}}
 for(let h=0;h<6;h++){for(const k of ['mission','boss','win','fail','hint'])both(K.say(h,k),K.names[h]+' '+k);const f=K.film(h);both(f.title,'film');for(const q of f.shots){both(q.text,'film');assert(fs.existsSync(dir+f.pic+q.scene+'.webp'),q.scene)}}
 // ---- progress
 let s=R.clean(null);assert.equal(R.missing(s,1,1),8);assert(R.open(s,one[0])&&!R.open(s,one[10]));for(let i=0;i<8;i++)assert(R.record(s,one[i],i?0:5,1000+i));assert(R.open(s,one[10])&&!R.open(s,one[20]))

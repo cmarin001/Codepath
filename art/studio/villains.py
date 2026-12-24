@@ -1,4 +1,4 @@
-"""The thirteen bosses of MOTIFF and the small creature that serves each one. Every function returns a Piece that stands on the ground and faces -Y.
+"""The fourteen bosses of MOTIFF and the small creature that serves each one. Every function returns a Piece that stands on the ground and faces -Y.
 Heights: a boss is about 2.4 units tall, a minion about 1."""
 from kit import *
 MATS.update({'velvet': (.95, 0), 'shell': (.30, 0), 'gem': (.06, 0), 'ink': (.10, 0), 'mirror': (.04, 1), 'ember': (.8, 0)})
@@ -319,5 +319,41 @@ def blank_():
     for s in (-1, 1): p.tube([(s*.25, -.03, .48), (s*.38, -.12, .44), (s*.42, -.20, .56)], [.030, .024, .008], 'ink', '#2b2a33'); p.tube([(s*.10, 0, .16), (s*.11, -.03, .02)], .018, 'ink', '#2b2a33')
     g = R(2); [p.box((.035,)*3, 'matte', '#fbf6ea', at(.28 + g.random()*.25, g.uniform(-.1, .1), .15 + g.random()*.4, rx=g.random()*3), 0) for _ in range(12)]; quill(p, at(-.42, -.20, .46, ry=-.3), .40, '#17161d'); return p
 
-BOSS = [empress, jack, sexton, warden, tithe, serpent, admiral, general, argent, widow, regent, mechanist, veyr]
-MINION = [bud, sprite, bellkin, bat, purse, blot, crab, soldier, ghost, spiderling, crow, windup, blank_]
+# ---------- 14. observatory: the Star Miser ----------
+def star(p, m, r, colour, mat='glow'):
+    """A flat star with five points that faces -Y."""
+    ring = [(sin(TAU*k/10)*r*(1 if k % 2 == 0 else .45), 0, cos(TAU*k/10)*r*(1 if k % 2 == 0 else .45)) for k in range(10)]; v = ring + [(0, -r*.28, 0), (0, r*.28, 0)]
+    p.add(v, [(k, (k+1) % 10, 10) for k in range(10)] + [((k+1) % 10, k, 11) for k in range(10)], mat, colour, m, False, 0)
+def key(p, m, h, colour):
+    """An old key that hangs from its ring."""
+    p.lathe([(h*.13, -h*.03), (h*.20, 0), (h*.13, h*.03)], 'metal', colour, m @ at(rx=pi/2), 24); p.tube([(0, 0, -h*.17), (0, 0, -h)], h*.045, 'metal', colour, m); [p.box((h*.17, h*.05, h*.07), 'metal', colour, m @ at(h*.09, 0, -h*z), .004) for z in (.78, .94)]
+def miser():
+    p = Piece('boss'); g = R(14); gold = '#e6b04a'; night = lambda q: mix(rgb('#0f1536'), rgb('#3a4c96'), min(1, max(0, q.z/2.1 + noise.noise(q*2)*.2))); skin = lambda q: mix(rgb('#6f7fb0'), rgb('#c9d3ee'), q.z*.6 + .5)
+    robe(p, [(.66, .0), (.60, .34), (.46, .86), (.38, 1.22), (.30, 1.46), (.12, 1.62)], night, 9, .12); p.lathe([(.445, 1.02), (.47, 1.06), (.445, 1.10)], 'metal', gold)
+    robe(p, [(.60, 1.02), (.54, 1.30), (.40, 1.56), (.17, 1.74)], lambda q: mix(rgb('#5a2f6e'), rgb('#a067b0'), (q.z - 1)*1.2), 8, .10)      # a shawl over a bent back
+    for _ in range(46): a = g.uniform(-2.8, -.34); z = g.uniform(.10, .96); r = .66 - .20*z + .035; star(p, at(cos(a)*r, sin(a)*r, z, rz=a + pi/2), g.uniform(.018, .042), g.choice(['#ffe08a', '#fff4d0', '#9fd0ff']))
+    p.tube([(0, 0, 1.62), (0, -.13, 1.80)], [.08, .07], 'shell', skin); h = (0, -.20, 1.90); p.ball((.185, .185, .215), 'shell', skin, at(*h), level=4); p.tube([(0, -.36, 1.92), (0, -.50, 1.86), (0, -.50, 1.78)], [.045, .036, .010], 'shell', skin)      # a long nose
+    p.ball((.09, .08, .06), 'shell', skin, at(0, -.32, 1.74)); p.tube([(-.07, -.375, 1.80), (0, -.40, 1.785), (.075, -.370, 1.815)], .008, 'ink', '#2a1838'); eye(p, (-.075, -.372, 1.955), .040, '#ffd257', tilt=.30, lid='#4a5688')
+    for k, (y, r) in enumerate(((-.40, .085), (-.47, .070), (-.53, .056))): p.lathe([(r*.84, -.03), (r, -.02), (r, .02), (r*.84, .03)], 'metal', gold, at(.085, y, 1.955, rx=pi/2), 32)      # three lenses, one after another
+    p.ball((.050, .012, .050), 'glow', '#8fe0ff', at(.085, -.555, 1.955), vary=0); p.ball((.016, .010, .016), 'ink', '#08050a', at(.085, -.572, 1.955), level=2)
+    p.lathe([(.205, 2.00), (.225, 2.02), (.21, 2.05)], 'metal', gold, at(0, -.18, 0)); p.lathe([(.205, 2.03), (.17, 2.16), (.10, 2.32), (.045, 2.44), (.001, 2.50)], 'velvet', night, at(0, -.18, 0, rx=0)); star(p, at(0, -.20, 2.55), .10, '#ffe08a'); [star(p, at(sin(a)*.18, -.18 - cos(a)*.18, 2.14 + .04*(i % 2), rz=a), .032, '#fff4d0') for i, a in enumerate((-.9, -.3, .3, .9))]
+    [p.tube([(s*.16, -.10, 1.98), (s*.23, -.12, 1.76), (s*.19, -.20, 1.56)], [.05, .045, .008], 'cloth', '#d9def0', segs=10) for s in (-1, 1)]
+    arm(p, [(-.30, 0, 1.50), (-.56, -.14, 1.22), (-.46, -.44, 1.12)], [.12, .10, .075], 'velvet', night); claw(p, (-.45, -.48, 1.12), (-.34, -.60, 1.10), .032, 'shell', skin, '#241a3c', .05)      # hugs a jar full of stars
+    j = at(-.20, -.60, .84); p.lathe([(.001, 0), (.19, 0), (.22, .05), (.22, .30), (.15, .40), (.15, .43)], 'glass', '#a8d8ff', j, 40); p.lathe([(.15, .42), (.175, .43), (.175, .49), (.001, .50)], 'metal', gold, j, 32); p.lathe([(.225, .015), (.24, .03), (.225, .045)], 'metal', gold, j, 40)
+    for _ in range(26): a, r = g.uniform(0, TAU), g.uniform(0, .15); star(p, j @ at(cos(a)*r, sin(a)*r - .05, g.uniform(.05, .32), rz=g.uniform(-.5, .5), ry=g.random()*2), g.uniform(.035, .055), g.choice(['#ffd257', '#fff0b0', '#ffb84a']))
+    arm(p, [(.32, 0, 1.52), (.62, -.10, 1.40), (.72, -.34, 1.62)], [.12, .10, .075], 'velvet', night); claw(p, (.72, -.38, 1.65), (.70, -.46, 1.86), .034, 'shell', skin, '#241a3c', .05); p.lathe([(.20, -.014), (.22, 0), (.20, .014)], 'metal', gold, at(.70, -.48, 1.70, rx=pi/2), 40)      # the ring with the twelve keys
+    for i in range(12): a = pi + (i - 5.5)*.24; key(p, at(.70 + sin(a)*.21, -.49 - .012*(i % 3), 1.70 + cos(a)*.21, ry=-(a - pi)*.35), .26 + .09*(i % 3), ('#e6b04a', '#c9d2e0', '#d08a52')[i % 3])
+    for i in range(9): a = -2.5 + i*.24; star(p, at(cos(a)*(.80 + .05*(i % 2)), sin(a)*.80, .06, rx=-.9, rz=a + pi/2), .075, g.choice(['#ffd257', '#fff0b0']))
+    return p
+def lens():
+    p = Piece('minion'); brass = '#d8a24a'; m = at(0, 0, .56, rx=.10)      # a telescope that learned to walk
+    p.lathe([(.001, -.22), (.10, -.22), (.12, -.20), (.12, -.02), (.15, 0), (.15, .20), (.19, .23), (.19, .32), (.165, .32), (.155, .28)], 'metal', brass, m @ at(0, .06, 0, rx=pi/2), 48); [p.lathe([(r, z), (r + .014, z + .012), (r, z + .024)], 'metal', '#f0cc78', m @ at(0, .06, 0, rx=pi/2), 48) for r, z in ((.12, -.12), (.15, .10), (.19, .27))]
+    p.ball((.150, .05, .150), 'shell', '#f4f7ff', m @ at(0, -.22, 0), level=4, vary=0); p.ball((.075, .02, .075), 'glow', '#59c8ff', m @ at(.01, -.262, .005), level=3, vary=0); p.ball((.034, .014, .042), 'ink', '#08050a', m @ at(.01, -.284, .005), level=3); p.ball((.013, .008, .013), 'glow', '#ffffff', m @ at(.035, -.295, .035), level=2, vary=0)
+    v = [(.172*cos(a)*q, -.25 - .03*(1 - q), .172*sin(a)*q) for q in (1, .55) for a in [pi*k/12 + .12 for k in range(12)]]; p.add(v, [(k, k+1, 13+k, 12+k) for k in range(11)], 'velvet', '#5a3f7a', m)      # a sleepy lid
+    p.ball(.06, 'metal', '#8a94b0', at(0, .06, .40)); [p.tube([(0, .06, .40), (x, y, .20), (x*1.25, y*1.15 - .02, .02)], [.032, .026, .020], 'wood', '#7a4a30') or p.ball((.05, .07, .025), 'metal', brass, at(x*1.25, y*1.15 - .04, .025), level=2) for x, y in ((-.20, -.10), (.20, -.10), (0, .30))]
+    g = R(5); [p.tube([(s*.14, 0, .56), (s*.30, -.06, .50), (s*.36, -.16, .60)], [.022, .018, .012], 'metal', '#8a94b0') for s in (-1, 1)]; [key(p, at(s*.37, -.18, .66, ry=s*.5), .26, c) for s, c in ((-1, '#e6b04a'), (1, '#c9d2e0'))]
+    for _ in range(22): a = g.uniform(0, TAU); p.ball(g.uniform(.010, .026), 'cloth', '#b9b4c8', at(cos(a)*.10, g.uniform(-.1, .24), .705 - .05*abs(cos(a)) + g.uniform(-.01, .02)), level=2)      # the dust it never cleans
+    return p
+
+BOSS = [empress, jack, sexton, warden, tithe, serpent, admiral, general, argent, widow, regent, mechanist, veyr, miser]
+MINION = [bud, sprite, bellkin, bat, purse, blot, crab, soldier, ghost, spiderling, crow, windup, blank_, lens]

@@ -80,7 +80,7 @@ for(const c of ['filter { n -> n > 1 }','map { n -> n * 2 }','filter { n -> n > 
  bad(open('launch {\ncat.moveForward()\n}\ncat.moveForward()'),'kotlin',3,'same time');bad('var n = 0\n'+open('launch {\nn += 1\n}'),'kotlin',4)}
 // ---- the levels
 // Saved progress points at level numbers. If this changes on purpose, raise the version and run scripts/quest-report.mjs.
-assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35');assert.equal(print(7,8,9),'935c1325488602f8');assert.equal(print(10,11),'1b06fb519b94ea65');assert.equal(print(12,13),'312b1a7edba3478f')
+assert.equal(print(1,2,3),'a2cc2526ee4adc8d');assert.equal(print(4,5,6),'93ded46de150ff35');assert.equal(print(7,8,9),'935c1325488602f8');assert.equal(print(10,11),'1b06fb519b94ea65');assert.equal(print(12,13),'312b1a7edba3478f');assert.equal(print(14),'3a8766e722c1f023')
 assert.equal(all.length,Q.playable*100);assert.equal(new Set(all.map(l=>l.id)).size,all.length);assert.equal(new Set(all.map(l=>l.world+l.shape)).size,all.length)
 const text=(s,at)=>{const p=X.both(s);assert(p.length===2&&p.every(x=>x.trim()),at+': '+s)}
 let places=0,checked=0

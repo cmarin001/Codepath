@@ -1,6 +1,6 @@
 // Oracle syntax for the Oracle cases, run by the same PostgreSQL that runs the others.
 // shortcut: only what the cases teach is translated (blocks, functions, procedures, triggers, synonyms, packages without
-// package variables). For anything else the page offers the real Oracle database.
+// package variables, and cursors with their %found and %rowtype). For anything else the page offers the real Oracle database.
 const keywords=new Set('if elsif while return values select insert update delete raise execute null commit rollback exit continue end begin case when for in and or not exists into set with loop then else open close fetch declare call perform exception'.split(' '))
 const place=/(^|;|\bbegin\b|\bthen\b|\belse\b|\bloop\b)(\s*)([a-z_][\w$#.]*)(?=\s*[(;])/gi
 
@@ -11,7 +11,8 @@ function mask(sql){
  return [code,text=>text.replace(/\u0001(\d+)\u0001/g,(_,i)=>strings[i])]
 }
 const types=s=>s.replace(/\bvarchar2\s*\(\s*(\d+)(?:\s+(?:char|byte))?\s*\)/gi,'varchar($1)').replace(/\bvarchar2\b/gi,'varchar').replace(/\bnumber\b/gi,'numeric').replace(/\bpls_integer\b/gi,'integer')
-const words=s=>types(s).replace(/\bnvl\s*\(/gi,'coalesce(').replace(/\bsysdate\b/gi,'localtimestamp(0)').replace(/\bminus\b/gi,'except')
+const cursors=s=>s.replace(/\bcursor\s+(\w+)\s*(\([^)]*\))?\s+is\b/gi,'$1 cursor$2 for').replace(/\b\w+%rowtype\b/gi,'record').replace(/\b\w+%notfound\b/gi,'not found').replace(/\b\w+%found\b/gi,'found')
+const words=s=>cursors(types(s)).replace(/\bnvl\s*\(/gi,'coalesce(').replace(/\bsysdate\b/gi,'localtimestamp(0)').replace(/\bminus\b/gi,'except')
 function body(s){
  return words(s).replace(/:(new|old)\./gi,'$1.')
   .replace(/\bdbms_output\s*\.\s*put_line\s*(?=\()/gi,"raise notice '%', ")
@@ -25,7 +26,7 @@ function body(s){
 const loops=s=>[...new Set([...s.matchAll(/\bfor\s+(\w+)\s+in\b([\s\S]*?)\bloop\b/gi)].filter(m=>!m[2].includes('..')).map(m=>m[1].toLowerCase()))].map(n=>n+' record; ').join('')
 function block(declared,code){
  const inside=code.replace(/\bend\b\s*[\w$#]*\s*;?\s*$/i,'')
- return 'declare '+loops(code)+types(declared)+' '+body(inside)+' end'
+ return 'declare '+loops(code)+words(declared)+' '+body(inside)+' end'
 }
 const params=s=>(s||'').trim().replace(/^\(|\)$/g,'').split(',').map(p=>p.trim()).filter(Boolean).map(p=>types(p.replace(/^(\w+)\s+in\s+out\s+/i,'inout $1 ').replace(/^(\w+)\s+out\s+/i,'out $1 ').replace(/^(\w+)\s+in\s+/i,'$1 '))).join(', ')
 const routine=/^(function|procedure)\s+([\w$#.]+)\s*(\([^)]*\))?\s*(?:return\s+([\w%.]+(?:\s*\([^)]*\))?))?\s*(?:deterministic\s*)?\b(?:is|as)\b([\s\S]*?)(\bbegin\b[\s\S]*)$/i

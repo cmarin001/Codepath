@@ -2,10 +2,12 @@
 import {phrases} from './quest-data.js'
 import * as N from './quest-words10.js'
 import * as Z from './quest-words12.js'
+import * as Y from './quest-words14.js'
 import './quest-algo.js'
 import './quest-patterns.js'
 import './quest-team.js'
 import './quest-trial.js'
+import './quest-keys.js'
 export const worlds=[
  {id:'guild',name:'The Merchant’s Guild|El Gremio de Mercaderes',learn:'Lists, sets, maps|Listas, conjuntos, mapas',needs:['l:4','l:5','l:6'],
   say:{4:['A merchant with one coin remembers it. A merchant with a hundred writes them down.|Un mercader con una moneda la recuerda. Uno con cien las anota.','They let me hold the list of prices. I only sat on it for a moment.|Me dejaron cuidar la lista de precios. Solo me senté encima un momento.','The last sack that arrives covers all the others. Here that has a name.|El último saco que llega tapa a todos los demás. Aquí eso tiene nombre.','Everyone waits in line, even me. Well, almost everyone.|Todos hacen fila, incluso yo. Bueno, casi todos.'],
@@ -16,10 +18,10 @@ export const worlds=[
  {id:'temple',name:'The Temple of Immutability|El Templo de la Inmutabilidad',learn:'Lambdas, map, filter, reduce|Lambdas, map, filter, reduce',needs:['l:11','l:12','l:13'],
   say:{4:['Nothing here is erased. If you want something else, you make a new one beside it.|Aquí no se borra nada. Si quieres otra cosa, haces una nueva al lado.','The water goes through three stones and comes out clean. Nobody touches it on the way.|El agua pasa por tres piedras y sale limpia. Nadie la toca en el camino.','I told them I also never change. They said it was not a compliment.|Les dije que yo tampoco cambio nunca. Dijeron que no era un elogio.','A small rule without a name can still be a very good rule.|Una regla pequeña y sin nombre también puede ser muy buena.'],
    5:['I like this place. What I saw yesterday is still where I saw it.|Me gusta este lugar. Lo que vi ayer sigue donde lo vi.','Hand me the rule and I will apply it. I don’t need to know where it comes from.|Dame la regla y yo la aplico. No necesito saber de dónde viene.','First choose, then change, then gather. Said like that, it is almost a prayer.|Primero elegir, después cambiar, después reunir. Dicho así, casi es una oración.','The monks say: if nothing changes, nobody can change it behind your back.|Los monjes dicen: si nada cambia, nadie puede cambiarlo a tus espaldas.']}},
- ...N.worlds,...Z.worlds
+ ...N.worlds,...Z.worlds,...Y.worlds
 ]
 export const concepts={
- ...N.concepts,...Z.concepts,
+ ...N.concepts,...Z.concepts,...Y.concepts,
  each:['One name for many values|Un nombre para muchos valores','readList() gives all the numbers of a board. for (n in numbers) runs its block once for each one, and n holds the current one.|readList() da todos los números de un tablero. for (n in numbers) ejecuta su bloque una vez por cada uno, y n tiene el actual.','You do not need to know how many there are. The list knows.|No necesitas saber cuántos hay. La lista lo sabe.','MFFFRFFRF','val numbers = cat.readList()\nfor (n in numbers) {\n    repeat(n) {\n        cat.moveForward()\n    }\n    cat.turnRight()\n}\ncat.moveForward()',{nums:[[3,2]]}],
  list:['A list that grows|Una lista que crece','Create an empty list. add puts each new number at the end, and the order of arrival is kept.|Crea una lista vacía. add pone cada número nuevo al final, y se conserva el orden de llegada.','With one variable for each number you would have to know in advance how many are coming.|Con una variable por número tendrías que saber de antemano cuántos vienen.','FNFNFFF','val numbers = mutableListOf<Int>()\nrepeat(2) {\n    cat.moveForward()\n    numbers.add(cat.readSign())\n}\nrepeat(numbers.size) {\n    cat.moveForward()\n}',{nums:[4,7]}],
  index:['Each value has a position|Cada valor tiene una posición','Positions start at 0. With three values, the last position is 2: the size minus 1.|Las posiciones empiezan en 0. Con tres valores, la última posición es 2: el tamaño menos 1.','With the position you can start from the end, skip values or compare neighbours.|Con la posición puedes empezar por el final, saltar valores o comparar vecinos.','MFFF','val numbers = cat.readList()\nrepeat(numbers[numbers.size - 1]) {\n    cat.moveForward()\n}',{nums:[[1,2,3]]}],
@@ -44,7 +46,7 @@ export const concepts={
  hof:['Functions that receive functions|Funciones que reciben funciones','The parameter change is a function. Whoever calls twice decides what it does.|El parámetro change es una función. Quien llama a twice decide qué hace.','You already used some: filter and map. Now you write your own, and the part that varies comes from outside.|Ya usaste algunas: filter y map. Ahora escribes las tuyas, y la parte que varía llega desde afuera.','FFFFF','fun twice(x: Int, change: (Int) -> Int): Int = change(change(x))\n\nval steps = twice(2) { n -> n + 1 }\nrepeat(steps) {\n    cat.moveForward()\n}']
 }
 export const families={
- ...N.families,...Z.families,
+ ...N.families,...Z.families,...Y.families,
  plan:[['Orders on the wall|Pedidos en la pared','The carrier’s list|La lista del cargador','A road made of numbers|Un camino hecho de números'],'The board at the start says how to walk. Read it and follow it.|El tablero del comienzo dice cómo caminar. Léelo y síguelo.','Do one number by hand first: which steps does it become? Those steps are the block of the for.|Haz primero un número a mano: ¿en qué pasos se convierte? Esos pasos son el bloque del for.','The list was the route. The same block walked roads that you had never seen.|La lista era la ruta. El mismo bloque recorrió caminos que nunca habías visto.'],
  tell:[['The seller’s list|La lista del vendedor','What did they say?|¿Qué dijeron?','Read it back to me|Léemelo de vuelta','In good order|En buen orden'],'Collect the numbers and tell the guard what he asks for. He listens to one number after another.|Reúne los números y dile al guardia lo que pide. Él escucha un número tras otro.','Separate the two moments: first have the whole list, then go through it.|Separa los dos momentos: primero ten la lista completa, después recórrela.','The list kept the values and their order, so you could go through them in your own way.|La lista guardó los valores y su orden, así que pudiste recorrerlos a tu manera.'],
  one:[['One answer for all of them|Una respuesta para todos','The question about the list|La pregunta sobre la lista','Between neighbours|Entre vecinos'],'Collect the numbers. The guard asks something about the whole list.|Reúne los números. El guardia pregunta algo sobre la lista completa.','Which positions do you need to look at together? Say them for a list of four: 0, 1, 2, 3.|¿Qué posiciones necesitas mirar juntas? Dilas para una lista de cuatro: 0, 1, 2, 3.','The position let you reach any value, and compare it with others, without reading the road again.|La posición te dejó llegar a cualquier valor, y compararlo con otros, sin volver a leer el camino.'],
@@ -109,6 +111,6 @@ export const proofs=[
   ['What does all answer for an empty list?|¿Qué responde all con una lista vacía?','true: no value breaks the condition|true: ningún valor incumple la condición','false: there is no value|false: no hay ningún valor','It fails|Falla'],
   ['Why does the product start with fold(1) and not with fold(0)?|¿Por qué el producto empieza con fold(1) y no con fold(0)?','Because anything multiplied by 0 stays at 0|Porque cualquier cosa multiplicada por 0 se queda en 0','Because lists start at 1|Porque las listas empiezan en 1','Because it is faster|Porque es más rápido'],
   ['A function receives another function. Who decides what that second one does?|Una función recibe otra función. ¿Quién decide qué hace esa segunda?','Whoever calls, by handing it over|Quien llama, al entregarla','The function that receives it|La función que la recibe','The compiler|El compilador']],
- ...N.proofs,...Z.proofs
+ ...N.proofs,...Z.proofs,...Y.proofs
 ]
 export {phrases}

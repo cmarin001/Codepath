@@ -23,8 +23,12 @@ export function compare(want,got,ordered){
  return want.every(w=>{const i=left.findIndex(g=>holds(w,g));if(i<0)return false;left.splice(i,1);return true})?'':'values'
 }
 
+// The words of an order without comments, texts or the inside of a block.
+const bare=(sql,blocks)=>sql.replace(blocks?/'(?:[^']|'')*'|--[^\n]*|\/\*[\s\S]*?\*\//g:/'(?:[^']|'')*'|--[^\n]*|\/\*[\s\S]*?\*\/|\$(\w*)\$[\s\S]*?\$\1\$/g,' ')
+// Orders that would close the transaction that protects the evidence.
+const leaves=sql=>bare(sql).split(';').some(s=>/^\s*(?:commit|end|abort|begin|start|prepare|rollback(?!\s+(?:work\s+|transaction\s+)?to\b))\b/i.test(s))
 export function caseDb(pg){
- let oracle=false,night=false,notices=[]
+ let oracle=false,night=false,write=false,notices=[]
  const option={rowMode:'array',onNotice:n=>{if(n.severity==='NOTICE'&&!/does not exist, skipping|drop cascades/.test(n.message))notices.push(n.message)}}
  const raw=sql=>pg.exec(sql,option)
  const lines=sql=>oracle?translate(sql):[sql]
@@ -37,31 +41,53 @@ export function caseDb(pg){
  async function safely(work){await settle();await raw('begin');try{return await work()}finally{await raw('rollback')}}
  return {
   async open(c){
-   await settle();oracle=c.dialect==='oracle';night=!!c.level
+   await settle();oracle=c.dialect==='oracle';night=!!c.level;write=!!c.write
    const {rows:old}=(await raw("select nspname from pg_namespace where nspname !~ '^pg_' and nspname <> 'information_schema'"))[0]
    for(const [n] of old)await raw('drop schema "'+n.replaceAll('"','""')+'" cascade')
    await raw('create schema public');await raw('set search_path to public')
    if(oracle)for(const s of prelude)await raw(s)
    await exec(c.seed)
   },
-  async run(sql){
+  async run(sql,step){
    notices=[]
    try{
     let all
-    if(night){
+    if(write){
+     if(leaves(sql))return {error:'noCommit'}
+     await raw('begin')
+     try{
+      all=await exec(sql)
+      // What the order left behind. If it left nothing to look at, the check says so.
+      if(step?.sees&&!step.then)try{const t=(await raw(step.sees)).at(-1);t.after=true;all.push(t)}catch{}
+     }finally{await raw('rollback')}
+    }else if(night){
      // Night cases only ask for a result. Keep the original evidence intact on retries.
      const queries=lines(sql)
      if(queries.length!==1||!isQuery(queries[0]))return {error:'queryOnly'}
      await raw('begin read only')
      try{all=[await pg.query(queries[0],[],option)]}finally{await raw('rollback')}
     }else all=await exec(sql)
-    return {tables:all.filter(r=>r.fields.length).map(r=>({fields:r.fields.map(f=>f.name),rows:r.rows.slice(0,200),total:r.rows.length})),changed:all.reduce((n,r)=>n+(r.fields.length?0:r.affectedRows||0),0),notices:notices.slice(0,200)}
+    return {tables:all.filter(r=>r.fields.length).map(r=>({fields:r.fields.map(f=>f.name),rows:r.rows.slice(0,200),total:r.rows.length,after:r.after})),changed:all.reduce((n,r)=>n+(r.fields.length?0:r.affectedRows||0),0),notices:notices.slice(0,200)}
    }
    catch(e){return {error:String(e.message),hint:e.hint||''}}
    finally{await settle()}
   },
   // Returns '' when the step is solved, or a word that says what is missing.
   async check(step,sql,printed=[]){
+   if(step.must&&!new RegExp(step.must,'i').test(bare(sql,true)))return 'tool'
+   if(write&&'sees' in step){
+    if(leaves(sql))return 'change'
+    const left=(order,twist)=>safely(async()=>{
+     if(twist)await exec(twist)
+     const said=(await exec(order)).filter(r=>r.fields.length).at(-1)?.rows
+     if(step.then)await exec(step.then)
+     return JSON.stringify(step.sees?await rows(step.sees):said)
+    })
+    try{
+     if(await left(sql)!==await left(step.answer))return 'change'
+     return await left(sql,step.twist)===await left(step.answer,step.twist)?'':'luck'
+    }catch{return 'change'}
+   }
    if(step.prints)return compare(step.prints.map(x=>[x]),printed.map(x=>[x]),true)
    if(step.probe){
     for(const p of step.probe){

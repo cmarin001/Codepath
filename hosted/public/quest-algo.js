@@ -15,7 +15,7 @@ const quiz=(family,table)=>(g,p)=>{
  if(r.at&&!(maps.some(m=>m[2][0]>r.looks)&&maps.some(m=>m[2][1]-m[2][0]>=r.looks)))return null
  const road=start+(r.x?'N'+(alone?m1:m2):'')+(r.two?'M'+m2:'')+(alone?'':'M'+m1)+'YG'+end+'W'
  return {tree:code(r.top,go(start),r.x&&`val x = cat.readSign()\n${go(alone?m1:m2)}`,r.two&&`val others = cat.readList()\n${go(m2)}`,!alone&&`val numbers = cat.readList()\n${go(m1)}`,r.end,go(end+'W')),routes:maps.map(()=>road),nums:maps.map(m=>m[0]),says:maps.map(m=>m[1]),
-  notes:[[alone?'onesign':r.x?'signboard':r.two?'boards2':'board',''],[family,key],...(r.looks?[['looks',String(r.looks)]]:[])],about:r.about||p.about,core:family+key,need:r.need,looks:r.looks,slack:8}
+  notes:[[alone?'onesign':r.x?'signboard':r.two?'boards2':'board',''],[family,key],...(r.looks?[['looks',String(r.looks)]]:[])],about:r.about||p.about,core:family+key,need:r.need,looks:r.looks,tight:r.tight,slack:8}
 }
 
 // ---------- world 10
