@@ -4,6 +4,10 @@ const random=()=>randomBytes(32).toString('base64url')
 const hash=s=>createHash('sha256').update(s).digest('hex')
 const decode=s=>JSON.parse(Buffer.from(s,'base64url').toString())
 const lifetime=8*3600
+const avatars=['google','mango','limon','nova','ember','moss','vesper']
+// A name is shown as text. Control characters and marks that reverse the writing direction are dropped.
+const clean=s=>typeof s==='string'?s.normalize('NFC').replace(/[\p{Cc}\u202a-\u202e\u2066-\u2069]/gu,' ').replace(/\s+/g,' ').trim():''
+const photo=s=>typeof s==='string'&&s.length<500&&/^https:\/\/[a-z0-9-]+\.googleusercontent\.com\/[^\s"'<>]*$/.test(s)?s:''
 
 function googleKeys(){
   let keys=[],expires=0,pending
@@ -34,6 +38,7 @@ module.exports=function auth({env=process.env,getKey=googleKeys()}={}){
     CREATE TABLE IF NOT EXISTS learners(sub TEXT PRIMARY KEY, account TEXT UNIQUE NOT NULL, email TEXT NOT NULL, joined INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS sessions(id TEXT PRIMARY KEY,sub TEXT NOT NULL REFERENCES learners(sub),expires INTEGER NOT NULL);
     CREATE TABLE IF NOT EXISTS progress(account TEXT PRIMARY KEY,revision INTEGER NOT NULL,payload TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS profiles(account TEXT PRIMARY KEY REFERENCES learners(account),name TEXT NOT NULL,avatar TEXT NOT NULL,picture TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS challenges(id TEXT PRIMARY KEY,expires INTEGER NOT NULL);
   `)
   function cookie(name,value,age){
@@ -87,9 +92,29 @@ module.exports=function auth({env=process.env,getKey=googleKeys()}={}){
     if(!permits(email))return reject(403)
     const token=random()
     db.prepare('INSERT INTO learners VALUES (?,?,?,?) ON CONFLICT(sub) DO UPDATE SET email=excluded.email').run(p.sub,random(),email,Date.now())
+    // Google fills the profile once. Later visits only refresh the photo, so a chosen name and picture stay.
+    db.prepare("INSERT INTO profiles SELECT account,?,'google',? FROM learners WHERE sub=? ON CONFLICT(account) DO UPDATE SET picture=excluded.picture")
+      .run([...clean(p.name)||email.split('@')[0]].slice(0,40).join(''),photo(p.picture),p.sub)
     db.prepare('DELETE FROM sessions WHERE id=?').run(session(req))
     db.prepare('INSERT INTO sessions VALUES (?,?,?)').run(hash(token),p.sub,Date.now()+1000*lifetime)
     res.writeHead(204,{'Set-Cookie':[cookie('session',token,lifetime),cookie('nonce','',0)]}).end()
+  }
+  async function profile(req,res){
+    const reply=(status,data={})=>res.writeHead(status,{'Content-Type':'application/json','X-Content-Type-Options':'nosniff'}).end(JSON.stringify(data))
+    const p=user(req)
+    if(!p)return reply(401)
+    if(req.method==='PUT'){
+      if(req.headers.origin!==origin||req.headers['content-type']!=='application/json'||req.headers['x-learner']!==p.account)return reply(403)
+      let body='',input
+      req.setEncoding('utf8')
+      for await(const chunk of req){body+=chunk;if(body.length>2048)return reply(413)}
+      try{input=JSON.parse(body)}catch{return reply(400)}
+      const name=clean(input?.name)
+      if(!name||[...name].length>40||!avatars.includes(input.avatar))return reply(400)
+      db.prepare("INSERT INTO profiles VALUES (?,?,?,'') ON CONFLICT(account) DO UPDATE SET name=excluded.name,avatar=excluded.avatar").run(p.account,name,input.avatar)
+    }else if(req.method!=='GET')return reply(405)
+    const row=db.prepare('SELECT name,avatar,picture,joined FROM learners LEFT JOIN profiles USING(account) WHERE account=?').get(p.account)
+    reply(200,{email:p.email,joined:row.joined,name:row.name||p.email.split('@')[0],avatar:row.avatar||'google',picture:row.picture||''})
   }
   const storage={prepare(sql){
     const statement=db.prepare(sql)
@@ -103,5 +128,5 @@ module.exports=function auth({env=process.env,getKey=googleKeys()}={}){
     const response=await require('./progress.mjs').progress(request,storage,p,origin)
     res.writeHead(response.status,Object.fromEntries(response.headers)).end(await response.text())
   }
-  return {user,begin,post,sync,close:()=>db.close()}
+  return {user,begin,post,sync,profile,close:()=>db.close()}
 }
