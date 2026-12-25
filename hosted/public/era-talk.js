@@ -1,5 +1,5 @@
 // What the companions say. Their character changes the words around a fact, never the fact.
-import {parts,clean} from './era-parts.js'
+import {cities,parts,clean,nouns} from './era-parts.js'
 import {every} from './era-cross.js'
 import {hows,keyed,nameOf} from './era-deal.js'
 import {picks,words as pickWords} from './era-drill.js'
@@ -23,12 +23,15 @@ export const events=Object.keys(lines[0])
 export const causes={index:'It reads every row for each answer|Lee todas las filas para cada respuesta',small:'It is too small for the work|Es demasiado pequeña para el trabajo',one:'It has only one copy, and it stops|Tiene una sola copia, y se detiene',slow:'It answers slowly and others wait for it|Responde lento y los demás la esperan',retries:'It repeats failed calls many times|Repite muchas veces las llamadas que fallan',mix:'It mixes long tasks with short ones|Mezcla tareas largas con cortas',short:'It forgets its copies too soon|Olvida sus copias demasiado pronto'}
 const label=a=>a.name?a.name+'|'+a.name:parts[a.type].name.includes('|')?parts[a.type].name:parts[a.type].name+'|'+parts[a.type].name
 const join=(...x)=>{const f=i=>x.map(s=>{const p=String(s).split('|');return p[i]??p[0]}).join('');return f(0)+'|'+f(1)}
-const words={r:'read|leer',w:'write|escribir',f:'read files|leer archivos',u:'save files|guardar archivos',find:'search words|buscar palabras',join:'join tables|unir tablas',job:'do later work|hacer trabajo que puede esperar',call:'call the outside company|llamar a la empresa externa',login:'know who is asking|saber quién pide'}
+const words={r:'read|leer',w:'write|escribir',f:'read files|leer archivos',u:'save files|guardar archivos',find:'search words|buscar palabras',join:'join tables|unir tablas',job:'do later work|hacer trabajo que puede esperar',call:'call the outside company|llamar a la empresa externa',login:'know who is asking|saber quién pide',say:'give the news|dar la noticia'}
 export const wants=s=>{const n=need(s);return words[n.verb]}
 // Why the design cannot run yet, in words.
 export function gapText(level,g){
+ if(g.timed)return join('Nobody starts these tasks: |Nadie inicia estas tareas: ',nouns[g.timed],'. Connect a scheduler to a queue or a worker.|. Conecta un programador con una cola o un trabajador.')
+ if(g.unplaced)return 'Every piece lives in some region. Choose one for the piece that has none.|Cada pieza vive en alguna región. Elige una para la pieza que no tiene.'
  const f=level.load.flows.find(f=>f.id===g.flow)
- return g.missing.length?join('“|«',f.name,'” cannot |» no puede ',g.missing.map(wants).reduce((a,b)=>join(a,', ',b)),'. Connect a service to a piece that can.|. Conecta un servicio con una pieza que pueda.'):join('“|«',f.name,'” has no road from the users to a service that attends it.|» no tiene camino desde los usuarios hasta un servicio que la atienda.')
+ if(g.homeless)return 'The containers have no machine. Put Kubernetes nodes in the same region.|Los contenedores no tienen máquina. Pon nodos de Kubernetes en la misma región.'
+ return g.missing.length?join('“|«',f.name,'” cannot |» no puede ',g.missing.map(wants).reduce((a,b)=>join(a,', ',b)),'. Connect a service to a piece that can.|. Conecta un servicio con una pieza que pueda.'):join('“|«',f.name,'” has no road from |» no tiene camino desde ',g.kind?join('“|«',parts[g.kind].name,'” (|» (',g.who,')|)'):'the users|los usuarios',' to a service that attends it.| hasta un servicio que la atienda.')
 }
 // Four clues, each one says more: a question, a measurement, the difference with a working design, and that design.
 export function clue(level,step,design,result){
@@ -69,6 +72,7 @@ export function clue(level,step,design,result){
  const add=types.find(t=>n(ref,t)>n(d,t)),drop=types.find(t=>n(ref,t)<n(d,t))
  if(add)return join('A design that works also has: |Un diseño que funciona también tiene: ',label({type:add}),'. ',parts[add].duty)
  if(drop)return join('A design that works does not need so many of: |Un diseño que funciona no necesita tantas de: ',label({type:drop}))
- for(const a of ref.nodes){const b=d.nodes.find(b=>b.type===a.type);for(const [k,p] of Object.entries(parts[a.type].props))if(a.props[k]!==b.props[k])return join('Compare one setting of |Compara un ajuste de ',label(a),': ',p.label,'. A design that works has |. Un diseño que funciona tiene ',typeof a.props[k]==='boolean'?(a.props[k]?'it on|eso activado':'it off|eso desactivado'):a.props[k]+(p.unit?' '+p.unit:''),'.')}
+ for(const a of ref.nodes){const b=d.nodes.find(b=>b.type===a.type);for(const [k,p] of Object.entries(parts[a.type].props))if(a.props[k]!==b.props[k])return join('Compare one setting of |Compara un ajuste de ',label(a),': ',p.label,'. A design that works has |. Un diseño que funciona tiene ',typeof a.props[k]==='boolean'?(a.props[k]?'it on|eso activado':'it off|eso desactivado'):(p.names?p.names[a.props[k]]:a.props[k])+(p.unit?' '+p.unit:''),'.')}
+ for(const a of ref.nodes)if(a.at&&!d.nodes.some(b=>b.type===a.type&&b.at===a.at))return join('A design that works has this piece: |Un diseño que funciona tiene esta pieza: ',label(a),' → ',cities[a.at][0].includes('|')?cities[a.at][0]:cities[a.at][0]+'|'+cities[a.at][0])
  return 'The pieces and settings are right. Compare the arrows.|Las piezas y los ajustes están bien. Compara las flechas.'
 }

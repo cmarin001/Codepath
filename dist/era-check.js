@@ -1,5 +1,5 @@
 // Judges an answer. Every kind of level has one function here; none of them looks at the reference solution.
-import {clean,parts} from './era-parts.js'
+import {clean,kind,parts} from './era-parts.js'
 import {every,play,price} from './era-cross.js'
 import {verdict} from './era-deal.js'
 import {verdict as rehearse} from './era-drill.js'
@@ -21,6 +21,7 @@ export function build(level,input,{scale=1,light=false}={}){
  if(g.lag!==undefined)add('lag',sim.lag<=g.lag&&(!sim.left||sim.left<=Math.max(100,sim.rate*g.lag)),g.lag,sim.lag)
  if(g.left!==undefined)add('left',sim.left<=g.left,g.left,Math.round(sim.left))
  if(g.loss!==undefined)add('loss',Math.round(sim.lost)<=g.loss,g.loss,Math.round(sim.lost))
+ for(const k of ['missed','twice','mixed'])if(g[k]!==undefined)add(k,Math.round(sim[k])<=g[k],g[k],Math.round(sim[k]))
  if(g.parts)add('parts',design.nodes.filter(a=>!parts[a.type].fixed).length<=g.parts,g.parts,design.nodes.filter(a=>!parts[a.type].fixed).length)
  if(g.spof&&!light){const bad=single(design,load);add('spof',!bad.length,0,bad.length,bad.join(','))}
  const pass=items.every(i=>i.ok),bad=items.find(i=>!i.ok)
@@ -104,15 +105,19 @@ export const traits={
  cdn:['CDN','Files start near the user and your servers send less.|Los archivos salen de cerca del usuario y tus servidores envían menos.','When a file changes, some users see the old one until its time ends.|Cuando un archivo cambia, algunos usuarios ven el viejo hasta que vence.'],
  storage:['Separate file storage|Almacén de archivos aparte','Files are cheap to keep and leave the database light.|Guardar archivos sale barato y la base queda ligera.','A record and its file live in two places and can disagree.|Un registro y su archivo viven en dos lugares y pueden no coincidir.'],
  grow:['Copies that grow alone|Copias que crecen solas','You pay for extra copies only when there is traffic.|Pagas copias extra solo cuando hay tráfico.','New copies take seconds to arrive, and the start of a rush is rough.|Las copias nuevas tardan segundos, y el inicio de una avalancha es duro.'],
+ regions:['Several regions|Varias regiones','People are near a copy, and one region can go dark.|La gente está cerca de una copia, y una región puede apagarse.','You pay for everything twice, and the far copy is a moment behind.|Pagas todo dos veces, y la copia lejana va un instante atrás.'],
+ bus:['Event bus|Bus de eventos','A new listener joins without touching who gives the news.|Un oyente nuevo se suma sin tocar a quien da la noticia.','Nobody sees the whole road of a piece of news in one place.|Nadie ve en un solo lugar todo el camino de una noticia.'],
+ pods:['Containers on shared machines|Contenedores en máquinas compartidas','They start in seconds and come back by themselves.|Arrancan en segundos y vuelven por sí solos.','You also look after the machines, and free room costs money.|También cuidas las máquinas, y el lugar libre cuesta dinero.'],
  search:['Search index|Índice de búsqueda','Words are found fast in any text.|Las palabras se encuentran rápido en cualquier texto.','It is one more copy of the data to keep up to date.|Es otra copia de los datos que hay que mantener al día.'],
  breaker:['Circuit breaker|Cortacircuitos','A sick service does not drag yours down.|Un servicio enfermo no arrastra al tuyo.','While it is open, that feature is simply missing.|Mientras está abierto, esa función simplemente falta.'],
  split:['Separate services|Servicios separados','One heavy task does not slow the others.|Una tarea pesada no frena a las demás.','There are more pieces to deploy, watch and pay for.|Hay más piezas que desplegar, vigilar y pagar.'],
  single:['One simple service|Un solo servicio sencillo','It is cheap and one person can understand it.|Es barato y una sola persona lo entiende.','If it stops, everything stops.|Si se detiene, se detiene todo.']
 }
 export function traitsOf(input){
- const d=clean(input),has=t=>d.nodes.some(a=>a.type===t),out=[]
+ const d=clean(input),has=t=>d.nodes.some(a=>kind(a.type)===t),out=[]
+ if(new Set(d.nodes.filter(a=>kind(a.type)!=='client').map(a=>a.at).filter(Boolean)).size>1)out.push('regions');if(has('bus'))out.push('bus');if(d.nodes.some(a=>a.type==='pod'))out.push('pods')
  if(has('queue')||has('stream'))out.push('queue');if(has('cdn'))out.push('cdn');if(has('cache'))out.push('cache')
- const s=d.nodes.filter(a=>a.type==='service');if(s.some(a=>a.props.max>a.props.copies))out.push('grow');if(s.some(a=>a.props.copies>1))out.push('copies')
+ const s=d.nodes.filter(a=>kind(a.type)==='service');if(s.some(a=>a.props.max>a.props.copies))out.push('grow');if(s.some(a=>a.props.copies>1))out.push('copies')
  if(d.nodes.some(a=>a.props.replicas))out.push('replicas');if(has('storage'))out.push('storage');if(has('search'))out.push('search');if(has('breaker'))out.push('breaker');if(s.length>1)out.push('split')
  if(s.length===1&&s[0].props.copies===1&&!(s[0].props.max>1))out.push('single')
  return out

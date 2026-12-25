@@ -1,16 +1,17 @@
 // The learner's record in Designing the New Era. Pure rules, no page. It is stored per account under codepath-era-v1.
 import {bands,id} from './era-levels.js'
 import {clean as design} from './era-parts.js'
-export const blank=()=>({v:1,levels:{},guess:{good:0,all:0},album:[]})
+export const blank=()=>({v:1,levels:{},real:{},guess:{good:0,all:0},album:[]})
 const obj=x=>x&&typeof x==='object'&&!Array.isArray(x)
 export const albumLimit=30
 export function clean(s){
  if(!obj(s))return blank()
  const levels={};for(const [k,r] of Object.entries(obj(s.levels)?s.levels:{}))if(/^w\d{1,2}-\d{3}$/.test(k)&&obj(r))levels[k]={...r,s:(+r.s||0)&7,t:+r.t||0,h:+r.h||0}
  const album=(Array.isArray(s.album)?s.album:[]).filter(obj).slice(0,albumLimit).map((a,i)=>({id:String(a.id||'a'+i).replace(/\W/g,'').slice(0,20),name:String(a.name||'').slice(0,80),from:/^w\d{1,2}-\d{3}$/.test(a.from)?a.from:'',own:obj(a.own)?numbers(a.own):null,design:design(a.design),notes:String(a.notes||'').slice(0,3000),at:+a.at||0}))
- return {...s,v:1,levels,guess:{good:+s.guess?.good||0,all:+s.guess?.all||0},album}
+ const real={};for(const [k,v] of Object.entries(obj(s.real)?s.real:{}).slice(0,50))if(/^[a-z]{2,12}$/.test(k)&&+v>0)real[k]=+v
+ return {...s,v:1,levels,real,guess:{good:+s.guess?.good||0,all:+s.guess?.all||0},album}
 }
-export const ownFields={read:[0,5000,50],write:[0,2000,5],job:[0,500,0],file:[0,2000,0],gb:[1,20000,10]}
+export const ownFields={read:[0,5000,50],write:[0,2000,5],job:[0,500,0],file:[0,2000,0],gb:[1,20000,10],clock:[0,6000,0],far:[5,500,40],by:[0,3,0]}
 export const numbers=o=>Object.fromEntries(Object.entries(ownFields).map(([k,[a,b,d]])=>[k,Number.isFinite(+o?.[k])&&o?.[k]!==''&&o?.[k]!=null?Math.min(b,Math.max(a,+o[k])):d]))
 const solved=(s,w,a,b)=>{let k=0;for(let n=a;n<=b;n++)if(s.levels[id(w,n)]?.s&1)k++;return k}
 export const count=(s,w)=>solved(s,w,1,100)

@@ -24,6 +24,7 @@ The learner may be `root` inside the machine. The verifier runs there too, so a 
 | `snapshot.mjs` | Starts the image, saves its picture as `range-state-N.bin` and writes its version in `range.js` |
 | `tools.mjs` | Runs the example of every command card |
 | `play.mjs` | Plays the laboratories on the real machine without a browser |
+| `real.mjs` | The same for the eight real laboratories of Designing the New Era |
 
 `hosted/public/range.js` is the service the site calls. It knows machines, not missions. Nothing in it depends on the rest of the site, but browsers only start a worker from the page's own address. Hosting it elsewhere needs a small frame page there, which is not built.
 
@@ -42,6 +43,8 @@ npm run sync:site
 ```sh
 node range/play.mjs 1 all 6   # every laboratory of world 1, six at a time
 node range/play.mjs 1 83      # one level
+node range/real.mjs           # the real infrastructure laboratories, all at once
+node range/real.mjs proxy     # one of them
 ```
 
 For each laboratory it proves that the start is not already solved, that the written solution passes and that the listed wrong answers fail. Lower the number of processes if a slow computer reports time limits.
