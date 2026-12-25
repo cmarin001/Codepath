@@ -16,9 +16,9 @@ if(!exe){console.error('No Edge or Chrome found. Set BROWSER to its path.');proc
 const level=(w,n,s)=>Object.fromEntries(Array.from({length:n},(_,i)=>['w'+w+'-'+String(i+1).padStart(3,'0'),{s}]))
 const begun={'codepath-era-v1':{levels:{...level(1,100,3),...level(2,40,1)}},'codepath-rift-v1':{levels:level(1,34,3)},'codepath-detective-v1':{cases:{bread:{closed:true},bells:{closed:true}}}}
 const P=[375,812],T=[820,1180],D=[1440,900],C=[1280,4500]
-// name, hash, [width, height], theme, language, script to run on the page
+// name, hash, [width, height], theme, language, script to run on the page, extra records
 const pages=[
- ['tutor','#tutor',D,'light','en'],['archive','#archive',D,'light','en'],['archive-es-phone','#archive',P,'dark','es'],['era','#era',D,'dark','en'],['rift','#rift',D,'dark','es'],['kingdom-phone','#motiff',P,'light','en'],
+ ['tutor','#tutor',D,'light','en'],['tutor-home','#tutor',D,'light','en','',{'codepath-tutor-v1':{guideChosen:true},'codepath-ranked-v1':{hero:1,rank:0,wins:[],history:[],daily:null,cleared:'',used:'',focus:0}}],['archive','#archive',D,'light','en'],['archive-es-phone','#archive',P,'dark','es'],['era','#era',D,'dark','en'],['rift','#rift',D,'dark','es'],['kingdom-phone','#motiff',P,'light','en'],
  ['curriculum','#archive',D,'dark','en','go(0)'],['curriculum-tablet','#archive',T,'light','es','go(0)'],['roadmap','#roadmap',T,'dark','en'],['ide','#ide',D,'light','es'],['ide-phone','#ide',P,'dark','en'],['terminal','#terminal',D,'light','en'],
  ['visualizer','#archive',D,'dark','es','go(4)'],['library-phone','#reading',P,'light','en'],['board','#era-w1-001',D,'light','en'],['board-phone','#era-w1-001',P,'dark','es'],['cards','#era-w1-003',T,'dark','en'],['lab','#rift-w1-003',D,'light','en'],
  ['ranked','#ranked',D,'light','es'],['menu-phone','#archive',P,'light','es','cpFrame.menu(true)'],['menu-320','#tutor',[320,640],'dark','es','cpFrame.menu(true)'],['wide','#archive',[1920,1080],'dark','en'],
@@ -62,13 +62,13 @@ function pixels(png){
 function changed(a,b){if(a.w!==b.w||a.h!==b.h)return 1;const tile=(p,X,Y,k)=>{let s=0;for(let y=Y;y<Y+8;y++)for(let x=X;x<X+8;x++)s+=p.px[(y*p.w+x)*p.n+k];return s/64};let bad=0,all=0;for(let y=0;y+8<=a.h;y+=8)for(let x=0;x+8<=a.w;x+=8){all++;if([0,1,2].some(k=>Math.abs(tile(a,x,y,k)-tile(b,x,y,k))>14))bad++}return bad/all}
 
 const problems=[]
-async function visit([name,hash,[width,height],theme,language,script]){
+async function visit([name,hash,[width,height],theme,language,script,extra]){
  const {browserContextId}=await send('Target.createBrowserContext'),{targetId}=await send('Target.createTarget',{url:'about:blank',browserContextId}),{sessionId}=await send('Target.attachToTarget',{targetId,flatten:true}),call=(m,p)=>send(m,p,sessionId)
  const run=async expression=>{const r=await call('Runtime.evaluate',{expression,awaitPromise:true,returnByValue:true});if(r.exceptionDetails)throw Error(name+': '+(r.exceptionDetails.exception?.description||r.exceptionDetails.text).slice(0,200));return r.result.value}
  const hear=m=>{if(m.sessionId===sessionId&&m.method==='Runtime.exceptionThrown')problems.push(name+': page error '+(m.params.exceptionDetails.exception?.description||'').slice(0,160))};listeners.add(hear)
  await call('Page.enable');await call('Runtime.enable')
  await call('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:false});await call('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]})
- const seed=JSON.stringify({...Object.fromEntries(Object.entries(begun).map(([k,v])=>[k,JSON.stringify(v)])),'codepath-theme':theme||'light','codepath-language':language})
+ const seed=JSON.stringify({...Object.fromEntries(Object.entries({...begun,...extra}).map(([k,v])=>[k,JSON.stringify(v)])),'codepath-theme':theme||'light','codepath-language':language})
  await call('Page.addScriptToEvaluateOnNewDocument',{source:'if(location.protocol==="http:")for(const [k,v] of Object.entries('+seed+'))localStorage.getItem(k)??localStorage.setItem(k,v)'})
  await call('Page.navigate',{url:base+hash})
  const wait=async(js,what)=>{for(let i=0;i<100;i++){if(await run(js).catch(()=>false))return;await new Promise(r=>setTimeout(r,80))}throw Error(name+': '+what)}
