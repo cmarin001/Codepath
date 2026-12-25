@@ -91,7 +91,7 @@ To see how far a published site is behind this folder, run `npm run sync:site` a
 
 ## The Fractured Timeline
 
-A cybersecurity academy inside the Archive (`#rift`). Missions run on a real Linux inside the browser tab, without a network card or disk: see the [training computer](range/README.md). World 1 has 100 levels. Worlds 2 (Linux) and 3 (networks) are open with their first 20 each. Worlds 4 to 20 are planned.
+A cybersecurity academy inside the Archive (`#rift`). Missions run on a real Linux inside the browser tab, without a network card or disk: see the [training computer](range/README.md). Worlds 1 (first missions) and 2 (Linux and Windows) have 100 levels each. World 3 (networks) is open with its first 20. Worlds 4 to 20 are planned.
 
 Coverage, files and how to add a world: [design notes](docs/superpowers/specs/2026-12-24-fractured-timeline-design.md). Check it with `node tests/rift.cjs`, `node range/play.mjs 1 all 6` (also with `2` and `3`) and `node range/tools.mjs`.
 

@@ -29,7 +29,7 @@ export const paths=[
 ['ai','mind','AI Security|Seguridad de IA','Test and protect systems that use AI.|Probar y proteger sistemas que usan IA.',[1,16,17,18,19]]
 ].map(([id,icon,name,about,worlds])=>({id,icon,name,about,worlds}))
 export const modes={Learn:'Learn|Aprender',Puzzle:'Puzzle|Acertijo',Investigate:'Investigate|Investigar',Rebuild:'Rebuild|Reconstruir',Audit:'Audit|Auditar',Flag:'Flag|Bandera',Defend:'Defend|Defender',Contain:'Contain|Contener',Boss:'Boss|Jefe'}
-// Worlds 2 and 3 are open with their first chapters. Every chapter has ten levels: its name, where it happens and the sources behind it (see rift-method.js).
+// World 3 is open with its first chapters. Every chapter has ten levels: its name, where it happens and the sources behind it (see rift-method.js).
 export const chapters={1:[
 ['The dark outpost|El puesto a oscuras','rift-watch.webp',['csf','man']],
 ['Secrets|Los secretos','rift-vault.webp',['cia','acl','openssl']],
@@ -43,12 +43,20 @@ export const chapters={1:[
 ['The fall of the first watchtower|La caída de la primera torre','rift-city.webp',['ir','attack','genai']]
 ],2:[
 ['People, folders and services|Personas, carpetas y servicios','world-12-place.webp',['man','fhs','systemd']],
-['Work that does itself|Trabajo que se hace solo','world-1-place.webp',['shell','man','apk','sshd']]
+['Work that does itself|Trabajo que se hace solo','world-1-place.webp',['shell','man','apk','sshd']],
+['Before the first light|Antes de la primera luz','rift-watch.webp',['mount','fhs','proc']],
+['The life of a program|La vida de un programa','world-3-place.webp',['signal','proc','systemd']],
+['Scripts that do not break|Scripts que no se rompen','world-6-place.webp',['shell','cwe22','man']],
+['The diaries of the machine|Los diarios de la máquina','world-5-place.webp',['rfc5424','log92','man']],
+['Borrowed power|El poder prestado','rift-vault.webp',['caps','sudoers','fhs']],
+['The house next door: Windows|La casa de al lado: Windows','world-4-place.webp',['winlog','gpo','icacls','posh','runkeys']],
+['Desks and clouds|Escritorios y nubes','tale-vesper-2.webp',['apple','macros','csvinj','identity']],
+['The quarter stays awake|El barrio sigue despierto','world-12-place.webp',['sysctl','order3227','apk']]
 ],3:[
 ['The seven floors|Los siete pisos','world-7-place.webp',['osi','rfc9293','rfc4632']],
 ['Names, roads and doors|Nombres, caminos y puertas','world-4-place.webp',['rfc1034','rfc9110','rfc2131','nft']]
 ]}
-export const files={1:async()=>{const [a,b]=await Promise.all([import('./rift-w1.js'),import('./rift-w1b.js')]);return [...a.first,...b.second]},2:async()=>(await import('./rift-w2.js')).levels,3:async()=>(await import('./rift-w3.js')).levels}
+export const files={1:async()=>{const [a,b]=await Promise.all([import('./rift-w1.js'),import('./rift-w1b.js')]);return [...a.first,...b.second]},2:async()=>{const [a,b,c]=await Promise.all([import('./rift-w2.js'),import('./rift-w2b.js'),import('./rift-w2c.js')]);return [...a.levels,...b.middle,...c.last]},3:async()=>(await import('./rift-w3.js')).levels}
 export const built=Object.keys(files).map(Number),total=2000
 export const size=w=>chapters[w].length*10
 export const id=(w,n)=>'w'+w+'-'+String(n).padStart(3,'0')
