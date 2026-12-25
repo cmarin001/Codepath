@@ -15,7 +15,7 @@ You need a domain, because Google sign-in does not accept an IP address.
 
 1. **Droplet.** Create one with Ubuntu LTS and 1 GB of memory or more. Turn on its weekly backups.
 2. **Domain.** Create an `A` record that points to the IP of the droplet.
-3. **Image.** Wait until the *Deploy* action finishes on GitHub. The first time, make the [package](https://github.com/users/cmarin001/packages/container/codepath/settings) public (*Change visibility*). It holds only what this public repository already shows.
+3. **Image.** Wait until the *Deploy* action finishes on GitHub. Check that the [package](https://github.com/users/cmarin001/packages/container/codepath/settings) is public. If it is not, use *Change visibility*. It holds only what this public repository already shows.
 4. **Google.** Open your [Web client](https://console.cloud.google.com/auth/clients) and add `https://your-domain` to **Authorized JavaScript origins**. In [Audience](https://console.cloud.google.com/auth/audience), publish the app. In testing mode only your listed testers can enter.
 5. **Server.** Enter the droplet with SSH and run:
 
