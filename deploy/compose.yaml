@@ -1,0 +1,35 @@
+# The droplet runs this file from /opt/codepath. codepath:live is the version that update.sh chose.
+name: codepath
+x-logs: &logs
+  driver: json-file
+  options: {max-size: 10m, max-file: "3"}
+services:
+  codepath:
+    image: codepath:live
+    pull_policy: never
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    environment:
+      APP_ORIGIN: https://${DOMAIN:?Set DOMAIN in .env}
+      GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID in .env}
+      ALLOWED_EMAILS: ${ALLOWED_EMAILS:-}
+      CODEPATH_GUESTS: "${CODEPATH_GUESTS:-false}"
+    volumes:
+      - accounts:/data
+    logging: *logs
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      DOMAIN: ${DOMAIN}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - certificates:/data
+    depends_on: [codepath]
+    logging: *logs
+volumes:
+  accounts:
+  certificates:

@@ -15,6 +15,8 @@ For your own server, use the root project. For a managed deployment, see [the ho
 
 ## Deploy on your server
 
+**On a DigitalOcean droplet, with HTTPS and automatic updates from `main`: follow [deploy/README.md](deploy/README.md).** The steps below are for any other server.
+
 ```sh
 git clone https://github.com/cmarin001/Codepath.git
 cd Codepath
@@ -181,9 +183,9 @@ cd Codepath
 2. Add your exact public origin to **Authorized JavaScript origins**, for example `https://learn.example.com`. For local development add `http://localhost` and `http://localhost:8080`. Use the same port in the browser. The popup uses a JavaScript callback, so there is no redirect URI or client secret to configure.
 3. Copy `.env.example` to `.env`. The template includes the public Codepath client ID. For an independent deployment, replace `GOOGLE_CLIENT_ID` with your own Web client ID. Set `APP_ORIGIN` to the exact browser origin with no trailing slash. Production requires HTTPS. For a private instance set `ALLOWED_EMAILS` to a comma-separated list before launch. **Leaving it empty lets any verified Google account register.** Restart after configuration changes.
 
-Google Identity Services returns a signed ID token. The server checks Google's public signing keys, issuer, audience, expiry, verified email and a single-use challenge. First login registers the learner by Google subject. Returning logins reuse that account. The app checks access on each request for protected assets. Sign out revokes the current eight-hour session. Guest mode also permits anonymous access to the static app.
+Google Identity Services returns a signed ID token. The server checks Google's public signing keys, issuer, audience, expiry, verified email and a single-use challenge. First login registers the learner by Google subject and fills a profile with their name and photo. They can change both with the button that shows their name: the photo, or one of the six companions. Returning logins reuse that account. The app checks access on each request for protected assets. Sign out revokes the current eight-hour session. Guest mode also permits anonymous access to the static app.
 
-SQLite stores accounts, sessions and per-user progress. Back up the volume privately. Set ALLOWED_EMAILS to the two verified addresses in your private environment, experienced learner first and beginner second. The second account opens First steps by default. Both can switch. Keep real addresses out of source control.
+SQLite stores accounts, profiles, sessions and per-user progress. Back up the volume privately. Set ALLOWED_EMAILS to the two verified addresses in your private environment, experienced learner first and beginner second. The second account opens First steps by default. Both can switch. Keep real addresses out of source control.
 
 Open the app first on the device with your previous work and choose Import my progress if offered. Save now flushes pending changes. Wait for Saved to account before switching devices. Stale revisions are rejected. Download the pending copy before loading another device’s version if you need to recover edits. A request larger than 1.5 MB cannot sync. Unsynced changes and pre-upgrade browser data can remain on the device. Use separate browser profiles on shared computers. Never enter real credentials in practice code.
 

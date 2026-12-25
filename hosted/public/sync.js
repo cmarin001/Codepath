@@ -32,7 +32,7 @@
    const profile=await response.json(),{account,email}=profile
    if(!hosted&&globalThis.accountPrefix!=='learner:'+account+':'){location.reload();return}
    globalThis.readerAccount=account
-   const identity=document.createElement('b');identity.textContent=email;bar.prepend(identity)
+   const identity=document.createElement('b');identity.textContent=email;bar.prepend(identity);globalThis.accountBadge?.(identity)
    const prefix=globalThis.accountPrefix||'',pending='cp-pending:'+account
    let {revision,values}=profile,dirty=false,running=null,timer,blocked=false
    const status=()=>say(tr('✓ Saved to account','✓ Guardado en tu cuenta'))

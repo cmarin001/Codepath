@@ -1,0 +1,58 @@
+# Tests every change. On main it also publishes the image that the droplet installs by itself.
+name: Deploy
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v7
+        with: {node-version: 24}
+      - run: npm ci
+      - run: npm run verify
+      - run: bash deploy/test.sh
+  image:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/cmarin001/codepath
+    steps:
+      - uses: actions/checkout@v7
+        with: {persist-credentials: false}
+      - name: Build
+        run: >
+          docker build -t $IMAGE:main -t $IMAGE:$GITHUB_SHA
+          --label org.opencontainers.image.revision=$GITHUB_SHA
+          --label org.opencontainers.image.source=https://github.com/$GITHUB_REPOSITORY .
+      - name: Start it as the droplet does
+        run: |
+          docker tag $IMAGE:main codepath:live
+          cd deploy
+          printf 'DOMAIN=localhost\nGOOGLE_CLIENT_ID=1-smoke.apps.googleusercontent.com\n' > .env
+          docker compose up -d --wait --wait-timeout 180 || { docker compose logs; exit 1; }
+          for i in $(seq 20); do curl -fsSk https://localhost/healthz && break; sleep 1; done
+          curl -fsSk https://localhost/ | grep -q accounts.google.com/gsi/client
+          docker compose down -v
+      - name: Publish
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push -q $IMAGE:$GITHUB_SHA
+          docker push -q $IMAGE:main
