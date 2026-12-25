@@ -38,7 +38,7 @@ const plan={
 13:'ah2hbhch0aha0hdhb2h0h91hbch6ah6hd7habhc2ha6hb4hc92ha2hb6hdh0h1ah4chb3h96ha1habd3h6ch5bh2ah2c9b288888',
 14:'ai6ibici0aia0idib2i0i91ibci6ai6id7iabic2ia6ib4ic92ia2ib6idi0i1ai4cib3i96ia1iabd3i6ci5bi2ai2c9b288888',
 15:'aj6jbjcj0aja0jdjb2j0j91jbcj6aj6jd7jabjc2ja4jb0jc93ja2jb6jdj0j1aj4cjb3j96ja1jabd3j6cj5bj2aj2c9b288888',
-16:'aaaacaca0cabbaaacca9a0bccaa558',
+16:'aaaacaca0cabbaaacca9a0bccaa5580340611028',
 }
 export const code=mode=>Object.keys(modes).indexOf(mode).toString(36)
 export const outline=()=>built.flatMap(w=>[...plan[w]].map((c,i)=>({n:i+1,id:id(w,i+1),world:w,band:bands.findIndex(b=>i<b[1]),mode:Object.keys(modes)[parseInt(c,36)]})))

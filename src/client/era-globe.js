@@ -5,11 +5,10 @@
 //  law    Some data may not leave the country of its owner. What travels in its place?
 //  film   Films for everybody: where the copies are, how many films each one keeps and in which qualities.
 //  chat   Millions of open lines: how many per machine, how often they say “I am still here”, and what happens when one falls.
+import {cities,trip} from './era-parts.js'
 import {crew,both,nice,table} from './era-yard.js'
+export {cities,trip}
 // Name and hours of difference with Greenwich. Round trips in ms: rounded values, close to the ones that are measured on public networks.
-export const cities={sa:['São Paulo',-3],va:['Virginia',-5],du:['Dublin|Dublín',0],mu:['Mumbai|Bombay',5],si:['Singapore|Singapur',8],sy:['Sydney|Sídney',10]}
-const trips={'sa va':115,'sa du':180,'sa mu':300,'sa si':320,'sa sy':310,'va du':70,'va mu':190,'va si':220,'va sy':200,'du mu':120,'du si':175,'du sy':260,'mu si':60,'mu sy':150,'si sy':90}
-export const trip=(a,b)=>a===b?10:trips[a+' '+b]||trips[b+' '+a]
 const name=(c,es)=>{const t=cities[c][0].split('|');return t[es?1:0]||t[0]}
 const flag=v=>v?'Yes|Sí':'No'
 const ways=table({all:'It is copied to all the cities|Se copia a todas las ciudades',home:'It stays in the city of the person|Se queda en la ciudad de la persona',veil:'It stays, and a code travels in its place|Se queda, y viaja un código en su lugar',blur:'Only sums of many people leave|Solo salen sumas de mucha gente'})

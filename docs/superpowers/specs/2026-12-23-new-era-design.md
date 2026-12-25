@@ -23,9 +23,10 @@ A game about system design, inside the Archive. The learner draws a system, runs
 | World 15, global architecture and legendary projects | 100 levels: 34 in the world, 30 to build, 10 to calculate, 8 to classify, 7 to put in order, 4 to cross steps, 4 to divide, 3 to ask |
 | Crossed steps, `#era-cross` | Six free scenes. The learner plays the steps of two people in any order, chooses protections and tries every order. The same engine judges the levels |
 
-| World 16, APIs and microservices | Open with 30 levels: 13 to classify, 7 to put in order, 4 to build, 3 to calculate, 1 to divide, 1 to ask and a boss. It names the core concepts that had no level under their own name |
+| World 16, APIs and microservices | Open with 40 levels. The first 30 name the core concepts that had no level under their own name. Levels 31 to 40 are built on the board with regions, a reverse proxy, scheduler, event bus, Kafka, RabbitMQ, NATS, devices, stream processor and containers |
+| Real laboratories, `#era-real` | Eight: reverse proxy, failover, rate limit, namespaces, cgroups, shared work, a lock for scheduled tasks, a launch that can go back. They run on the training computer, not on the simulator |
 
-**1,530 levels exist.** Worlds 1 to 15 have 100 each.
+**1,540 levels exist.** Worlds 1 to 15 have 100 each and world 16 has 40. The real laboratories are not counted.
 
 | World | Building | Divisions of duties | Sorting | Steps in order | Calculations | Interviews |
 |---|---|---|---|---|---|---|
@@ -47,7 +48,7 @@ A game about system design, inside the Archive. The learner draws a system, runs
 
 A world counts only when its file passes `tests/era.cjs`.
 
-Not built: regions in the building simulator. There, a flow can say how far away its people live (`far`), and the choice of regions is played in the `globe` levels. The ten founding missions have been rewritten as campaign levels of worlds 6 to 11, and the originals still open inside the gate.
+Not built: real servers outside the browser tab. Kafka, RabbitMQ, NATS and Kubernetes do not fit in the training computer, so they exist only as models. The ten founding missions have been rewritten as campaign levels of worlds 6 to 11, and the originals still open inside the gate.
 
 ## What existed before
 
@@ -87,6 +88,23 @@ Everything loads when the gate opens, never before.
 A store fills up only with the data that is asked of it. `load.home` says in which locked store some data lives, for levels where a service must ask its neighbour. An event can name `@ships` (the store that keeps the ships) or `#buy` (the services that attend that request), so it hits the piece whatever the learner builds. The test refuses an event on a piece that can be removed.
 
 Costs are coins, not prices of a provider.
+
+## Regions, brands and failures
+
+- Region: a piece may have `at` (a city of `era-globe.js`). A road between two regions costs the trip between them. `design.wires` adds milliseconds to one road. `load.places:'must'` asks for a region on every piece. An event of kind `region` stops everything in one city.
+- Copies: a store or cache can keep a second copy in another region (`twin`). A copy takes over after a failure, and changes travel late.
+- Brands: `cast` turns each named piece into a general one plus its own rules. Kafka is an event log with a partition key, RabbitMQ a queue that sets poison messages aside, NATS a queue with or without memory. The brands differ in those rules only, not in measured speed.
+- Partition key: `load.data.x.by` says how people ask. A key that does not match makes the store ask every partition, and an uneven key fills one of them.
+- Scheduler: `load.timed` are tasks started by the clock. Two copies without a lock do them twice.
+- Containers need Kubernetes nodes in their region, and what does not fit is not started.
+- Logs, traces and alerts cost something and shorten repairs. Each piece reports processor, memory and disk apart.
+- `health(design, load)` removes one piece, then one region, at a time and lists what stops. The availability uses teaching values, shown on the page: 22 minutes a month for one copy, 44 if nobody watches.
+
+A design without these pieces gives the same numbers as before they existed.
+
+## Real laboratories
+
+`era-real.js` holds the tasks, with a verifier, a solution and wrong answers for each. The screen is the one of the security academy (`rift-lab.js`), with the same isolation: see `range/README.md`. Progress is saved in `real`, apart from the levels. `node range/real.mjs` proves each one on the machine.
 
 ## A level
 
