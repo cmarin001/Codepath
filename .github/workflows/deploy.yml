@@ -54,5 +54,13 @@ jobs:
           TOKEN: ${{ github.token }}
         run: |
           echo "$TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
-          docker push -q $IMAGE:$GITHUB_SHA
-          docker push -q $IMAGE:main
+          # The first upload of a new package can be refused for a moment. The reason is shown on the page of the run.
+          push(){
+            for try in 1 2 3; do
+              if out=$(docker push -q "$1" 2>&1); then return 0; fi
+              echo "$out"; sleep 15
+            done
+            echo "::error::$(tail -n 1 <<< "$out")"; return 1
+          }
+          push $IMAGE:$GITHUB_SHA
+          push $IMAGE:main
