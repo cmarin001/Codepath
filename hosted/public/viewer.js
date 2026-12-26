@@ -16,7 +16,7 @@ ${presets?'<div class="flex wraptext small">Try '+presets.map((p,j)=>'<button cl
 <div class=panels><div class=editor><div id=file></div><div id=listing></div></div><div><div id=why aria-live=polite></div><div id=cells></div><div class=eyebrow>Current state</div><div id=memory></div></div></div>
 <div id=lanes></div>
 <p class=note>${l.m===7?'Logical SQL stages. The database may choose a different physical plan.':presets?'The browser calculates this example from your inputs.':'Guided example with selected execution steps.'} Highlighted lines show the current operation. Click a visited or upcoming line to jump to it. Timing is simulated. Playback at 1× advances one step per second.</p>
-</div></section><div class="card pad"><h3>Think it through</h3>${esc(l.reflect)}</div>`
+</div></section><div class="card pad"><h2>Think it through</h2>${esc(l.reflect)}</div>`
 if(presets)for(let e of main.querySelectorAll('input[type=text]')){
 e.oninput=()=>{stopTrace();$('#work').hidden=true;$('#err').textContent='Apply to recalculate the trace.'}
 e.onkeydown=ev=>{if(ev.key==='Enter')buildTrace()}}

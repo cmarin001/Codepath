@@ -89,8 +89,49 @@ fun main() {
     clearTimeout(wait)
     clearInterval(timer)
     timer=null
-    const play=$('#idePlay')
-    if(play) play.textContent='Play'
+    playLabel('Play')
+  }
+  function playLabel(word){const play=$('#idePlay');if(play)play.innerHTML=icon(word.toLowerCase(),14)+' <span>'+word+'</span>'}
+  // What one key does to the text: put `put` over [from,to) and select [at,end]. Null leaves the key to the browser.
+  function edit(v,from,to,key,{tab=4,pairs=true}={}){
+    const pad=' '.repeat(tab),start=from?v.lastIndexOf('\n',from-1)+1:0
+    const tail=v.indexOf('\n',to>from&&v[to-1]==='\n'?to-1:to),stop=tail<0?v.length:tail,old=v.slice(start,stop)
+    const swap=(from,to,put,at,end=at)=>({from,to,put,at,end})
+    const lines=fn=>{
+      const put=old.split('\n').map(fn).join('\n')
+      if(put===old)return null
+      return from===to?swap(start,stop,put,Math.max(start,from+put.length-old.length)):swap(start,stop,put,start,start+put.length)
+    }
+    const before=v.slice(start,from),next=v[to]||''
+    if(key==='Tab')return v.slice(from,to).includes('\n')?lines(l=>l&&pad+l):swap(from,to,pad,from+tab)
+    if(key==='Untab')return lines(l=>l.replace(RegExp('^ {1,'+tab+'}'),''))
+    if(key==='Comment'){
+      const all=old.split('\n').filter(l=>l.trim()).every(l=>/^\s*\/\//.test(l))
+      return lines(l=>all?l.replace(/^(\s*)\/\/ ?/,'$1'):l.trim()?l.replace(/^\s*/,'$&// '):l)
+    }
+    if(key==='Enter'){
+      const base='\n'+before.match(/^\s*/)[0],open=before.trimEnd().endsWith('{')
+      return swap(from,to,base+(open?pad:'')+(open&&next==='}'?base:''),from+base.length+(open?tab:0))
+    }
+    if(key==='}'&&from===to&&before&&!before.trim()&&next!=='}')return swap(Math.max(start,from-tab),to,'}',Math.max(start,from-tab)+1)
+    if(!pairs)return null
+    const close={'(':')','[':']','{':'}','"':'"'}
+    if(key==='Backspace')return from===to&&from&&close[v[from-1]]===next&&next?swap(from-1,to+1,'',from-1):null
+    if(from===to&&next===key&&[')',']','}','"'].includes(key))return swap(from,to,'',from+1)
+    if(!close[key])return null
+    if(from<to)return swap(from,to,key+v.slice(from,to)+close[key],from+1,to+1)
+    if(/[^\s)\]},;]/.test(next)||key==='"'&&/[\w"\\]/.test(v[from-1]||''))return null
+    return swap(from,to,key+close[key],from+1)
+  }
+  // Set every line at the depth of its brackets.
+  function tidy(v,tab=4){
+    let depth=0
+    return v.split('\n').map(line=>{
+      const text=line.trim(),bare=text.replace(/\/\/.*|"(?:\\.|[^"\\])*"/g,'')
+      const lead=bare.match(/^[)\]}]*/)[0].length,put=text&&' '.repeat(Math.max(0,depth-lead)*tab)+text
+      depth=Math.max(0,depth+(bare.match(/[([{]/g)||[]).length-(bare.match(/[)\]}]/g)||[]).length)
+      return put
+    }).join('\n')
   }
   const supports = i=>programs.some(p=>p[0]===i)
   function open(i){
@@ -109,7 +150,7 @@ fun main() {
   function show(host=main,custom=null){
     stop()
     const [id,starter,cases,goal]=custom||programs.find(p=>p[0]===lesson)
-    const embedded=host!==main
+    const embedded=host!==main,H=embedded?'h3':'h2'
     const challenge=typeof id==='string'
     const draftKey='codepath-draft-'+id
     let draft=drafts[id]
@@ -124,31 +165,34 @@ fun main() {
     ${id>=0?'<button class="outline" id="ideTask">Open exercise</button>':''}<button class="outline" onclick="go(8)">Coding drills</button></div></div>`}
     ${goal?'<p class="small">Kotlin model · Explore this part of the lesson here. Use the target toolchain for the complete assignment.</p>':''}
     ${challenge?'':`<p class="ideGoal">${esc(goal||(id<0?'Experiment with a short Kotlin program.':lessons[id].skill))}</p>`}
-    <div class="ideGrid">
-    <div class="ideLeft">
-      <div class="ideHead flex between"><b translate="no">Main.kt</b><span id="ideSaved"></span>
+    <div class="ideGrid benchFrame">
+      <div class="ideHead benchBar"><b class="ideFile" translate="no">${icon('code',18)} Main.kt</b><span id="ideSaved"></span>
+      <div class="benchTools"><button type="button" class="benchTool" id="ideTidy" title="Tidy">${icon('tidy',18)}<span>Tidy</span></button><button type="button" class="benchTool" id="ideCopy" title="Copy">${icon('copy',18)}<span>Copy</span></button><button type="button" class="benchTool" id="ideDownload" title="Download .kt">${icon('save',18)}<span>Download .kt</span></button><button type="button" class="benchTool" id="ideReset" title="Reset code">${icon('review',18)}<span>Reset code</span></button><button type="button" class="benchTool" id="ideUndo" title="Undo reset" hidden>${icon('undo',18)}<span>Undo reset</span></button>${bench.tools('ide')}</div>
       <label><input type="checkbox" id="ideLive" ${drafts.live!==false?'checked':''}> Live</label>
       <button class="primary" id="ideRun">${icon('play',14)} Run</button></div>
-      <div class="ideEdit" translate="no">
-        <div id="ideLines"></div>
-        <div id="ideSource"><pre id="ideMirror" aria-hidden="true"></pre><textarea aria-label="Kotlin" id="ideCode" rows="16" maxlength="8000" wrap="off" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea></div>
+    <div class="ideLeft">
+      <div class="ideEdit">
+        <div id="ideLines" role="group" aria-label="Breakpoints"></div>
+        <div id="ideSource"><pre id="ideMirror" aria-hidden="true" translate="no"></pre><textarea aria-label="Kotlin" aria-describedby="ideKeysHelp" id="ideCode" rows="16" maxlength="8000" spellcheck="false" autocomplete="off" autocorrect="off" autocapitalize="off"></textarea></div>
       </div>
-      <div class="ideFoot flex wraptext"><button id="ideIndent">Indent</button><button id="ideReset">Reset code</button><button id="ideUndo" hidden>Undo reset</button><button id="ideDownload">Download .kt</button><span>Ctrl + Enter</span></div>
+      <div class="benchKeys ideKeys"><button type="button" id="ideIndent" aria-label="Indent">⇥</button>${['{','}','(',')','[',']','"','=','<','>','.'].map(k=>`<button type="button" translate="no" data-key="${esc(k)}">${esc(k)}</button>`).join('')}</div>
     </div>
     <div class="ideRight">
-      <section class="card ideCard"><div class="flex between"><h3>Standard input</h3><span class="small">One value per line</span></div>
-      <textarea aria-label="Standard input" id="ideInput" maxlength="2000" rows="2" autocapitalize="off" spellcheck="false"></textarea>
-      <div class="flex between"><h3>Console</h3><span id="ideStatus" role="status"></span></div>
-      <pre id="ideOutput" translate="no"></pre><button class="error" id="ideError" hidden></button></section>
-      <section class="card ideCard">
-        <div class="flex between"><h3>Debugger</h3><b id="ideStep"></b></div>
+      <section><div class="flex between"><${H}>Standard input</${H}><span class="small">One value per line</span></div>
+      <textarea aria-label="Standard input" id="ideInput" maxlength="2000" rows="2" autocapitalize="off" spellcheck="false" translate="no"></textarea></section>
+      <section><div class="flex between"><${H}>Console</${H}><span class="flex"><span id="ideStatus"></span><button type="button" class="benchTool" id="ideCopyOut" title="Copy output">${icon('copy',18)}<span class="svHide">Copy output</span></button></span></div>
+      <pre id="ideOutput" translate="no" tabindex="0" role="region" aria-label="Console"></pre><button class="error" id="ideError" hidden></button><p class="svHide" role="status" id="ideSay"></p></section>
+      <section>
+        <div class="flex between"><${H}>Debugger</${H}><b id="ideStep"></b></div>
         <input type="range" min="0" value="0" id="ideSlider" aria-label="Execution timeline">
-        <div class="flex between ideControls"><button id="ideFirst">First step</button><button id="ideBack">Back</button><button id="idePlay">Play</button><button id="ideNext">Step</button><button id="ideEnd">End</button></div>
+        <div class="flex ideControls">${[['ideFirst','First step','first'],['ideBack','Back','prev'],['idePlay','Play'],['ideNext','Step','next'],['ideEnd','End','step']].map(([i,t,g])=>g?`<button type="button" id="${i}" title="${t}" aria-label="${t}">${icon(g,16)}</button>`:`<button type="button" id="${i}"></button>`).join('')}</div>
         <div id="ideAction"></div><div id="ideArray" translate="no"></div><div id="ideVars" translate="no"></div>
       </section>
-    </div></div>
+    </div>
+    <div class="ideFoot"><span id="ideCursor"></span><span id="ideLength"></span><span class="ideHint" id="ideHint">Ctrl + Enter · Run</span></div></div>
     <p class="small ideTip">Select a line number to pause playback there. Change the code or input to rerun. The console follows the selected step.</p>
-    <section class="card ideCard"><div class="flex between wraptext"><h3>Example checks</h3><b id="ideScore"></b></div>
+    <details class="card ideCard"><summary>Keyboard shortcuts</summary><dl class="ideKeymap" id="ideKeysHelp">${[['Ctrl + Enter','Run the program'],['Tab · Shift + Tab','Indent or move back the selected lines'],['Ctrl + /','Turn the selected lines into comments, or back'],['F9','Set or remove a pause on this line'],['Ctrl + Z','Undo'],['Esc, Tab','Leave the editor with the keyboard']].map(([k,t])=>`<div><dt translate="no">${k}</dt><dd>${t}</dd></div>`).join('')}</dl></details>
+    <section class="card ideCard"><div class="flex between wraptext"><${H}>Example checks</${H}><b id="ideScore"></b></div>
     <p class="small">${challenge?'Select a case to load its input. Submit to run extra checks and record your result.':'Select a case to load its input. These checks are separate from lesson progress.'}</p>
     <div id="ideTests"></div></section>
     <details class="card ideCard"><summary>Supported Kotlin features</summary>
@@ -159,6 +203,7 @@ fun main() {
     code=$('#ideCode');stdin=$('#ideInput')
     code.value=draft?.source??starter
     stdin.value=draft?.input??cases[0][0]
+    code.setSelectionRange(0,0)
     function save(){
       if(!challenge)drafts.last=id
       drafts.live=$('#ideLive').checked
@@ -172,15 +217,16 @@ fun main() {
         (globalThis.progressStore||localStorage).setItem(key,JSON.stringify(drafts));$('#ideSaved').textContent=globalThis.progressStore?'Draft updated':'Saved locally'}
       catch{$('#ideSaved').textContent='Session only'}
     }
-    function execute(){
+    // `aloud`: a run that the learner asked for is also told to a screen reader. A live run is not, or it would speak at every pause.
+    function execute(aloud){
       stop()
       result=runKotlin(code.value,stdin.value.split('\n'))
       const checks=check(code.value,cases)
       $('#ideScore').textContent=checks.filter(x=>x.pass).length+' / '+checks.length
       $('#ideTests').innerHTML=checks.map((x,k)=>`<button class="ideCase" data-index="${k}"><strong class="${x.pass?'done':'error'}">${x.pass?'Passed':'Failed'}</strong>
-        <span>Input</span><code>${esc(x.input.replaceAll('\n',' ↵ '))}</code>
-        <span>Expected</span><code>${esc(x.expected)}</code>
-        <span>Actual</span><code>${esc(x.actual||'∅')}</code></button>`).join('')
+        <span><small>Input</small><code translate="no">${esc(x.input.replaceAll('\n',' ↵ '))}</code></span>
+        <span><small>Expected</small><code translate="no">${esc(x.expected)}</code></span>
+        <span><small>Actual</small><code translate="no">${esc(x.actual||'∅')}</code></span></button>`).join('')
       $('#ideTests').querySelectorAll('button').forEach((el,k)=>el.onclick=()=>{
         stdin.value=cases[k][0];save();execute();stdin.focus()
       })
@@ -192,6 +238,7 @@ fun main() {
       $('#ideStatus').textContent=error?'Stopped':'Complete'
       $('#ideSlider').max=Math.max(0,result.frames.length-1)
       renderStep(result.frames.length-1,false)
+      if(aloud===true)$('#ideSay').textContent=error?localeText('Stopped')+'. '+localeText('Line '+error.line)+'. '+localeText(error.message):localeText('Complete')+'. '+result.output.slice(-5).join(', ')
     }
     function changed(){
       stop();save()
@@ -201,26 +248,52 @@ fun main() {
       $('#ideError').hidden=true
       $('#ideStatus').textContent=drafts.live?'Running…':'Run to update'
       document.querySelectorAll('.ideControls button,#ideSlider').forEach(el=>el.disabled=true)
-      if(drafts.live)wait=setTimeout(execute,340)
+      if(drafts.live)wait=setTimeout(execute,bench.values.delay)
     }
-    function indent(prefix){
-      code.setRangeText(prefix,code.selectionStart,code.selectionEnd,'end')
-      code.focus();changed()
+    // Goes through the browser's own typing, so Ctrl + Z can take it back.
+    function put(e){
+      if(!e)return false
+      code.focus();code.setSelectionRange(e.from,e.to)
+      const done=e.put===''&&e.from===e.to||document.execCommand(e.put?'insertText':'delete',false,e.put)
+      if(!done){code.setRangeText(e.put,e.from,e.to,'end');changed()}
+      code.setSelectionRange(e.at,e.end);cursor()
+      return true
     }
+    const press=key=>put(edit(code.value,code.selectionStart,code.selectionEnd,key,{tab:bench.values.tab,pairs:bench.values.pairs==='on'}))
+    function cursor(){
+      const before=code.value.slice(0,code.selectionStart).split('\n')
+      $('#ideCursor').textContent='Line '+before.length+' · Column '+(before.at(-1).length+1)
+      $('#ideLength').textContent=code.value.length+' / 8000'
+    }
+    let loose=false
+    const hint=text=>{$('#ideHint').textContent=text}
     code.onkeydown=e=>{
-      if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();execute()}
-      else if(e.key==='Tab'&&!e.shiftKey){e.preventDefault();indent('    ')}
-      else if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){
-        e.preventDefault()
-        const before=code.value.slice(0,code.selectionStart).split('\n').pop()
-        indent('\n'+before.match(/^\s*/)[0]+(before.trimEnd().endsWith('{')?'    ':''))
-      }
+      if(e.isComposing)return
+      const ctrl=e.metaKey||e.ctrlKey,free=loose
+      loose=false;if(free)hint('Ctrl + Enter · Run')
+      let done=false
+      if(ctrl&&e.key==='Enter'){execute(true);done=true}
+      else if(ctrl&&e.key==='/')done=press('Comment')
+      else if(ctrl&&e.key.toLowerCase()==='s'){save();done=true}
+      else if(e.key==='F9'){mark(code.value.slice(0,code.selectionStart).split('\n').length);done=true}
+      // The first Esc lets Tab leave the editor. The second one is for the window around it.
+      else if(e.key==='Escape'&&!free){loose=done=true;hint('Tab leaves the editor now')}
+      else if(e.key==='Tab')done=!free&&press(e.shiftKey?'Untab':'Tab')
+      else if(!ctrl&&!e.altKey&&!(e.key==='Enter'&&e.shiftKey))done=['Enter','Backspace','(','[','{','"',')',']','}'].includes(e.key)&&press(e.key)
+      if(done)e.preventDefault()
     }
     code.oninput=stdin.oninput=changed
+    code.onkeyup=code.onclick=code.onselect=cursor
+    code.onblur=()=>{loose=false;hint('Ctrl + Enter · Run')}
+    document.querySelectorAll('.ideKeys [data-key]').forEach(b=>b.onclick=()=>{const k=b.dataset.key;press(k)||put({from:code.selectionStart,to:code.selectionEnd,put:k,at:code.selectionStart+1,end:code.selectionStart+1})})
+    bench.changed=()=>{if(result)drawSource()}
     code.onscroll=sync
     $('#ideLive').onchange=()=>{save();if(drafts.live)execute();else if(!result){clearTimeout(wait);$('#ideStatus').textContent='Run to update'}}
-    $('#ideRun').onclick=execute
-    $('#ideIndent').onclick=()=>indent('    ')
+    $('#ideRun').onclick=()=>execute(true)
+    $('#ideIndent').onclick=()=>press('Tab')
+    $('#ideTidy').onclick=()=>{const text=tidy(code.value,bench.values.tab);if(text!==code.value)put({from:0,to:code.value.length,put:text,at:0,end:0})}
+    $('#ideCopy').onclick=e=>bench.copy(code.value,e.currentTarget)
+    $('#ideCopyOut').onclick=e=>bench.copy(result?.output.join('\n')||'',e.currentTarget)
     $('#ideReset').onclick=()=>{
       previous={source:code.value,input:stdin.value,points}
       points=new Set();code.value=starter;stdin.value=cases[0][0]
@@ -237,8 +310,8 @@ fun main() {
     }
     if(!embedded)$('#ideLesson').onchange=e=>open(+e.target.value)
     if(!embedded&&id>=0)$('#ideTask').onclick=()=>{if(!result&&drafts.live)execute();stop();practice(id)}
-    $('#ideLines').onclick=e=>{
-      const n=+e.target.dataset.line
+    $('#ideLines').onclick=e=>mark(+e.target.dataset.line)
+    function mark(n){
       if(!n)return
       points.has(n)?points.delete(n):points.add(n)
       save();drawSource()
@@ -255,29 +328,34 @@ fun main() {
         renderStep(0,true)
         if(points.has(result.frames[0].line))return
       }
-      $('#idePlay').textContent='Pause'
+      playLabel('Pause')
       timer=setInterval(()=>{
         renderStep(pos+1,true)
         if(pos>=result.frames.length-1||points.has(result.frames[pos].line))stop()
-      },650)
+      },bench.values.play)
     }
-    save();execute()
+    // With wrapped lines the row heights depend on the width.
+    if(globalThis.ResizeObserver)new ResizeObserver(()=>{if(result&&code.isConnected&&bench.values.wrap==='on')drawSource()}).observe(code)
+    playLabel('Play');save();execute();cursor()
   }
   function sync(){
     $('#ideMirror').style.transform=`translate(${-code.scrollLeft}px,${-code.scrollTop}px)`
     $('#ideLines').scrollTop=code.scrollTop
   }
+  const top=n=>$('#ideMirror').children[n-1]?.offsetTop||0
   function focusLine(n){
     const lines=code.value.split('\n')
     const offset=lines.slice(0,n-1).reduce((a,v)=>a+v.length+1,0)
     code.focus();code.setSelectionRange(offset,offset+(lines[n-1]?.length||0))
-    code.scrollTop=Math.max(0,n*24-code.clientHeight/2)
+    code.scrollTop=Math.max(0,top(n)-code.clientHeight/2)
   }
   function drawSource(){
     const rows=code.value.split('\n')
     const at=result?.error&&pos===result.frames.length-1?result.error.line:result?.frames[pos]?.line
     const re=/\/\/.*|"(?:\\.|[^"\\])*"|\b(?:fun|val|var|return|if|else|when|for|while|in|until|true|false|null|Int|Long|Boolean|String)\b|\b\d+L?\b/g
-    $('#ideMirror').innerHTML=rows.map((text,j)=>{
+    const wraps=bench.values.wrap==='on',mirror=$('#ideMirror')
+    code.wrap=wraps?'soft':'off';mirror.style.width=wraps?code.clientWidth+'px':''
+    mirror.innerHTML=rows.map((text,j)=>{
       let html='',from=0
       for(const m of text.matchAll(re)){
         html+=esc(text.slice(from,m.index))+'<span class="tok'+(m[0][0]==='/'?'Comment':m[0][0]==='"'?'String':/^\d/.test(m[0])?'Num':'Word')+'">'+esc(m[0])+'</span>'
@@ -285,7 +363,7 @@ fun main() {
       }
       return '<div class="'+(at===j+1?result.error&&pos===result.frames.length-1?'errLine':'nowLine':'')+'">'+html+esc(text.slice(from))+'</div>'
     }).join('')
-    $('#ideLines').innerHTML=rows.map((_,i)=>`<button data-line="${i+1}" aria-label="Breakpoint ${i+1}" aria-pressed="${points.has(i+1)}" class="${i+1===at?'at':''}">${i+1}</button>`).join('')
+    $('#ideLines').innerHTML=rows.map((_,i)=>`<button type="button" tabindex="-1" data-line="${i+1}" ${wraps?`style="height:${mirror.children[i].offsetHeight}px"`:''} aria-label="${localeText('Breakpoint')} ${i+1}" aria-pressed="${points.has(i+1)}" class="${i+1===at?'at':''}">${i+1}</button>`).join('')
     sync()
   }
   function arrayView(frame){
@@ -320,9 +398,9 @@ fun main() {
     $('#ideNext').disabled=$('#ideEnd').disabled=pos===frames.length-1
     drawSource()
     if(scroll&&f){
-      const y=(f.line-1)*24
+      const y=top(f.line)
       if(y<code.scrollTop||y+42>code.scrollTop+code.clientHeight)code.scrollTop=Math.max(0,y-code.clientHeight/2)
     }
   }
-  return {open,show,stop,supports,programs,check,embed:(host,i)=>show(host,programs.find(p=>p[0]===i))}
+  return {open,show,stop,supports,programs,check,edit,tidy,embed:(host,i)=>show(host,programs.find(p=>p[0]===i))}
 })()

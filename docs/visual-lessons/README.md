@@ -3,7 +3,7 @@
 181 lessons on the Roadmap, under **See it working**: 8 long ones and 173 short ones.
 
 - A **long lesson** has nine parts, a prediction and a challenge. It takes 15 minutes or more.
-- A **short lesson** has two to five scenes and one question. It takes 3 to 6 minutes. Every scene has something to change or press, a sentence to remember, and each lesson starts from a picture of daily life. All are small models with fixed rules, and say so.
+- A **short lesson** has two to five scenes and two questions: one about the idea, one that uses it in a new situation. It takes 3 to 6 minutes. Every scene has something to change or press, a sentence to remember, and each lesson starts from a picture of daily life. All are small models with fixed rules, and say so.
 
 Together the short lessons cover all 227 lessons of the two reference courses ([topics.txt](topics.txt)), and seven groups of patterns for data structures.
 
@@ -48,7 +48,7 @@ Only `visuals.js` loads at the start. The player, one lesson and the styles load
 ## Add a short lesson
 
 1. Write it in a pack, `see-p-<pack>.js`. A new pack needs `export const about={order,name}`; nothing else has to be registered.
-2. `lesson(title, line, topics, covers, 'figure:comparison', [scenes], [question, options, why])`. The first option is the right one; the page shuffles them. Every text is `'English|Español'`.
+2. `lesson(title, line, topics, covers, 'figure:comparison', [scenes], [question, options, why], [question, options, why])`. The first question asks for the idea. The second puts it to work in a case that no scene showed; each wrong option is a mistake people really make. The first option is the right one; the page shuffles them. Every text is `'English|Español'`.
 3. Choose the kind of scene: `net` (messages between things), `mach` (states that the learner drives), `sim` (a calculation that answers to controls and to the hand), `web` and `row` (a map or a table to explore). The shape of a frame is described at the top of `see-kit.js`.
 4. If the scene calculates something, export the function and compare it in `tests/visuals.cjs` with an answer from outside.
 5. Run `npm run sync:site`. It also writes the list.
@@ -76,7 +76,7 @@ The learner answers the prediction and solves the challenge. Watching is not evi
 
 A visual lesson never becomes a required unit of a module. A module that somebody finished stays finished.
 
-For a short lesson the right answer to its one question is enough, and the recall schedule is the same.
+A short lesson passes when both questions are answered right. The next day asks the second one again, the time after that the first. Lessons passed when there was only one question stay passed.
 
 ## The short lessons, checked on 25 and 26 December 2026
 
@@ -84,7 +84,11 @@ For a short lesson the right answer to its one question is enough, and the recal
 - In Chromium, all 173 lessons and all their scenes at 375 pixels, in Spanish and dark: no page error, no sideways scroll, no letter under 11.5 pixels. Roughly a hundred scenes were looked at by eye at 1440 pixels, most in English and light.
 - One lesson from the first scene to "Lesson passed"; a press with a finger; reduced motion; 56 to 61 frames per second in six scenes with the processor slowed four times.
 
-Not checked: the scenes by eye in every language and size, a teacher's review of the Spanish, and everything in the list below.
+- In Firefox 162 and in WebKit 27.2, the engine of Safari: all 173 lessons and 530 scenes with a touch screen of 375 pixels, in Spanish and dark. No page error, no sideways scroll.
+- The Spanish: every sentence longer than about 34 letters was read by Claude. It is one Latin American voice with "tú". Large numbers are written 10 000, small ones 1000, and decimals with a point.
+- The second question of every lesson was written by hand. A keyboard test in three browsers answers wrong, then right, and sees the lesson pass only after both.
+
+Not checked: the scenes by eye in every language and size, a Spanish teacher's opinion, whether real learners remember more, and everything in the list below.
 
 ## The long lessons, checked on 25 December 2026
 
@@ -95,4 +99,4 @@ Not checked: the scenes by eye in every language and size, a teacher's review of
 - With the processor slowed four times: 60 frames per second in three lessons.
 - Pictures: `tests/visual/see-*.png`.
 
-Not checked: Firefox, Safari, a real phone, a real screen reader, and the public site.
+Not checked: Safari on a real Apple device (only its engine), a real phone, a real screen reader (only the names, roles and focus that one reads), and the public site.

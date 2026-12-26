@@ -150,7 +150,7 @@ await db.close?.()
  const both=(s,at)=>assert(typeof s==='string'&&s.split('|').length===2&&s.split('|').every(x=>x.trim()),at+' needs both languages: '+s),tr=k=>s=>{const p=String(s??'').split('|');return p[k]??p[0]}
  for(const pack of visuals.packs){const {default:all}=await load(pack.file)
   for(const [id,l] of Object.entries(all)){
-   short++;assert(!ids.has(id),id+' twice');ids.add(id);both(l.title,id);both(l.line,id);both(l.like[1],id);assert(l.scenes.length&&l.ask.length,id);assert.equal(visuals.byId[id].title,l.title)
+   short++;assert(!ids.has(id),id+' twice');ids.add(id);both(l.title,id);both(l.line,id);both(l.like[1],id);assert(l.scenes.length&&l.ask.length>=2&&l.ask[0].q!==l.ask[1].q,id+' has two questions');assert.equal(visuals.byId[id].title,l.title)
    for(const c of l.covers){assert(todo.has(c),id+' covers something unknown: '+c);claimed.set(c,id)}
    for(const q of l.ask){both(q.q,id);both(q.why,id);assert(q.opts.length>=3&&new Set(q.opts.map(o=>en(o[0]))).size===q.opts.length,id);for(const o of q.opts){both(o[1],id);if(o[0].includes('|'))both(o[0],id)}}
    for(const [n,s] of l.scenes.entries()){

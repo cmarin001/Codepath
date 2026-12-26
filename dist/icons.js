@@ -29,6 +29,8 @@ const icons={
  puzzle:'M4 8h5c-1-5 6-5 5 0h6v5c-5-1-5 6 0 5v3H4z',link:'M10 14 14 10M8 11l-3 3a4 4 0 0 0 5 5l3-3M16 13l3-3a4 4 0 0 0-5-5l-3 3',
  sun:'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2',moon:'M20 14.500A8.500 8.500 0 1 1 10 3.500a7 7 0 0 0 10 11',
  globe:'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3c5 5 5 13 0 18M12 3c-5 5-5 13 0 18',scene:'M3 5h18v14H3zM3 16l5-6 4 5 3-3 6 6M16 8.500h1.500',
+ copy:'M9 9h12v12H9zM5.500 15H3V3h12v2.500',save:'M12 3v12M7 10.500l5 5 5-5M4 20.500h16',tune:'M3 7h9M17 7h4M12 4.500h5v5h-5zM3 17h3M11 17h10M6 14.500h5v5H6z',expand:'M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5',
+ tidy:'M3 5h18M7 10h14M11 15h10M3 20h18',undo:'M8 4 3 9l5 5M3.500 9H15a5.500 5.500 0 0 1 0 11h-5',first:'M19 4v16L9 12zM5 4v16',prev:'m15 6-6 6 6 6',pause:'M8 4v16M16 4v16',clear:'M4 7h16M9 7V4h6v3M6.500 7l1 14h9l1-14M10.500 11v6M13.500 11v6',
  user:'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0M4 21c0-9 16-9 16 0'
 }
 function icon(name,size=20){return '<svg class="cp-icon" aria-hidden="true" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" stroke-linejoin="miter" stroke-linecap="square" fill="'+(name==='play'?'currentColor':'none')+'"><path d="'+(icons[name]||icons.circle)+'"/></svg>'}

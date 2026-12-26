@@ -15,7 +15,7 @@ const bank=(()=>{
   const title=x=>`<span>${number(x)}</span> ${esc(x.title)}`
   function banner(){
     const count=items.filter(passed).length
-    return `<section class="card drillBanner"><div><h2>Coding drills</h2><p><b>${count} / 2,000</b> <span>completed</span> · ${items.filter(pending).length} <span>due for review</span></p></div>
+    return `<section class="card drillBanner"><div><h2>Coding drills</h2><p><b>${count} / 2000</b> <span>completed</span> · ${items.filter(pending).length} <span>due for review</span></p></div>
     <div class="flex wraptext"><button class="outline" onclick="go(8)">Browse all</button><button class="primary" onclick="go(8);bank.resume()">${historyData.last?'Resume':'Start coding'} ${number(items[historyData.last-1]||recommendation())}</button></div></section>`
   }
   function options(arr,selected){return arr.map((v,j)=>`<option value="${j}" ${selected===String(j)?'selected':''}>${esc(v)}</option>`).join('')}
@@ -24,7 +24,7 @@ const bank=(()=>{
     main.innerHTML=`<div class="flex between wraptext"><h1>Coding drills</h1><button class="outline" onclick="go(0)">Back to curriculum</button></div>
     <p class="drillIntro">2,000 Kotlin exercises. Combine a calculation, a filter and a report. Each exercise has separate code, tests and review dates.</p>
     <section class="card drillBanner">
-      <div><div class="eyebrow">Up next</div><h3>${title(next)}</h3><p>${items.filter(passed).length} / 2,000 <span>completed</span> · ${items.filter(pending).length} <span>due for review</span></p></div>
+      <div><div class="eyebrow">Up next</div><h2>${title(next)}</h2><p>${items.filter(passed).length} / 2000 <span>completed</span> · ${items.filter(pending).length} <span>due for review</span></p></div>
       <button class="primary" onclick="bank.open(${next.id})">${status(next)==='Struggling'?'Focused retry':pending(next)?'Review exercise':'Start exercise'}</button>
     </section>
     <section class="card drillFilters">
@@ -76,7 +76,7 @@ const bank=(()=>{
 
     main.innerHTML=`<section class="drillTask"><div class="flex between wraptext">
     <button class="purple" onclick="go(8)">← Coding drills</button><div class="flex"><span class="tag ${item.level}">${item.level}</span>${item.time} min · <b id="drillBadge">${status(item)}</b></div></div>
-    ${ranked.banner('d'+id)}<h2>${title(item)}</h2>
+    ${ranked.banner('d'+id)}<h1>${title(item)}</h1>
     <div class="card drillBrief">
     <div><b>1 · Calculation</b><p>${esc(rule.task)}</p></div>
     <div><b>2 · Filter</b><p>${esc(filter[1])}</p></div>
@@ -87,7 +87,7 @@ const bank=(()=>{
 
     <div id="drillIDE"></div>
     <section class="card pad">
-    <h3>Reflect</h3><label for="drillNote">Which input would change the result if you applied the filter after the report?</label>
+    <h2>Reflect</h2><label for="drillNote">Which input would change the result if you applied the filter after the report?</label>
     <textarea rows="2" id="drillNote" maxlength="500"></textarea>
     <div class="flex between wraptext"><button class="primary" id="drillSubmit">Submit solution</button><button class="outline" id="drillNext">Next exercise</button></div>
     <div id="drillFeedback" role="status"></div><p class="small" id="drillSaved"></p></section></section>`

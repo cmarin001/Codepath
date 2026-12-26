@@ -1,55 +1,99 @@
-#ide {--panel:var(--color-surface-raised);--gutter:var(--color-surface-selected);--mint:var(--color-code-string)}
-#ide select {max-width:100%;min-width:0;background:transparent;color:inherit;font:inherit;border:1px solid var(--line);border-radius:var(--radius-md);padding:9px}
-#ide .ideGoal {margin:10px 0 20px}
-.ideGrid {display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:16px;align-items:start}
-.ideLeft {border:1px solid var(--color-border-default);background:var(--panel);color:var(--color-text-primary);border-radius:var(--radius-lg);overflow:hidden}
-.ideHead,.ideFoot {padding:11px 15px;background:var(--gutter);font-size:var(--text-sm)}
-.ideHead label {display:flex;align-items:center;gap:5px;margin:0;font-size:var(--text-sm);color:var(--color-text-primary)}
-.ideHead button {padding:8px 16px}
-.ideHead span,.ideFoot span {color:var(--color-text-secondary);font-size:var(--text-xs)}
-.ideFoot {padding:6px 12px}
-.ideFoot button {color:var(--color-text-primary);font-size:var(--text-xs)}
-#ide [hidden] {display:none}
-.ideFoot span {margin-left:auto}
-.ideEdit {height:clamp(365px,47vh,550px);display:grid;grid-template-columns:48px minmax(0,1fr)}
-#ideSource {position:relative;overflow:hidden}
-#ide #ideCode,#ideMirror,#ideLines button {font:var(--text-sm)/24px var(--font-mono);tab-size:4;letter-spacing:0;font-variant-ligatures:none}
-#ide #ideCode,#ideMirror {position:absolute;inset:0;white-space:pre;padding:12px 0;margin:0;border:0;border-radius:0;width:100%;height:100%;text-align:left}
-#ide #ideCode {resize:none;overflow:auto;color:transparent;caret-color:var(--color-text-primary);background:transparent;outline-offset:-2px;-webkit-text-fill-color:transparent}
-#ideCode::selection {background:var(--color-surface-sunken)}
-#ideMirror {pointer-events:none;overflow:visible;color:var(--color-text-primary)}
-#ideMirror>div {height:24px;width:max-content;min-width:100%}
-#ideMirror .nowLine {background:var(--color-surface-selected);box-shadow:inset 2px 0 var(--color-border-subtle)}
-#ideMirror .errLine {background:var(--color-status-danger-surface)}
-#ideLines {padding:12px 0 40px;overflow:hidden;background:var(--color-surface-raised)}
-#ideLines button {position:relative;height:24px;width:100%;padding:0 12px 0 0;justify-content:end;color:var(--color-text-secondary);border-radius:0;font-size:var(--text-xs)}
-#ideLines button:hover,#ideLines button.at {background:var(--color-surface-selected);color:var(--color-text-primary)}
-#ideLines [aria-pressed=true]:before {content:'';position:absolute;left:4px;width:8px;height:8px;border-radius:50%;background:var(--color-action-primary)}
-.tokString {color:var(--mint)}.tokWord {color:var(--color-code-word)}.tokNum {color:var(--color-code-number)}.tokComment {color:var(--color-code-comment)}
-.ideRight {display:grid;min-width:0;gap:12px}
-#ide .ideCard {padding:18px;margin:0;min-width:0;overflow-wrap:anywhere}
-#ide>.ideCard {margin-top:14px}
-.ideCard h3 {font-size:var(--text-lg)}
-#ideInput {height:72px;margin:7px 0;padding:5px 10px}
-#ideOutput {background:var(--panel);color:var(--mint);padding:12px;border-radius:var(--radius-md);white-space:pre-wrap;max-height:135px;overflow:auto;margin:7px 0 0;font:var(--text-sm)/1.55 var(--font-mono)}
-#ideError {text-align:left;justify-content:start;max-width:100%;white-space:normal}
-#ideStatus,#ideStep,#ideScore {font-size:var(--text-xs);color:var(--p);font-weight:650}
-#ideSlider {width:100%;margin:15px 0 0}
-.ideControls button {font-size:var(--text-xs);color:var(--p)}
-.ideControls button:disabled {color:var(--color-text-secondary);text-decoration:line-through}
-#ideAction {font-size:var(--text-sm);padding:8px 0}
-#ideVars {display:flex;flex-wrap:wrap;gap:6px;max-height:142px;overflow:auto}
-#ideVars span {border:1px solid var(--line);padding:5px 7px;font:var(--text-xs)/1.4 var(--font-mono);border-radius:var(--radius-md);min-width:0}
-#ideVars .changed {background:var(--color-status-success-surface);color:var(--color-text-primary)}
-#ide .ideTip {margin-top:12px}
-#ideTests {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(205px,100%),1fr));gap:10px;margin-top:12px}
-#ide .ideCase {display:grid;grid-template-columns:auto minmax(0,1fr);justify-content:start;text-align:left;gap:6px 14px;padding:12px;border:1px solid var(--line);font-size:var(--text-xs);align-content:start;max-height:190px;overflow:auto}
-#ide .ideCase:hover {border-color:var(--p)}
-#ide .ideCase strong {grid-column:1/-1}
-#ide .ideCase code {white-space:pre-wrap;overflow-wrap:anywhere}
-#ide details code {display:block;margin:10px 0;color:var(--p)}
-@media(max-width:830px){.ideGrid{grid-template-columns:minmax(0,1fr)}.ideEdit{height:320px}.ideFoot span{display:none}.ideHead,.ideFoot{gap:7px}.ideHead{padding:9px}.ideFoot button{font-size:var(--text-xs)}.ideFoot{flex-wrap:wrap}#ide .ideCard{padding:14px}#ide #ideCode,#ideMirror{font-size:var(--text-md)}#ide .flex{flex-wrap:wrap}#ide .ideControls{gap:5px}}
-@media(max-width:460px){#ideSaved{display:none}.ideEdit{grid-template-columns:38px minmax(0,1fr)}#ideLines button{padding-right:7px}#ide .ideControls button{font-size:var(--text-xs)}.ideHead button{padding:7px 11px}}
+/* The bench: the bar, buttons, keys and settings that the code editor and the consoles share. bench.js owns the values. */
+:root{--bench-size:14px;--bench-line:24px;--bench-tab:4;--bench-height:320px}
+.benchFrame{container-type:inline-size}
+.benchBar{display:flex;align-items:center;gap:var(--space-2);min-height:52px;padding:var(--space-1) var(--space-3);background:var(--color-surface-selected);color:var(--color-text-primary);border-bottom:1px solid var(--color-border-subtle);font-size:var(--text-sm)}
+.benchBar>b{display:flex;align-items:center;gap:var(--space-2);font-weight:600}
+.benchTools{display:flex;align-items:center;gap:2px;margin-left:auto}
+.benchBar{white-space:nowrap}.benchTool{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:36px;height:36px;padding:0 var(--space-2);border:1px solid transparent;border-radius:var(--radius-md);color:var(--color-text-secondary);font:600 var(--text-xs)/1 var(--font-body)}
+.benchTool:hover{color:var(--color-text-primary);border-color:var(--color-border-default);background:var(--color-surface-raised)}
+html[data-theme] body.cp-dash .benchBar .primary{min-height:40px;height:40px;padding:0 var(--space-4)}
+.benchTool.said{color:var(--color-status-success)}
+.benchTools .benchTool>span:not(.svHide){display:none}
+.benchTools .benchTool.said>span{display:inline}
+@container(min-width:1060px){.benchTools .benchTool>span:not(.svHide){display:inline}}
+.benchKeys{display:flex;flex-wrap:wrap;gap:6px;padding:var(--space-2) var(--space-3)}
+.benchKeys button{min-width:36px;height:36px;padding:0 var(--space-2);justify-content:center;background:var(--color-surface-raised);color:var(--color-text-primary);border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);font:var(--text-sm)/1 var(--font-mono)}
+.benchKeys button:hover{border-color:var(--color-border-default)}
+[data-bench~=keys-off] .benchKeys{display:none}
+[data-bench~=dark] :is(.ideGrid,.tbox){color-scheme:dark}[data-bench~=light] :is(.ideGrid,.tbox){color-scheme:light}
+#benchMenu{position:fixed;inset:0 0 0 auto;margin:0;width:min(340px,100vw);height:100dvh;max-height:none;overflow:auto;padding:var(--space-5);background:var(--color-surface-overlay);color:var(--color-text-primary);border:0;border-left:1px solid var(--color-border-default);box-shadow:var(--shadow-overlay);font:var(--text-md)/var(--leading-body) var(--font-body)}
+/* The console is dark on a light page. Its settings belong to the page. */
+[data-theme=light] #benchMenu{color-scheme:light}[data-theme=dark] #benchMenu{color-scheme:dark}#benchMenu[popover]>p{font-size:var(--text-sm);color:var(--color-text-secondary)}
+#benchMenu:popover-open{display:grid;align-content:start;gap:var(--space-3)}
+#benchMenu :is(h3,h4,p){margin:0}#benchMenu h4{margin-top:var(--space-3);font-size:var(--text-sm);color:var(--color-text-accent)}
+#benchMenu label{display:grid;grid-template-columns:minmax(0,1fr) 150px;align-items:center;gap:var(--space-3);margin:0;font-size:var(--text-sm);color:inherit}
+#benchMenu select{width:100%;min-height:var(--button-height);padding:0 var(--space-2);font-size:var(--text-sm);border:var(--field-border);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text-primary)}
+.ideKeymap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(290px,100%),1fr));gap:var(--space-2) var(--space-6);margin:var(--space-3) 0}
+.ideKeymap div{display:grid;grid-template-columns:118px minmax(0,1fr);gap:var(--space-2);font-size:var(--text-sm)}.ideKeymap dt{font:600 var(--text-xs)/1.7 var(--font-mono);color:var(--color-text-accent)}.ideKeymap dd{margin:0}
+
+/* The code editor */
+#ide #ideLesson{max-width:100%;min-width:0}
+#ide .ideGoal{margin:10px 0 20px}
+.ideGrid{display:grid;grid-template-columns:minmax(0,1fr);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);background:var(--color-surface-raised);color:var(--color-text-primary);overflow:hidden}
+.ideHead label{display:flex;align-items:center;gap:6px;margin:0;min-height:36px;font-size:var(--text-sm);color:inherit}
+#ideSaved{color:var(--color-text-secondary);font-size:var(--text-xs)}
+.ideFoot{display:flex;flex-wrap:wrap;gap:0 var(--space-4);padding:5px var(--space-3);background:var(--color-surface-selected);border-top:1px solid var(--color-border-subtle);color:var(--color-text-secondary);font-size:var(--text-xs);font-variant-numeric:tabular-nums}
+.ideHint{margin-left:auto}
+#ide [hidden]{display:none}
+.ideLeft{display:flex;flex-direction:column;min-width:0}
+.ideEdit{flex:1;min-height:clamp(365px,47vh,550px);display:grid;grid-template-columns:calc(var(--bench-size)*2 + 22px) minmax(0,1fr)}
+#ideSource{position:relative;overflow:hidden}
+#ide #ideCode,#ideMirror,#ideLines button{font:var(--bench-size)/var(--bench-line) var(--font-mono);tab-size:var(--bench-tab);letter-spacing:0;font-variant-ligatures:none}
+#ide #ideCode,#ideMirror{position:absolute;inset:0;white-space:pre;padding:12px 0;margin:0;border:0;border-radius:0;width:100%;height:100%;text-align:left}
+#ide #ideCode{resize:none;padding-left:9px;overflow:auto;color:transparent;caret-color:var(--color-text-primary);background:transparent;outline-offset:-3px;-webkit-text-fill-color:transparent}
+#ideCode::selection{background:color-mix(in srgb,var(--color-focus) 35%,transparent)}
+#ideMirror{pointer-events:none;overflow:visible;color:var(--color-text-primary)}
+#ideMirror>div{box-sizing:border-box;min-height:var(--bench-line);width:max-content;min-width:100%;padding-left:9px}
+[data-bench~=wrap-on] #ide #ideCode,[data-bench~=wrap-on] #ideMirror{white-space:pre-wrap;overflow-wrap:anywhere}
+[data-bench~=wrap-on] #ideMirror>div{width:auto}
+[data-bench~=numbers-off] .ideEdit{grid-template-columns:minmax(0,1fr);padding-left:14px}[data-bench~=numbers-off] #ideLines{display:none}
+#ideMirror .nowLine{background:var(--color-surface-selected);box-shadow:inset 3px 0 var(--color-action-primary)}
+#ideMirror .errLine{background:var(--color-status-danger-surface);box-shadow:inset 3px 0 var(--color-status-danger)}
+#ideLines{padding:12px 0 40px;overflow:hidden;border-right:1px solid var(--color-border-subtle)}
+#ideLines button{position:relative;height:var(--bench-line);width:100%;padding:0 9px 0 0;align-items:flex-start;justify-content:end;color:var(--color-text-secondary);border-radius:0}
+#ideLines button:hover,#ideLines button.at{background:var(--color-surface-selected);color:var(--color-text-primary)}
+#ideLines [aria-pressed=true]:before{content:'';position:absolute;left:4px;top:calc(var(--bench-line)/2 - 4px);width:8px;height:8px;border-radius:50%;corner-shape:round;background:var(--color-status-danger)}
+.tokString{color:var(--color-code-string)}.tokWord{color:var(--color-code-word)}.tokNum{color:var(--color-code-number)}.tokComment{color:var(--color-code-comment)}
+.ideKeys{display:none;border-top:1px solid var(--color-border-subtle)}
+.ideRight{display:grid;align-content:start;min-width:0;border-top:1px solid var(--color-border-subtle);font-size:var(--text-sm)}
+.ideRight>section{padding:var(--space-3) var(--space-4);min-width:0;overflow-wrap:anywhere}
+.ideRight>section+section{border-top:1px solid var(--color-border-subtle)}
+.ideRight .flex.between{min-height:36px}
+#ide .ideCard{padding:18px;margin:14px 0 0;min-width:0;overflow-wrap:anywhere}
+#ide :is(.ideRight,.ideCard) :is(h2,h3){margin:0;font-size:var(--text-lg)}
+#ide #ideInput{height:calc(var(--bench-line)*2 + 14px);min-height:calc(var(--bench-line) + 14px);width:100%;resize:vertical;margin:4px 0 0;padding:6px 10px;border:var(--field-border);border-radius:var(--radius-md);background:var(--color-surface-base);color:inherit}
+#ide #ideInput,#ideOutput{font:var(--bench-size)/var(--bench-line) var(--font-mono)}
+#ideOutput{background:var(--color-surface-base);color:var(--color-code-string);padding:8px 12px;border-radius:var(--radius-md);white-space:pre-wrap;min-height:calc(var(--bench-line)*2 + 16px);max-height:220px;overflow:auto;margin:4px 0 0}
+#ideError{text-align:left;justify-content:start;max-width:100%;white-space:normal;margin-top:6px}
+#ideStatus,#ideStep,#ideScore{font-size:var(--text-xs);color:var(--color-text-accent);font-weight:650}
+#ideSlider{width:100%;margin:8px 0 4px}
+.ideControls{gap:6px}
+#ide .ideControls button{height:36px;min-width:40px;margin:0;padding:0 var(--space-2);justify-content:center;border:1px solid var(--color-border-default);border-radius:var(--radius-md);background:var(--color-surface-raised);color:var(--color-text-primary);font-size:var(--text-sm);font-weight:600}
+#ide .ideControls button:hover:enabled{background:var(--color-surface-selected);border-color:var(--color-action-primary)}
+#ide .ideControls button:disabled{border:1px dashed var(--color-border-subtle);color:var(--color-text-secondary)}
+#ide .ideControls #idePlay{flex:1;max-width:150px}
+#ideAction{padding:10px 0 6px}
+#ideVars{display:flex;flex-wrap:wrap;gap:6px;max-height:142px;overflow:auto}
+#ideVars span{border:1px solid var(--color-border-subtle);padding:5px 7px;font:var(--text-xs)/1.4 var(--font-mono);border-radius:var(--radius-md);min-width:0}
+#ideVars .changed{background:var(--color-status-success-surface);color:var(--color-text-primary)}
+#ide .ideTip{margin-top:12px}
+#ideTests{display:grid;gap:8px;margin-top:12px}
+#ide .ideCase{display:grid;grid-template-columns:72px repeat(3,minmax(0,1fr));align-items:start;justify-content:stretch;text-align:left;gap:4px 14px;padding:9px 12px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-md);font-size:var(--text-sm);max-height:190px;overflow:auto;white-space:normal}
+#ide .ideCase:hover{border-color:var(--color-action-primary)}
+#ide .ideCase>span{display:grid;gap:1px}#ide .ideCase small{color:var(--color-text-secondary);font-size:var(--text-xs)}
+#ide .ideCase code{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--font-mono)}
+#ide details>code{display:block;margin:10px 0;color:var(--color-text-accent)}
+@media(min-width:831px){.ideGrid{grid-template-columns:minmax(0,1.55fr) minmax(0,1fr)}.ideHead,.ideFoot{grid-column:1/-1}.ideRight{border-top:0;border-left:1px solid var(--color-border-subtle)}}
+@media(max-width:830px){.ideEdit{min-height:320px}.ideKeys{display:flex}#ide .ideCard{padding:14px}
+ /* Under 16px a phone zooms the page when the field gets the focus. */
+ #ide #ideCode,#ideMirror,#ide #ideInput{font-size:max(var(--bench-size),16px)}
+ .benchTool,.benchKeys button,#ide .ideControls button{height:44px;min-width:44px}
+ html[data-theme] body.cp-dash .benchBar .primary{height:44px}.benchBar{flex-wrap:wrap}.benchTools{order:3;width:100%;margin:0;justify-content:space-between}.ideHead label{margin-left:auto;min-height:44px}.ideHint{display:none}
+ #ide .ideCase{grid-template-columns:64px repeat(3,minmax(0,1fr));gap:4px 8px;padding:9px;font-size:var(--text-xs)}}
+@media(max-width:460px){#ideSaved{display:none}}
+.benchFrame:fullscreen{padding:var(--space-4);background:var(--color-surface-base);overflow:auto;border:0;border-radius:0}
+.ideGrid:fullscreen{padding:0;grid-template-rows:auto minmax(0,1fr) auto;background:var(--color-surface-raised)}
+.ideGrid:fullscreen .ideRight{overflow:auto}
 @media(forced-colors:active){#ideMirror{visibility:hidden}#ide #ideCode{-webkit-text-fill-color:CanvasText;color:CanvasText}}
 #ideArray:not(:empty){display:flex;gap:5px;align-items:flex-start;overflow:auto;padding:4px 0 9px;font:var(--text-xs)/1.5 var(--font-mono)}
 #ideArray strong{align-self:center}
@@ -64,11 +108,9 @@ dialog.withIDE{width:min(1140px,97vw);max-width:97vw;max-height:95dvh}
 .withIDE .sticky{z-index:5;top:0}
 #lessonIDE,#drillIDE{margin:18px 0 24px;min-width:0}
 #lessonIDE #ide,#drillIDE #ide{padding:0}
-#lessonIDE .ideHead label{margin:0}
-#lessonIDE .ideHead button,#lessonIDE .ideControls button{margin:0}
+#lessonIDE :is(.ideGrid,.ideCard) button{margin:0}
 #lessonIDE .ideGrid,#drillIDE .ideGrid{margin-top:12px}
-#lessonIDE .ideCard h3{margin:0}
-#lessonIDE .ideEdit{height:390px}
+#lessonIDE .ideEdit{min-height:390px}
 #lessonIDE .ideHead label input{width:16px}
 .drillBanner,.drillFilters,.drillPager{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .drillBanner{padding:21px 24px;margin:20px 0;border-left:4px solid var(--p)}
@@ -84,16 +126,16 @@ dialog.withIDE{width:min(1140px,97vw);max-width:97vw;max-height:95dvh}
 
 #drillList .row{padding:15px 20px}
 #drillList .title{min-width:0;overflow-wrap:anywhere}
-#drillList .title>span,.drillTask h2 span,.drillBanner h3 span{font:600 .95em var(--font-mono);color:var(--p);margin-right:8px}
+#drillList .title>span,.drillTask h1 span,.drillBanner h2 span{font:600 .95em var(--font-mono);color:var(--p);margin-right:8px}
 #drillList .row small{display:inline-block;margin-top:4px}
-.drillTask h2{margin:14px 0}
+.drillTask :is(h1,h2){margin:14px 0}html[data-theme] body.cp-dash :is(.drillTask h1,.drillBanner h2,#drillIDE~.card h2,.drillTask .study h2){font-size:var(--text-xl)}
 .drillBrief{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;padding:18px;margin:12px 0}
 .drillBrief b{font-size:var(--text-xs);color:var(--p)}
 .drillBrief p{margin-top:6px;font-size:var(--text-md)}
 .drillTask>details{margin:12px 0}
 #drillFeedback{margin-top:14px;overflow-wrap:anywhere}
 #drillFeedback code{display:block;margin:6px 0;max-height:160px;overflow:auto}
-@media(max-width:830px){.drillBrief{grid-template-columns:1fr;gap:10px}.drillBanner{padding:14px}#drillList .row{padding:13px 10px}#lessonIDE .ideEdit{height:290px}#lessonIDE .ideHead{flex-wrap:wrap}.drillFilters input,.drillFilters select{font-size:var(--text-md);max-width:100%}.withIDE .pad{padding:12px}#drillList .meta{display:none}}
+@media(max-width:830px){.drillBrief{grid-template-columns:1fr;gap:10px}.drillBanner{padding:14px}#drillList .row{padding:13px 10px}#lessonIDE .ideEdit{min-height:290px}.drillFilters input,.drillFilters select{font-size:var(--text-md);max-width:100%}.withIDE .pad{padding:12px}#drillList .meta{display:none}}
 
 .study,.further{line-height:1.6;overflow-wrap:anywhere;min-width:0;margin:1rem 0;font-size:var(--text-md)}
 .study p{margin:.35rem 0 .85rem;max-width:76ch}
