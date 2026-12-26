@@ -83,3 +83,15 @@ Nothing pointed to a game engine or WebGL.
 | Putting together | LRU cache, choose a pattern | Guides in words | LRU cache |
 
 Practice (42 patterns with links to LeetCode) and Cheatsheets (10 printable sheets) are other kinds of page. Codepath already has its exercises, its pattern guides and its library, so nothing was added there.
+
+## CS Lab and Designed to Scale
+
+Opened on 25 December 2026, because the owner asked that Codepath covers all their topics.
+
+| | [CS Lab](https://cs-lab-by-mridul.vercel.app/) | [Designed to Scale](https://designed-to-scale.vercel.app/) |
+|---|---|---|
+| Size | 13 subjects, 187 lessons | 9 groups, 40 lessons |
+| Strong | Flat drawings that change with each step, boxes to remember and to be careful, checklists | One map per idea, travelling dots, numbers that react to the scene |
+| What we did not find in the 12 scenes that we tried | Something to press inside the drawing | The same |
+
+We noted every title and the ideas under it in [topics.txt](topics.txt). `tests/visuals.cjs` counts which of them a lesson claims. Today that is 227 of 227. The count says that a lesson exists for the topic. It does not measure how well it teaches; only learners can tell.

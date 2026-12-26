@@ -43,3 +43,17 @@ It has 34 traces and its own place in the menu. Moving them to the new player is
 ## 9. Trees and routes joined the first six
 
 They are the two shapes where a drawing teaches most, and they prove that the kit works for structures that change shape. The rest of the list in [reference-study.md](reference-study.md) waits until the owner accepts this look.
+
+## 10. Short lessons on one kit
+
+**Why.** The owner asked for every topic of two courses with 227 lessons, explained as well or better. A lesson like the first eight needs its own model, drawing and challenge. That is too much for one idea such as "what a subnet mask is".
+**What we do.** One kit draws graphs, rows, bars and planes in the same solid style. A lesson only says what happens. Related topics share a lesson, so 166 lessons cover the 227 topics. Seven more are our own.
+**Cost.** Scenes share a look. A topic that deserves more can still become a long lesson.
+
+## 11. Our own words and pictures
+
+From the two courses we took the names of topics and the list of ideas, nothing else. The drawings, comparisons, numbers and sentences are ours.
+
+## 12. A library in groups, closed
+
+181 cards at once would bury the road. The groups are closed, sit side by side, and a search finds a lesson by its topic.

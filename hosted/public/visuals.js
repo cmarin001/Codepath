@@ -43,7 +43,7 @@ function shelf(find=''){
  const words=plainText(find).split(/\s+/).filter(Boolean)
  if(words.length){
   const hits=list.filter(l=>{const s=plainText(l.title+' '+l.line+' '+l.topics.join(' '));return words.every(w=>s.includes(w))})
-  return '<p role="status">'+hits.length+' '+T('lessons found','lecciones encontradas')+'</p><ul>'+hits.map(card).join('')+'</ul>'
+  return '<p role="status">'+hits.length+' '+(hits.length===1?T('lesson found','lección encontrada'):T('lessons found','lecciones encontradas'))+'</p><ul>'+hits.map(card).join('')+'</ul>'
  }
  const last=list.find(l=>l.id===open)
  return groups().map((g,i)=>'<details '+(last?g.ids.includes(last)?'open':'':i?'':'open')+'><summary><b>'+esc(journey.tr(g.name))+'</b> <small>'+g.ids.filter(l=>evidence(l.id).passed).length+' '+T('of','de')+' '+g.ids.length+'</small></summary><ul>'+g.ids.map(card).join('')+'</ul></details>').join('')

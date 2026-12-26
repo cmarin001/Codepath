@@ -1,5 +1,7 @@
 # Coverage and backlog
 
+> The table below describes the eight long lessons and what was planned next. Since 26 December 2026, 173 short lessons cover most of those plans: see [README.md](README.md). The Roadmap shows them on each topic.
+
 Every one of the 88 modules of the Roadmap, on 25 December 2026. "Today" comes from the curriculum. "Next" is a proposal, not a promise.
 
 - 11 modules link to at least one of the 8 visual lessons that are built and tested (evidence: `tests/visuals.cjs` and `tests/visual/see-*.png`).

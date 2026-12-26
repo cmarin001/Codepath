@@ -72,8 +72,8 @@ function draw(f,{narrow,t,hands:live}){
   const p=f.plot,H=p.h||(narrow?200:230),L=34,w=W-L-26,cut=(v,[a,b])=>Math.max(0,Math.min(1,(v-a)/(b-a))),X=v=>Math.round((L+w*cut(v,p.x))*10)/10,Y=v=>Math.round((y+8+H*(1-cut(v,p.y)))*10)/10,put=(id,x,yy,s,size)=>items.push({id,x,y:yy,z:0,svg:words(0,0,t(s),{size:14,kind:'Soft',...size})})
   items.push({id:'plane',x:0,y:0,z:0,svg:[0,.25,.5,.75,1].map(k=>`<path class="svGrid" d="M${L} ${y+8+H*k}H${L+w}M${L+w*k} ${y+8}V${y+8+H}"/>`).join('')})
   put('py',L,y+4,p.names?.[1]||'');put('px',L+w,y+H+27,p.names?.[0]||'',{at:'end'})
-  for(const [k,[tn,ps,dash]] of (p.lines||[]).entries())items.push({id:'g-'+k,x:0,y:0,z:1,svg:`<g class="svWire sv-${tone(tn)}${dash?' svDash':''}"><path d="M${ps.map(([a,b])=>X(a)+' '+Y(b)).join('L')}"/></g>`})
-  for(const [id,a,b,tn,text] of p.points||[]){const z=able.has(id)?26:text?20:15;items.push({id:'c-'+id,x:X(a)-z/2-1,y:Y(b)-z/2,z:tn==='h'||text?3:2,...hand(id,both(text||'point|punto')),svg:plate(z,z,{tone:tone(tn),deep:3})+(text?words(z/2,z/2+5,t(text),{at:'middle',size:14,kind:'Head'}):'')})}
+  for(const [k,[tn,ps,dash]] of (p.lines||[]).entries())items.push({id:'g-'+k,x:0,y:0,z:0,svg:`<g class="svWire sv-${tone(tn)}${dash?' svDash':''}"><path d="M${ps.map(([a,b])=>X(a)+' '+Y(b)).join('L')}"/></g>`})
+  for(const [id,a,b,tn,text] of p.points||[]){const z=able.has(id)?26:text?20:15;items.push({id:'c-'+id,x:X(a)-z/2-1,y:Y(b)-z/2,z:tn==='h'||text?2:1,...hand(id,both(text||'point|punto')),svg:plate(z,z,{tone:tone(tn),deep:3})+(text?words(z/2,z/2+5,t(text),{at:'middle',size:14,kind:'Head'}):'')})}
   y+=H+38
  }
  if(f.rows){

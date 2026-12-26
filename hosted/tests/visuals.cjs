@@ -164,7 +164,7 @@ await db.close?.()
      for(const [j,f] of m.frames.entries()){both(f.say,where);if(m.code&&f.line)assert(f.line<=m.code.split('\n').length,where+' line')
       for(const narrow of [false,true])for(const lang of [0,1]){
        pictures++;const d=K.draw(f,{narrow,t:tr(lang),hands:true});assert.equal(new Set(d.items.map(o=>o.id)).size,d.items.length,where+' repeats an id');assert(d.h<(narrow?900:620),where+' is too tall')
-       for(const o of d.items){assert(Number.isFinite(o.x+o.y)&&!/undefined|NaN|\[object/.test(o.svg),where+' '+o.id);for(const [,c] of o.svg.matchAll(/\bsv-(\w+)/g))assert(/^(hot|good|bad|data|message|safety|ghost|plain|edge|line|real|model)$/.test(c),where+' unknown colour '+c);const w=o.svg.match(/svFace" d="M0 0H([\d.]+)/);assert(o.x>=-6&&o.x<=d.w&&(!w||o.x+ +w[1]<=d.w+2),where+' '+o.id+' leaves the board');if(K.hands&&!narrow&&!lang&&presses<30&&o.tap){const next=K.hands.tap(o.id,i,f);if(next&&!seen.has(JSON.stringify(next))){presses++;runs.push(next)}}}
+       for(const o of d.items){assert([0,1,2].includes(o.z??1),where+' '+o.id+' is on a layer that does not exist');assert(Number.isFinite(o.x+o.y)&&!/undefined|NaN|\[object/.test(o.svg),where+' '+o.id);for(const [,c] of o.svg.matchAll(/\bsv-(\w+)/g))assert(/^(hot|good|bad|data|message|safety|ghost|plain|edge|line|real|model)$/.test(c),where+' unknown colour '+c);const w=o.svg.match(/svFace" d="M0 0H([\d.]+)/);assert(o.x>=-6&&o.x<=d.w&&(!w||o.x+ +w[1]<=d.w+2),where+' '+o.id+' leaves the board');if(K.hands&&!narrow&&!lang&&presses<30&&o.tap){const next=K.hands.tap(o.id,i,f);if(next&&!seen.has(JSON.stringify(next))){presses++;runs.push(next)}}}
       }}
     }
     if(K.hands)assert(presses,at+' says that it can be touched')

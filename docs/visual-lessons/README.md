@@ -1,6 +1,15 @@
 # Visual lessons
 
-Eight lessons on the Roadmap with living diagrams: solid pieces that jump, carry signals and change shape, and that the learner can drag, press and break. They live only on the Roadmap. The Archive and its games do not know about them.
+181 lessons on the Roadmap, under **See it working**: 8 long ones and 173 short ones.
+
+- A **long lesson** has nine parts, a prediction and a challenge. It takes 15 minutes or more.
+- A **short lesson** has two to five scenes and one question. It takes 3 to 6 minutes. Every scene has something to change or press, a sentence to remember, and each lesson starts from a picture of daily life. All are small models with fixed rules, and say so.
+
+Together the short lessons cover all 227 lessons of the two reference courses ([topics.txt](topics.txt)), and seven groups of patterns for data structures.
+
+## The long lessons
+
+Eight lessons with living diagrams: solid pieces that jump, carry signals and change shape, and that the learner can drag, press and break. They live only on the Roadmap. The Archive and its games do not know about them.
 
 | Lesson | What the learner really looks at | What the hands do | Challenge |
 |---|---|---|---|
@@ -32,7 +41,21 @@ Every lesson says **Really runs** or **Model** at the top.
 
 Only `visuals.js` loads at the start. The player, one lesson and the styles load when a lesson opens.
 
-## Add a lesson
+| `see-kit.js` | The kit for short lessons: one drawing function for graphs, rows, bars and planes, and the ways to write a scene |
+| `see-p-<pack>.js` | A pack of short lessons on one subject |
+| `visuals-list.js` | Written by `scripts/lessons.mjs` from the packs. It holds titles and topics only, so the packs load when needed |
+
+## Add a short lesson
+
+1. Write it in a pack, `see-p-<pack>.js`. A new pack needs `export const about={order,name}`; nothing else has to be registered.
+2. `lesson(title, line, topics, covers, 'figure:comparison', [scenes], [question, options, why])`. The first option is the right one; the page shuffles them. Every text is `'English|Español'`.
+3. Choose the kind of scene: `net` (messages between things), `mach` (states that the learner drives), `sim` (a calculation that answers to controls and to the hand), `web` and `row` (a map or a table to explore). The shape of a frame is described at the top of `see-kit.js`.
+4. If the scene calculates something, export the function and compare it in `tests/visuals.cjs` with an answer from outside.
+5. Run `npm run sync:site`. It also writes the list.
+
+`tests/visuals.cjs` draws every frame of every scene in both languages, wide and narrow. It refuses a missing language, a piece outside the board, an unknown colour or layer, and a hand that does nothing.
+
+## Add a long lesson
 
 1. Write `see-<id>.js` with the shape described at the top of `see-core.js`.
    - `build(inputs)` returns the frames. Each frame is complete: it never depends on the one before. That is why the timeline can jump anywhere.
@@ -53,7 +76,17 @@ The learner answers the prediction and solves the challenge. Watching is not evi
 
 A visual lesson never becomes a required unit of a module. A module that somebody finished stays finished.
 
-## Checked on 25 December 2026
+For a short lesson the right answer to its one question is enough, and the recall schedule is the same.
+
+## The short lessons, checked on 25 and 26 December 2026
+
+- 530 scenes, 59,736 drawings in the test. The parts that calculate agree with textbook examples or with a second method: scheduling, page replacement, disk heads, safe states, CRC, subnets, Booth, floating point, caches, Karnaugh maps, Hanoi, Euler, B+ trees, closures, critical paths, automata, a Turing machine, 500 compiled expressions, least squares, k-means, struct sizes, Java hashes, heaps, coins and queens.
+- In Chromium, all 173 lessons and all their scenes at 375 pixels, in Spanish and dark: no page error, no sideways scroll, no letter under 11.5 pixels. Roughly a hundred scenes were looked at by eye at 1440 pixels, most in English and light.
+- One lesson from the first scene to "Lesson passed"; a press with a finger; reduced motion; 56 to 61 frames per second in six scenes with the processor slowed four times.
+
+Not checked: the scenes by eye in every language and size, a teacher's review of the Spanish, and everything in the list below.
+
+## The long lessons, checked on 25 December 2026
 
 - `tests/visuals.cjs`: 21,412 drawings; every press and every drop on the first steps of each experiment gives data that the form accepts and the program can run; 60 random sorts against the sort of the language; 60 trees; 60 maps against every possible route; 60 payment stories; 7 kinds of damaged certificate; 40 random joins that PostgreSQL answered with the same rows.
 - In Chromium, in both languages and themes: the experiments of the first six lessons at 1440, 820 and 375 pixels, and the two new lessons at 1440 and 375. No sideways scroll. The smallest letter in a drawing is about 13 pixels.
