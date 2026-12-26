@@ -33,7 +33,7 @@ curl -fsS http://127.0.0.1:8080/healthz
 
 Expect `ok`. Forward your domain to the loopback port with HTTPS. Keep the named SQLite volume between releases. See [Node.js](#nodejs) for a deployment without Docker.
 
-Google sign-in is required by default. For the public practice experience on the [published site](https://codepath-kjr-728.russet-bass-2706.chatgpt.site/), set `CODEPATH_GUESTS=true` before launching. This opens the study interface to everyone. Guest work stays in the browser. An empty account can import local work with the learner's permission. Only signed-in accounts can use server saves. Existing ChatGPT Sites records stay in the hosted database.
+The site is open to everybody. Without an account, people can use the first part of each course and game, and their work stays in the browser. An account opens the rest and saves progress. [members.js](hosted/public/members.js) is the only list of what is free. It guides visitors and is not a security barrier: the content is public in this repository. An empty account can import local work with the learner's permission. Only signed-in accounts can use server saves. Existing ChatGPT Sites records stay in the hosted database.
 
 Smoke-test both `/` and `/learn.html`. Try `/#generics`, `/#roadmaps`, `/#ide` and `/#realm`. Sign in, save a draft, reload and check the draft. Sign out and verify the other account has its own workspace.
 

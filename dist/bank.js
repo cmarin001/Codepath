@@ -61,7 +61,7 @@ const bank=(()=>{
     <button class="outline" ${!pageIndex?'disabled':''} onclick="bank.turn(-1)">Back</button>
     <select id="drillPage" aria-label="Page">${options(Array.from({length:pages},(_,i)=>String(i+1)+' / '+pages),String(pageIndex))}</select>
     <button class="outline" ${pageIndex===pages-1?'disabled':''} onclick="bank.turn(1)">Next</button></div></div>
-    <section class="card">${found.slice(start,start+limit).map(x=>`<button class="row" onclick="bank.open(${x.id})"><span class="title">${title(x)}<br><small>${status(x)}${info(x).due?' · '+date(info(x).due):''}</small></span>
+    <section class="card">${found.slice(start,start+limit).map(x=>`<button class="row" onclick="bank.open(${x.id})"><span class="title">${members.mark('drill-'+x.id)}${title(x)}<br><small>${status(x)}${info(x).due?' · '+date(info(x).due):''}</small></span>
       <span class="tag ${x.level}">${x.level}</span><span class="meta">${x.time} min</span>${icon('next',16)}</button>`).join('')||'<p class="pad">No matching exercises yet.</p>'}</section>`
     $('#drillPage').onchange=e=>{pageIndex=+e.target.value;list()}
   }
@@ -70,6 +70,7 @@ const bank=(()=>{
     if(!item)return
     liveIDE.stop()
     history.replaceState(null,'','#drill-'+id)
+    if(members.wall('drill-'+id))return
     const record=historyData[id]??={started:true,attempts:0,streak:0}
     historyData.last=id;save()
     const {rule,filter,report}=item

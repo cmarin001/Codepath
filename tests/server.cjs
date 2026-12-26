@@ -21,11 +21,12 @@ async function check() {
     const get=(route,method='GET')=>fetch(base+route,{method,headers:{cookie}})
     const account=async()=> (await get('/auth/account')).text()
     const logout=()=>fetch(base+'/auth/logout',{method:'POST',redirect:'manual',headers:{cookie,origin}})
-    assert.equal((await get('/app.js')).status,401)
+    assert.equal((await get('/app.js')).status,200)
     assert.equal((await get('/auth/account')).status,401)
     async function attempt(fields={},source=origin,badSignature=false){
-      const page=await get('/')
+      const page=await get('/login')
       const html=await page.text()
+      assert.match(page.headers.get('content-security-policy'),/connect-src 'self'/,'the page may send the credential to its own server')
       assert.match(html,/accounts.google.com\/gsi\/client/)
       assert(!html.includes('app.js'))
       const challenge=page.headers.getSetCookie()[0].split(';')[0]
@@ -74,7 +75,7 @@ async function check() {
     assert.equal((await put(first,0,{})).status,409)
     assert.deepEqual((await progress()).values,saved)
     assert.equal((await logout()).status,303)
-    assert.equal((await get('/app.js')).status,401)
+    assert.equal((await get('/app.js')).status,200)
     assert.equal((await get('/auth/progress')).status,401)
     assert.equal((await get('/auth/profile')).status,401)
     assert.equal(await attempt({sub:'2',email:'two@example.org'}),204)

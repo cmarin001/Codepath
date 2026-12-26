@@ -7,7 +7,6 @@ services:
     read_only: true
     cap_drop: [ALL]
     environment:
-      CODEPATH_GUESTS: "${CODEPATH_GUESTS:-false}"
       APP_ORIGIN: ${APP_ORIGIN:?Set APP_ORIGIN in .env}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID in .env}
       ALLOWED_EMAILS: ${ALLOWED_EMAILS:-}

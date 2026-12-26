@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 const source=['data','topics','patterns','course','drills','ranked'].map(k=>fs.readFileSync(__dirname+'/../dist/'+k+'.js','utf8')).join('\n;')
 const data=new Map()
-const boot=(prefix='')=>vm.runInNewContext(source+'\n;({ladder,ranked})',{main:{},liveIDE:{stop(){}},stopTrace(){},campaign:{clean(){}},history:{replaceState(){}},document:{querySelectorAll:()=>[]},scrollTo(){},accountPrefix:prefix,localStorage:{getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)},esc:String,$:()=>null})
+const boot=(prefix='')=>vm.runInNewContext(source+'\n;({ladder,ranked})',{main:{},members:{wall:()=>false},liveIDE:{stop(){}},stopTrace(){},campaign:{clean(){}},history:{replaceState(){}},document:{querySelectorAll:()=>[]},scrollTo(){},accountPrefix:prefix,localStorage:{getItem:k=>data.get(k),setItem:(k,v)=>data.set(k,v)},esc:String,$:()=>null})
 const {ladder:L}=boot()
 assert.equal(L.catalog.length,3200)
 assert.equal(L.byKey.size,3200)

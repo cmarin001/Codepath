@@ -23,10 +23,8 @@ if [ ! -f .env ]; then
 DOMAIN=$domain
 # The public client ID of Google. It is not a secret.
 GOOGLE_CLIENT_ID=1005758184686-unt7cp9v1m4ua5irifghgc9hdq74nm53.apps.googleusercontent.com
-# Emails that may enter, separated by commas. Empty: anybody with a Google account.
+# Emails that may sign in, separated by commas. Empty: anybody with a Google account.
 ALLOWED_EMAILS=
-# true: visitors may practise without an account. false: everybody signs in first.
-CODEPATH_GUESTS=false
 X
   )
 fi

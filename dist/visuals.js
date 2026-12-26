@@ -27,6 +27,7 @@ async function show(id){
  journey.close();journey.halt();guides.close();player?.leave()
  if(page!==11){page=11;render()}
  at=open=id;history.replaceState(null,'',location.pathname+location.search+'#see-'+id)
+ if(members.wall('see-'+id))return
  main.innerHTML='<section id="sv">'+cpFrame.wait(T('Opening the lesson…','Abriendo la lección…'))+'</section>'
  try{
   const [see,lesson]=await Promise.all([import('./see.js'),import('./'+byId[id].file),styles('see.css')])
@@ -37,7 +38,7 @@ async function show(id){
 const mark=e=>e.due||e.weak?'↻':e.recalled?'★':e.passed?'✓':icon('play',18)
 // 'done of all' for each subject, and a search over everything. The list is long, so subjects stay closed until they are needed.
 const plainText=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
-const card=l=>'<li><button data-see="'+l.id+'"><span aria-hidden="true">'+mark(evidence(l.id))+'</span><b>'+esc(journey.tr(l.title))+'</b><small>'+esc(journey.tr(l.line))+'</small></button></li>'
+const card=l=>'<li><button data-see="'+l.id+'"><span aria-hidden="true">'+mark(evidence(l.id))+'</span>'+members.mark('see-'+l.id)+'<b>'+esc(journey.tr(l.title))+'</b><small>'+esc(journey.tr(l.line))+'</small></button></li>'
 const groups=()=>[{file:'',name:'Long lessons: start here|Lecciones largas: empieza aquí',ids:list.slice(0,8)},...visualPacks.map(p=>({...p,ids:p.lessons.map(l=>byId[l[0]])}))]
 function shelf(find=''){
  const words=plainText(find).split(/\s+/).filter(Boolean)

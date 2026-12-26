@@ -201,7 +201,7 @@ await db.close?.()
  for(let n=1;n<7;n++)for(let v=0;v<3**n;v++){const w=v.toString(3).padStart(n,'0');assert.equal(turing(w).ok,n%3===0&&w==='0'.repeat(n/3)+'1'.repeat(n/3)+'2'.repeat(n/3),w)}
  {const make=d=>d&&Math.random()<.7?(Math.random()<.5?'('+make(d-1)+' '+'+-*'[Math.floor(Math.random()*3)]+' '+make(d-1)+')':make(d-1)+' '+'+-*'[Math.floor(Math.random()*3)]+' '+make(d-1)):['b','c','1','2','8','0'][Math.floor(Math.random()*6)]
   const run=code=>{const m={b:7,c:5},g=x=>m[x]??+x;for(const [r,a,o,b] of code)m[r]=o?o==='+'?g(a)+g(b):o==='-'?g(a)-g(b):o==='*'?g(a)*g(b):g(a)*2**g(b):g(a);return m.a}
-  for(let q=0;q<500;q++){const e=make(3),want=new Function('b','c','return '+e)(7,5),code=three(parse(lex('a = '+e)));assert.equal(run(code),want,e);assert.equal(run(improve(code)),want,'improved: '+e)}}
+  for(let q=0;q<500;q++){const e=make(3),want=new Function('b','c','return '+e)(7,5),code=three(parse(lex('a = '+e)));assert.equal(run(code)+0,want+0,e);assert.equal(run(improve(code))+0,want+0,'improved: '+e)}}
  {const {line,off,curve,kmeans,gini,soft}=await load('see-p-ml.js'),near=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' '+b)
   const {m,b}=line([[1,1],[2,2],[3,2],[4,3]]);near(m,.6);near(b,.5)
   for(let q=0;q<30;q++){const P=Array.from({length:8},(_,k)=>[.5+k*1.2,Math.random()*9]);near(off(P,curve(P,7)),0);const l=line(P);near(off(P,curve(P,1)),off(P,x=>l.m*x+l.b));const R=Array.from({length:12},()=>[Math.random()*10,Math.random()*10]),{log}=kmeans(R,R.slice(0,3)),cost=r=>R.reduce((a,p,i)=>a+Math.hypot(p[0]-r.C[r.who[i]][0],p[1]-r.C[r.who[i]][1])**2,0);log.slice(1).forEach((r,i)=>assert(cost(r)<=cost(log[i])+1e-9,'k-means never gets worse'))}

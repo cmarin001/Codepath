@@ -724,13 +724,14 @@ const masterclass = (() => {
     } else {
       const saved = load()
       const next = classes.findIndex(c => !saved[c.id])
-      index = next < 0 ? 0 : next
+      index = next < 0 || !members.open('master-' + classes[next].id) ? 0 : next
     }
     modeId = classes[index].modes[0].id
     frame = 0
     picked = null
     page = 9
     history.replaceState(null, '', location.pathname + location.search + '#master-' + classes[index].id)
+    if (members.wall('master-' + classes[index].id)) return
     render()
     scrollTo(0, 0)
   }
@@ -778,7 +779,7 @@ const masterclass = (() => {
     const focus = page === 9 ? index : Math.max(0, classes.findIndex(c => !saved[c.id]))
     const done = savedCount(saved)
     return '<section class="mc mc-strip"><div class="mc-strip-head"><div><p class="eyebrow">' + tx('Ordered route · not a bookshelf', 'Ruta ordenada · no un estante') + '</p><h2>' + tx('Data structures master class', 'Clase magistral de estructuras') + '</h2><p class="mc-lead">' + tx('Nine stops, in the order to learn them. Each stop explains the structure, assigns a chapter and pages, then steps the code against the weaker choice.', 'Nueve paradas, en el orden para aprenderlas. Cada una explica la estructura, asigna un capítulo y páginas, y recorre el código contra la opción más débil.') + '</p></div><div class="mc-score"><b>' + done + '/' + classes.length + '</b><small>' + tx('stops clear', 'paradas listas') + '</small></div></div><ol class="mc-route">'
-      + classes.map((c, i) => '<li><button type="button" class="' + (i === focus ? 'on' : '') + (saved[c.id] ? ' done' : '') + '" onclick="masterclass.open(\'' + c.id + '\')"><span>' + String(i + 1).padStart(2, '0') + '</span>' + esc(tx(c.title[0], c.title[1])) + '</button></li>').join('')
+      + classes.map((c, i) => '<li><button type="button" class="' + (i === focus ? 'on' : '') + (saved[c.id] ? ' done' : '') + '" onclick="masterclass.open(\'' + c.id + '\')"><span>' + String(i + 1).padStart(2, '0') + '</span>' + members.mark('master-' + c.id) + esc(tx(c.title[0], c.title[1])) + '</button></li>').join('')
       + '</ol></section>'
   }
   function banner() {

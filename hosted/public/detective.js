@@ -106,6 +106,7 @@ async function open(){
 // ---- pages
 export function show(context){
  const same=x&&c&&context.id===c.id;x=context;state=x.load();visit++
+ if(members.wall(x.id?'case-'+x.id:'archive'))return
  const number=/^level-([1-9]\d{0,3})$/.exec(x.id)
  c=number?level(Number(number[1])):cases.find(k=>k.id===x.id)
  if(/^levels(?:-\d{1,2})?$/.test(x.id))return levelMap()
@@ -130,7 +131,7 @@ function hub(){
  '<ul class="gates">'+gates().map(([id,realm,action,name,text,state,need])=>'<li><button class="gate" data-gate="'+id+'" onclick="'+action+'"><canvas data-scene="'+realm+'" aria-hidden="true"></canvas><span class="gateBody"><b>'+name+'</b><span>'+text+'</span><small>'+state+'</small>'+(need?'<small class="gateNeed">'+icon('lock',16)+' '+need+'</small>':'')+'<em>'+T('Enter','Entrar')+' '+icon('next',18)+'</em></span></button></li>').join('')+'</ul>'+
  nightCard()+
  '<h2>'+T('Case files','Expedientes')+'</h2><ol class="dtCases">'+cases.map((k,i)=>{const done=closed(k.id),now=k===next,started=!!state.cases[k.id],lock=!done&&!now&&!started
-  return '<li class="'+(done?'done':now?'now':'')+'"><button data-case="'+k.id+'"><span class="dtNo">'+(i+1)+'</span><span><b>'+e(k.title)+'</b><small>'+e(k.where)+'</small><small class="dtLearn">'+e(k.learn)+'</small></span><em>'+(done?'✓ '+e(k.gain):now?T('Investigate →','Investigar →'):started?T('Continue →','Continuar →'):lock?T('Later in the story','Más adelante en la historia'):'')+'</em></button></li>'}).join('')+'</ol>'+
+  return '<li class="'+(done?'done':now?'now':'')+'"><button data-case="'+k.id+'"><span class="dtNo">'+(i+1)+'</span><span><b>'+members.mark('case-'+k.id)+e(k.title)+'</b><small>'+e(k.where)+'</small><small class="dtLearn">'+e(k.learn)+'</small></span><em>'+(done?'✓ '+e(k.gain):now?T('Investigate →','Investigar →'):started?T('Continue →','Continuar →'):lock?T('Later in the story','Más adelante en la historia'):'')+'</em></button></li>'}).join('')+'</ol>'+
  '<p class="dtSmall">'+T('Most cases use SQL that runs on a real PostgreSQL inside your browser. Cases 6, 7 and 10 use Oracle syntax. The first time it downloads about 6 MB. You can open any case, but the story goes in order.','La mayoría de los casos usan SQL que corre en un PostgreSQL real dentro de tu navegador. Los casos 6, 7 y 10 usan la sintaxis de Oracle. La primera vez descarga unos 6 MB. Puedes abrir cualquier caso, pero la historia va en orden.')+'</p></div></section>'
  bindCases()
  import('./scenery.js').then(m=>x.root.querySelectorAll('[data-scene]').forEach((c,i)=>setTimeout(()=>m.gate(c,c.closest('[data-gate]').dataset.gate,c.dataset.scene,archive.record),30*i+30)),()=>{})

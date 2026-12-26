@@ -24,7 +24,7 @@ curl -fsSLO https://raw.githubusercontent.com/cmarin001/Codepath/main/deploy/set
 sudo bash setup.sh your-domain
 ```
 
-Open `https://your-domain` and sign in.
+Open `https://your-domain`. Anybody can look around; choose **Sign in with Google** to open your account.
 
 ## Settings
 
@@ -32,8 +32,7 @@ They are in `/opt/codepath/.env`. After a change, run `sudo bash setup.sh your-d
 
 | Name | Meaning |
 |---|---|
-| `ALLOWED_EMAILS` | Emails that may enter, separated by commas. Empty: anybody with a Google account |
-| `CODEPATH_GUESTS` | `true` lets visitors practise without an account |
+| `ALLOWED_EMAILS` | Emails that may sign in, separated by commas. Empty: anybody with a Google account. Everybody may visit without an account |
 | `GOOGLE_CLIENT_ID` | The public ID of your Google client. It is not a secret |
 
 Changes to `compose.yaml`, `Caddyfile` or `update.sh` do not travel inside the image. Run `setup.sh` again to install them.

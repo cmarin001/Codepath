@@ -15,7 +15,6 @@ services:
       APP_ORIGIN: https://${DOMAIN:?Set DOMAIN in .env}
       GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:?Set GOOGLE_CLIENT_ID in .env}
       ALLOWED_EMAILS: ${ALLOWED_EMAILS:-}
-      CODEPATH_GUESTS: "${CODEPATH_GUESTS:-false}"
     volumes:
       - accounts:/data
     logging: *logs
