@@ -8,26 +8,26 @@ Topics that mean the same are merged into one row.
 | Coverage | Required topics | Optional topics | Total |
 |---|---:|---:|---:|
 | Full lesson, all 13 steps | 9 | 0 | 9 |
-| Practice: guide plus an exercise or lab, no 13-step lesson | 207 | 1 | 208 |
-| Guide: short explanation, example or mistake, and one question | 483 | 232 | 715 |
+| Practice: guide plus an exercise or lab, no 13-step lesson | 213 | 2 | 215 |
+| Guide: short explanation, example or mistake, and one question | 477 | 231 | 708 |
 | Gap: verified reading only | 0 | 0 | 0 |
 | **All** | 699 | 233 | 932 |
 
 | Roadmap | Topics | Full lesson | Practice | Guide | Gap |
 |---|---:|---:|---:|---:|---:|
-| Backend | 153 | 7 | 36 | 110 | 0 |
+| Backend | 153 | 7 | 38 | 108 | 0 |
 | System Design | 127 | 2 | 40 | 85 | 0 |
 | Java | 88 | 0 | 39 | 49 | 0 |
 | Kotlin | 145 | 0 | 50 | 95 | 0 |
 | Backend Performance | 44 | 0 | 19 | 25 | 0 |
-| Computer Science | 127 | 2 | 33 | 92 | 0 |
+| Computer Science | 127 | 2 | 39 | 86 | 0 |
 | Software Design and Architecture | 75 | 0 | 24 | 51 | 0 |
 | API Design | 82 | 4 | 19 | 59 | 0 |
 | TypeScript | 45 | 0 | 1 | 44 | 0 |
 | Node.js | 57 | 0 | 0 | 57 | 0 |
 | Shell and Bash | 56 | 0 | 11 | 45 | 0 |
 | Design System | 40 | 0 | 1 | 39 | 0 |
-| Core concepts | 113 | 4 | 40 | 69 | 0 |
+| Core concepts | 113 | 4 | 41 | 68 | 0 |
 
 "Practice" means related Codepath work exists. It does not mean the topic is taught completely. "Guide" means the topic has a page to read and one question, but nothing to build.
 
@@ -49,8 +49,8 @@ Topics that mean the same are merged into one row.
 | 1 | The Java path | Stream API | Java | Practice | Lesson: Stream collectors; Challenges: Stream filtering | [The Java 8 Stream API Tutorial](https://www.baeldung.com/java-8-streams) |
 | 1 | The Java path | Strings and Methods | Java | Guide | None | [Strings](https://dev.java/learn/language/constructs/numbers-strings/strings/) |
 | 1 | The Java path | Type Casting | Java | Guide | None | [Type Casting in Java: Everything You Need to Know](https://www.simplilearn.com/tutorials/java-tutorial/type-casting-in-java) |
-| 1 | The Java path | Variables and Scopes | Java | Practice | Lesson: Variables and types | [Java Variable Scope](https://www.baeldung.com/java-variable-scope) |
-| 1 | Kotlin foundations | Arrays in Kotlin | Kotlin | Practice | Challenges: Array offsets | [Arrays](https://kotlinlang.org/docs/arrays.html) |
+| 1 | The Java path | Variables and Scopes | Java | Practice | Lesson: Variables and types; Visual lesson: Values, references and memory | [Java Variable Scope](https://www.baeldung.com/java-variable-scope) |
+| 1 | Kotlin foundations | Arrays in Kotlin | Kotlin | Practice | Challenges: Array offsets; Visual lesson: Values, references and memory | [Arrays](https://kotlinlang.org/docs/arrays.html) |
 | 1 | Kotlin foundations | Booleans | Kotlin | Guide | None | [Booleans](https://kotlinlang.org/docs/booleans.html) |
 | 1 | Kotlin foundations | break & continue | Kotlin | Guide | None | [Break and continue labels](https://kotlinlang.org/docs/returns.html#break-and-continue-labels) |
 | 1 | Kotlin foundations | Characters | Kotlin | Guide | None | [Characters](https://kotlinlang.org/docs/characters.html) |
@@ -76,8 +76,8 @@ Topics that mean the same are merged into one row.
 | 1 | Kotlin foundations | Strings | Kotlin | Guide | None | [Strings](https://kotlinlang.org/docs/strings.html) |
 | 1 | Kotlin foundations | Type Inference | Kotlin | Practice | Challenges: Type inference | [Type inference](https://kotlinlang.org/spec/type-inference.html) |
 | 1 | Kotlin foundations | Unsigned Integers | Kotlin | Guide | None | [Unsigned integer types](https://kotlinlang.org/docs/unsigned-integer-types.html) |
-| 1 | Kotlin foundations | val vs var | Kotlin | Practice | Lesson: Variables and types; Challenges: Immutable bindings | [Variables](https://kotlinlang.org/docs/basic-syntax.html#variables) |
-| 1 | Kotlin foundations | Variables | Kotlin | Practice | Lesson: Variables and types | [Kotlin Programming Basics for Beginners (freeCodeCamp)](https://www.freecodecamp.org/news/kotlin-programming-basics-for-beginners/) |
+| 1 | Kotlin foundations | val vs var | Kotlin | Practice | Lesson: Variables and types; Challenges: Immutable bindings; Visual lesson: Values, references and memory | [Variables](https://kotlinlang.org/docs/basic-syntax.html#variables) |
+| 1 | Kotlin foundations | Variables | Kotlin | Practice | Lesson: Variables and types; Visual lesson: Values, references and memory | [Kotlin Programming Basics for Beginners (freeCodeCamp)](https://www.freecodecamp.org/news/kotlin-programming-basics-for-beginners/) |
 | 1 | Kotlin foundations | when | Kotlin | Practice | Lesson: Control flow with when; Challenges: Ordered branches | [When expressions and statements](https://kotlinlang.org/docs/control-flow.html#when-expressions-and-statements) |
 | 1 | Kotlin foundations | while | Kotlin | Practice | Challenges: Running totals | [While Loops](https://kotlinlang.org/docs/control-flow.html#while-loops) |
 | 1 | Kotlin foundations | Why use Kotlin | Kotlin | Guide | None | [Kotlin VS Java – What’s the Difference? (freeCodeCamp)](https://www.freecodecamp.org/news/kotlin-vs-java-whats-the-difference/) |
@@ -204,7 +204,7 @@ Topics that mean the same are merged into one row.
 | 3 | Harder algorithms and limits (optional) | Basic Math Skills | Computer Science | Guide | None | [Discrete Mathematics By IIT Ropar NPTEL](https://nptel.ac.in/courses/106106183) |
 | 3 | Harder algorithms and limits (optional) | Cache Eviction: LRU, LFU and MFU | Computer Science | Guide | None | [1117. Data Structure - LFU Cache](https://jojozhuang.github.io/algorithm/data-structure-lfu-cache/) |
 | 3 | Harder algorithms and limits (optional) | Combinatorics | Computer Science | Guide | None | [Probability and Combinatorics - Khan Academy](https://www.khanacademy.org/math/probability/probability-and-combinatorics-topic) |
-| 3 | Harder algorithms and limits (optional) | Complexity Classes | Computer Science | Guide | None | [Complexity: P, NP, NP-completeness, Reductions](https://www.youtube.com/watch?v=eHZifpgyH_4&list=PLUl4u3cNGP6317WaSNfmCvGym2ucw3oGp&index=22) |
+| 3 | Harder algorithms and limits (optional) | Complexity Classes | Computer Science | Practice | Visual lesson: Big O and growth | [Complexity: P, NP, NP-completeness, Reductions](https://www.youtube.com/watch?v=eHZifpgyH_4&list=PLUl4u3cNGP6317WaSNfmCvGym2ucw3oGp&index=22) |
 | 3 | Harder algorithms and limits (optional) | Famous Hard Problems | Computer Science | Guide | None | [Traveling Salesman Problem](https://en.wikipedia.org/wiki/Travelling_salesman_problem) |
 | 3 | Harder algorithms and limits (optional) | Huffman Coding | Computer Science | Guide | None | [Huffman Coding](https://www.programiz.com/dsa/huffman-coding) |
 | 3 | Harder algorithms and limits (optional) | Knuth-Morris-Pratt and Boyer-Moore | Computer Science | Guide | None | [Boyer-Moore String-search Algorithm](https://en.wikipedia.org/wiki/Boyer%E2%80%93Moore_string-search_algorithm) |
@@ -214,8 +214,8 @@ Topics that mean the same are merged into one row.
 | 3 | Harder algorithms and limits (optional) | Rabin-Karp Algorithm | Computer Science | Guide | None | [Rabin Karps Algorithm](https://www.coursera.org/lecture/data-structures/rabin-karps-algorithm-c0Qkw) |
 | 3 | Harder algorithms and limits (optional) | String Search | Computer Science | Guide | None | [String-searching Algorithm](https://en.wikipedia.org/wiki/String-searching_algorithm) |
 | 3 | Harder algorithms and limits (optional) | Suffix Arrays | Computer Science | Guide | None | [Suffix Arrays - Princeton University](https://algs4.cs.princeton.edu/63suffix/) |
-| 3 | Data structures and algorithms | Asymptotic Notation | Computer Science | Guide | None | [Asymptotic Analysis: Big-O Notation and More](https://www.programiz.com/dsa/asymptotic-notations) |
-| 3 | Data structures and algorithms | Big O | Computer Science | Practice | Challenges: Pair enumeration | [Big O Notation Explained with Examples (freeCodeCamp)](https://www.freecodecamp.org/news/big-o-notation-explained-with-examples/) |
+| 3 | Data structures and algorithms | Asymptotic Notation | Computer Science | Practice | Visual lesson: Big O and growth | [Asymptotic Analysis: Big-O Notation and More](https://www.programiz.com/dsa/asymptotic-notations) |
+| 3 | Data structures and algorithms | Big O | Computer Science | Practice | Challenges: Pair enumeration; Visual lesson: Big O and growth | [Big O Notation Explained with Examples (freeCodeCamp)](https://www.freecodecamp.org/news/big-o-notation-explained-with-examples/) |
 | 3 | Data structures and algorithms | Binary Search | Computer Science, Core concepts | Practice | Lesson: Binary search; Challenges: Lower bound | [Binary Search - Khan Academy](https://www.khanacademy.org/computing/computer-science/algorithms/binary-search/a/binary-search) |
 | 3 | Data structures and algorithms | Bubble, Selection and Insertion Sort | Computer Science | Guide | None | [Bubble Sort Algorithm](https://www.programiz.com/dsa/bubble-sort) |
 | 3 | Data structures and algorithms | Common Algorithms | Computer Science | Practice | Lesson: Binary search; Lesson: Two pointers | [Learn Data Structures and Algorithms – Introduction and Learning Resources (freeCodeCamp)](https://www.freecodecamp.org/news/learn-data-structures-and-algorithms/) |
@@ -228,10 +228,10 @@ Topics that mean the same are merged into one row.
 | 3 | Data structures and algorithms | Intervals | Core concepts | Guide | None | [Greedy Algorithms with Sorting · USACO Guide](https://usaco.guide/silver/greedy-sorting) |
 | 3 | Data structures and algorithms | Linear Search | Computer Science | Guide | None | [Linear Search](https://www.programiz.com/dsa/linear-search) |
 | 3 | Data structures and algorithms | Linked List | Computer Science | Guide | None | [Singly Linked Lists](https://www.coursera.org/lecture/data-structures/singly-linked-lists-kHhgK) |
-| 3 | Data structures and algorithms | Merge Sort | Computer Science | Guide | None | [Merge Sort in Python: Step-by-Step Guide + Code](https://roadmap.sh/python/merge-sort) |
+| 3 | Data structures and algorithms | Merge Sort | Computer Science | Practice | Visual lesson: Merge sort, step by step | [Merge Sort in Python: Step-by-Step Guide + Code](https://roadmap.sh/python/merge-sort) |
 | 3 | Data structures and algorithms | Prefix Sum | Core concepts | Practice | Challenges: Running totals | [Introduction to Prefix Sums · USACO Guide](https://usaco.guide/silver/prefix-sums) |
 | 3 | Data structures and algorithms | Quick Sort | Computer Science | Guide | None | [Quick Sort Implementation in Python](https://github.com/jwasham/practice-python/blob/master/quick_sort/quick_sort.py) |
-| 3 | Data structures and algorithms | Recursion and Tail Recursion | Computer Science | Guide | None | [Tail vs Non-Tail Recursion](https://www.baeldung.com/cs/tail-vs-non-tail-recursion) |
+| 3 | Data structures and algorithms | Recursion and Tail Recursion | Computer Science | Practice | Visual lesson: Merge sort, step by step | [Tail vs Non-Tail Recursion](https://www.baeldung.com/cs/tail-vs-non-tail-recursion) |
 | 3 | Data structures and algorithms | Sliding Window | Core concepts | Practice | Challenges: Sliding window | [Sliding Window · USACO Guide](https://usaco.guide/gold/sliding-window) |
 | 3 | Data structures and algorithms | Two Pointers | Core concepts | Practice | Lesson: Two pointers; Challenges: Two pointers | [Two Pointers · USACO Guide](https://usaco.guide/silver/two-pointers) |
 | 3 | Graphs and paths | A* Algorithm | Computer Science | Guide | None | [Introduction to the A* Algorithm - Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html) |
@@ -432,7 +432,7 @@ Topics that mean the same are merged into one row.
 | 5 | How a computer works | How Computers Work | Computer Science | Guide | None | [How CPU Executes A Program](https://www.youtube.com/watch?v=XM4lGflQFvA) |
 | 5 | How a computer works | How CPU Executes Programs | Computer Science | Guide | None | [Instruction and Programs](https://nerdfighteria.info/v/zltgXvg6r3k/) |
 | 5 | How a computer works | Locks, Mutexes and Semaphores | Computer Science | Practice | Lesson: Deadlock prevention; Challenges: Critical section; Challenges: Permit pool | [Semaphore (programming)](https://en.wikipedia.org/wiki/Semaphore_(programming)) |
-| 5 | How a computer works | Memory Management | Computer Science | Guide | None | [MIT 6.004 L15: The Memory Hierarchy](https://www.youtube.com/watch?v=vjYF_fAZI5E&list=PLrRW1w6CGAcXbMtDFj205vALOGmiRc82-&index=24) |
+| 5 | How a computer works | Memory Management | Computer Science | Practice | Visual lesson: Values, references and memory | [MIT 6.004 L15: The Memory Hierarchy](https://www.youtube.com/watch?v=vjYF_fAZI5E&list=PLrRW1w6CGAcXbMtDFj205vALOGmiRc82-&index=24) |
 | 5 | How a computer works | Process Forking | Computer Science | Guide | None | [Understanding fork() system call for new process creation](https://www.youtube.com/watch?v=PwxTbksJ2fo) |
 | 5 | How a computer works | Processes vs Threads | Computer Science | Practice | Lesson: Thread visibility | [Operating Systems and System Programming](https://archive.org/details/ucberkeley-webcast-PL-XXv-cvA_iBDyz-ba4yDskqMDY6A1w_c) |
 | 5 | How a computer works | Registers and RAM | Computer Science | Guide | None | [RAM vs. Registers - What's the Difference?](https://thisvsthat.io/ram-vs-registers) |
@@ -565,7 +565,7 @@ Topics that mean the same are merged into one row.
 | 7 | Transactions, indexes and schema change | Database Management | Core concepts | Guide | None | [Managing Databases · PostgreSQL](https://www.postgresql.org/docs/current/managing-databases.html) |
 | 7 | Transactions, indexes and schema change | Denormalization | System Design, Backend Performance | Guide | None | [Denormalization](https://en.wikipedia.org/wiki/Denormalization) |
 | 7 | Transactions, indexes and schema change | Failure Modes | Backend | Practice | Architecture: Prevent a double debit | [Database Failure Modes](https://roadmap.sh/ai/course/database-failure-modes-prevention-and-recovery) |
-| 7 | Transactions, indexes and schema change | Join Optimization | Backend Performance | Practice | Lesson: Outer joins; Challenges: Inner join; Challenges: Left join | [Controlling the Planner with Explicit JOIN Clauses](https://www.postgresql.org/docs/current/explicit-joins.html) |
+| 7 | Transactions, indexes and schema change | Join Optimization | Backend Performance | Practice | Lesson: Outer joins; Challenges: Inner join; Challenges: Left join; Visual lesson: SQL joins | [Controlling the Planner with Explicit JOIN Clauses](https://www.postgresql.org/docs/current/explicit-joins.html) |
 | 7 | Transactions, indexes and schema change | Lazy, Eager and Batch Loading | Backend Performance | Guide | None | [Hibernate ORM user guide: fetching](https://docs.jboss.org/hibernate/orm/current/userguide/html_single/Hibernate_User_Guide.html) |
 | 7 | Transactions, indexes and schema change | Migrations | Backend | Guide | None | [Schema migration](https://en.wikipedia.org/wiki/Schema_migration) |
 | 7 | Transactions, indexes and schema change | More about Databases | Backend, System Design, Computer Science | Practice | Architecture: Prevent a double debit | [Oracle: What is a Database?](https://www.oracle.com/database/what-is-database/) |
@@ -604,7 +604,7 @@ Topics that mean the same are merged into one row.
 | 7 | Relational databases and SQL | GROUP BY | Core concepts | Practice | Challenges: Grouping | [Aggregate Functions · PostgreSQL](https://www.postgresql.org/docs/current/tutorial-agg.html) |
 | 7 | Relational databases and SQL | HAVING | Core concepts | Practice | Challenges: Having | [Table Expressions · PostgreSQL](https://www.postgresql.org/docs/current/queries-table-expressions.html) |
 | 7 | Relational databases and SQL | INSERT | Core concepts | Guide | None | [Inserting Data · PostgreSQL](https://www.postgresql.org/docs/current/dml-insert.html) |
-| 7 | Relational databases and SQL | JOIN | Core concepts | Practice | Challenges: Inner join; Challenges: Left join | [Joins Between Tables · PostgreSQL](https://www.postgresql.org/docs/current/tutorial-join.html) |
+| 7 | Relational databases and SQL | JOIN | Core concepts | Practice | Challenges: Inner join; Challenges: Left join; Visual lesson: SQL joins | [Joins Between Tables · PostgreSQL](https://www.postgresql.org/docs/current/tutorial-join.html) |
 | 7 | Relational databases and SQL | LIMIT and OFFSET | Core concepts | Practice | Challenges: Pagination | [LIMIT and OFFSET · PostgreSQL](https://www.postgresql.org/docs/current/queries-limit.html) |
 | 7 | Relational databases and SQL | NULL in SQL | Core concepts | Practice | Challenges: Null handling | [Comparison Functions and Operators · PostgreSQL](https://www.postgresql.org/docs/current/functions-comparison.html) |
 | 7 | Relational databases and SQL | PostgreSQL | Backend | Practice | Challenges: Inner join | [PostgreSQL Course for Beginners (freeCodeCamp)](https://www.freecodecamp.org/news/posgresql-course-for-beginners/) |
@@ -818,7 +818,7 @@ Topics that mean the same are merged into one row.
 | 12 | Work in the background | Asynchronism | System Design | Practice | Architecture: Absorb a burst of jobs | [Little's law](https://en.wikipedia.org/wiki/Little%27s_law) |
 | 12 | Work in the background | Background Jobs | System Design, Backend Performance | Practice | Architecture: Absorb a burst of jobs | [Background Jobs - Best Practices](https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs) |
 | 12 | Work in the background | Event-Driven | System Design, Software Design and Architecture, API Design | Practice | Message lab | [Background Jobs - Event Driven Triggers](https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs#event-driven-triggers) |
-| 12 | Work in the background | Idempotent Operations | System Design, API Design, Core concepts | Practice | Challenges: Idempotent POST; Architecture: Prevent a double debit | [Idempotent requests (Stripe API)](https://docs.stripe.com/api/idempotent_requests) |
+| 12 | Work in the background | Idempotent Operations | System Design, API Design, Core concepts | Practice | Challenges: Idempotent POST; Architecture: Prevent a double debit; Visual lesson: Paying once: idempotency | [Idempotent requests (Stripe API)](https://docs.stripe.com/api/idempotent_requests) |
 | 12 | Work in the background | Returning Results | System Design | Guide | None | [Returning Results - Background Jobs](https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs#returning-results) |
 | 12 | Work in the background | Schedule Driven | System Design | Guide | None | [Schedule Driven - Background Jobs](https://learn.microsoft.com/en-us/azure/architecture/best-practices/background-jobs#schedule-driven-triggers) |
 | 12 | Work in the background | Task Queues | System Design, Core concepts | Practice | Architecture: Absorb a burst of jobs | [Celery - Distributed Task Queue](https://docs.celeryq.dev/en/stable/) |
@@ -904,7 +904,7 @@ Topics that mean the same are merged into one row.
 | 13 | Web security | Dependency Updates | Backend Performance | Guide | None | [Vulnerable and outdated components (OWASP)](https://owasp.org/Top10/2021/A06_2021-Vulnerable_and_Outdated_Components/) |
 | 13 | Web security | Gatekeeper | System Design | Guide | None | [Gatekeeper pattern](https://learn.microsoft.com/en-us/azure/architecture/patterns/gatekeeper) |
 | 13 | Web security | Hashing, Encryption and Encoding | Computer Science | Guide | None | [Hashing Algorithm Overview:](https://www.okta.com/identity-101/hashing-algorithms/) |
-| 13 | Web security | HTTPS | Backend, Computer Science, Core concepts | Guide | None | [How HTTPS works (comic)](https://howhttps.works/) |
+| 13 | Web security | HTTPS | Backend, Computer Science, Core concepts | Practice | Visual lesson: How a browser trusts a certificate | [How HTTPS works (comic)](https://howhttps.works/) |
 | 13 | Web security | MD5 | Backend | Guide | None | [Wikipedia - MD5](https://en.wikipedia.org/wiki/MD5) |
 | 13 | Web security | OWASP Risks | Backend, Computer Science | Guide | None | [OWASP](https://owasp.org/) |
 | 13 | Web security | Public Key Cryptography | Computer Science | Guide | None | [Public-key Cryptography](https://en.wikipedia.org/wiki/Public-key_cryptography) |
@@ -912,7 +912,7 @@ Topics that mean the same are merged into one row.
 | 13 | Web security | Security Audits | Backend Performance | Guide | None | [Application Security Verification Standard (OWASP)](https://owasp.org/www-project-application-security-verification-standard/) |
 | 13 | Web security | Server Security | Backend | Guide | None | [What is a hardened server?](https://www.sophos.com/en-us/cybersecurity-explained/what-is-server-hardening) |
 | 13 | Web security | SHA | Backend | Guide | None | [What is SHA?](https://www.encryptionconsulting.com/education-center/what-is-sha/) |
-| 13 | Web security | SSL/TLS | Backend | Guide | None | [Wikipedia - SSL/TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) |
+| 13 | Web security | SSL/TLS | Backend | Practice | Visual lesson: How a browser trusts a certificate | [Wikipedia - SSL/TLS](https://en.wikipedia.org/wiki/Transport_Layer_Security) |
 | 13 | Web security | Web Security | Backend, System Design, Computer Science | Guide | None | [OWASP Web Application Security Testing Checklist](https://github.com/0xRadi/OWASP-Web-Checklist) |
 | 14 | Architecture and system design | Architectural Patterns | Backend, Computer Science, Software Design and Architecture | Practice | Architecture: Survive a traffic spike | [The Software Architecture Handbook (freeCodeCamp)](https://www.freecodecamp.org/news/an-introduction-to-software-architecture-patterns/) |
 | 14 | Architecture and system design | Architectural Styles | Computer Science, Software Design and Architecture | Guide | None | [List of Software Architecture Styles and Patterns](https://en.wikipedia.org/wiki/List_of_software_architecture_styles_and_patterns) |

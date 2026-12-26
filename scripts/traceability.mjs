@@ -5,8 +5,8 @@ import {fileURLToPath} from 'node:url'
 import {parse} from './guides.mjs'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const read=f=>readFileSync('hosted/public/'+f,'utf8')
-const {C,R,L,lessons,missions,topics,terminal}=runInNewContext('const $=()=>null;'+['resources.js','concepts.js','curriculum.js','mindset.js','data.js','missions.js','topics.js','patterns.js','terminal.js'].map(read).join('\n;')+
- '\n;({C:curriculum,R:roadmapSource,L:journeyLessons,lessons,missions,topics:subjectData,terminal:terminalLab.lessons})',{preferences:{values:{language:'en'}},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:()=>null}})
+const {C,V,R,L,lessons,missions,topics,terminal}=runInNewContext('const $=()=>null;'+['resources.js','concepts.js','curriculum.js','mindset.js','data.js','missions.js','topics.js','patterns.js','terminal.js','visuals.js'].map(read).join('\n;')+
+ '\n;({C:curriculum,V:visuals,R:roadmapSource,L:journeyLessons,lessons,missions,topics:subjectData,terminal:terminalLab.lessons})',{preferences:{values:{language:'en'}},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:()=>null}})
 const en=s=>s.split('|')[0],cell=s=>s.replaceAll('|','\\|')
 function name(x){
  const [k,id]=x.split(':')
@@ -14,6 +14,7 @@ function name(x){
  if(k==='n')return 'Full lesson: '+en(L.find(l=>l.id===id).title)
  if(k==='l')return 'Lesson: '+lessons[id].title
  if(k==='m')return 'Architecture: '+missions[id].title
+ if(k==='v')return 'Visual lesson: '+en(V.byId[id].title)
  if(k==='t')return 'Terminal: '+terminal[id].name
  const [m,t]=id.split('.');return 'Challenges: '+topics[m][t].name
 }
