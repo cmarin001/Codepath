@@ -28,6 +28,7 @@ const starRow=r=>'<span class="qsStars" aria-label="'+R.marks(r)+' / 3">'+[1,2,4
 
 export function show(ctx){
  leave();x=ctx;s=load()
+ if(members.wall(location.hash))return
  if(location.hash.startsWith('#motiff-garden'))return moonlit(location.hash.slice(15))
  const h=location.hash.slice(1).replace(/^motiff-?/,''),l=/^w\d+-\d{3}$/.test(h)&&byId(h)
  L=null
@@ -54,7 +55,7 @@ function map(){
  '<button class="gdCard" data-go="garden"><img src="'+film.poster+'" alt=""><span><b>'+e(garden.home.name)+'</b><small>'+T('An animated short and three missions. ','Un corto animado y tres misiones. ')+e(garden.home.learn)+'</small></span></button>'+
  (review.length?'<div class="qsNote"><b>'+T('Worth another look','Vale la pena repasar')+'</b><p>'+review.map(c=>e(concepts[c][0])).join(' · ')+'</p></div>':'')+
  '<ol class="qsWorlds">'+worlds.map((w,i)=>{const r=R.world(s,i+1,know),n=r.built?R.count(s,i+1):0
-  return '<li class="'+(r.open?'open':r.built?'shut':'later')+' '+(w.id||'')+'"><'+(r.built?'button data-go="'+(i+1)+'"':'div')+'><span class="qsView"><img loading="lazy" src="'+place(i+1)+'" alt=""><img loading="lazy" class="qsFoe" src="'+face(i+1,true)+'" alt=""><span class="qsNum">'+(i+1)+'</span></span><span><b>'+e(w.name)+'</b><small>'+e(w.learn)+'</small><small class="qsGuard">'+T('Guarded by ','Lo guarda: ')+e(foes[i].boss[0])+'</small></span><em>'+(r.open?n+' / 100':r.built?icon('lock',16)+' '+T('Locked','Cerrado'):T('Not built yet','Aún sin construir'))+'</em></'+(r.built?'button':'div')+'></li>'}).join('')+'</ol>')
+  return '<li class="'+(r.open?'open':r.built?'shut':'later')+' '+(w.id||'')+'"><'+(r.built?'button data-go="'+(i+1)+'"':'div')+'><span class="qsView"><img loading="lazy" src="'+place(i+1)+'" alt=""><img loading="lazy" class="qsFoe" src="'+face(i+1,true)+'" alt=""><span class="qsNum">'+(i+1)+'</span></span><span><b>'+e(w.name)+'</b><small>'+e(w.learn)+'</small><small class="qsGuard">'+T('Guarded by ','Lo guarda: ')+e(foes[i].boss[0])+'</small></span><em>'+(r.open?members.mark('motiff-'+(i+1))+n+' / 100':r.built?icon('lock',16)+' '+T('Locked','Cerrado'):T('Not built yet','Aún sin construir'))+'</em></'+(r.built?'button':'div')+'></li>'}).join('')+'</ol>')
  $('[data-hub]').onclick=()=>x.hub()
 }
 // ---- the garden: a short film and three missions. Each one opens the next.

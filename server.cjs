@@ -6,7 +6,6 @@ const zlib = require('node:zlib')
 
 const types = { '.svg': 'image/svg+xml', '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.mp4': 'video/mp4', '.bin': 'application/octet-stream', '.woff2': 'font/woff2' }
 function createServer(options) {
-  const guests = (options?.env ?? process.env).CODEPATH_GUESTS === 'true'
   const auth = require('./auth.cjs')(options)
   const login = fs.readFileSync(path.join(__dirname,'login.html'),'utf8')
   const directory = path.join(__dirname, 'dist')
@@ -46,14 +45,14 @@ function createServer(options) {
     let body = entry.body
     if(entry.type==='text/html'){
       const nonce = require('node:crypto').randomBytes(24).toString('base64')
-      if(!person && (!guests || route==='/login')){
+      if(!person && route==='/login'){
         const challenge=auth.begin(res)
-        res.setHeader('Content-Security-Policy',`default-src 'none'; script-src 'nonce-${nonce}' https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; connect-src https://accounts.google.com/gsi/; img-src https://*.googleusercontent.com data:; base-uri 'none'; frame-ancestors 'none'`)
+        res.setHeader('Content-Security-Policy',`default-src 'none'; script-src 'nonce-${nonce}' https://accounts.google.com/gsi/; style-src 'unsafe-inline' https://accounts.google.com/gsi/; frame-src https://accounts.google.com/gsi/; connect-src 'self' https://accounts.google.com/gsi/; img-src https://*.googleusercontent.com data:; base-uri 'none'; frame-ancestors 'none'`)
         body=Buffer.from(login.replace('CLIENT_VALUE',challenge.client).replace('NONCE_VALUE',nonce).replace('LOGIN_VALUE',challenge.nonce))
       }else if(person){
         body=Buffer.from(body.toString().replace('<head>',`<head><meta name="learner" content="${person.account}">`))
       }
-    }else if(!guests&&!person&&entry.type!=='text/plain')return res.writeHead(401).end()
+    }
     if (entry.zip) {
       res.setHeader('Vary','Accept-Encoding')
       if (/\bgzip\b/.test(req.headers['accept-encoding'] || '')) {

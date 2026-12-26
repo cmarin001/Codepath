@@ -41,7 +41,8 @@ async function design(){
 // The ten founding missions and the two laboratories are rooms of the same gate.
 const bench=()=>/^#era-(?:founder-([1-9]|10)|(flow|messages))$/.exec(location.hash)
 function studio(){
- game?.leave();era?.leave();const [,n,lab]=bench()
+ game?.leave();era?.leave();if(members.wall(location.hash))return
+ const [,n,lab]=bench()
  document.querySelector('#eraBack')?.remove();main.insertAdjacentHTML('beforebegin','<p id="eraBack" translate="no"><button class="outline" onclick="go(12,\'#era-founders\')">← '+T('Designing the New Era','Diseñar la nueva era')+'</button></p>')
  if(lab)campaign[lab]();else campaign.open(n-1)
 }

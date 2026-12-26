@@ -233,6 +233,7 @@ const ranked=(()=>{
    </section>`
  }
  function show(edit=false){
+   if(members.wall('ranked'))return
    liveIDE.stop();stopTrace();campaign.clean()
    page=10;choosing=edit
    history.replaceState(null,'','#ranked')

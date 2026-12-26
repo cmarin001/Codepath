@@ -1,5 +1,10 @@
 
 const learnerTag=document.querySelector?.('meta[name="learner"]')
+// Sessions end after some hours. A browser that used an account asks for it again, so nobody mistakes the guest page for lost progress.
+try{
+  if(learnerTag)localStorage.setItem('cp-signed','1')
+  else if(localStorage.getItem('cp-signed')&&location.protocol.startsWith('http'))location.replace('/login'+location.hash)
+}catch{}
 if(learnerTag){
   globalThis.accountPrefix='learner:'+learnerTag.content+':'
   const es=preferences.values.language==='es'
@@ -69,6 +74,7 @@ if(learnerTag){
     form.onsubmit=async event=>{
       event.preventDefault()
       if(globalThis.saveProgress&&!await globalThis.saveProgress()&&!confirm('Leave with changes still pending?'))return
+      try{localStorage.removeItem('cp-signed')}catch{}
       if(!channel){form.submit();return}
       try{
         const response=await fetch('/auth/logout',{method:'POST',redirect:'manual'})

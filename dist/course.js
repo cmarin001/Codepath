@@ -267,7 +267,7 @@ function list(m,choice){
    prior[m]=f.value;selected[m]=q.value
    const match=e=>(f.value==='All'||f.value===e.level||({Unfinished:!record(e).passed,Passed:record(e).passed,Retry:record(e).retry,Due:due(e)})[f.value])&&((e.i+1)+' '+e.title+' '+e.topic.name+' '+localeText(e.title)).toLowerCase().includes(q.value.trim().toLowerCase())
    const rows=catalog[m].filter(match)
-   $('#cpRows').innerHTML=rows.map((e,j)=>(j===0||rows[j-1].level!==e.level?'<h2>'+e.level+'</h2>':'')+`<button class="card cpRow" onclick="course.open(${m},${e.i})"><b>#${e.i+1}</b><span>${esc(e.title)}</span><small>${record(e).retry?'Retry':due(e)?'Review due':record(e).passed?'✓ Passed':(8+e.stage*3)+' min'}</small></button>`).join('')||'<p>No exercises match this filter.</p>'
+   $('#cpRows').innerHTML=rows.map((e,j)=>(j===0||rows[j-1].level!==e.level?'<h2>'+e.level+'</h2>':'')+`<button class="card cpRow" onclick="course.open(${m},${e.i})"><b>#${e.i+1}</b><span>${members.mark('module-'+(m+1)+'-'+(e.i+1))}${esc(e.title)}</span><small>${record(e).retry?'Retry':due(e)?'Review due':record(e).passed?'✓ Passed':(8+e.stage*3)+' min'}</small></button>`).join('')||'<p>No exercises match this filter.</p>'
  }
  f.onchange=q.oninput=draw;draw()
 }
@@ -275,6 +275,7 @@ function open(m,i){
  const e=catalog[m]?.[i]
  if(!e)return
  route(m,i)
+ if(members.wall('module-'+(m+1)+'-'+(i+1)))return
  const {topic:p,stage:s}=e,q=quiz(e),visible=fixtures(e),r=record(e)
  const spec=s<2?'Read x, then y.':s===2?'Read x, then y, then the prediction.':s<5?'Read x₁, y₁, x₂, y₂ in that order.':'Read n (0–12), '+(targets.includes(s)?'then the target, ':'')+'then n pairs of x and y.'
  const wrong=e.duel?patternCards[e.duel[0]]:null

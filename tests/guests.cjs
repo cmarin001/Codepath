@@ -3,9 +3,9 @@ const assert = require('node:assert/strict')
 const {once} = require('node:events')
 const create = require('../server.cjs')
 
-test('Optional guest pages allow practice and keep account data private', async t => {
+test('Everybody can open the site without an account, and account data stays private', async t => {
   const env = {
-    CODEPATH_DB: ':memory:', CODEPATH_GUESTS: 'true',
+    CODEPATH_DB: ':memory:',
     APP_ORIGIN: 'http://localhost:8080', GOOGLE_CLIENT_ID: '123-test.apps.googleusercontent.com'
   }
   const server = create({env}).listen(0,'127.0.0.1')

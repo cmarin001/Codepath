@@ -47,7 +47,7 @@ jobs:
           printf 'DOMAIN=localhost\nGOOGLE_CLIENT_ID=1-smoke.apps.googleusercontent.com\n' > .env
           docker compose up -d --wait --wait-timeout 180 || { docker compose logs; exit 1; }
           for i in $(seq 20); do curl -fsSk https://localhost/healthz && break; sleep 1; done
-          curl -fsSk https://localhost/ | grep -q accounts.google.com/gsi/client
+          curl -fsSk https://localhost/login | grep -q accounts.google.com/gsi/client
           docker compose down -v
       - name: Publish
         env:
