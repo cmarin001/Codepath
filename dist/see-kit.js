@@ -34,7 +34,7 @@ function draw(f,{narrow,t,hands:live}){
  const both=s=>String(s).includes('|')?String(s):s+'|'+s
  if(f.graph){
   // On a phone the map turns: columns become rows, so nothing gets too small to read.
-  const g=f.graph,turn=narrow&&g.cols>3,cols=turn?g.rows:g.cols,rows=turn?g.cols:g.rows,cw=(W-16)/cols,low=g.low||0,h=low?44:74,rh=h+(low?34:44),w=Math.min(cw-(narrow?12:26),low?76:132),spot={},top=y+(g.lift??14)
+  const g=f.graph,turn=narrow&&g.cols>3,cols=turn?g.rows:g.cols,rows=turn?g.cols:g.rows,cw=(W-16)/cols,low=g.low||0,h=low?44:74,rh=h+(low?34:44),word=low?Math.max(...Object.values(g.at).flatMap(a=>String(t(a[1])).split(' ').map(x=>x.length))):0,w=Math.min(cw-(narrow?12:26),low?Math.max(76,Math.min(132,word*8+14)):132),spot={},top=y+(g.lift??14)
   for(const [id,[,,c,r]] of Object.entries(g.at)){const [a,b]=turn?[r,c]:[c,r];spot[id]=[8+cw*(a+.5)-4,top+rh*b+h/2]}
   const edge=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1],k=Math.min(Math.abs(dx)<1?9:(w/2+7)/Math.abs(dx),Math.abs(dy)<1?9:(h/2+7)/Math.abs(dy),.46);return [p[0]+dx*k,p[1]+dy*k]}
   for(const [k,l] of (g.wires||[]).entries()){
@@ -49,7 +49,7 @@ function draw(f,{narrow,t,hands:live}){
   for(const [id,[fig,label]] of Object.entries(g.at)){
    const [x,q]=spot[id],look=g.look?.[id]||{},tn=look.tone?tone(look.tone):skin[fig]||'data',ghost=look.ghost,face=t(look.label||label),fit=Math.floor((w-6)/7.6),long=face.length>fit
    items.push({id:'n-'+id,x:x-w/2,y:q-h/2-(look.up?5:0),z:1,...hand(id,both(label)),...(look.up?{live:true}:{}),...(look.info||g.info?.[id]?{info:look.info||g.info[id]}:{}),
-    svg:(!low&&!ghost&&shapes[fig]?shapes[fig](w,h,tn,narrow?5:7):plate(w,h,{tone:ghost?'ghost':tn,deep:ghost?0:narrow?5:7}))+(low?words(w/2,28,face,{at:'middle',size:fit<face.length?14:17,kind:'Head',mono:face.length<4}):(F[fig]&&(ghost||!shapes[fig])?pic(w/2-13,long?3:8,fig,1.1):'')+lines(w/2,ghost||!shapes[fig]?long?42:55:labelAt[fig]+(long?-2:4)-(fig==='db'&&long?6:0),face,Math.max(fit,7),{at:'middle',size:14,kind:'Head'}))+(look.off?mark(w-2,2,'no'):look.ok?mark(w-2,2,'yes'):'')})
+    svg:(!low&&!ghost&&shapes[fig]?shapes[fig](w,h,tn,narrow?5:7):plate(w,h,{tone:ghost?'ghost':tn,deep:ghost?0:narrow?5:7}))+(low?face.length>fit&&face.includes(' ')?lines(w/2,20,face,fit,{at:'middle',size:14,kind:'Head'}):words(w/2,28,face,{at:'middle',size:fit<face.length*1.2?14:17,kind:'Head',mono:face.length<4}):(F[fig]&&(ghost||!shapes[fig])?pic(w/2-13,long?3:8,fig,1.1):'')+lines(w/2,ghost||!shapes[fig]?long?42:55:labelAt[fig]+(long?-2:4)-(fig==='db'&&long?6:0),face,Math.max(fit,7),{at:'middle',size:14,kind:'Head'}))+(look.off?mark(w-2,2,'no'):look.ok?mark(w-2,2,'yes'):'')})
    if(look.tag){const s=t(look.tag),tw=s.length*7.8+16;items.push({id:'t-'+id,x:Math.max(2,Math.min(W-tw-6,x-tw/2)),y:q+h/2-(low?2:4),z:1,svg:plate(tw,23,{tone:tone(look.mood||'p'),deep:2})+words(tw/2,16.500,s,{at:'middle',size:14,mono:/^[\d\s.:$%=-]+$/.test(s)})})}
   }
   for(const [k,m] of (g.pack||[]).entries()){

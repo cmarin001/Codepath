@@ -89,5 +89,38 @@ const visualPacks=[
 ["n-http",5,"HTTP: question and answer|HTTP: pregunta y respuesta","The language of the web is short letters.|El idioma de la web son cartas cortas.",["What is HTTP?","HTTP Versions","HTTP Methods","HTTP Status Codes","HTTP Headers","Cookies"]],
 ["n-tls",5,"Secrets in public|Secretos en público","Everybody on the way can read the postcard. How do two strangers agree on a secret?|Todos en el camino pueden leer la postal. ¿Cómo acuerdan un secreto dos extraños?",["HTTPS","SSL/TLS","Public Key Cryptography"]],
 ["n-whole",3,"The whole trip again|Todo el viaje otra vez","You type a name and press Enter. Now you know every station.|Escribes un nombre y pulsas Enter. Ahora conoces cada estación.",["How does the internet work?","Browsers and how they work?","Prefetch and Preload"]]
+]},
+{file:"see-p-data1.js",name:"Databases: tables and questions|Bases de datos: tablas y preguntas",lessons:[
+["b-why",5,"Why a database?|¿Por qué una base de datos?","Files work well, until two people use them.|Los archivos van bien, hasta que los usan dos personas.",["Relational Databases","Database Management","Views"]],
+["b-er",5,"Draw before you build|Dibuja antes de construir","Which things are there, and how do they belong together?|¿Qué cosas hay y cómo se relacionan?",["Entity-Relationship Model","Relational Databases"]],
+["b-keys",5,"Keys|Claves","How do you point at exactly one row?|¿Cómo señalas exactamente una fila?",["Relational Databases","PostgreSQL"]],
+["b-algebra",5,"Six small tools|Seis herramientas","Every question to a database is built from a few simple cuts.|Toda pregunta a una base de datos se construye con unos pocos cortes.",["Relational Databases","SELECT and WHERE","JOIN","Set Operations"]],
+["b-sql",5,"SQL in pictures|SQL en imágenes","You write it in one order, the database works in another.|Lo escribes en un orden y la base trabaja en otro.",["SELECT and WHERE","GROUP BY","HAVING","JOIN","NULL in SQL"]],
+["b-normal",6,"One fact, one place|Un dato, un lugar","A table with everything in it looks practical, until you change something.|Una tabla con todo parece práctica, hasta que cambias algo.",["Normalization","Denormalization"]]
+]},
+{file:"see-p-data2.js",name:"Databases: trees and transactions|Bases de datos: árboles y transacciones",lessons:[
+["b-tree",6,"The B+ tree|El árbol B+","A million rows, and you find one with four looks.|Un millón de filas y encuentras una con cuatro miradas.",["B-Tree","Database Indexes","Multiway Trees (2-3, 2-3-4, K-ary)"]],
+["b-plan",5,"How the database thinks|Cómo piensa la base de datos","You say what, it chooses how. Between good and bad lies a factor of a thousand.|Tú dices qué y ella elige cómo. Entre bien y mal hay un factor de mil.",["SQL Tuning","Join Optimization","Profiling Performance","Database Indexes"]],
+["b-acid",5,"Transactions|Transacciones","All or nothing, even if the power fails in the middle.|Todo o nada, aunque se vaya la luz en medio.",["Transactions","ACID","Failure Modes"]],
+["b-order",5,"Two at the same time|Dos a la vez","Mixing the steps saves time. Which mixtures are harmless?|Mezclar los pasos ahorra tiempo. ¿Qué mezclas son inofensivas?",["Transactions","Concurrency","Database Locking"]],
+["b-lock",6,"Locks and versions|Cerrojos y versiones","Make others wait, or show them an older picture.|Haz esperar a los demás o enséñales una foto anterior.",["Database Locking","Transactions"]]
+]},
+{file:"see-p-safe.js",name:"Security|Seguridad",lessons:[
+["s-goals",5,"What do we protect?|¿Qué protegemos?","Secret, correct, and there when you need it.|Secreto, correcto y disponible cuando lo necesitas.",["Web Security","OWASP Risks","Server Security"]],
+["s-cipher",5,"Secret writing|Escritura secreta","From moving letters to AES.|De mover letras a AES.",["Cryptography","Hashing, Encryption and Encoding"]],
+["s-public",3,"Two keys|Dos claves","One to lock, one to open.|Una para cerrar, otra para abrir.",["Public Key Cryptography","Cryptography","SSL/TLS"]],
+["s-sign",3,"Fingerprints and signatures|Huellas y firmas","How do you know that nobody changed the file?|¿Cómo sabes que nadie cambió el archivo?",["SHA","MD5","Hashing, Encryption and Encoding","Public Key Cryptography"]],
+["s-web",5,"Three attacks on web pages|Tres ataques a páginas web","They all have one cause: trusting what comes from outside.|Todos tienen una causa: confiar en lo que viene de fuera.",["OWASP Risks","Web Security","CSP","CORS"]],
+["s-memory",3,"Too much for the box|Demasiado para la caja","A field for eight letters gets twelve.|Un campo para ocho letras recibe doce.",["Memory Management","Server Security","Dependency Updates"]],
+["s-net",5,"Attacks on the way|Ataques en el camino","Somebody listens, somebody pushes, and a doorman decides.|Alguien escucha, alguien empuja y un portero decide.",["Firewalls","VPN","Rate Limiting","Web Security"]]
+]},
+{file:"see-p-team.js",name:"Building software together|Construir software en equipo",lessons:[
+["t-cycle",5,"How does a project run?|¿Cómo avanza un proyecto?","All at once, or in small rounds?|¿Todo de una vez o en rondas pequeñas?",["Clean Code","CI / CD"]],
+["t-wish",3,"What is really wanted?|¿Qué se quiere de verdad?","\"It should be fast\" is not a requirement yet.|\"Que sea rápido\" aún no es un requisito.",["Clean Code","Documentation"]],
+["t-guess",5,"How long will it take?|¿Cuánto tardará?","The sum of all work is not the end date.|La suma del trabajo no es la fecha final.",["Critical Paths","Approaching System Design"]],
+["t-uml",5,"Three drawings|Tres dibujos","What is there, who says what when, and which states exist.|Qué hay, quién dice qué y cuándo, y qué estados existen.",["UML Diagrams","Class Diagrams","Sequence Diagrams"]],
+["t-couple",3,"Belongs together, stands apart|Unido por dentro, separado por fuera","Good modules know much about themselves and little about others.|Un buen módulo sabe mucho de sí y poco de los demás.",["Coupling and Cohesion","SOLID","Encapsulate What Varies","Law of Demeter"]],
+["t-pattern",5,"Three patterns that you meet everywhere|Tres patrones que verás en todas partes","Good answers to questions that come again and again.|Buenas respuestas a preguntas que se repiten.",["Design Patterns","Model-View-Controller","Hollywood Principle"]],
+["t-care",5,"After the release|Después de publicar","Most of the work begins when the program is \"finished\".|La mayor parte del trabajo empieza cuando el programa está \"terminado\".",["Keep It Simple and Refactor Often","Refactoring","Dependency Updates","Clean Code"]]
 ]}
 ]
