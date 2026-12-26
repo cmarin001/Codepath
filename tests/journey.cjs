@@ -4,7 +4,7 @@ const read=f=>fs.readFileSync(root+f,'utf8')
 const store=new Map(),preferences={values:{language:'en'}}
 const context=vm.createContext({preferences,console,setTimeout,clearTimeout,setInterval,clearInterval,document:{querySelector:()=>null,addEventListener(){}},
  localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}})
-vm.runInContext('const $=()=>null,main={},d={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js','visuals.js'].map(read).join('\n;')+
+vm.runInContext('const $=()=>null,main={},d={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js','visuals-list.js','visuals.js'].map(read).join('\n;')+
  '\n;globalThis.X={curriculum,journey,journeyLessons,roadmapSource,liveIDE,lessons,course,guides,visuals}',context)
 const {curriculum:C,journey:J,journeyLessons:L,roadmapSource:R,liveIDE,lessons,course,guides:G}=context.X
 

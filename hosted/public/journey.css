@@ -114,6 +114,7 @@
 #rm .rmCard.locked{background:var(--color-surface-base)}
 /* The visual lessons, offered on the roadmap. The lesson itself brings see.css. */
 .rmSee{margin:0 0 24px}.rmSee p{margin:0 0 12px;color:var(--soft)}
+.rmSeeTop{max-width:560px}#rm .rmSee input{width:100%;box-sizing:border-box;min-height:44px;margin:4px 0 12px}.rmSee details{margin:0 0 8px;border:1px solid var(--color-border-subtle);border-radius:var(--radius-lg);background:var(--color-surface-raised)}.rmSee summary{padding:11px 14px;cursor:pointer;min-height:24px}.rmSee details ul{padding:4px 12px 12px}
 .rmSee ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
 #rm .rmSee button{width:100%;height:100%;display:grid;grid-template-columns:30px minmax(0,1fr);align-items:start;align-content:start;gap:2px 8px;text-align:left}
 .rmSee button>span{grid-row:span 2;font-size:var(--text-lg);color:var(--go)}.rmSee small{color:var(--soft);font-weight:400;font-size:var(--text-sm)}

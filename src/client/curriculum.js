@@ -105,7 +105,7 @@ const modules=[
 const byId=Object.fromEntries(modules.map(m=>[m.id,m]))
 
 // Which kind of proof can this module collect? Reading alone never becomes mastery.
-const kind=m=>m.lessons.length?'lesson':m.core.length?'exercise':m.missions||m.terminal||Object.values(m.topics).some(x=>x.length)?'lab':'guide'
+const kind=m=>m.lessons.length?'lesson':m.core.length?'exercise':m.missions||m.terminal||Object.values(m.topics).some(x=>x.some(u=>u[0]!=='v'))?'lab':'guide'
 const guided=m=>!m.lessons.length&&!m.core.length&&!m.missions&&!m.terminal
 const units=m=>guided(m)?Object.keys(m.topics).map(t=>'g:'+t):[...m.lessons.map(id=>'n:'+id),...m.core.map(i=>'l:'+i),...(m.missions||[]).map(i=>'m:'+i),...(m.terminal||[]).map(i=>'t:'+i)]
 

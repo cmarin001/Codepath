@@ -1,0 +1,228 @@
+# Topics of two public courses, read on 25 December 2026. Only names, so that a test can say what our own lessons do not cover yet.
+se/life-cycle-models: One step after the other; Each phase has its test; Round after round; Agile and Scrum
+se/requirements: What, and how well; From talk to document; Who wants what?
+se/estimation: Three ways to estimate; The longest way decides; More people, later finish
+se/uml: What there is; What happens in which order; States and steps
+se/coupling-and-cohesion: Two questions for every module; Behind the counter; Five rules of thumb
+se/design-patterns: Tell me when something happens; Swap the how, build the what; Dividing up the whole
+se/testing: Many small, few large; Few tests, well chosen; Which ways through the code?
+se/version-control: A chain of snapshots; A side road for each idea; The conveyor belt
+se/maintenance: After the release; Borrowed time; Tidying up without changing anything
+c/variables: A box with a name; How large are they?; Whole numbers cut off; ++ and the order of things
+c/decisions-and-loops: This way or that way; Again and again; Skip one, or stop altogether
+c/functions: Values are copied; A function that calls itself; Who can see it, how long does it live?
+c/arrays: Counting starts at 0; Tables are rows of rows; Text is an array of letters
+c/pointers: The address of a box; Swapping two values; Pointers can walk; Pointers that lead nowhere
+c/dynamic-memory: Space on request; Stack or heap?; Three ways to go wrong
+c/structures: One name for many values; Holes in the middle; A chain of structs
+c/from-source-to-program: Four stations; Macros only replace text; Many files, one program
+c/files: Open, write, close; Read until nothing is left
+digital/number-systems: Only two digits; Four bits, one letter; Other codes; One bit against errors
+digital/logic-gates: AND, OR, NOT; NAND, NOR and XOR; One gate is enough
+digital/boolean-algebra: Fewer gates by calculating; De Morgan; From the table to the formula
+digital/karnaugh-maps: Neighbours differ in one bit; The edges touch; Don’t care
+digital/adders: Half adder; Full adder; Four in a chain; Look ahead instead of waiting
+digital/multiplexers: Many in, one out; Number in, one line on; Any function from one MUX
+digital/flip-flops: Two gates hold each other; Only at the tick; JK and T
+digital/registers-and-counters: Shifting; Counting; Count to six, then start again
+digital/state-machines: State plus logic; Find 101; From the diagram to the gates
+coa/von-neumann: Four parts and a road; Fetch, decode, execute; How fast is it really?; The slow part decides
+coa/instructions: Inside an instruction; Addressing modes; Zero, one, two or three addresses; RISC and CISC
+coa/data-path: The way of the numbers; Control signals; Wired or written
+coa/signed-numbers: Two’s complement; Turn the sign around; Subtract by adding; Too big for the box
+coa/multiply: School method, only easier; Booth: skip the ones; Division: does it fit?
+coa/floating-point: Sign, exponent, fraction; −6.5, step by step; Why 0.1 is never quite 0.1; Zero, infinity and nonsense
+coa/pipelining: One after the other is wasteful; How much faster?; The slowest stage sets the pace
+coa/hazards: Data hazard: not ready yet; Forwarding: hand it over directly; Control hazard: which way?; Structural hazard: only one of it
+coa/memory-hierarchy: A pyramid of memories; Why it works: locality; Hit, miss and the average
+coa/cache-mapping: Direct mapping; Reading an address; More freedom: sets; Writing, and why misses happen
+coa/memory-chips: SRAM and DRAM; Building a larger memory; Interleaving: several at once
+coa/input-output: Three ways to wait; What happens at an interrupt; How long does a disk take?
+security/goals-and-threats: Three goals; A hole is not yet a break-in; Wall behind wall
+security/passwords-and-login: Who are you, and what may you do?; Never store the password; Two locks are better
+security/symmetric-ciphers: Moving letters; Mixing in rounds; More than one block
+security/public-keys: The key problem; Mixing in public; Easy forwards, hard backwards
+security/hashes-and-signatures: A fingerprint for data; Only the owner can sign; But whose key is this?
+security/web-attacks: Data that turns into code; Foreign code in your page; In your name
+security/memory-and-malware: Too much for the box; What the system does about it; Who is who?
+security/network-attacks: Someone in between; Too many guests; The doorman; More guards
+maths/propositional-logic: Connecting statements; If it rains, the street is wet; Always true, never true; For all, there is
+maths/proofs: Three direct ways; Dominoes: induction; More pigeons than holes
+maths/sets-and-relations: Sets; Relations and their properties; Equivalence: sorting into drawers; Order: who comes first?; Functions
+maths/counting: And means times, or means plus; Does the order matter?; Too much, take away, put back; Pascal’s triangle
+maths/recurrences: The tower of Hanoi; Solving linear recurrences; Divide and conquer: the master theorem; Generating functions
+maths/probability: Good cases over all cases; With what I know now; Bayes: a positive test; What to expect
+maths/graph-theory: Points and lines; Every edge or every vertex; Colours for neighbours; Trees
+maths/groups: Four rules; The clock; Groups inside groups; Same shape, other names
+cn/what-is-a-network: You tap a link; Small pieces travel better; A reserved line or a shared road; Where the time goes
+cn/layers: One job for each floor; The five layers; Wrapped on the way down; Who opens which envelope?
+cn/errors: Where does a frame begin?; Parity: count the ones; CRC: divide and keep the remainder; Detect or correct?
+cn/flow-control: Stop and wait; An almost empty line; Keep sending: the window; One lost: resend all, or only one?
+cn/media-access: ALOHA: just talk; CSMA/CD: listen first, stop early; Why a frame has a smallest size; Wi-Fi: avoid, do not detect
+cn/ethernet: A name burnt into the card; A switch that learns; ARP: who has this IP?
+cn/ip-addresses: Two parts in one number; Cutting a network into subnets; The most exact match wins; Running out
+cn/nat-dhcp: DHCP: an address, please; NAT: one address for the whole house; Too big for the road: fragments; Is anybody there? ping and traceroute
+cn/routing: Everybody gets the map; Dijkstra: always settle the nearest; Only listen to your neighbours; Bad news travels slowly; A network of networks: BGP
+cn/ports-udp: Which program is it for?; UDP: just send it; TCP: a reliable stream
+cn/tcp: Hello: the three-way handshake; Every byte has a number; When something is lost; Do not drown the receiver; Goodbye, twice
+cn/congestion: A jam on the Internet; Start small, double fast; Careful from here: AIMD; Two kinds of bad news
+cn/dns: People like names; Asking your way down; Remember the answer; More than addresses
+cn/http: A question and an answer; One page, forty requests; The server forgets you; Copies close to you
+cn/tls: Everyone on the way can read; A secret made in public; But who am I talking to?; All of it in one round trip
+cn/the-whole-trip: Before the first click; Find it and shake hands; The page arrives
+toc/dfa: States and arrows; Five parts, exactly one arrow; Can it divide by three?; Two states that do the same
+toc/nfa: Several ways at once; From NFA to DFA; Moving without reading
+toc/regular-expressions: Three building blocks; Build the machine from parts; Kleene’s theorem
+toc/not-regular: Count to any number; A long word runs in a circle; Using it as a weapon
+toc/context-free-grammars: Replace until only letters are left; The parse tree; Two trees for one sentence; Tidy rules: normal forms
+toc/pushdown-automata: Remember by stacking; Where is the middle?; Boxes inside boxes
+toc/turing-machines: A tape and a head; Counting three things; Nothing is stronger
+toc/decidability: Always an answer, or maybe not; A program that contradicts itself; One impossible thing proves another
+toc/p-and-np: Fast and hopeless; Easy to check: NP; The hardest of them; And now?
+compilers/phases: Six phases; One line on its way; Compiler, interpreter, or both
+compilers/lexical-analysis: Letters become tokens; Take as much as you can; A machine does the reading
+compilers/top-down-parsing: Each rule becomes a function; FIRST and FOLLOW; The LL(1) table
+compilers/bottom-up-parsing: Shift and reduce; Shift or reduce?; How the parser knows; The LR family
+compilers/semantic-analysis: Values climb up the tree; Some things come from the side; The symbol table and scopes; Do the types fit?
+compilers/intermediate-code: Three-address code; Loops are jumps; One middle, many machines
+compilers/optimisation: Four small improvements; Basic blocks and the flow graph; Loops matter most
+compilers/code-generation: From steps to instructions; Registers as colours; The stack frame
+ml/what-is-learning: Turned around; Three ways of learning; Columns with a purpose
+ml/regression: The best line; How wrong is it?; Asking the line
+ml/gradient-descent: Down into the valley; How long should a step be?; How many examples per step?
+ml/overfitting: Too simple, too clever; Never test with the exercises; What helps
+ml/measuring: Four outcomes; Two better questions
+ml/classification: Ask the neighbours; A probability from a line; The widest road
+ml/decision-trees: Question by question; Which question first?; Many trees are wiser
+ml/clustering: Two steps, again and again; How many groups?; Fewer dimensions
+ml/neurons: One neuron; Side by side and one after the other; Why bend at all?
+ml/training: Four steps; Counting backwards; The signal fades
+ml/deep-learning: A small window over the picture; Which words belong together?; Always the next word
+dbms/why-databases: The same fact in three places; One keeper for all the data; Three levels
+dbms/er-model: Things and their properties; How many on each side?; Things that cannot stand alone; From drawing to tables
+dbms/keys: A table is a set; Which columns identify a row?; A pointer to another table
+dbms/relational-algebra: Cut rows, cut columns; Everything with everything; The natural join; Together, without, for all
+dbms/sql: SELECT, FROM, WHERE; Many rows into one: GROUP BY; Joining tables; NULL is not a value
+dbms/dependencies: One table for everything; Knowing one thing means knowing another; Closure: everything you can reach
+dbms/normal-forms: 1NF: one value in each field; 2NF: the whole key; 3NF: nothing but the key; BCNF: every arrow starts at a key; A split must be reversible
+dbms/indexes: Reading everything; Dense or sparse; Hash index: straight to the drawer; Every index has a price
+dbms/b-plus-trees: Follow the signs; Ranges for free; A full leaf splits; Why it is so flat
+dbms/query-plans: Three ways to join; Throw away early; The optimizer
+dbms/transactions: Money in between; Four promises; The life of a transaction
+dbms/schedules: What can go wrong; When is a mixture harmless?; The precedence graph; How strict do you want it?
+dbms/locking: Two kinds of locks; Two-phase locking; Stuck: deadlock; Keep the old version: MVCC
+dbms/recovery: The diary comes first; Redo and undo; Do not read the whole diary
+os/what-is-an-os: Three programs, one machine; Put a manager in between; It shares: the resource manager; It simplifies: the friendly machine
+os/system-calls: Some instructions are dangerous; Ask through one guarded door; See one from C; Three ways into the kernel
+os/boot-and-kernels: Who loads the first program?; Everything in one: monolithic; Keep the core tiny: microkernel; Look at your own machine
+os/processes: A recipe and the cooking; From file to running; Four regions, one gap; Watch five lines use all of it; Same file, two processes; The kernel keeps a file on each; Everything a process needs
+os/process-states: Five states; Where the waiting happens: queues; The switch itself; How much does it cost?
+os/fork-exec: One call, two returns; How many processes?; Become another program: exec; Copying without copying; Zombies and orphans
+os/threads: Lighter than a process; Two threads in C; Process or thread?; Who schedules the threads?; Concurrent is not parallel
+os/ipc: Isolation has a price; A pipe; Shared memory is fastest; Which one should I use?
+os/scheduling-basics: Bursts: compute, wait, compute; Four numbers for every process; May the kernel interrupt you?; Goals that pull against each other
+os/fcfs-sjf: First come, first served; One slow job holds up everyone; Shortest job first; Keep checking: SRTF; So why does nobody use it?
+os/round-robin: Take turns; Work through one; How long should a turn be?; Better response, not better waiting
+os/priority-mlfq: Some work matters more; With preemption; The job that never ran; Queues that learn; What your laptop does
+os/race-conditions: The missing counts; One line, three steps; The critical section; Races outside the classroom
+os/locks: Two threads, in software; Let the hardware do it; Spin or sleep?; What you will really write
+os/semaphores: A counter with a waiting room; Inside wait and signal; Binary or counting; Make B wait for A
+os/classic-problems: Producer and consumer; The order of waits matters; Readers and writers; The dining philosophers; Ways out
+os/monitors: Semaphores are easy to misuse; Waiting inside; while, not if
+os/deadlock-conditions: Everyone waits for everyone; Four conditions, all needed; Draw it: the resource graph; Make one in C
+os/deadlock-prevention: One rule per condition; Ordering in practice; What prevention costs
+os/bankers: Think like a careful banker; Set up the table; Look for a safe sequence; A request arrives; Why you rarely meet it
+os/deadlock-recovery: Simplify the graph; Getting out; The ostrich
+os/address-spaces: Every program thinks it starts at 0; Base and limit; First fit; Best fit and worst fit; Wasted memory
+os/paging: Equal pieces fit anywhere; Translate one address; Why sizes are powers of two; More than a number; How big is the table?
+os/tlb: Remember recent answers; Average it: effective access time; A table of tables; Turn it round: inverted table; Segments: cut by meaning
+os/demand-paging: Most of a program is never used; What a page fault does; How expensive is it?
+os/page-replacement: Choose a victim; First in, first out; If only we knew the future; The past as a guide; Good enough: the clock; More memory, more faults?
+os/thrashing: The collapse; A trap for the scheduler; The working set; Or just watch the fault rate
+os/io: Devices are slow; Keep asking: polling; Tell me when you are done; Leave the copying to someone else
+os/disk-scheduling: Why the order matters; In order of arrival: FCFS; Closest first: SSTF; The lift: SCAN; One way only: C-SCAN; Solid-state drives
+os/file-systems: All in a row; A chain of blocks; An index: the inode; Folders and links
+os/reliability: Pulled plug; Write down the plan first; Several disks as one: RAID; How parity brings data back
+os/protection: Nine letters; As little as possible; A computer inside a computer; Containers: share the kernel
+java/how-java-runs: Your first program; Two steps: compile, then run; Write once, run anywhere; How bytecode gets fast; JDK, JRE, JVM; How Java runs
+java/variables-types: Every variable has a type; The compiler protects you; Eight primitives; When numbers run out of room; Casting between types
+java/control-flow: If this, then that; And, or, not; Switch picks a case; Loops repeat work; Skip one, or stop
+java/methods: Name a piece of work; Calls pile up on the stack; Java passes copies; Same name, different inputs; A method that calls itself
+java/strings: A string never changes; == compares arrows; The methods you use daily; Build long text with a builder; Formatting and text blocks
+java/arrays: A row of boxes; Off the end; Two names, one array; Let Arrays do the work; Arrays of arrays
+java/classes-objects: A plan and the things built from it; Constructors set the start; An arrow to nothing; Print something useful; Classes inside classes
+java/static-final: One per class; Static methods have no this; final means set once; What runs first
+java/encapsulation: Open fields invite trouble; Make it private, offer methods; Four levels of access; Packages are folders for classes; Objects that never change
+java/inheritance: A kind of; Parents are built first; Replace a method; Inheritance can trap you
+java/polymorphism: Too many ifs; Let each object answer; Who decides?; Getting the specific type back; What does not dispatch
+java/interfaces: A contract; Plug in another one; Interfaces can carry code; Half-finished classes; Which one to use
+java/records-enums: Data in one line; Guard the door; A fixed set of choices; Enums are classes
+java/sealed-patterns: A closed family; Switch on the type; Take records apart; Two ways to grow
+java/equals-hashcode: Same data, not equal?; Write equals; Forget hashCode and things vanish; Keys that change get lost
+java/generics: A box for anything?; Write your own; Numbers in a List; Bounds and wildcards; Gone at runtime
+java/date-time: What do you mean by "time"?; Doing sums with dates; To text and back; Store moments, show local time
+java/files-io: Small files in one line; Big files, one line at a time; Bytes are not letters; Layers around a stream; Objects to text
+java/annotations-reflection: Labels for code; Code that reads code; Build a tiny framework; A stand-in object
+java/exceptions: When a method cannot do its job; The family tree; The compiler insists; Always clean up; Your own exceptions; Reading a stack trace
+java/try-catch-finally: Three possible paths; Catch more than one type; Specific before general; finally can bite
+java/throw-throws: One letter, two jobs; Up, up, up; Promises when overriding; Checked exceptions and lambdas
+java/custom-exceptions: A family for your app; Checked or unchecked?; Translate, but keep the cause; Two failures at once
+java/exception-practices: Fail at the door; Mistakes you will see; Try again, but not forever; Faces you will meet
+java/lists: The collections map; Everyday list work; How it grows; ArrayList or LinkedList?; Do not saw the branch
+java/hash-maps: Look it up by key; Count and group; Inside a HashMap; When two keys collide; Sets: is it in there?
+java/sorting-order: A natural order; Any order you like; Always sorted; Queues and stacks; Most urgent first; Choosing a collection
+java/lambdas: Behaviour as a value; What type is a lambda?; Even shorter; Snap functions together; Variables from outside
+java/streams: A conveyor belt; Nothing happens until the end; Flatten lists of lists; Boil it down to one; When not to stream
+java/collectors: Sort into piles; Summarise each pile; Build a lookup map; Split and join
+java/optional: The hidden null; A box with one or none; Keep going if it is there; Where not to use it
+java/jvm-memory: Stack and heap; Classes arrive on demand; A leak in Java?; When memory runs out
+java/garbage-collection: Reachable or rubbish; Letting go; Most objects die young; Pauses and collectors; References that let go
+java/threads: Two things at once; Who goes first?; The life of a thread; Asking a thread to stop
+java/creating-threads: Two classic ways; When you want an answer; run() is not start(); Names and daemons; Exceptions stay in their thread
+java/races-synchronized: One plus one is one; One at a time; Waiting forever; A lock with more options; Hand work across
+java/wait-notify: Are we there yet?; Sleep until told; Always wait in a loop; Separate waiting rooms
+java/volatile-atomics: The flag nobody saw; Always read it fresh; Count without a lock; Collections made for threads
+java/thread-coordination: Wait for everyone; Meet, then go on; Only so many at once; Many readers, one writer
+java/executors: Reuse the workers; A receipt for the result; How many workers?; When it is ready, then…
+java/fork-join-threadlocal: Split, solve, combine; Idle workers steal; A value for each thread; Leftovers in a pool
+java/virtual-threads: Threads are expensive; Threads made by Java; Riding on carriers; What they are not for
+design/request-lifecycle: Hit Enter; Find address; Connect; Request; Fetch data; Response; More files; Slow query; Far away
+design/latency-throughput: Two numbers; Busier; Hockey stick; Averages lie; Add capacity; Distance; In flight; Fan-out; Batching
+design/napkin-math: STORAGE / YEAR; The question; Requests / s; Peak; Servers; Storage; Bandwidth; Cache size; Numbers
+design/vertical-horizontal: One server; Viral spike; Scale up; The ceiling; One failure; Scale out; Night time; Autoscale; Flash sale; Who routes?
+design/load-balancing: Hot spot; Add an LB; Round robin; Heavy work; Least conns; Health checks; LB fails; Standby; Failover; By path; Deploy
+design/stateless: Logged in; Logged out; Sticky; A dies; Shared store; Lose one; Tokens; Uploads; Object store
+design/caching: DB melts; Same reads; Add cache; Hit rate; Stale; Invalidate; Eviction; Stampede; One fetch; Missing keys; Bloom filter; Layers
+design/cdn: Far away; Same bytes; Edges; Cold edge; Old files; Versioning; Spike; Private; Shield
+design/sql-nosql: Tables; Transactions; Growing pains; Documents; Key–value; Trade-offs; Use both; Search; Specialists
+design/indexes: WRITES PER INSERT; INDEXES; Replay; Slow query; Phone book; Add index; Why shallow; Writes pay; Column order; Wildcards; Selectivity; EXPLAIN; Covering
+design/storage-engines: Two places; Crash; Log first; How sure?; Checkpoint; B-tree; Firehose; LSM-tree; Find a key; Compaction; Choosing; Columns
+design/replication: One DB; Copies; Read replicas; Lag; Read your writes; Leader dies; Failover; Reports; Not a backup; Styles
+design/sharding: WRITES PER SHARD; Too big; Split by range; Hot spot; Hash it; Celebrity; Split key; Cross-shard; Add a shard
+design/consistent-hashing: KEYS MOVED; The problem; The ring; Keys; Add a server; Remove one; Uneven; Virtual nodes; Replicas; Cache fleet
+design/unique-ids: One counter; Shards collide; Ticket server; Blocks; UUIDs; Random hurts; Time first; Snowflake; Clock; Leaks; Choosing
+design/cap: Replay; Two regions; Partition; Choose C; Choose A; Heal; Clocks; CAP; Quorums; Per operation; Models
+design/consensus: TERM; WRITES; One leader; Split brain; Majority; Election; Commit; Heal; How many; Zombie; Fencing; The price; In practice
+design/transactions: TICKETS SOLD; OVERSOLD; Last seat; Race; Not enough; Lock; Atomic; Versions; Levels; Phantom; Deadlock; Constraint; Slow lock; Hold
+design/files: BLOBs; It chokes; Object storage; Through servers; Presigned; In parts; Processing; CDN; Video; In step; Lifecycle; Public bucket
+design/apis: DOWNLOADED; Contract; REST; On 4G; GraphQL; The catch; RPC; Pagination; Versions; Choosing
+design/queues: LOST JOBS; Replay; Slow upload; Add a queue; Spike; More workers; Crash; Acks; Poison; Order; Partitions; Backpressure
+design/pubsub: Replay; Call everyone; Email down; Publish; Queue vs topic; New subscriber; Catch up; Trade-offs; Outbox; Replay
+design/realtime: EMPTY RESPONSES; No way in; Polling; At scale; Long polling; SSE; WebSockets; Many servers; Offline; Presence
+design/redundancy: SURVIVES LOSING; Nines; SPOFs; Two of each; One building; Zones; Zone fails; RTO & RPO; Chaos; Bad deploy; Canary; Regions
+design/rate-limiting: Runaway; Limit; Token bucket; Algorithms; Many gateways; Back off; Tenants; Shedding
+design/timeouts-retries: Slow call; Timeout; Retry; Retry storm; Backoff; Breaker; Closed; Idempotency; Deadlines; Bulkheads
+design/observability: It’s slow; Metrics; Alerts; Logs; Traces; Fixed; Incident; Post-mortem
+design/microservices: Monolith; Growing pains; Split; Own data; Network; Distributed monolith; Joins?; Local copy; Contracts; Choosing; Strangler
+design/service-discovery: HOW ORDERS FINDS PAYMENTS; Config; Churn; Registry; Churn again; Who balances; DNS; Too early; Ready; Registry down; Plumbing; Mesh; Gateway
+design/sagas: Half a trip; 2PC; Blocked; Saga; Orchestration; Choreography; In between; Resume; Undo fails; Unknown
+design/batch-stream: 2; 4; 6; 8; 10; 12; 14
+design/authentication: Plain text; Hashing; Session; Reset; Stuffing; Slow down; 2nd factor; Phishing; Passkeys; Use a provider; Tokens
+design/authorization: Change the URL; Ownership; Mass assign; Row-level; Roles; Sharing; Policy; Master key; Least privilege; Deputy; On behalf; Audit
+design/encryption: Café Wi-Fi; TLS; Expired; Inside too; Stolen backup; At rest; Rotation; Leaked key; Vault; Tokenize; End-to-end
+design/testing: Is it safe?; By hand; Unit tests; Test doubles; Integration; Contracts; End-to-end; Pyramid; Flaky; Load & failure
+design/cicd: By hand; Friday; CI; One artifact; CD; Blue-green; Canary; Migrations; Flags; Measure
+design/hld-lld: Two levels; The map; Trade-offs; Zoom in; LLD decisions; Contracts; Top-down
+design/design-url-shortener: The brief; Numbers; First draft; Hash it?; Count it; Guessable; Cache; 301 or 302; Storage; Clicks; Abuse
+design/design-news-feed: The brief; Numbers; Pull; Wrong side; Push; Ids only; Celebrity; Hybrid; Idle users; Scrolling; Cache lost
+design/design-chat: The brief; Numbers; One server; Where is Bob?; Registry; Store first; Offline; Duplicates; Groups; Presence; Gateway dies

@@ -2,13 +2,13 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{pathToFileURL}=require('node:url')
 const dir=[__dirname+'/../dist/',__dirname+'/../public/'].find(d=>fs.existsSync(d+'see.js')),load=f=>import(pathToFileURL(path.join(dir,f)).href)
 const preferences={values:{language:'en'}},box=vm.createContext({preferences,console,document:{querySelector:()=>null,addEventListener(){}},localStorage:{getItem:()=>null,setItem(){}},setTimeout,clearTimeout})
-vm.runInContext('const $=()=>null,main={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js','visuals.js'].map(f=>fs.readFileSync(dir+f,'utf8')).join('\n;')+'\n;globalThis.X={runKotlin,liveIDE,journey,curriculum,visuals}',box)
+vm.runInContext('const $=()=>null,main={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js','visuals-list.js','visuals.js'].map(f=>fs.readFileSync(dir+f,'utf8')).join('\n;')+'\n;globalThis.X={runKotlin,liveIDE,journey,curriculum,visuals}',box)
 const {runKotlin,liveIDE,journey,curriculum,visuals}=box.X;// As in a browser: names that a module can read, and that are not on globalThis.
 vm.runInThisContext('let runKotlin,liveIDE;(a,b)=>{runKotlin=a;liveIDE=b}')(runKotlin,liveIDE)
 const en=s=>String(s).split('|')[0],es=s=>String(s).split('|').at(-1),plain=x=>JSON.parse(JSON.stringify(x))
 ;(async()=>{
-const C=await load('see-core.js'),L=Object.fromEntries(await Promise.all(visuals.list.map(async v=>[v.id,await load(v.file)]))),of=id=>L[id].default
-assert.deepEqual([...visuals.list.map(v=>v.id)],['memory','growth','sort','tree','path','join','once','cert'])
+const long=visuals.list.slice(0,8),C=await load('see-core.js'),L=Object.fromEntries(await Promise.all(long.map(async v=>[v.id,await load(v.file)]))),of=id=>L[id].default
+assert.deepEqual([...long.map(v=>v.id)],['memory','growth','sort','tree','path','join','once','cert'])
 
 // ---- hands: whatever is pressed or dropped gives a value that the form would accept, and a program that still runs
 const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
@@ -55,7 +55,7 @@ function drawn(l,m,at){
   if(m.code&&f.line)assert(f.line<=m.code.split('\n').length,where+' points to a line that exists')
  })
 }
-for(const v of visuals.list){
+for(const v of long){
  const l=of(v.id);assert.deepEqual(C.flaws(l),[],v.id);assert(l.hands&&await touched(l,{...l.start,...l.steps.explore.set})>2,v.id+' can be touched');assert.equal(l.id,v.id)
  for(const u of l.needs)assert(/^[lm]:\d+$|^n:\w+$|^g:|^v:\w+$/.test(u),u)
  const S=l.steps,combos=[...ways(l),...(extra[v.id]||[]).map(x=>({...l.start,...x}))]
@@ -121,7 +121,7 @@ const {matches}=L.cert;assert(matches('api.shop.example',['*.shop.example'])&&ma
 // ---- missions: open at the start, and each one can be done
 const done=async(id,k,n,x)=>{const l=of(id),i={...l.start,...l.steps[k].set,...x};return l.steps[k][k==='explore'?'missions':'goals'][n].done(await l.build(i),i)}
 const ways2={tree:[[{list:[8,3,10,1,6,14,9]},{list:[1,9,2,8,3]},{op:'find',list:[8,3,10,1,6,14],x:9}]],path:[[{to:'C'},{op:'few',wDF:20},{wAC:20,wCE:20,wAB:1,wDE:20},{wCE:2},{wAB:20,wAC:20}]],memory:[[{code:'val a = intArrayOf(1)\nval b = a'}],[{code:'val a = intArrayOf(1)\nval b = a.copyOf()'},{code:'var a = intArrayOf(1)\na = intArrayOf(2)'}],[{code:'fun main() {\n    println(one(1))\n}\n\nfun one(n: Int): Int {\n    return two(n)\n}\n\nfun two(n: Int): Int {\n    val m = n + 1\n    return m\n}'}]],growth:[[{max:1024,show:'all'}],[{place:'first',max:16}],[{show:'most'},{show:'calm'}]]}
-for(const v of visuals.list)for(const k of ['explore','challenge']){
+for(const v of long)for(const k of ['explore','challenge']){
  const l=of(v.id),goals=l.steps[k].missions||l.steps[k].goals;if(!goals)continue
  const tries=[...ways(l),...(extra[v.id]||[]).map(x=>({...l.start,...x})),...(ways2[v.id]||[]).flat().map(x=>({...l.start,...x})),
   ...(v.id==='cert'?ways(l).flatMap(i=>[{...i,host:'api.shop.example'}]):[]),...(v.id==='sort'?[{list:[1,5,3,7,2,6,4,8]},{list:[8,7,6,5,4,3,2,1]},{list:[2,2,1]}].flatMap(x=>ways(l).map(i=>({...i,...x}))):[]),...(v.id==='growth'?ways(l).map(i=>({...i,max:256})):[]),
@@ -142,6 +142,35 @@ for(let k=0;k<40;k++){
 await db.open({seed:J.seed((await of('join').build(of('join').start)).frames[0].os)})
 const task=of('join').steps.challenge;assert.equal(await db.check(J.step,J.step.answer,[]),'');assert.equal(await db.check(J.step,task.solution,[]),'');assert(await db.check(J.step,task.starter,[]),'the starter is not the answer')
 await db.close?.()
+
+// ---- the short lessons: every scene, in both languages and sizes, with every value of its form and after many presses
+{
+ const todo=new Set,claimed=new Map,ids=new Set(long.map(v=>v.id));let scenes=0,short=0,pictures=0
+ const topics=path.join(__dirname,'..','docs/visual-lessons/topics.txt'),known=(fs.existsSync(topics)?topics:path.join(__dirname,'../../docs/visual-lessons/topics.txt'));for(const l of fs.readFileSync(known,'utf8').split(/\r?\n/))if(/^[a-z]+\//.test(l))todo.add(l.slice(0,l.indexOf(':')))
+ const both=(s,at)=>assert(typeof s==='string'&&s.split('|').length===2&&s.split('|').every(x=>x.trim()),at+' needs both languages: '+s),tr=k=>s=>{const p=String(s??'').split('|');return p[k]??p[0]}
+ for(const pack of visuals.packs){const {default:all}=await load(pack.file)
+  for(const [id,l] of Object.entries(all)){
+   short++;assert(!ids.has(id),id+' twice');ids.add(id);both(l.title,id);both(l.line,id);both(l.like[1],id);assert(l.scenes.length&&l.ask.length,id);assert.equal(visuals.byId[id].title,l.title)
+   for(const c of l.covers){assert(todo.has(c),id+' covers something unknown: '+c);claimed.set(c,id)}
+   for(const q of l.ask){both(q.q,id);both(q.why,id);assert(q.opts.length>=3&&new Set(q.opts.map(o=>en(o[0]))).size===q.opts.length,id);for(const o of q.opts){both(o[1],id);if(o[0].includes('|'))both(o[0],id)}}
+   for(const [n,s] of l.scenes.entries()){
+    scenes++;const at=id+' scene '+(n+1),K=s.kit;both(s.name,at);both(s.key,at);for(const x of s.text)both(x,at);if(K.hands)both(K.hands.say,at)
+    let runs=[K.start];for(const c of K.controls){both(c.label,at);const now=K.start[c.id];assert(!C.clean(c,Array.isArray(now)?now.join(','):now).error,at+' '+c.id);const v=c.type==='select'?c.options.map(o=>o[0]):c.type==='number'?[c.min,c.max,now]:[now];runs=runs.flatMap(r=>v.map(x=>({...r,[c.id]:x})))}
+    if(runs.length>40)runs=runs.filter((_,i)=>i%Math.ceil(runs.length/40)===0)
+    const seen=new Set;let presses=0
+    for(let r=0;r<runs.length;r++){
+     const i=runs[r],key=JSON.stringify(i);if(seen.has(key))continue;seen.add(key);const m=await K.build(i),where=at+' '+key.slice(0,90)
+     if(m.error){both(m.error,where);continue}assert(m.frames.length>(r?0:1),where+' has steps');assert.equal(JSON.stringify(i),key,where+' keeps its inputs')
+     for(const [j,f] of m.frames.entries()){both(f.say,where);if(m.code&&f.line)assert(f.line<=m.code.split('\n').length,where+' line')
+      for(const narrow of [false,true])for(const lang of [0,1]){
+       pictures++;const d=K.draw(f,{narrow,t:tr(lang),hands:true});assert.equal(new Set(d.items.map(o=>o.id)).size,d.items.length,where+' repeats an id');assert(d.h<(narrow?900:620),where+' is too tall')
+       for(const o of d.items){assert(Number.isFinite(o.x+o.y)&&!/undefined|NaN|\[object/.test(o.svg),where+' '+o.id);const w=o.svg.match(/svFace" d="M0 0H([\d.]+)/);assert(o.x>=-6&&o.x<=d.w&&(!w||o.x+ +w[1]<=d.w+2),where+' '+o.id+' leaves the board');if(K.hands&&!narrow&&!lang&&presses<30&&o.tap){const next=K.hands.tap(o.id,i,f);if(next&&!seen.has(JSON.stringify(next))){presses++;runs.push(next)}}}
+      }}
+    }
+    if(K.hands)assert(presses,at+' says that it can be touched')
+   }}}
+ const open=[...todo].filter(t=>!claimed.has(t));console.log(short+' short lessons, '+scenes+' scenes, '+pictures+' drawings. Topics of the two courses: '+claimed.size+' of '+todo.size+(open.length?', still open: '+[...new Set(open.map(t=>t.split('/')[0]))].map(s=>s+' '+open.filter(t=>t.startsWith(s+'/')).length).join(', '):''))
+}
 console.log('Visual lessons passed: '+frames+' drawings, 60 random sorts, 60 trees, 60 maps, 60 payment stories, 40 joins checked by PostgreSQL ('+rows+' rows).')
 process.exit(0)
 })().catch(e=>{console.error(e);process.exit(1)})
