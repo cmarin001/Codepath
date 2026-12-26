@@ -1,0 +1,34 @@
+# Decisions
+
+All taken on 25 December 2026.
+
+## 1. SVG and the browser's own animation, without a new library
+
+**Why.** The drawings have 10 to 60 pieces with words in them. SVG keeps the words sharp, readable by a screen reader, and coloured by our tokens. CSS moves the pieces, and the browser can pause them.
+**Not chosen.** Canvas and WebGL lose the words and the focus of the keyboard. Godot adds megabytes for flat boxes. An animation library would be a new dependency for one kind of movement.
+**Change it when** a lesson needs more than about 500 moving pieces, or real space in three dimensions. Three.js is already in the site for the companions.
+
+## 2. Every frame is a complete state
+
+**Why.** Play, step, back and jump must agree. With complete frames, going back is only drawing another frame.
+**Cost.** All the frames stay in memory. The longest run today is well under 1,000 frames.
+
+## 3. Real when it is cheap, a clear label when it is not
+
+Kotlin runs in the interpreter of the site. Signatures use WebCrypto. SQL runs in the PostgreSQL that the site already carries. Payments over a network are a model with fixed rules, and the page says so.
+
+## 4. The interpreter learned to write in arrays
+
+It could not run `a[i] = x`, so no real sort could run. It now has `a[i] = x`, `+=` and `++` on a position, `IntArray(n)`, `copyOf` and `copyOfRange`. The stack and the heap are recorded only when a lesson asks. The IDE gains the same syntax.
+
+## 5. Only on the Roadmap
+
+The owner decided this during the work. No file of the Archive or its games changed. The join lesson uses the worker `detective-db.js` as it is.
+
+## 6. No new kind of progress
+
+Records sit beside the guides, in the journey record. A visual lesson is extra evidence on a topic, never a new requirement.
+
+## 7. The Visualizer stays
+
+It has 34 traces and its own place in the menu. Moving them to the new player is in the backlog, one at a time, when a topic gets a full lesson.
