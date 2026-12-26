@@ -71,31 +71,36 @@ function build({list,way}){
  for(const f of frames)f.tag=same
  return {frames,code,lang:'Kotlin',run,result:frames.at(-1)}
 }
-function draw(f,{narrow,t}){
- const w=narrow?350:720,n=f.a.length,gap=narrow?4:8,s=Math.min(narrow?44:62,Math.floor((w-24)/n)-gap),x0=(w-n*(s+gap)+gap)/2,X=i=>x0+i*(s+gap),y1=52,y2=narrow?168:192,items=[],size=s<36?15:20
- const block=(id,v,tag,tone)=>plate(s,s,{tone,deep:5,cut:4})+words(s/2,s/2+size*.36,v,{at:'middle',size,mono:true,kind:'Head'})+(tag?words(s-5,14,tag,{at:'end',size:13,kind:'Soft'}):'')
- items.push({id:'ta',x:x0,y:20,z:0,svg:words(0,0,t('The array|El arreglo'),{size:14,kind:'Soft'})})
- if(f.top&&f.top.end>f.top.start)items.push({id:'range',x:X(f.top.start)-5,y:y1-8,z:0,svg:`<rect class="svRange" width="${(f.top.end-f.top.start)*(s+gap)-gap+10}" height="${s+22}"/>`})
- for(let i=0;i<n;i++)items.push({id:'i'+i,x:X(i)+s/2,y:y1+s+28,z:0,svg:words(0,0,i,{at:'middle',size:13,kind:'Soft'})})
- const inside=i=>f.top&&i>=f.top.start&&i<f.top.end,off=f.part?f.top.start:0,used=new Set
+const hands={say:'Drag a block to another place, or press it to make it bigger. Then the program sorts your list.|Arrastra un bloque a otro lugar, o púlsalo para hacerlo más grande. Luego el programa ordena tu lista.',then:'play',
+ tap(id,i){const k=/^n(\d+)$/.exec(id)?.[1];return k?{...i,list:i.list.map((v,j)=>j===+k?(v>=20?1:v+1):v)}:null},
+ drop(id,over,i){const a=/^n(\d+)$/.exec(id)?.[1],b=/^n(\d+)$/.exec(over||'')?.[1];if(!a||!b||a===b)return null;const list=[...i.list],[v]=list.splice(+a,1);list.splice(+b,0,v);return {...i,list}}}
+// The height of a block is its number. The blocks stand on two shelves: the array, and the copy that a merge works from.
+function draw(f,{narrow,t,hands:live}){
+ const w=narrow?350:720,n=f.a.length,gap=narrow?9:16,s=Math.min(narrow?40:64,Math.floor((w-30)/n)-gap),x0=(w-n*(s+gap)+gap)/2-4,X=i=>x0+i*(s+gap),items=[],size=s<34?14:s<50?17:22
+ const low=Math.min(...f.a,...(f.part?.v||[])),high=Math.max(...f.a,...(f.part?.v||[])),small=narrow?30:36,span=narrow?52:66,tall=v=>small+(high===low?span/2:span*(v-low)/(high-low)),y1=small+span+34,y2=y1+small+span+58
+ const block=(id,v,tag,tone)=>{const h=tall(v);return plate(s,h,{tone,deep:narrow?3.5:5})+words(s/2,24,v,{at:'middle',size,mono:true,kind:'Head'})+(tag?words(s-5,h-5,tag,{at:'end',size:13,kind:'Soft'}):'')}
+ items.push({id:'shelf1',x:x0-12,y:y1,z:0,svg:plate(n*(s+gap)-gap+24,8,{tone:'plain',deep:6})},{id:'ta',x:x0-12,y:16,z:0,svg:words(0,0,t('The array|El arreglo'),{size:14,kind:'Soft'})})
+ if(f.top&&f.top.end>f.top.start)items.push({id:'range',x:X(f.top.start)-6,y:y1+3,z:1,svg:`<rect class="svReach" width="${(f.top.end-f.top.start)*(s+gap)-gap+12}" height="5" rx="2"/>`})
+ for(let i=0;i<n;i++)items.push({id:'i'+i,x:X(i)+s/2,y:y1+24,z:0,svg:words(0,0,i,{at:'middle',size:13,kind:'Soft'})})
+ const inside=i=>f.top&&i>=f.top.start&&i<f.top.end,off=f.part?f.top.start:0,used=new Set,grip=live?{grip:true,tap:'Make it bigger|Hacerlo más grande'}:{}
  if(f.part){
-  const back=f.part.left+f.part.right-f.part.half
+  const back=f.part.left+f.part.right-f.part.half,half=f.part.half
+  items.push({id:'shelfL',x:X(off)-9,y:y2,z:0,svg:plate(half*(s+gap)-gap+12,8,{tone:'data',deep:5})},{id:'shelfR',x:X(off+half)-3,y:y2,z:0,svg:plate((f.part.v.length-half)*(s+gap)-gap+12,8,{tone:'message',deep:5})})
   f.part.v.forEach((v,i)=>{
-   const isLeft=i<f.part.half,gone=isLeft?i<f.part.left:i<f.part.right,front=isLeft?i===f.part.left:i===f.part.right,id=f.part.ids[i];if(gone)return
-   used.add(id);items.push({id:'n'+id,x:X(off+i)+(isLeft?-3:3),y:y2,z:2,svg:block(id,v,f.tag[id],front?(f.pick===(isLeft?'left':'right')?'good':'hot'):isLeft?'data':'message'),label:`${v}, waiting|${v}, en espera`,info:isLeft?`${v} waits in the left half. Only the first number of each half can be the next one, because each half is sorted.|${v} espera en la mitad izquierda. Solo el primero de cada mitad puede ser el siguiente, porque cada mitad está ordenada.`:`${v} waits in the right half. It is read only when it reaches the front.|${v} espera en la mitad derecha. Se lee solo cuando llega al frente.`})
+   const isLeft=i<half,gone=isLeft?i<f.part.left:i<f.part.right,front=isLeft?i===f.part.left:i===f.part.right,id=f.part.ids[i],pick=front&&f.pick===(isLeft?'left':'right');if(gone)return
+   used.add(id);items.push({...grip,id:'n'+id,x:X(off+i)+(isLeft?-3:3),y:y2-tall(v)-(pick?14:front&&f.kind==='look'?7:0),z:2,live:front,svg:block(id,v,f.tag[id],front?(pick?'good':'hot'):isLeft?'data':'message'),label:`${v}, waiting|${v}, en espera`,info:isLeft?`${v} waits in the left half. Only the first number of each half can be the next one, because each half is sorted.|${v} espera en la mitad izquierda. Solo el primero de cada mitad puede ser el siguiente, porque cada mitad está ordenada.`:`${v} waits in the right half. It is read only when it reaches the front.|${v} espera en la mitad derecha. Se lee solo cuando llega al frente.`})
   })
-  items.push({id:'tl',x:X(off),y:y2-14,z:0,svg:words(0,0,t('Left half|Mitad izquierda'),{size:13,kind:'Soft'})})
-  if(f.part.half*(s+gap)>(narrow?90:80))items.push({id:'tr',x:X(off+f.part.half)+3,y:y2-14,z:0,svg:words(0,0,t(narrow?'Right|Derecha':'Right half|Mitad derecha'),{size:13,kind:'Soft'})})
+  items.push({id:'tl',x:X(off)-9,y:y2+26,z:0,svg:words(0,0,t(narrow?'Left|Izquierda':'Left half|Mitad izquierda'),{size:13,kind:'Soft'})})
+  if(half*(s+gap)>(narrow?66:110))items.push({id:'tr',x:X(off+half)-3,y:y2+26,z:0,svg:words(0,0,t(narrow?'Right|Derecha':'Right half|Mitad derecha'),{size:13,kind:'Soft'})})
   // Places that still wait for their number.
-  for(let i=f.top.start+back;i<f.top.end;i++)items.push({id:'g'+i,x:X(i),y:y1,z:0,svg:plate(s,s,{tone:'ghost',deep:0})})
+  for(let i=f.top.start+back;i<f.top.end;i++)items.push({id:'g'+i,x:X(i),y:y1-small,z:0,svg:plate(s,small,{tone:'ghost',deep:0})})
  }
  f.a.forEach((v,i)=>{const id=f.ids[i];if(used.has(id)||f.part&&inside(i)&&i>=f.top.start+f.part.left+f.part.right-f.part.half)return
-  items.push({id:'n'+id,x:X(i),y:y1,z:2,svg:block(id,v,f.tag[id],f.wrote===i?'good':f.kind==='end'?(f.good?'good':'bad'):inside(i)||!f.top?'data':'plain'),label:`${v} at position ${i}|${v} en la posición ${i}`,info:`${v} is at position ${i}${f.tag[id]?`. The letter ${f.tag[id]} tells it apart from its equal`:''}.|${v} está en la posición ${i}${f.tag[id]?`. La letra ${f.tag[id]} lo distingue de su igual`:''}.`})})
- // The calls that are open, from the first to the newest.
- const cy=y2+s+38,cw=narrow?82:128,per=Math.floor((w-16)/(cw+8))
- items.push({id:'tc',x:8,y:cy-10,z:0,svg:words(0,0,t('Open calls|Llamadas abiertas'),{size:14,kind:'Soft'})})
- f.calls.forEach((c,d)=>items.push({id:'c'+d,x:8+d%per*(cw+8),y:cy+Math.floor(d/per)*44,svg:plate(cw,32,{tone:d===f.calls.length-1?'hot':'plain',deep:4})+words(cw/2,21,c.name+(narrow?' ':'(')+c.start+(narrow?'–':', ')+c.end+(narrow?'':')'),{at:'middle',size:13,mono:true}),label:`Call ${c.name}|Llamada ${c.name}`,info:`\`${c.name}\` works on positions ${c.start} to ${c.end-1}. It waits until the calls after it finish.|\`${c.name}\` trabaja en las posiciones ${c.start} a ${c.end-1}. Espera a que terminen las llamadas posteriores.`}))
- return {w,h:cy+(narrow?92:44),items,alt:`The array is ${f.a.join(', ')}.${f.part?` The halves are ${f.part.v.slice(0,f.part.half).join(', ')} and ${f.part.v.slice(f.part.half).join(', ')}.`:''}|El arreglo es ${f.a.join(', ')}.${f.part?` Las mitades son ${f.part.v.slice(0,f.part.half).join(', ')} y ${f.part.v.slice(f.part.half).join(', ')}.`:''}`}
+  items.push({...grip,id:'n'+id,x:X(i),y:y1-tall(v),z:2,live:!!live&&f.kind==='start',svg:block(id,v,f.tag[id],f.wrote===i?'good':f.kind==='end'?(f.good?'good':'bad'):inside(i)||!f.top?'data':'plain'),label:`${v} at position ${i}|${v} en la posición ${i}`,info:`${v} is at position ${i}${f.tag[id]?`. The letter ${f.tag[id]} tells it apart from its equal`:''}.|${v} está en la posición ${i}${f.tag[id]?`. La letra ${f.tag[id]} lo distingue de su igual`:''}.`})})
+ // The calls that are open lie in a row, from the first to the newest.
+ const cy=y2+48,cw=narrow?78:128,per=Math.floor((w-16)/(cw+14))
+ f.calls.forEach((c,d)=>items.push({id:'c'+d,x:8+d%per*(cw+14),y:cy+Math.floor(d/per)*42,svg:plate(cw,28,{tone:d===f.calls.length-1?'hot':'plain',deep:4})+words(cw/2,19,c.name+(narrow?' ':'(')+c.start+(narrow?'–':', ')+c.end+(narrow?'':')'),{at:'middle',size:13,mono:true}),label:`Call ${c.name}|Llamada ${c.name}`,info:`\`${c.name}\` works on positions ${c.start} to ${c.end-1}. It waits until the calls after it finish.|\`${c.name}\` trabaja en las posiciones ${c.start} a ${c.end-1}. Espera a que terminen las llamadas posteriores.`}))
+ return {w,h:cy+(narrow?80:38),items,alt:`The array is ${f.a.join(', ')}.${f.part?` The halves are ${f.part.v.slice(0,f.part.half).join(', ')} and ${f.part.v.slice(f.part.half).join(', ')}.`:''}|El arreglo es ${f.a.join(', ')}.${f.part?` Las mitades son ${f.part.v.slice(0,f.part.half).join(', ')} y ${f.part.v.slice(f.part.half).join(', ')}.`:''}`}
 }
 const cases=[['1\n4\n2\n9','1\n2\n4\n9'],['2\n5\n1\n3','1\n2\n3\n5']]
 export default {
@@ -105,7 +110,7 @@ export default {
  needs:['l:4','l:1'],
  sources:[['NIST: merge sort','https://xlinux.nist.gov/dads/HTML/mergesort.html'],['Java: Arrays.sort','https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Arrays.html']],
  controls:[{id:'list',type:'list',least:1,most:8,min:-99,max:999,label:'Numbers, up to eight|Números, hasta ocho'},{id:'way',type:'select',label:'The comparison|La comparación',options:[['good','<= · as written|<= · como está'],['down','>= · the other way|>= · al revés'],['strict','< · without equal|< · sin el igual'],['crash','forget that a half can be empty|olvidar que una mitad puede acabarse']]}],
- start:{list:[7,3,8,1,5,2],way:'good'},build,draw,
+ start:{list:[7,3,8,1,5,2],way:'good'},build,draw,hands,
  steps:{
   context:{text:['Sorted data is easy to search, to group and to join. So databases, reports and libraries sort all day.|Los datos ordenados son fáciles de buscar, agrupar y unir. Por eso las bases de datos, los informes y las bibliotecas ordenan todo el día.','Comparing every number with every other one works, and it becomes too slow when the list grows. Merge sort needs far fewer comparisons.|Comparar cada número con todos los demás funciona, y se vuelve muy lento cuando crece la lista. Merge sort necesita muchas menos comparaciones.']},
   picture:{at:f=>f.findLastIndex(x=>x.kind==='copy'),text:['Two people have a pile of cards each. Each pile is already in order, with the smallest on top.|Dos personas tienen un montón de cartas cada una. Cada montón ya está ordenado, con la menor arriba.','To join them, compare only the two cards on top and take the smaller one. Do it again. You never look inside a pile.|Para unirlos, compara solo las dos cartas de arriba y toma la menor. Repite. Nunca miras dentro de un montón.','In the drawing, the two halves wait below. The highlighted blocks are the cards on top.|En el dibujo, las dos mitades esperan abajo. Los bloques resaltados son las cartas de arriba.']},

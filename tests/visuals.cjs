@@ -8,12 +8,25 @@ vm.runInThisContext('let runKotlin,liveIDE;(a,b)=>{runKotlin=a;liveIDE=b}')(runK
 const en=s=>String(s).split('|')[0],es=s=>String(s).split('|').at(-1),plain=x=>JSON.parse(JSON.stringify(x))
 ;(async()=>{
 const C=await load('see-core.js'),L=Object.fromEntries(await Promise.all(visuals.list.map(async v=>[v.id,await load(v.file)]))),of=id=>L[id].default
-assert.deepEqual([...visuals.list.map(v=>v.id)],['memory','growth','sort','join','once','cert'])
+assert.deepEqual([...visuals.list.map(v=>v.id)],['memory','growth','sort','tree','path','join','once','cert'])
+
+// ---- hands: whatever is pressed or dropped gives a value that the form would accept, and a program that still runs
+const same=(a,b)=>JSON.stringify(a)===JSON.stringify(b)
+async function touched(l,start){
+ let used=0;const m=await l.build(start),fit=now=>{for(const c of l.controls)assert.deepEqual(C.clean(c,Array.isArray(now[c.id])?now[c.id].join(','):now[c.id]),{value:now[c.id]},l.id+' '+c.id)}
+ for(const [n,f] of m.frames.entries())for(const narrow of [false,true]){
+  const items=l.draw(f,{narrow,t:en,hands:true,prev:m.frames[n-1]}).items,held=items.filter(i=>i.grip)
+  for(const i of items.filter(i=>i.tap)){const was=JSON.stringify(start),now=l.hands.tap(i.id,start,f);assert.equal(JSON.stringify(start),was,'a press never edits the old data');if(!now)continue;used++;fit(now);if(n<3)assert(!(await l.build(now)).error,l.id+' '+i.id)}
+  if(n<3)for(const a of held)for(const b of [null,...items.filter(i=>i.info)]){if(a===b)continue;const now=l.hands.drop(a.id,b?.id,start,f);if(!b)assert(!now,'dropped on the table');if(!now)continue;used++;fit(now);assert(!(await l.build(now)).error,l.id+' '+a.id)}
+ }
+ return used
+}
 
 // ---- the playhead: the same place always shows the same step, in both directions
 const p=C.playhead();p.load(4);assert.equal(p.last,3);p.play();assert(p.playing);p.tick();p.tick();assert(p.playing);p.tick();assert.deepEqual([p.at,p.playing],[3,false]);assert.equal(p.tick(),false)
 p.play();assert.equal(p.at,0,'play again starts from the beginning');p.seek(99);assert.deepEqual([p.at,p.playing],[3,false]);p.seek(-4);assert.equal(p.at,0);p.next();p.next();p.back();assert.equal(p.at,1);p.seek(NaN);assert.equal(p.at,0)
 p.load(1);p.play();assert(!p.playing,'one step cannot play')
+p.load(9);p.play();p.stop=2;p.tick();assert(p.playing);p.tick();assert.deepEqual([p.at,p.playing,p.stop],[2,false,null],'a short scene stops at its place')
 
 // ---- inputs
 const num={type:'number',min:1,max:9},list={type:'list',least:2,most:4,min:0,max:99}
@@ -29,22 +42,22 @@ assert(!curriculum.modules.flatMap(m=>curriculum.units(m)).some(u=>u.startsWith(
 
 // ---- every frame of every combination of choices
 const ways=l=>l.controls.filter(c=>c.type==='select').reduce((all,c)=>all.flatMap(i=>c.options.map(([v])=>({...i,[c.id]:v}))),[l.start]),extra={
- memory:of('memory').controls.find(c=>c.type==='code').samples.map(s=>({code:s[1]})),sort:[{list:[2,1]},{list:[5,5,5,5]},{list:[1,2,3,4,5,6,7,8]},{list:[99,-9,0,7,7,1,3,2]}],growth:[{max:1},{max:1024}],once:[{losses:3},{losses:3,fault:'crash',mode:'none'},{losses:3,fault:'ack',mode:'none',amount:999}]}
+ memory:of('memory').controls.find(c=>c.type==='code').samples.map(s=>({code:s[1]})),sort:[{list:[2,1]},{list:[5,5,5,5]},{list:[1,2,3,4,5,6,7,8]},{list:[99,-9,0,7,7,1,3,2]}],growth:[{max:1},{max:1024}],tree:['build','find','walk'].flatMap(op=>[[5,2],[1,2,3,4,5,6,7,8],[9,1,8,2,7,3],[50,20,70,10,30,99]].map(list=>({op,list,x:30}))),path:[{op:'few',wDF:20},{wAC:20},{wCE:2},{from:'A',to:'C'},{wAB:20,wAC:20}],once:[{losses:3},{losses:3,fault:'crash',mode:'none'},{losses:3,fault:'ack',mode:'none',amount:999}]}
 let frames=0
 function drawn(l,m,at){
  assert(m.frames?.length,at+' has frames')
- for(const narrow of [false,true])for(const t of [en,es])m.frames.forEach((f,i)=>{
-  const o={narrow,t,prev:m.frames[i-1]},s=l.draw(f,o),where=`${at} frame ${i} ${narrow?'phone':'wide'}`;frames++
+ for(const [narrow,t,hands] of [[false,en,true],[false,es,false],[true,en,false],[true,es,true]])m.frames.forEach((f,i)=>{
+  const o={narrow,t,hands,prev:m.frames[i-1]},s=l.draw(f,o),where=`${at} frame ${i} ${narrow?'phone':'wide'}`;frames++
   assert.equal(JSON.stringify(s),JSON.stringify(l.draw(f,o)),where+' always looks the same')
   assert(s.w>0&&s.h>0&&s.alt.split('|').length===2,where);assert.equal(new Set(s.items.map(i=>i.id)).size,s.items.length,where+' repeats an id')
-  for(const i of s.items){assert(Number.isFinite(i.x)&&Number.isFinite(i.y),where+' '+i.id);assert(!/undefined|NaN|\[object|\|/.test(i.svg),where+' '+i.id+' '+i.svg.slice(0,200));if(i.info)for(const k of ['info','label'])assert.equal(i[k].split('|').length,2,where+' '+i.id+' '+k+': '+i[k])}
+  for(const i of s.items){assert(Number.isFinite(i.x)&&Number.isFinite(i.y),where+' '+i.id);assert(!['undefined','NaN','[object','|'].some(x=>i.svg.includes(x)),where+' '+i.id);if(i.tap)assert.equal(i.tap.split('|').length,2,where+' '+i.id);if(i.info)for(const k of ['info','label'])assert.equal(i[k].split('|').length,2,where+' '+i.id+' '+k+': '+i[k])}
   assert.equal(f.say.split('|').length,2,where+': '+f.say);for(const [k] of f.facts||[])assert.equal(k.split('|').length,2,k)
   if(m.code&&f.line)assert(f.line<=m.code.split('\n').length,where+' points to a line that exists')
  })
 }
 for(const v of visuals.list){
- const l=of(v.id);assert.deepEqual(C.flaws(l),[],v.id);assert.equal(l.id,v.id)
- for(const u of l.needs)assert(/^[lm]:\d+$|^n:\w+$|^g:/.test(u),u)
+ const l=of(v.id);assert.deepEqual(C.flaws(l),[],v.id);assert(l.hands&&await touched(l,{...l.start,...l.steps.explore.set})>2,v.id+' can be touched');assert.equal(l.id,v.id)
+ for(const u of l.needs)assert(/^[lm]:\d+$|^n:\w+$|^g:|^v:\w+$/.test(u),u)
  const S=l.steps,combos=[...ways(l),...(extra[v.id]||[]).map(x=>({...l.start,...x}))]
  // Joins have 31,104 combinations: all are built, and an even share is drawn.
  const every=combos.length>2000?101:1
@@ -76,6 +89,24 @@ for(let k=0;k<60;k++){
  assert.deepEqual([...end.a],[...input].sort((a,b)=>a-b),input+'');assert(end.a.every((v,i)=>!i||end.a[i-1]!==v||end.ids[i-1]<end.ids[i]),'stable '+input);assert.deepEqual(end.ids.map(i=>input[i]),[...end.a],'each block carries its own number')
 }
 
+// ---- trees: the shape follows the order, a search takes as many looks as the level, and a walk is sorted
+const {grow,tall}=L.tree;assert.equal(tall(grow([4,2,6,1,3,5,7])),3);assert.equal(tall(grow([1,2,3,4,5,6,7])),7)
+for(let k=0;k<60;k++){
+ const input=[...new Set(Array.from({length:3+rnd(6)},()=>1+rnd(40)))];if(input.length<2)continue
+ const tree=grow(input),run=x=>of('tree').build({list:input,x:4,...x});assert.deepEqual([...run({op:'walk'}).frames.at(-1).out],[...input].sort((a,b)=>a-b),input+'')
+ for(const x of input){const m=run({op:'find',x});assert(m.found);assert.equal(m.looks,tree[x].deep,input+' '+x)}
+ assert(!run({op:'find',x:41}).found)
+}
+
+// ---- routes: both searches against every possible route
+const P=of('path'),lanes=P.controls.filter(c=>c.id[0]==='w').map(c=>c.id)
+for(let k=0;k<60;k++){
+ const i={...P.start,from:'ABCDEF'[rnd(6)],to:'ABCDEF'[rnd(6)],...Object.fromEntries(lanes.map(w=>[w,1+rnd(20)]))},all=[]
+ const walk=(at,seen,cost)=>{if(at===i.to)return all.push([cost,seen.length-1]);for(const w of lanes){const [a,b]=w.slice(1),to=at===a?b:at===b?a:null;if(to&&!seen.includes(to))walk(to,[...seen,to],cost+i[w])}};walk(i.from,[i.from],0)
+ assert.equal(P.build({...i,op:'cheap'}).cost,Math.min(...all.map(a=>a[0])),JSON.stringify(i));assert.equal(P.build({...i,op:'few'}).path.length-1,Math.min(...all.map(a=>a[1])),JSON.stringify(i))
+}
+assert.equal(P.build(P.start).path.join(''),'ACBDEF');assert.equal(P.build(P.start).cost,13)
+
 // ---- payments: only the rule in the database survives everything
 const O=L.once;for(const mode of O.modes)for(const fault of O.faults)for(const losses of [1,2,3]){
  const s=O.simulate({mode,fault,losses,amount:40}),at=[mode,fault,losses]+'';assert.equal(s.frames.at(-1).rows.length,s.charges,at);assert.equal(s.mails,s.charges,at);assert(s.charges>=1,at)
@@ -89,7 +120,7 @@ const {matches}=L.cert;assert(matches('api.shop.example',['*.shop.example'])&&ma
 
 // ---- missions: open at the start, and each one can be done
 const done=async(id,k,n,x)=>{const l=of(id),i={...l.start,...l.steps[k].set,...x};return l.steps[k][k==='explore'?'missions':'goals'][n].done(await l.build(i),i)}
-const ways2={memory:[[{code:'val a = intArrayOf(1)\nval b = a'}],[{code:'val a = intArrayOf(1)\nval b = a.copyOf()'},{code:'var a = intArrayOf(1)\na = intArrayOf(2)'}],[{code:'fun main() {\n    println(one(1))\n}\n\nfun one(n: Int): Int {\n    return two(n)\n}\n\nfun two(n: Int): Int {\n    val m = n + 1\n    return m\n}'}]],growth:[[{max:1024,show:'all'}],[{place:'first',max:16}],[{show:'most'},{show:'calm'}]]}
+const ways2={tree:[[{list:[8,3,10,1,6,14,9]},{list:[1,9,2,8,3]},{op:'find',list:[8,3,10,1,6,14],x:9}]],path:[[{to:'C'},{op:'few',wDF:20},{wAC:20,wCE:20,wAB:1,wDE:20},{wCE:2},{wAB:20,wAC:20}]],memory:[[{code:'val a = intArrayOf(1)\nval b = a'}],[{code:'val a = intArrayOf(1)\nval b = a.copyOf()'},{code:'var a = intArrayOf(1)\na = intArrayOf(2)'}],[{code:'fun main() {\n    println(one(1))\n}\n\nfun one(n: Int): Int {\n    return two(n)\n}\n\nfun two(n: Int): Int {\n    val m = n + 1\n    return m\n}'}]],growth:[[{max:1024,show:'all'}],[{place:'first',max:16}],[{show:'most'},{show:'calm'}]]}
 for(const v of visuals.list)for(const k of ['explore','challenge']){
  const l=of(v.id),goals=l.steps[k].missions||l.steps[k].goals;if(!goals)continue
  const tries=[...ways(l),...(extra[v.id]||[]).map(x=>({...l.start,...x})),...(ways2[v.id]||[]).flat().map(x=>({...l.start,...x})),
@@ -99,7 +130,7 @@ for(const v of visuals.list)for(const k of ['explore','challenge']){
 }
 
 // ---- exercises: the starter fails, the published solution passes
-const fix={memory:(s,x)=>s.replace('val result = prices',x),growth:(s,x)=>x+s.slice(s.indexOf('\n\nfun main')),sort:(s,x)=>s.replace('// One list may still have numbers.',x),once:(s,x)=>s.replace('total += amount',x)}
+const fix={memory:(s,x)=>s.replace('val result = prices',x),growth:(s,x)=>x+s.slice(s.indexOf('\n\nfun main')),tree:(s,x)=>s.replace(/at = left\[at\]\n/,()=>x+'\n'),sort:(s,x)=>s.replace('// One list may still have numbers.',x),once:(s,x)=>s.replace('total += amount',x)}
 for(const [id,put] of Object.entries(fix)){const c=of(id).steps.challenge,bad=await c.verify(c.starter),good=await c.verify(put(c.starter,c.solution));assert(!bad.ok,id+' starter');assert(good.ok,id+' solution: '+JSON.stringify(good));for(const a of [bad,good])assert.equal(a.say.split('|').length,2,a.say)}
 
 // ---- joins: the drawing and PostgreSQL agree, whatever the data
@@ -111,6 +142,6 @@ for(let k=0;k<40;k++){
 await db.open({seed:J.seed((await of('join').build(of('join').start)).frames[0].os)})
 const task=of('join').steps.challenge;assert.equal(await db.check(J.step,J.step.answer,[]),'');assert.equal(await db.check(J.step,task.solution,[]),'');assert(await db.check(J.step,task.starter,[]),'the starter is not the answer')
 await db.close?.()
-console.log('Visual lessons passed: '+frames+' drawings, 60 random sorts, 60 payment stories, 40 joins checked by PostgreSQL ('+rows+' rows).')
+console.log('Visual lessons passed: '+frames+' drawings, 60 random sorts, 60 trees, 60 maps, 60 payment stories, 40 joins checked by PostgreSQL ('+rows+' rows).')
 process.exit(0)
 })().catch(e=>{console.error(e);process.exit(1)})

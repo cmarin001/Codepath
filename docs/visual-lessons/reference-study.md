@@ -1,6 +1,6 @@
 # Reference study
 
-Five sites, opened in a real browser (Chromium with Playwright) on 25 December 2026, at 1280 × 800 and 390 × 844, with and without reduced motion. We looked at one or two lessons in each. We copied no drawing, text or code. The screenshots are not in this repository, because the work belongs to its authors.
+Five sites and later a sixth ([DSA Lab](#dsa-lab)), opened in a real browser (Chromium with Playwright) on 25 December 2026, at 1280 × 800 and 390 × 844, with and without reduced motion. We looked at one or two lessons in each. We copied no drawing, text or code. The screenshots are not in this repository, because the work belongs to its authors.
 
 ## Access
 
@@ -59,3 +59,27 @@ Nothing pointed to a game engine or WebGL.
 | Journey: 13-step lessons, checks, recall | Works | Its checks, recall and record are reused |
 | Companions and their voices | Works | Reused |
 | Design tokens and picture tests | Works | Reused. Five chart colours added |
+
+## DSA Lab
+
+[DSA Lab](https://dsa-lab-omega.vercel.app) was opened later the same day, because the owner asked for its kind of living diagram. All 40 lessons of Learn were opened at one step each, and Practice and Cheatsheets were looked at.
+
+**What it does well.** The lesson fits in one view. Solid pieces with shadows show the state by colour. The code sits inside the stage with its line lit. Each step plays its own short scene, and signals run along the active lines.
+
+**What we did not find.** In the 40 steps that we opened, the only control over the drawing was the timeline. The learner cannot touch the data. That is where our lessons go further.
+
+**Its paths, and where Codepath stands.**
+
+| Group in Learn | Its lessons | Codepath today | Proposed next |
+|---|---|---|---|
+| Foundations | Big O, arrays, recursion | **Built:** Big O and growth; Values, references and memory | Recursion as a pile of calls |
+| Array patterns | Two pointers, sliding window, prefix sums, hash tables, Kadane | Guides in words | Two pointers and window in one lesson; hash table |
+| Searching and sorting | Binary search, simple sorts, merge, quick, counting | **Built:** Merge sort | Binary search |
+| Linked structures | Linked lists, fast and slow, stacks, monotonic stack, queues | Guides in words | Linked list; stack and queue |
+| Trees | Traversals, level order, search trees, balance, heaps, tries | **Built:** Search trees, with the walk in order and the cost of a bad shape | Heap; rotations; trie |
+| Graphs | Basics, BFS, DFS, topological sort, Dijkstra, union-find, spanning trees | **Built:** The cheapest route, with Dijkstra and BFS | Topological sort; union-find |
+| Search by trying | Subsets, N queens, greedy | Guides in words | N queens |
+| Dynamic programming | Memoization, coin change, knapsack, LCS | Guides in words | Coin change |
+| Putting together | LRU cache, choose a pattern | Guides in words | LRU cache |
+
+Practice (42 patterns with links to LeetCode) and Cheatsheets (10 printable sheets) are other kinds of page. Codepath already has its exercises, its pattern guides and its library, so nothing was added there.

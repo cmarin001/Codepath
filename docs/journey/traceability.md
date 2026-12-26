@@ -8,8 +8,8 @@ Topics that mean the same are merged into one row.
 | Coverage | Required topics | Optional topics | Total |
 |---|---:|---:|---:|
 | Full lesson, all 13 steps | 9 | 0 | 9 |
-| Practice: guide plus an exercise or lab, no 13-step lesson | 213 | 2 | 215 |
-| Guide: short explanation, example or mistake, and one question | 477 | 231 | 708 |
+| Practice: guide plus an exercise or lab, no 13-step lesson | 220 | 2 | 222 |
+| Guide: short explanation, example or mistake, and one question | 470 | 231 | 701 |
 | Gap: verified reading only | 0 | 0 | 0 |
 | **All** | 699 | 233 | 932 |
 
@@ -20,14 +20,14 @@ Topics that mean the same are merged into one row.
 | Java | 88 | 0 | 39 | 49 | 0 |
 | Kotlin | 145 | 0 | 50 | 95 | 0 |
 | Backend Performance | 44 | 0 | 19 | 25 | 0 |
-| Computer Science | 127 | 2 | 39 | 86 | 0 |
+| Computer Science | 127 | 2 | 46 | 79 | 0 |
 | Software Design and Architecture | 75 | 0 | 24 | 51 | 0 |
 | API Design | 82 | 4 | 19 | 59 | 0 |
 | TypeScript | 45 | 0 | 1 | 44 | 0 |
 | Node.js | 57 | 0 | 0 | 57 | 0 |
 | Shell and Bash | 56 | 0 | 11 | 45 | 0 |
 | Design System | 40 | 0 | 1 | 39 | 0 |
-| Core concepts | 113 | 4 | 41 | 68 | 0 |
+| Core concepts | 113 | 4 | 43 | 66 | 0 |
 
 "Practice" means related Codepath work exists. It does not mean the topic is taught completely. "Guide" means the topic has a page to read and one question, but nothing to build.
 
@@ -237,11 +237,11 @@ Topics that mean the same are merged into one row.
 | 3 | Graphs and paths | A* Algorithm | Computer Science | Guide | None | [Introduction to the A* Algorithm - Red Blob Games](https://www.redblobgames.com/pathfinding/a-star/introduction.html) |
 | 3 | Graphs and paths | Adjacency Matrix and List | Computer Science | Guide | None | [Adjacency Matrix](https://en.wikipedia.org/wiki/Adjacency_matrix) |
 | 3 | Graphs and paths | Bellman-Ford Algorithm | Computer Science | Guide | None | [Bellman-Ford - MIT](https://www.youtube.com/watch?v=f9cVS_URPc0&ab_channel=MITOpenCourseWare) |
-| 3 | Graphs and paths | Breadth First Search | Computer Science, Core concepts | Guide | None | [Breadth-First Search (BFS) and Depth-First Search (DFS) for Binary Trees in Java](https://www.digitalocean.com/community/tutorials/breadth-first-search-depth-first-search-bfs-dfs) |
+| 3 | Graphs and paths | Breadth First Search | Computer Science, Core concepts | Practice | Visual lesson: The cheapest route | [Breadth-First Search (BFS) and Depth-First Search (DFS) for Binary Trees in Java](https://www.digitalocean.com/community/tutorials/breadth-first-search-depth-first-search-bfs-dfs) |
 | 3 | Graphs and paths | Depth First Search | Computer Science, Core concepts | Guide | None | [Breadth-First Search (BFS) and Depth-First Search (DFS) for Binary Trees in Java](https://www.digitalocean.com/community/tutorials/breadth-first-search-depth-first-search-bfs-dfs) |
-| 3 | Graphs and paths | Dijkstra's Algorithm | Computer Science | Guide | None | [Dijkstras Algorithm - MIT](https://www.youtube.com/watch?v=NSHizBK9JD8&t=1731s&ab_channel=MITOpenCourseWare) |
+| 3 | Graphs and paths | Dijkstra's Algorithm | Computer Science | Practice | Visual lesson: The cheapest route | [Dijkstras Algorithm - MIT](https://www.youtube.com/watch?v=NSHizBK9JD8&t=1731s&ab_channel=MITOpenCourseWare) |
 | 3 | Graphs and paths | Ford-Fulkerson Algorithm | Computer Science | Guide | None | [Ford-Fulkerson Algorithm](https://www.programiz.com/dsa/ford-fulkerson-algorithm) |
-| 3 | Graphs and paths | Graph | Computer Science, Core concepts | Guide | None | [Graph Data Structure](https://www.simplilearn.com/tutorials/data-structure-tutorial/graphs-in-data-structure) |
+| 3 | Graphs and paths | Graph | Computer Science, Core concepts | Practice | Visual lesson: The cheapest route | [Graph Data Structure](https://www.simplilearn.com/tutorials/data-structure-tutorial/graphs-in-data-structure) |
 | 3 | Graphs and paths | Spanning Trees: Kruskal and Prim | Computer Science | Guide | None | [Spanning Tree](https://www.tutorialspoint.com/data_structures_algorithms/spanning_tree.htm) |
 | 3 | Graphs and paths | Union Find | Core concepts | Guide | None | [Disjoint Set Union · cp-algorithms](https://cp-algorithms.com/data_structures/disjoint_set_union.html) |
 | 3 | Java collections and lambdas | Array vs ArrayList | Java | Practice | Challenges: Array offsets | [Extending Collection with List](https://dev.java/learn/api/collections-and-streams/collections-framework/lists/) |
@@ -273,9 +273,9 @@ Topics that mean the same are merged into one row.
 | 3 | Kotlin collections | Transformations | Kotlin | Practice | Lesson: Lambdas and pipelines; Challenges: Map | [Collection transformation operations](https://kotlinlang.org/docs/collection-transformations.html) |
 | 3 | Trees, heaps and tries | AVL Trees | Computer Science | Guide | None | [AVL Tree - Programiz](https://www.programiz.com/dsa/avl-tree) |
 | 3 | Trees, heaps and tries | B-Tree | Computer Science | Guide | None | [B-Tree - Wikipedia](https://en.wikipedia.org/wiki/B-tree) |
-| 3 | Trees, heaps and tries | Balanced Trees | Computer Science | Guide | None | [Balanced Binary Tree](https://www.programiz.com/dsa/balanced-binary-tree) |
-| 3 | Trees, heaps and tries | Binary Search Tree | Computer Science | Guide | None | [Tree \| Illustrated Data Structures](https://www.youtube.com/watch?v=S2W3SXGPVyU) |
-| 3 | Trees, heaps and tries | Binary Tree | Computer Science | Guide | None | [Full Binary Tree](https://www.programiz.com/dsa/full-binary-tree) |
+| 3 | Trees, heaps and tries | Balanced Trees | Computer Science | Practice | Visual lesson: Search trees | [Balanced Binary Tree](https://www.programiz.com/dsa/balanced-binary-tree) |
+| 3 | Trees, heaps and tries | Binary Search Tree | Computer Science | Practice | Visual lesson: Search trees | [Tree \| Illustrated Data Structures](https://www.youtube.com/watch?v=S2W3SXGPVyU) |
+| 3 | Trees, heaps and tries | Binary Tree | Computer Science | Practice | Visual lesson: Search trees | [Full Binary Tree](https://www.programiz.com/dsa/full-binary-tree) |
 | 3 | Trees, heaps and tries | Heap | Computer Science, Core concepts | Guide | None | [Heap Data Structure](https://www.programiz.com/dsa/heap-data-structure) |
 | 3 | Trees, heaps and tries | K-D Trees | Computer Science | Guide | None | [K-D Tree Algorithm](https://www.youtube.com/watch?v=Y4ZgLlDfKDg) |
 | 3 | Trees, heaps and tries | Multiway Trees (2-3, 2-3-4, K-ary) | Computer Science | Guide | None | [CS 61B Lecture 26: Balanced Search Trees](https://archive.org/details/ucberkeley_webcast_zqrqYXkth6Q) |
@@ -283,7 +283,7 @@ Topics that mean the same are merged into one row.
 | 3 | Trees, heaps and tries | Skip Lists | Computer Science | Guide | None | [Skip Lists](https://en.wikipedia.org/wiki/Skip_list) |
 | 3 | Trees, heaps and tries | Top K Elements | Core concepts | Guide | None | [PriorityQueue (Java SE 21)](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/PriorityQueue.html) |
 | 3 | Trees, heaps and tries | Tree | Computer Science, Core concepts | Guide | None | [Tree Data Structure](https://www.programiz.com/dsa/trees) |
-| 3 | Trees, heaps and tries | Tree Traversal | Computer Science | Guide | None | [Tree \| Illustrated Data Structures](https://www.youtube.com/watch?v=S2W3SXGPVyU) |
+| 3 | Trees, heaps and tries | Tree Traversal | Computer Science | Practice | Visual lesson: Search trees | [Tree \| Illustrated Data Structures](https://www.youtube.com/watch?v=S2W3SXGPVyU) |
 | 3 | Trees, heaps and tries | Tries | Computer Science | Guide | None | [0. Tries - Coursera](https://www.coursera.org/learn/algorithms-part2/home/week/4) |
 | 4 | Working with AI tools (optional) | Agents | Backend | Guide | None | [What are AI Agents? - IBM](https://www.ibm.com/think/topics/ai-agents) |
 | 4 | Working with AI tools (optional) | AI Assisted Coding | Backend | Guide | None | [How to Become an Expert in AI-Assisted Coding – A Handbook for Developers](https://www.freecodecamp.org/news/how-to-become-an-expert-in-ai-assisted-coding-a-handbook-for-developers/) |

@@ -5,7 +5,9 @@
 //   goals, needs, sources                         needs are roadmap units such as 'l:0'
 //   controls:[{id,type,label,…}], start:{…}       the inputs and their first values
 //   build(inputs) → {frames, code?, lang?} or {error}, may be a promise. Every frame is complete: it never depends on the one before.
-//   draw(frame, {narrow,t,prev}) → {w,h,alt,items:[{id,x,y,svg,z?,from?,info?,label?}]}
+//   draw(frame, {narrow,t,prev,hands}) → {w,h,alt,items:[{id,x,y,svg,z?,from?,info?,label?,live?,grip?,tap?,ms?,lost?}]}
+//   hands (optional): {say, then:'play'|'end', tap(id,inputs,frame), drop(id,overId,inputs,frame)}, both give new inputs or nothing.
+//     A piece with grip can be dragged, one with tap can be pressed, and one with live breathes. The form gives the same power to the keyboard.
 //   steps:{context,picture,predict,watch,explain,explore,challenge,reflect}
 // Text is always 'English|Español'.
 export const phases=[['context','Why it matters|Por qué importa'],['picture','Picture it|Imagínalo'],['predict','Predict|Predice'],['watch','Watch|Observa'],['explain','Understand|Entiende'],['explore','Experiment|Experimenta'],['challenge','Challenge|Reto'],['reflect','Reflect|Reflexiona']]
@@ -13,15 +15,15 @@ export const rates=[.5,1,2,4]
 
 // The playhead only knows numbers. The page asks it where it is and draws that frame.
 export function playhead(){
- const p={at:0,count:1,playing:false,rate:1,
+ const p={at:0,count:1,playing:false,rate:1,stop:null,
   get last(){return p.count-1},
   load(count,at=0){p.count=Math.max(1,count);p.playing=false;p.seek(at)},
-  seek(n){p.at=Math.max(0,Math.min(p.last,Math.round(n)||0));p.playing=false},
+  seek(n){p.at=Math.max(0,Math.min(p.last,Math.round(n)||0));p.playing=false;p.stop=null},
   next(){p.seek(p.at+1)},back(){p.seek(p.at-1)},
   play(){if(p.last<1)return;if(p.at===p.last)p.at=0;p.playing=true},
   pause(){p.playing=false},
   // One beat of the clock. It stops by itself on the last frame.
-  tick(){if(!p.playing)return false;p.at=Math.min(p.last,p.at+1);if(p.at===p.last)p.playing=false;return true}}
+  tick(){if(!p.playing)return false;p.at=Math.min(p.last,p.at+1);if(p.at===p.last||p.at===p.stop){p.playing=false;p.stop=null}return true}}
  return p
 }
 
@@ -63,5 +65,6 @@ export function flaws(l){
  for(const k of ['costs','mistakes','real'])for(const x of l.steps.reflect[k])two(x,k)
  if(l.steps.challenge.hints.length<2)out.push('fewer than two hints')
  for(const h of [l.steps.challenge.say,...l.steps.challenge.hints])two(h,'challenge')
+ if(l.hands)two(l.hands.say,'hands')
  return out
 }

@@ -32,3 +32,14 @@ Records sit beside the guides, in the journey record. A visual lesson is extra e
 ## 7. The Visualizer stays
 
 It has 34 traces and its own place in the menu. Moving them to the new player is in the backlog, one at a time, when a topic gets a full lesson.
+
+## 8. Living diagrams that take the learner's hand
+
+**Why.** The owner looked at the first version and was not satisfied: correct, but flat, and the learner could only fill in a form. The reference was DSA Lab.
+**What changed.** Pieces are solid blocks on a table. A move is a jump with a landing, wires carry signals, and shapes change in place. In the experiments and in some challenges the learner drags, drops and presses the drawing itself, and the program runs again on what they made.
+**Our own look.** Blocks are seen from the front, with a top and a side. We did not take the drawings, the angle or the layout of the reference.
+**Cost.** Each lesson writes two small functions for the hands, and a form control for each thing that they can do.
+
+## 9. Trees and routes joined the first six
+
+They are the two shapes where a drawing teaches most, and they prove that the kit works for structures that change shape. The rest of the list in [reference-study.md](reference-study.md) waits until the owner accepts this look.

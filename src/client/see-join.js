@@ -34,22 +34,25 @@ function build(inputs){
  for(const f of frames)f.room=Math.max(4,rows.length)
  return {frames,code:query(inputs.type),lang:'SQL',rows:joined(inputs)}
 }
+const hands={say:'Drag an order onto a customer to give it to them. Press an order to take its customer away.|Arrastra un pedido hasta un cliente para dárselo. Pulsa un pedido para quitarle su cliente.',then:'end',
+ tap(id,i){const k=/^o(\d)$/.exec(id)?.[1];return k?{...i,['o'+k]:''}:null},
+ drop(id,over,i){const k=/^o(\d)$/.exec(id)?.[1],c=/^c(\d)$/.exec(over||'')?.[1];return k&&c?{...i,['o'+k]:String(people[+c][0])}:null}}
 const cell=(x,y,w,v,opt={})=>v===null?`<g transform="translate(${x-2} ${y-14})"><rect class="svNull" width="42" height="19" rx="3"/>${words(21,14,'NULL',{at:'middle',size:13,kind:'Soft'})}</g>`:words(x,y,v,{mono:true,...opt})
-function draw(f,{narrow,t}){
- const w=narrow?350:720,rh=30,A=narrow?{x:4,w:108}:{x:10,w:136},B=narrow?{x:156,w:190}:{x:196,w:212},C=narrow?{x:4,w:342,y:252}:{x:452,w:258,y:30},y=30,items=[]
- const head=(id,p,name,cols,rows)=>box(id,p.x,p.y||y,p.w,58+rows*rh,words(10,20,name,{size:14,mono:true,kind:'Head'})+cols.map(([x,c])=>words(x,42,c,{size:13,kind:'Soft'})).join(''),{z:0,deep:4})
- const Y=i=>y+52+i*rh,state=(k,on,lost)=>on?(lost?'bad':'hot'):f.done.includes(k)?'ghost':'plain'
- items.push(head('ca',A,'customers',[[12,'id'],[narrow?40:52,'name']],4),head('or',B,'orders',narrow?[[10,'id'],[52,'customer_id'],[132,'item']]:[[12,'id'],[58,'customer_id'],[150,'item']],5),head('re',C,'result',narrow?[[14,'name'],[120,'id'],[210,'customer_id']]:[[14,'name'],[88,'id'],[150,'customer_id']],f.room))
- people.forEach(([id,name],i)=>{const on=f.c===i,all=f.os.filter(o=>o.who===id).length
-  items.push({id:'c'+i,x:A.x+5,y:Y(i),svg:plate(A.w-10,rh-4,{tone:on&&!f.lost?'data':state('c'+i,on,f.lost),deep:0,cut:3})+words(9,18,id,{mono:true})+words(narrow?34:46,18,name),label:`Customer ${name}|Cliente ${name}`,info:`${name} has id ${id}. Orders with this id: ${all}.|${name} tiene el id ${id}. Pedidos con este id: ${all}.`})})
- f.os.forEach((o,k)=>{const on=f.match?.includes(k)||f.ord===k
-  items.push({id:'o'+k,x:B.x+5,y:Y(k),svg:plate(B.w-10,rh-4,{tone:on&&!f.lost?'message':state('o'+k,on,f.lost),deep:0,cut:3})+words(6,18,o.id,{mono:true})+cell(narrow?58:66,18,0,o.who)+words(narrow?124:142,18,t(o.item),{size:narrow?13:14}),label:`Order ${o.id}|Pedido ${o.id}`,info:o.who===null?`Order ${o.id} has no customer. Even \`NULL = NULL\` is not true in SQL.|El pedido ${o.id} no tiene cliente. En SQL ni siquiera \`NULL = NULL\` es verdadero.`:`Order ${o.id} belongs to the customer with id ${o.who}.|El pedido ${o.id} pertenece al cliente con id ${o.who}.`})})
- for(const k of f.match||[])items.push(wire('w'+k,[A.x+A.w-4,Y(f.c)+13],[B.x+4,Y(k)+13],{tone:'hot'}))
- const cy=C.y+52
- f.rows.forEach((r,i)=>{const name=r.c===null?null:people[r.c][1],o=r.o===null?null:f.os[r.o],from=r.o===null?[A.x+5,Y(r.c)]:[B.x+5,Y(r.o)],now=f.fresh&&i>=f.rows.length-(+f.fresh)
-  items.push({id:'r'+(r.c??'x')+'-'+(r.o??'x'),x:C.x+5,y:cy+i*rh,z:2,from,svg:plate(C.w-10,rh-4,{tone:now?'good':r.c===null||r.o===null?'edge':'plain',deep:0,cut:3})+cell(10,18,0,name,{mono:false})+cell(narrow?114:82,18,0,o?.id??null)+cell(narrow?206:146,18,0,o?.who??null),label:`Row ${i+1} of the result|Fila ${i+1} del resultado`,info:r.c===null?'This row exists only because the join keeps orders without a customer.|Esta fila existe solo porque la unión conserva los pedidos sin cliente.':r.o===null?'This row exists only because the join keeps customers without orders. NULL means that there is no order.|Esta fila existe solo porque la unión conserva los clientes sin pedidos. NULL significa que no hay pedido.':`One pair: ${name} and order ${o.id}.|Una pareja: ${name} y el pedido ${o.id}.`})})
+function draw(f,{narrow,t,hands:live}){
+ const w=narrow?350:720,rh=36,th=26,A=narrow?{x:2,w:104}:{x:8,w:140},B=narrow?{x:146,w:190}:{x:200,w:212},C=narrow?{x:2,w:334,y:292}:{x:462,w:246,y:16},y=16,items=[]
+ const tray=(id,p,name,cols,rows)=>box(id,p.x,p.y||y,p.w,52+rows*rh,words(10,20,name,{size:15,mono:true,kind:'Head'})+cols.map(([x,c])=>words(x,41,c,{size:13,kind:'Soft'})).join(''),{z:0,deep:5,tone:id==='re'?'safety':id==='ca'?'data':'message'})
+ const Y=i=>y+51+i*rh,state=(k,on,lost)=>on?(lost?'bad':'hot'):f.done.includes(k)?'ghost':'plain'
+ items.push(tray('ca',A,'customers',[[14,'id'],[narrow?36:52,'name']],4),tray('or',B,'orders',narrow?[[10,'id'],[50,'customer_id'],[130,'item']]:[[14,'id'],[58,'customer_id'],[150,'item']],5),tray('re',C,'result',narrow?[[14,'name'],[120,'id'],[210,'customer_id']]:[[14,'name'],[84,'id'],[142,'customer_id']],f.room))
+ people.forEach(([id,name],i)=>{const on=f.c===i,all=f.os.filter(o=>o.who===id).length,tone=on&&!f.lost?'hot':state('c'+i,on,f.lost)
+  items.push({id:'c'+i,x:A.x+7+(on&&!f.lost?4:0),y:Y(i)+(on?3:0),z:1,live:on,svg:plate(A.w-18,th,{tone,deep:tone==='ghost'?0:3,cut:2})+words(8,18,id,{mono:true,kind:'Head'})+words(narrow?28:42,18,name),label:`Customer ${name}|Cliente ${name}`,info:`${name} has id ${id}. Orders with this id: ${all}.|${name} tiene el id ${id}. Pedidos con este id: ${all}.`})})
+ f.os.forEach((o,k)=>{const on=f.match?.includes(k)||f.ord===k,tone=on&&!f.lost?'hot':state('o'+k,on,f.lost)
+  items.push({id:'o'+k,x:B.x+7,y:Y(k)-(on?1:0),z:1,live:on||!!live,...(live?{grip:true,tap:'Take its customer away|Quitarle su cliente'}:{}),svg:plate(B.w-18,th,{tone:live&&tone==='ghost'?'plain':tone,deep:tone==='ghost'&&!live?0:3,cut:2})+words(6,18,o.id,{mono:true,kind:'Head'})+cell(narrow?56:64,18,0,o.who)+words(narrow?120:138,18,t(o.item),{size:narrow?13:14}),label:`Order ${o.id}|Pedido ${o.id}`,info:o.who===null?`Order ${o.id} has no customer. Even \`NULL = NULL\` is not true in SQL.|El pedido ${o.id} no tiene cliente. En SQL ni siquiera \`NULL = NULL\` es verdadero.`:`Order ${o.id} belongs to the customer with id ${o.who}.|El pedido ${o.id} pertenece al cliente con id ${o.who}.`})})
+ for(const k of f.match||[])items.push({...wire('w'+k,[A.x+A.w-2,Y(f.c)+8],[B.x+3,Y(k)+8],{tone:'hot'}),z:1})
+ const cy=C.y+51
+ f.rows.forEach((r,i)=>{const name=r.c===null?null:people[r.c][1],o=r.o===null?null:f.os[r.o],from=r.o===null?[A.x+7,Y(r.c)]:[B.x+7,Y(r.o)],now=f.fresh&&i>=f.rows.length-(+f.fresh)
+  items.push({id:'r'+(r.c??'x')+'-'+(r.o??'x'),x:C.x+7,y:cy+i*rh,z:2,from,live:now,svg:plate(C.w-18,th,{tone:now?'good':r.c===null||r.o===null?'edge':'plain',deep:3,cut:2})+cell(8,18,0,name,{mono:false})+cell(narrow?112:78,18,0,o?.id??null)+cell(narrow?204:138,18,0,o?.who??null),label:`Row ${i+1} of the result|Fila ${i+1} del resultado`,info:r.c===null?'This row exists only because the join keeps orders without a customer.|Esta fila existe solo porque la unión conserva los pedidos sin cliente.':r.o===null?'This row exists only because the join keeps customers without orders. NULL means that there is no order.|Esta fila existe solo porque la unión conserva los clientes sin pedidos. NULL significa que no hay pedido.':`One pair: ${name} and order ${o.id}.|Una pareja: ${name} y el pedido ${o.id}.`})})
  if(!f.rows.length)items.push({id:'none',x:C.x+14,y:cy+18,svg:words(0,0,t('No rows yet|Aún sin filas'),{size:13,kind:'Soft'})})
- return {w,h:Math.max(y+58+5*rh,C.y+58+f.room*rh)+10,items,alt:`Tables customers and orders, and a result with ${f.rows.length} rows.|Las tablas customers y orders, y un resultado con ${f.rows.length} filas.`}
+ return {w,h:Math.max(y+58+5*rh,C.y+58+f.room*rh)+6,items,alt:`Tables customers and orders, and a result with ${f.rows.length} rows.|Las tablas customers y orders, y un resultado con ${f.rows.length} filas.`}
 }
 
 // ---------- the real database, in the worker that already exists. It starts only when somebody asks for it.
@@ -81,7 +84,7 @@ export default {
  needs:['l:22'],
  sources:[['PostgreSQL: Joins between tables','https://www.postgresql.org/docs/current/tutorial-join.html'],['PostgreSQL: Joined tables','https://www.postgresql.org/docs/current/queries-table-expressions.html#QUERIES-JOIN']],
  controls:[{id:'type',type:'select',label:'Join|Unión',options:[['INNER','INNER JOIN|INNER JOIN'],['LEFT','LEFT JOIN|LEFT JOIN'],['RIGHT','RIGHT JOIN|RIGHT JOIN'],['FULL','FULL JOIN|FULL JOIN']]},...things.map(([id,item],k)=>({id:'o'+k,type:'select',label:`Customer of ${id}, ${item.split('|')[0]}|Cliente de ${id}, ${item.split('|')[1]}`,options:[...people.map(([i,n])=>[String(i),`${i} · ${n}|${i} · ${n}`]),['9','9 · nobody has it|9 · nadie lo tiene'],['','NULL|NULL']]}))],
- start:{type:'INNER',...base},build,draw,
+ start:{type:'INNER',...base},build,draw,hands,
  live:{label:'Run it in PostgreSQL|Ejecutarlo en PostgreSQL',run:real},
  steps:{
   context:{text:['A shop saves its customers in one table and its orders in another. That way a name is written once, and correcting it is easy.|Una tienda guarda sus clientes en una tabla y sus pedidos en otra. Así cada nombre se escribe una vez, y corregirlo es fácil.','But a screen needs both: who bought what. A JOIN puts the two halves together again.|Pero una pantalla necesita ambos: quién compró qué. Un JOIN vuelve a juntar las dos mitades.','Choosing the wrong join gives no error. It gives a report with people missing, and that is worse.|Elegir mal la unión no da error. Da un informe al que le faltan personas, y eso es peor.']},

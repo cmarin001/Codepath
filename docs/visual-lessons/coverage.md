@@ -2,7 +2,7 @@
 
 Every one of the 88 modules of the Roadmap, on 25 December 2026. "Today" comes from the curriculum. "Next" is a proposal, not a promise.
 
-- 9 modules link to at least one of the 6 visual lessons that are built and tested (evidence: `tests/visuals.cjs` and `tests/visual/see-*.png`).
+- 11 modules link to at least one of the 8 visual lessons that are built and tested (evidence: `tests/visuals.cjs` and `tests/visual/see-*.png`).
 - 67 have a next visual lesson: 17 in wave 1, 23 in wave 2, 21 in wave 3, 6 in wave 4.
 - 21 do not need one now: their ideas are names, tools or lists, or they already have a model.
 
@@ -40,8 +40,8 @@ A lesson enters the site only when its model has a test, its challenge can be so
 | 3 | Data structures and algorithms | Code lesson | **Built:** Big O and growth; Merge sort, step by step | Binary search, two pointers, stack | Runs in the Kotlin interpreter | 1 |
 | 3 | Kotlin collections | Guide in words | Planned | List, set and map: the same question, the work counted | Really calculated in JavaScript | 2 |
 | 3 | Java collections and lambdas | Guide in words | Planned | A stream is lazy: what is pulled and when | Labelled model | 3 |
-| 3 | Trees, heaps and tries | Guide in words | Planned | Insert and look up in a search tree; a heap that repairs itself | Really calculated in JavaScript | 1 |
-| 3 | Graphs and paths | Guide in words | Planned | Breadth first, depth first, Dijkstra on one map | Really calculated in JavaScript | 1 |
+| 3 | Trees, heaps and tries | Guide in words | **Built:** Search trees | A heap that repairs itself, and a trie | Really calculated in JavaScript | 1 |
+| 3 | Graphs and paths | Guide in words | **Built:** The cheapest route | Topological sort, union-find | Really calculated in JavaScript | 1 |
 | 3 | Harder algorithms and limits | Guide in words | **Built:** Big O and growth | The table of a dynamic program, cell by cell | Really calculated in JavaScript | 2 |
 | 4 | The Java standard library | Guide in words | Words are enough | — | — | — |
 | 4 | Build tools, logs and documentation | Guide in words | Words are enough | — | — | — |
