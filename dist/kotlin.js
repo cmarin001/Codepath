@@ -1,7 +1,11 @@
 // Deliberately small, bounded interpreter. Source text is never evaluated as JavaScript.
-function runKotlin(source, input = []) {
+// options.memory also records the call stack and every array, for the visual lessons. options.limit is the number of steps kept.
+function runKotlin(source, input = [], {memory = false, limit = 500} = {}) {
   const frames = [], output = [], scopes = [new Map()], functions = new Map()
-  let line = 1, cursor = 0, budget = 16000, size = 0, consumed = 0
+  // Arrays that may change, each with the copy that the last step kept. A kept step never changes afterwards.
+  const arrays = new Map(), objects = []
+  const work = 16000
+  let line = 1, cursor = 0, budget = work, size = 0, consumed = 0
   const fail = (message, at = line) => { throw Object.assign(new Error(message), {line:at}) }
   const format = x => Array.isArray(x) ? '[' + x.map(format).join(', ') + ']' : String(x)
   const check = n => {
@@ -9,13 +13,28 @@ function runKotlin(source, input = []) {
     if (typeof n==='string' && n.length>512) fail('String too long')
     return n
   }
-  function record(node, why, value) {
-    if (frames.length>=500) fail('Step limit reached. Check your loop condition.', node.line)
+  const own = items => { arrays.set(items,null);objects.push(items);return items }
+  const kept = v => {
+    if(!arrays.has(v))return v
+    if(!arrays.get(v))arrays.set(v,v.slice())
+    return arrays.get(v)
+  }
+  const place = v => objects.includes(v)?{ref:objects.indexOf(v)}:Array.isArray(v)?format(v):v
+  function record(node, why, value, seen) {
+    if (frames.length>=limit) fail('Step limit reached. Check your loop condition.', node.line)
     const vars = new Map()
-    for (const scope of scopes) for (const [k,v] of scope) vars.set(k,v.value)
+    for (const scope of scopes) for (const [k,v] of scope) vars.set(k,kept(v.value))
     const cost = Array.from(vars.values()).reduce((a,v)=>a+format(v).length,0)
     if ((size+=cost)>250000) fail('Trace too large. Use a smaller example.')
     frames.push({line:node.line,why,value:format(value),vars:Object.fromEntries(vars),printed:output.length})
+    if(memory){
+      const stack=[]
+      for(const scope of scopes){
+        if(scope.functionScope||!stack.length)stack.push({name:scope.functionScope||'main',vars:[]})
+        for(const [k,v] of scope)stack.at(-1).vars.push([k,place(v.value)])
+      }
+      Object.assign(frames.at(-1),{stack:stack.filter((x,i)=>i||x.vars.length||stack.length<2),heap:objects.map(kept),seen})
+    }
   }
   const tokens = []
   function tokenize() {
@@ -88,7 +107,7 @@ function runKotlin(source, input = []) {
       else if(eat('.')){
         const id=name()
         n={line:t.line,kind:'property',base:n,id,method:!!eat('(')}
-        if(n.method)take(')')
+        if(n.method)n.args=sequence(')',()=>expr())
       }else if(Object.hasOwn(priority,op)&&priority[op]>=min){
         take();n={line:t.line,kind:'op',op,a:n,b:expr(priority[op]+(op==='?:'?0:1))}
       }else return n
@@ -118,7 +137,12 @@ function runKotlin(source, input = []) {
       const id=name(),op=take().text
       return {kind:'set',line:at,id,op,x:['++','--'].includes(op)?{kind:'literal',value:1,line:at}:expr()}
     }
-    return expr()
+    const target=expr()
+    if(target.kind==='index'&&['=','+=','-=','*=','/=','++','--'].includes(peek())){
+      const op=take().text
+      return {kind:'put',line:at,base:target.base,key:target.key,op,x:['++','--'].includes(op)?{kind:'literal',value:1,line:at}:expr()}
+    }
+    return target
   }
   function parse(){
     const top=[]
@@ -203,7 +227,14 @@ function runKotlin(source, input = []) {
     }
     if(['listOf','intArrayOf'].includes(id)){
       if(args.length>100||args.some(x=>Array.isArray(x)))fail('Use at most 100 scalar items')
-      return args
+      if(id==='intArrayOf')args.forEach(number)
+      if(id==='intArrayOf')return own(args)
+      objects.push(args);return args
+    }
+    if(id==='IntArray'){
+      count(1)
+      if(number(args[0])<0||args[0]>100)fail('Use at most 100 scalar items')
+      return own(Array(args[0]).fill(0))
     }
     const f=functions.get(id)
     if(!f)fail('Unsupported function '+id,n.line)
@@ -215,7 +246,7 @@ function runKotlin(source, input = []) {
         const x=run(f.action)
         if(f.expression){record(f.action,'Returned',x);return x}
       }catch(e){if(e.key===returned)return e.value;throw e}
-    },true)
+    },id)
   }
   function run(n){
     line=n.line
@@ -234,10 +265,17 @@ function runKotlin(source, input = []) {
       case 'index':{
         const a=run(n.base),i=number(run(n.key))
         if(!Array.isArray(a)||i<0||i>=a.length)fail('Index out of bounds: '+i,n.line)
-        record(n,'Read index '+i,a[i]);return a[i]
+        record(n,'Read index '+i,a[i],{read:objects.indexOf(a),i});return a[i]
       }
       case 'property':{
         const a=run(n.base)
+        if(n.method&&['copyOf','copyOfRange'].includes(n.id)&&arrays.has(a)){
+          const args=n.args.map(run),[from,to]=n.id==='copyOf'?[0,a.length]:args
+          if(args.length!==(n.id==='copyOf'?0:2))fail(n.id+' expects '+(n.id==='copyOf'?0:2)+' arguments')
+          if(number(from)<0||number(to)>a.length||from>to)fail('Range out of bounds: '+from+', '+to,n.line)
+          return own(a.slice(from,to))
+        }
+        if(n.args?.length)fail('Unsupported member '+n.id,n.line)
         if(n.method&&['toInt','toLong'].includes(n.id)){
           if(!/^-?\d+$/.test(String(a)))fail('Expected an integer')
           return check(Number(a))
@@ -262,6 +300,15 @@ function runKotlin(source, input = []) {
           slot.value=v
         }
         record(n,n.kind==='let'?'Defined':'Updated',n.id+' = '+format(v));return
+      }
+      case 'put':{
+        const a=run(n.base),i=number(run(n.key))
+        if(!arrays.has(a)||!Array.isArray(a))fail('This list cannot change',n.line)
+        if(i<0||i>=a.length)fail('Index out of bounds: '+i,n.line)
+        let v=run(n.x);line=n.line
+        if(n.op!=='=')v=binary(n.op[0],a[i],v)
+        a[i]=number(v);arrays.set(a,null)
+        record(n,'Updated',(n.base.id||'')+'['+i+'] = '+v,{write:objects.indexOf(a),i});return
       }
       case 'return':{
         const value=run(n.x);record(n,'Returned',value);throw {key:returned,value}
@@ -301,5 +348,5 @@ function runKotlin(source, input = []) {
   }catch(e){
     error={line:e.line||line,message:e.key===returned?'Return outside a function':e.message||'Invalid program'}
   }
-  return {output,frames,error}
+  return {output,frames,error,work:work-Math.max(0,budget)}
 }

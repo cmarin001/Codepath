@@ -1,0 +1,95 @@
+/* The visual lessons of the roadmap. Colours are semantic tokens only; layout of this area only. */
+#sv{--ink:var(--color-text-primary);--soft:var(--color-text-secondary);--edge:var(--color-border-subtle);--paper:var(--color-surface-raised);--wash:var(--color-surface-selected);--go:var(--color-status-success);--warn:var(--color-status-warning);--warnbg:var(--color-status-warning-surface);color:var(--ink)}
+#sv :is(p,li,dd,td,th,label):not(:where(#ide *)){color:inherit}
+#sv button:not(:where(#ide *)){cursor:pointer;padding:8px 14px;border-radius:var(--radius-md);font:inherit;font-weight:600;white-space:normal}
+#sv h1{margin:12px 0}#sv h2:not(:where(#ide *)){font-size:var(--text-xl);margin:0 0 10px}#sv h3:not(:where(#ide *)){font-size:var(--text-lg);margin:18px 0 6px}
+#sv code{font-family:var(--font-mono);font-size:.94em}#sv :is(p,li,dd)>code,.svSay code{background:var(--color-surface-sunken);padding:1px 5px;border-radius:var(--radius-sm)}
+.svHide{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.svTruth{display:inline-flex;gap:6px;align-items:center;padding:3px 10px;border:1px solid var(--color-border-default);border-radius:var(--radius-md);color:var(--ink)}
+.svTruth.sv-real{background:var(--color-status-success-surface);border-color:var(--color-status-success)}.svTruth.sv-model{background:var(--color-status-info-surface);border-color:var(--color-status-info)}
+.svRail{list-style:none;display:flex;gap:6px;margin:0 0 16px;padding:3px;overflow-x:auto;scrollbar-width:thin}
+#sv .svRail button{display:flex;gap:7px;align-items:center;min-height:44px;padding:6px 12px;border:1px solid var(--edge);background:var(--paper);color:var(--ink);font-size:var(--text-sm);white-space:nowrap}
+#sv .svRail [aria-current]{background:var(--color-action-primary);color:var(--color-action-text);border-color:var(--color-action-primary)}
+.svRail span{font-variant-numeric:tabular-nums}
+.svHeader{display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-bottom:10px}#sv .svHeader h1{margin:0;order:-1;flex:1 1 320px}.svHeader nav{margin:0}
+.svPage{display:grid;grid-template-columns:minmax(0,2.1fr) minmax(300px,1fr);gap:18px;align-items:start}.svLeft{display:grid;gap:10px;min-width:0}
+.svStage{display:flex;flex-direction:column;gap:8px;margin:0;padding:12px;background:radial-gradient(120% 90% at 50% 0,var(--color-surface-raised),var(--board-surface) 60%);border:1px solid var(--color-border-default);border-radius:var(--radius-lg);min-width:0;box-shadow:var(--shadow-raised)}
+.svUp{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px}
+.svHand{margin:0;flex:1 1 280px;font-size:var(--text-sm)}#sv .svHand{color:var(--soft)}#sv .svHand.on{color:var(--ink);font-weight:600}.svHand .cp-icon{vertical-align:-3px}
+.svView{position:relative;flex:1 1 auto;min-height:0;min-width:0}
+.svTip{position:absolute;z-index:3;width:max-content;max-width:min(320px,94%);padding:9px 12px;background:var(--color-surface-overlay);border:1px solid var(--color-border-default);border-radius:var(--radius-md);box-shadow:var(--shadow-overlay);font-size:var(--text-sm);line-height:1.45;pointer-events:none}.svTip[hidden]{display:none}
+.svDock{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}.svDock:has(.svCode:not([hidden])){grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.svFacts{display:flex;flex-wrap:wrap;gap:8px;margin:0}
+.svFacts div{padding:4px 10px;background:var(--paper);border:1px solid var(--edge);border-left:3px solid var(--color-border-default);border-radius:var(--radius-sm)}
+.svFacts .new{border-left-color:var(--color-action-primary)}.svFacts .bad{border-left-color:var(--color-status-danger);background:var(--color-status-danger-surface)}
+.svFacts dt{font-size:var(--text-xs);color:var(--soft)}.svFacts dd{margin:0;font-weight:700;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.svBoard{display:block;width:100%;height:auto;aspect-ratio:var(--ratio);font-family:var(--font-body);background-image:radial-gradient(var(--board-grid) 1.2px,transparent 1.3px);background-size:18px 18px;touch-action:manipulation;user-select:none}
+.svBoard.near{cursor:grab;touch-action:none}
+.svZoom{display:flex;gap:4px}
+#sv .svZoom button{display:grid;place-items:center;min-width:32px;height:32px;padding:0 6px;border:1px solid var(--color-border-default);background:var(--paper);color:var(--ink);font-size:var(--text-sm)}
+.svSay{display:grid;grid-template-columns:54px minmax(0,1fr);gap:10px;align-items:center;min-height:5.4em;padding:8px 12px;background:var(--paper);border:1px solid var(--edge);border-left:4px solid var(--color-action-primary);border-radius:var(--radius-md);font-size:var(--text-md);line-height:1.45}.svBuddy svg{display:block;width:54px;height:54px}.svWords .cp-icon{vertical-align:-3px;margin-right:6px}
+.svSay.bad{border-color:var(--color-status-danger);background:var(--color-status-danger-surface)}.svSay.good{border-color:var(--color-status-success);background:var(--color-status-success-surface)}
+.svPlay{display:flex;flex-wrap:wrap;gap:6px;align-items:center}#sv .svPlay .primary{min-width:122px}#sv .svPlay>.outline{padding-inline:10px}.svPlay label{margin:0}.svPlay select{min-height:44px;padding:6px 8px}
+.svPlay output{font-variant-numeric:tabular-nums;color:var(--soft)}
+.svScrub{flex:1 1 40px;width:40px;min-width:40px;margin:0}
+.svStage:is(:fullscreen,.tall){overflow:auto;padding:16px}.svStage.tall{position:fixed;inset:0;z-index:60}
+.svStage:is(:fullscreen,.tall) .svBoard{max-height:calc(100dvh - 330px)}
+/* Pieces of a drawing */
+.svBoard text{fill:var(--color-text-primary)}.svBoard .svMono{font-family:var(--font-mono)}.svBoard .svHead{font-weight:700}.svBoard .svSoft{fill:var(--color-text-secondary)}
+.svBoard [data-id]{transition:transform var(--sv-move,0ms) var(--motion-ease-in-out)}
+.svBoard :is(path,rect,circle){transition:fill var(--sv-move,0ms),stroke var(--sv-move,0ms),d var(--sv-move,0ms) var(--motion-ease-out),width var(--sv-move,0ms)}
+.svIn{transform-box:fill-box;transform-origin:50% 100%}
+.svBoard [role=button]{cursor:pointer;outline:none}.svBoard [role=button]:focus-visible{outline:3px solid var(--color-focus);outline-offset:3px}
+.svBoard [role=button]:hover>.svIn{translate:0 -3px}.svBoard [data-id]>.svIn{transition:translate 160ms var(--motion-ease-out)}
+/* A solid block: light on the top, its colour in front and dark at the side. */
+.sv-plain{--f:var(--node-plain);--o:var(--node-plain-edge)}.sv-data{--f:var(--node-data);--o:var(--node-data-edge)}.sv-message{--f:var(--node-message);--o:var(--node-message-edge)}.sv-safety{--f:var(--node-safety);--o:var(--node-safety-edge)}.sv-edge{--f:var(--node-edge);--o:var(--node-edge-edge)}
+.sv-good{--f:color-mix(in srgb,var(--color-status-success-surface) 82%,var(--color-status-success));--o:var(--color-status-success)}.sv-bad{--f:color-mix(in srgb,var(--color-status-danger-surface) 82%,var(--color-status-danger));--o:var(--color-status-danger)}.sv-hot{--f:color-mix(in srgb,var(--color-status-warning-surface) 74%,var(--series-4));--o:var(--color-status-warning)}
+.svFace,.svTop,.svSide{stroke:color-mix(in srgb,var(--o) 72%,var(--color-text-primary));stroke-width:1.4;stroke-linejoin:round}
+.svFace{fill:var(--f)}.svTop:is(path){fill:color-mix(in srgb,var(--f) 55%,var(--color-surface-overlay))}.svSide{fill:color-mix(in srgb,var(--f) 45%,var(--o))}
+.sv-ghost>.svFace{fill:none;stroke:var(--color-border-default);stroke-dasharray:4 4}
+.svShade{fill:var(--color-shadow);stroke:none}.svGlyph{fill:none;stroke:var(--color-text-primary);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.svPicked .svFace,.svOver .svFace{stroke:var(--color-focus);stroke-width:3}
+.svGrip{cursor:grab;touch-action:none}.svHeld{cursor:grabbing;transition:none!important;pointer-events:none}.svHeld>.svIn{translate:0 -10px;rotate:-2deg}.svHeld .svShade{translate:-4px 14px}.svBusy .svGrip:not(.svHeld) .svFace{stroke-dasharray:5 3}
+.svBoard .svLive>.svIn{animation:svBob 2.4s var(--motion-ease-in-out) infinite}.svBoard .svLive .svShade{animation:svSink 2.4s var(--motion-ease-in-out) infinite}
+@keyframes svBob{50%{translate:0 -4px}}@keyframes svSink{50%{translate:0 4px;opacity:.6}}
+.svRide{fill:var(--color-status-warning);stroke:var(--board-surface);stroke-width:1.5;offset-rotate:0deg;animation:svRide 1.5s linear infinite}.svLater{animation-delay:-.75s}.sv-line .svRide{fill:var(--board-line)}.sv-bad .svRide{fill:var(--color-status-danger)}
+@keyframes svRide{0%{offset-distance:0%;opacity:0}12%,88%{opacity:1}to{offset-distance:100%;opacity:0}}
+.svWire path{fill:none;stroke:var(--board-line);stroke-width:2}.svWire.sv-hot path{stroke:var(--color-status-warning);stroke-width:3}.svWire.sv-good path{stroke:var(--color-status-success);stroke-width:4}.sv-good .svRide{fill:var(--color-status-success)}.svWire.sv-bad path{stroke:var(--color-status-danger);stroke-width:3}.svWire.svDash path{stroke-dasharray:5 5}
+.svMark circle{fill:var(--color-surface-raised);stroke:var(--color-border-default);stroke-width:1.5}.svMark path{fill:none;stroke:var(--color-text-secondary);stroke-width:2.5}
+.svMark.sv-good circle{stroke:var(--color-status-success)}.svMark.sv-good path{stroke:var(--color-status-success)}.svMark.sv-bad circle{stroke:var(--color-status-danger)}.svMark.sv-bad path{stroke:var(--color-status-danger)}
+.svDot{fill:var(--board-line)}.svPawn{fill:var(--color-action-primary);stroke:var(--color-text-primary);stroke-width:1.4;stroke-linejoin:round}.svReach{fill:var(--color-status-warning)}.svNull{fill:none;stroke:var(--color-border-default);stroke-dasharray:3 3}.svBoard .svGrid{fill:none;stroke:var(--color-border-subtle);stroke-width:1}
+.svS1{--f:var(--series-1);--o:color-mix(in srgb,var(--series-1) 60%,var(--color-text-primary))}.svS2{--f:var(--series-2);--o:color-mix(in srgb,var(--series-2) 60%,var(--color-text-primary))}.svS3{--f:var(--series-3);--o:color-mix(in srgb,var(--series-3) 60%,var(--color-text-primary))}.svS4{--f:var(--series-4);--o:color-mix(in srgb,var(--series-4) 60%,var(--color-text-primary))}.svS5{--f:var(--series-5);--o:color-mix(in srgb,var(--series-5) 60%,var(--color-text-primary))}
+/* Under the drawing */
+.svNote{margin:0;font-size:var(--text-sm)}#sv .svNote{color:var(--soft)}
+#sv :is(.svControls,.svCode,.svAll){background:var(--paper);border:1px solid var(--edge);border-radius:var(--radius-lg);padding:14px;margin:0;min-width:0}#sv .svControls[hidden]{display:none}.svCard .svControls{margin-top:14px}
+.svInputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:12px;margin:0 0 10px}.svInputs .wide{grid-column:1/-1}
+.svInputs label{display:block;margin:0 0 4px;font-size:var(--text-sm);font-weight:600}.svInputs :is(input,select,textarea),#svSql{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border:var(--field-border);border-radius:var(--radius-md);background:var(--color-surface-base);color:var(--ink);font:inherit}
+:is(.svInputs textarea,#svSql){font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.6;white-space:pre;overflow:auto}
+.svSamples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#sv .svSamples button{font-size:var(--text-sm)}
+#sv .svError{margin:0 0 10px;color:var(--color-status-danger);font-weight:600}.svError:empty{display:none}
+.svCode:not([hidden]){display:flex;flex-direction:column}#sv .svStage .svCode{padding:0;overflow:hidden}#sv .svCode h2{margin:0;padding:4px 12px;font:600 var(--text-xs)/1.4 var(--font-mono);color:var(--soft);border-bottom:1px solid var(--edge)}
+.svCode ol{position:relative;flex:1;margin:0;padding:6px 0;max-height:7.6em;overflow:auto;background:var(--color-surface-sunken);border-radius:var(--radius-md);counter-reset:n;list-style:none;font-size:var(--text-sm)}
+.svCode li{counter-increment:n;display:flex;width:max-content;min-width:100%;box-sizing:border-box;padding:1px 12px 1px 0;border-left:4px solid transparent}.svCode li:before{content:counter(n);flex:none;width:34px;padding-right:12px;text-align:right;color:var(--color-text-secondary)}
+.svCode code{white-space:pre}.svCode .on{background:var(--color-surface-selected);border-color:var(--color-action-primary)}
+.svCode .k{color:var(--color-code-word)}.svCode .s{color:var(--color-code-string)}.svCode .n{color:var(--color-code-number)}.svCode .c{color:var(--color-code-comment)}
+.svAll ol{max-height:300px;overflow:auto;padding-left:34px}#sv .svAll li button{display:block;width:100%;padding:6px 8px;border:0;background:none;color:inherit;text-align:left;font-weight:400}
+/* The words */
+.svCard{background:var(--paper);border:1px solid var(--edge);border-radius:var(--radius-lg);padding:18px;min-width:0}.svCard:focus{outline:none}
+.svBody ul:not([class]){padding-left:20px}.svBody li{margin:7px 0}
+.svFoot{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px;padding-top:14px;border-top:1px solid var(--edge)}.svFoot .primary{margin-left:auto}
+.svMoments,.svGoals{list-style:none;padding:0;display:grid;gap:8px}.svMoments li,.svGoals li{margin:0}#sv .svMoments button{width:100%;text-align:left;display:flex;justify-content:flex-start;gap:8px;align-items:center}
+.svGoals li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px;padding:9px 11px;border:1px solid var(--edge);border-radius:var(--radius-md)}.svGoals .ok{background:var(--color-status-success-surface);border-color:var(--color-status-success)}
+.svLive{margin-top:14px}.svLive pre{overflow:auto;font-size:var(--text-sm)}.svWin{padding:11px 14px;background:var(--color-status-success-surface);border:1px solid var(--color-status-success);border-radius:var(--radius-md)}
+.svHelp ul{padding-left:20px}.svTask{margin:0 0 10px}.svTask .primary{margin-top:10px}#sv .jyCompare{min-width:0}
+.svIDE{margin-top:14px}.svIDE .ideGrid{grid-template-columns:minmax(0,1fr)}
+#sv .jyCheck h3{margin-top:4px}#sv .jyOpts button{width:100%;text-align:left;border:1px solid var(--color-border-default);background:var(--paper);color:var(--ink)}#sv .jyOpts .right{border-color:var(--go);background:var(--wash)}
+/* A task with an editor needs the whole width. */
+#sv:has(.svIDE) .svPage{grid-template-columns:minmax(0,1fr)}#sv:has(.svIDE) .svStage{max-width:780px}#sv:has(.svIDE) .svCard{order:-1}
+/* On a wide screen the drawing stays in view and long words scroll beside it. */
+@media(min-width:1181px) and (min-height:640px){#sv:not(:has(.svIDE)) .svCard{max-height:max(560px,100dvh - 236px);overflow:auto;scrollbar-width:thin}}
+@media(max-width:1180px){.svPage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.svScrub{grid-column:1/-1;width:100%;height:36px;order:-1}.svStage{padding:8px 3px;margin-inline:-8px}.svDock{display:contents}.svPlay{order:1}.svStage .svCode{order:2}.svSay{grid-template-columns:44px minmax(0,1fr);min-height:7.4em}.svBuddy svg{width:44px;height:44px}.svCard{padding:14px}.svPlay{display:grid;grid-template-columns:44px 1fr 1.6fr 1fr;gap:6px}#sv .svPlay button{padding:6px 4px;min-width:0}#sv .svPlay .primary{min-width:0}.svPlay label{grid-column:1/3}.svPlay output{display:none}.svPlay .svZoom{grid-column:3/5;justify-content:flex-end}#sv .svZoom button{min-width:40px;height:44px}.svFacts{display:grid;grid-auto-flow:column;grid-auto-columns:auto;gap:5px}.svFacts div{padding:3px 6px}.svRail{margin-inline:-4px}#sv .svAll li button{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.svBoard :is([data-id],path,rect,circle,.svIn){transition:none!important}.svBoard :is(.svIn,.svShade){animation:none!important}.svRide{display:none}}
+/* A lesson made of scenes */
+.svLike{display:grid;grid-template-columns:48px minmax(0,1fr);gap:12px;align-items:center;padding:12px;margin:0 0 14px;background:var(--color-surface-sunken);border-radius:var(--radius-md)}.svLike svg{width:48px;height:48px}.svLike p{margin:0}
+.svKey{padding:11px 14px;background:var(--color-status-success-surface);border-left:4px solid var(--color-status-success);border-radius:var(--radius-sm)}.svKey b{display:block;font-size:var(--text-sm)}

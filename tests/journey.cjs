@@ -4,8 +4,8 @@ const read=f=>fs.readFileSync(root+f,'utf8')
 const store=new Map(),preferences={values:{language:'en'}}
 const context=vm.createContext({preferences,console,setTimeout,clearTimeout,setInterval,clearInterval,document:{querySelector:()=>null,addEventListener(){}},
  localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,v)}})
-vm.runInContext('const $=()=>null,main={},d={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js'].map(read).join('\n;')+
- '\n;globalThis.X={curriculum,journey,journeyLessons,roadmapSource,liveIDE,lessons,course,guides}',context)
+vm.runInContext('const $=()=>null,main={},d={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js','visuals-list.js','visuals.js'].map(read).join('\n;')+
+ '\n;globalThis.X={curriculum,journey,journeyLessons,roadmapSource,liveIDE,lessons,course,guides,visuals}',context)
 const {curriculum:C,journey:J,journeyLessons:L,roadmapSource:R,liveIDE,lessons,course,guides:G}=context.X
 
 // ---- every roadmap topic has a home, and every reference points to something real
@@ -23,6 +23,7 @@ for(const m of C.modules){
   const [k,id]=u.split(':')
   if(k==='g')assert(labels.has(u.slice(2)),u)
   else if(k==='n')assert(J.byId[id],u)
+  else if(k==='v')assert(context.X.visuals.byId[id],u)
   else if(k==='l')assert(lessons[id],u)
   else if(k==='c'){const [a,b]=id.split('.');assert(course.catalog[a]?.[b],u)}
   else if(k==='m')assert(+id>=0&&+id<10,u)

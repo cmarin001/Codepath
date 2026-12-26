@@ -153,7 +153,7 @@ fun main() {
     <div id="ideTests"></div></section>
     <details class="card ideCard"><summary>Supported Kotlin features</summary>
     <p>This browser interpreter supports a Kotlin subset. It skips full type checking and uses safe integers. It cannot run imports, libraries, threads or coroutines.</p>
-    <code>fun · val · var · if / else · when { } · while · for · until · .. · listOf · intArrayOf · .size · .lastIndex · .length · .toInt() · .toLong() · require · readln · println · return · ?:</code>
+    <code>fun · val · var · if / else · when { } · while · for · until · .. · listOf · intArrayOf · IntArray · a[i] = x · .copyOf() · .size · .lastIndex · .length · .toInt() · .toLong() · require · readln · println · return · ?:</code>
     <p>Use one statement per line or separate statements with semicolons. Each run stops after 500 trace events. Download Main.kt for a full Kotlin compiler.</p></details>
     </section>`
     code=$('#ideCode');stdin=$('#ideInput')

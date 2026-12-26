@@ -5,8 +5,8 @@ import {fileURLToPath} from 'node:url'
 import {parse} from './guides.mjs'
 process.chdir(fileURLToPath(new URL('../',import.meta.url)))
 const read=f=>readFileSync('hosted/public/'+f,'utf8')
-const {C,R,L,lessons,missions,topics,terminal}=runInNewContext('const $=()=>null;'+['resources.js','concepts.js','curriculum.js','mindset.js','data.js','missions.js','topics.js','patterns.js','terminal.js'].map(read).join('\n;')+
- '\n;({C:curriculum,R:roadmapSource,L:journeyLessons,lessons,missions,topics:subjectData,terminal:terminalLab.lessons})',{preferences:{values:{language:'en'}},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:()=>null}})
+const {C,V,R,L,lessons,missions,topics,terminal}=runInNewContext('const $=()=>null;'+['resources.js','concepts.js','curriculum.js','mindset.js','data.js','missions.js','topics.js','patterns.js','terminal.js','visuals-list.js','visuals.js'].map(read).join('\n;')+
+ '\n;({C:curriculum,V:visuals,R:roadmapSource,L:journeyLessons,lessons,missions,topics:subjectData,terminal:terminalLab.lessons})',{preferences:{values:{language:'en'}},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:()=>null}})
 const en=s=>s.split('|')[0],cell=s=>s.replaceAll('|','\\|')
 function name(x){
  const [k,id]=x.split(':')
@@ -14,11 +14,14 @@ function name(x){
  if(k==='n')return 'Full lesson: '+en(L.find(l=>l.id===id).title)
  if(k==='l')return 'Lesson: '+lessons[id].title
  if(k==='m')return 'Architecture: '+missions[id].title
+ if(k==='v')return 'Visual lesson: '+en(V.byId[id].title)
  if(k==='t')return 'Terminal: '+terminal[id].name
  const [m,t]=id.split('.');return 'Challenges: '+topics[m][t].name
 }
 const guides=new Set(parse().map(g=>g.name))
-const level=(refs,label)=>refs.some(x=>x.startsWith('n:'))?'Full lesson':refs.length?'Practice':guides.has(label)?'Guide':'Gap'
+// A short visual lesson has one question and nothing to build, so it does not turn a guide into practice.
+const builds=x=>x[0]!=='v'||V.list.indexOf(V.byId[x.slice(2)])<8
+const level=(refs,label)=>refs.some(x=>x.startsWith('n:'))?'Full lesson':refs.some(builds)?'Practice':guides.has(label)?'Guide':'Gap'
 const rows=R.topics.map(([,label,links,roads])=>{
  const homes=C.modules.filter(m=>m.topics[label]),refs=[...new Set(homes.flatMap(m=>m.topics[label]))]
  return {label,roads,homes,refs,level:level(refs,label),stage:homes[0].stage,opt:homes.every(m=>m.opt),link:links[0]||(homes[0].src[0]&&['official',R.core[homes[0].src[0]][0],R.core[homes[0].src[0]][2]])}

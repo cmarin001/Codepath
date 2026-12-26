@@ -66,6 +66,8 @@
  --node-message:light-dark(#e9e2f6,#33295a);--node-message-edge:light-dark(#6f55a8,#a593e6);
  --node-safety:light-dark(#dcefe2,#173f35);--node-safety-edge:light-dark(#2f7a55,#6bc7a4);
  --node-edge:light-dark(#f6e9d8,#3b2f22);--node-edge-edge:light-dark(#9a6428,#d3a06a);
+ /* Lines of a chart, always in this order and always with their name at the end. */
+ --series-1:light-dark(#257de0,#338ced);--series-2:light-dark(#f47230,#e76624);--series-3:light-dark(#00b894,#00a888);--series-4:light-dark(#f2a600,#d28e05);--series-5:light-dark(#ee7fac,#e24d8b);
  --icon-size:20px;--icon-stroke:1.75;
 }
 :root[data-theme=light]{color-scheme:light}
