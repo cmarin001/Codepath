@@ -67,7 +67,7 @@
 :is(.svInputs textarea,#svSql){font-family:var(--font-mono);font-size:var(--text-sm);line-height:1.6;white-space:pre;overflow:auto}
 .svSamples{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}#sv .svSamples button{font-size:var(--text-sm)}
 #sv .svError{margin:0 0 10px;color:var(--color-status-danger);font-weight:600}.svError:empty{display:none}
-.svCode{display:flex;flex-direction:column}#sv .svStage .svCode{padding:0;overflow:hidden}#sv .svCode h2{margin:0;padding:4px 12px;font:600 var(--text-xs)/1.4 var(--font-mono);color:var(--soft);border-bottom:1px solid var(--edge)}
+.svCode:not([hidden]){display:flex;flex-direction:column}#sv .svStage .svCode{padding:0;overflow:hidden}#sv .svCode h2{margin:0;padding:4px 12px;font:600 var(--text-xs)/1.4 var(--font-mono);color:var(--soft);border-bottom:1px solid var(--edge)}
 .svCode ol{position:relative;flex:1;margin:0;padding:6px 0;max-height:7.6em;overflow:auto;background:var(--color-surface-sunken);border-radius:var(--radius-md);counter-reset:n;list-style:none;font-size:var(--text-sm)}
 .svCode li{counter-increment:n;display:flex;width:max-content;min-width:100%;box-sizing:border-box;padding:1px 12px 1px 0;border-left:4px solid transparent}.svCode li:before{content:counter(n);flex:none;width:34px;padding-right:12px;text-align:right;color:var(--color-text-secondary)}
 .svCode code{white-space:pre}.svCode .on{background:var(--color-surface-selected);border-color:var(--color-action-primary)}

@@ -171,6 +171,19 @@ await db.close?.()
    }}}
  const open=[...todo].filter(t=>!claimed.has(t));console.log(short+' short lessons, '+scenes+' scenes, '+pictures+' drawings. Topics of the two courses: '+claimed.size+' of '+todo.size+(open.length?', still open: '+[...new Set(open.map(t=>t.split('/')[0]))].map(s=>s+' '+open.filter(t=>t.startsWith(s+'/')).length).join(', '):''))
 }
+// The parts of the short lessons that calculate, against answers from outside: textbook examples or a second way to compute them.
+{
+ const {schedule}=await load('see-p-os1.js'),{bankers}=await load('see-p-os2.js'),{replace,seek}=await load('see-p-os3.js'),{crc,subnet}=await load('see-p-net1.js')
+ // Silberschatz, Operating System Concepts: bursts 24 3 3; 6 8 7 3; 8 4 9 5 with arrivals 0 1 2 3.
+ const wait=(...a)=>+schedule(...a).wait.toFixed(2)
+ assert.deepEqual([wait('fcfs',[24,3,3],[0,0,0]),wait('sjf',[6,8,7,3],[0,0,0,0]),wait('srtf',[8,4,9,5],[0,1,2,3]),wait('rr',[24,3,3],[0,0,0],4)],[17,7,6.5,5.67])
+ const refs=[7,0,1,2,0,3,0,4,2,3,0,3,2,1,2,0,1,7,0,1];assert.deepEqual(['fifo','lru','opt'].map(r=>replace(r,refs,3).faults),[15,12,9])
+ assert.deepEqual([3,4].map(n=>replace('fifo',[1,2,3,4,1,2,5,1,2,3,4,5],n).faults),[9,10],'Belady')
+ const want=[98,183,37,122,14,124,65,67];assert.deepEqual(['fcfs','sstf','scan','look','cscan'].map(r=>seek(r,53,want).sum),[640,236,331,299,382])
+ assert.deepEqual(bankers([3,3,2],[[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]],[[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]]).safe,true);assert.equal(bankers([2],[[5],[2],[3]],[[10],[4],[9]]).safe,false)
+ for(let m=1;m<128;m++){let a=m<<3;for(let k=9;k>=3;k--)if(a>>k&1)a^=11<<k-3;assert.equal(parseInt(crc(m.toString(2).padStart(7,'0'),'1011').rest,2),a)}
+ assert.deepEqual([subnet('192.168.1.130',26).net,subnet('192.168.1.130',26).last,subnet('10.1.77.5',18).net,subnet('10.0.0.9',28).hosts],['192.168.1.128','192.168.1.191','10.1.64.0',14])
+}
 console.log('Visual lessons passed: '+frames+' drawings, 60 random sorts, 60 trees, 60 maps, 60 payment stories, 40 joins checked by PostgreSQL ('+rows+' rows).')
 process.exit(0)
 })().catch(e=>{console.error(e);process.exit(1)})

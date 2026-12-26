@@ -45,5 +45,49 @@ const visualPacks=[
 ["d-short",5,"Design it: short links|Diséñalo: enlaces cortos","A long address becomes `sho.rt/9kX2`. Think it through from the first question to the last.|Una dirección larga se vuelve `sho.rt/9kX2`. Piénsalo desde la primera pregunta hasta la última.",["Approaching System Design","HTTP Status Codes","Hash Table","Caching"]],
 ["d-feed",3,"Design it: a news feed|Diséñalo: un muro de noticias","You open the app and see what your friends wrote. Who prepared that list, and when?|Abres la app y ves lo que escribieron tus amistades. ¿Quién preparó esa lista y cuándo?",["Approaching System Design","Materialized View","Pagination","Performance vs Scalability","Redis"]],
 ["d-chat",5,"Design it: a chat app|Diséñalo: una app de chat","Ana writes \"Hi\", and Bob must see it at once, one time, in the right order, even if his phone is off.|Ana escribe \"Hola\" y Bob debe verlo enseguida, una vez, en orden, aunque su teléfono esté apagado.",["Approaching System Design","WebSockets","Real-Time Data","Idempotent Operations","Message Brokers"]]
+]},
+{file:"see-p-os1.js",name:"Operating systems: running programs|Sistemas operativos: ejecutar programas",lessons:[
+["o-manager",6,"What an operating system does|Qué hace un sistema operativo","Three programs, one machine. Somebody has to keep the peace.|Tres programas, una máquina. Alguien debe mantener la paz.",["How Computers Work","CPU Interrupts","How CPU Executes Programs"]],
+["o-process",6,"A process and its life|Un proceso y su vida","A program is a recipe. A process is the cooking.|Un programa es una receta. Un proceso es cocinarla.",["Processes vs Threads","Process Management","Memory Management"]],
+["o-fork",5,"fork and exec|fork y exec","How one process becomes two, and how it turns into another program.|Cómo un proceso se vuelve dos, y cómo se convierte en otro programa.",["Process Forking","Process Management"]],
+["o-threads",6,"Threads and talking|Hilos y comunicación","Several workers in one house, or several houses with a telephone.|Varios trabajadores en una casa, o varias casas con teléfono.",["Processes vs Threads","Threads","Concurrency in Multiple Cores","Concurrency","Pipes"]],
+["o-sched",5,"Who runs next?|¿Quién sigue?","Many programs, one processor. Four simple rules, and what each one costs.|Muchos programas, un procesador. Cuatro reglas simples y lo que cuesta cada una.",["Scheduling Algorithms"]],
+["o-mlfq",5,"Priorities, and a line that learns|Prioridades y una fila que aprende","Some work matters more. And a clever scheduler finds out by itself who is quick.|Hay trabajo más importante. Y un planificador listo descubre solo quién es rápido.",["Scheduling Algorithms"]]
+]},
+{file:"see-p-os2.js",name:"Operating systems: locks and deadlocks|Sistemas operativos: cerrojos y bloqueos",lessons:[
+["o-race",6,"Race conditions and locks|Carreras y cerrojos","Two threads add one, and only one of them counts.|Dos hilos suman uno, y solo cuenta uno.",["Locks, Mutexes and Semaphores","Concurrency","Concurrency in Multiple Cores"]],
+["o-sem",6,"Semaphores and monitors|Semáforos y monitores","A counter with a waiting room.|Un contador con sala de espera.",["Locks, Mutexes and Semaphores"]],
+["o-classic",6,"Three famous problems|Tres problemas famosos","Producers, readers and hungry philosophers. Nearly every real problem looks like one of them.|Productores, lectores y filósofos con hambre. Casi todo problema real se parece a uno.",["Locks, Mutexes and Semaphores","Concurrency"]],
+["o-deadlock",5,"Deadlock|Bloqueo mutuo","A waits for B, and B waits for A. Nothing moves again.|A espera a B y B espera a A. Nada vuelve a moverse.",["Locks, Mutexes and Semaphores","Database Locking"]],
+["o-banker",3,"The careful banker|El banquero prudente","Lend only if everybody can still finish afterwards.|Presta solo si después todos aún pueden terminar.",["Locks, Mutexes and Semaphores"]]
+]},
+{file:"see-p-os3.js",name:"Operating systems: memory and disks|Sistemas operativos: memoria y discos",lessons:[
+["o-address",5,"Every program begins at 0|Todo programa empieza en 0","Two programs both use address 100. How can that work?|Dos programas usan la dirección 100. ¿Cómo puede funcionar?",["Memory Management","Registers and RAM"]],
+["o-paging",6,"Pages|Páginas","Cut everything into equal pieces, and every hole fits.|Corta todo en trozos iguales y cualquier hueco sirve.",["Memory Management","Registers and RAM","CPU Cache"]],
+["o-fault",6,"More memory than there is|Más memoria de la que hay","Load a page only when somebody touches it. Until everybody touches too much.|Carga una página solo cuando alguien la toca. Hasta que todos tocan demasiado.",["Memory Management","System Load and Memory"]],
+["o-victim",5,"Which page must go?|¿Qué página se va?","The memory is full, and one more wants in.|La memoria está llena y otra quiere entrar.",["Cache Eviction: LRU, LFU and MFU","Memory Management"]],
+["o-disk",5,"Slow devices and disks|Dispositivos lentos y discos","The disk needs a thousand times longer than memory. Do not wait at its door.|El disco tarda mil veces más que la memoria. No esperes en su puerta.",["CPU Interrupts","Disk Usage and I/O","Synchronous I/O"]],
+["o-files",6,"File systems|Sistemas de archivos","A disk knows only numbered blocks. Who makes names and folders out of them?|Un disco solo conoce bloques con número. ¿Quién hace de ellos nombres y carpetas?",["Files and Directories","File Systems and Mounts"]],
+["o-protect",5,"Who may do what|Quién puede hacer qué","Nine letters, small powers, and computers inside computers.|Nueve letras, pocos poderes y computadoras dentro de computadoras.",["File Permissions","Users and Groups","Docker","LXC"]]
+]},
+{file:"see-p-net1.js",name:"Networks: from the cable to the address|Redes: del cable a la dirección",lessons:[
+["n-net",6,"What a network is|Qué es una red","Small pieces on shared roads.|Trozos pequeños en caminos compartidos.",["How does the internet work?","Networking","Latency vs Throughput"]],
+["n-layers",3,"Layers|Capas","Each floor does one job, and trusts the floor below.|Cada piso hace un trabajo y confía en el de abajo.",["OSI and TCP/IP Models","Networking"]],
+["n-errors",6,"Broken bits|Bits rotos","Noise turns a 0 into a 1. How does the other side know?|El ruido convierte un 0 en 1. ¿Cómo lo sabe el otro lado?",["Networking"]],
+["n-window",3,"Send without drowning|Enviar sin ahogar","Wait after every packet, or keep many on the way?|¿Esperar tras cada paquete o tener muchos en camino?",["TCP","Networking"]],
+["n-share",6,"Many voices, one air|Muchas voces, un aire","If two speak at the same time, nobody understands anything.|Si dos hablan a la vez, nadie entiende nada.",["Networking","OSI and TCP/IP Models"]],
+["n-lan",3,"Inside one house|Dentro de una casa","Every network card has a name burnt in. The switch learns who lives where.|Cada tarjeta de red tiene un nombre grabado. El switch aprende quién vive dónde.",["ARP and MAC Addresses","Networking"]],
+["n-ip",6,"IP addresses|Direcciones IP","Street and house number, in one number.|Calle y número de casa, en un solo número.",["IP Addressing","Subnetting","Routing"]],
+["n-nat",6,"One address for the whole house|Una dirección para toda la casa","You plug in, and it works. Who gave you an address?|Te conectas y funciona. ¿Quién te dio una dirección?",["DHCP","NAT","Network Diagnostics"]],
+["n-route",5,"Finding the way|Encontrar el camino","No one has the whole map, but every packet arrives.|Nadie tiene todo el mapa, pero cada paquete llega.",["Routing","Dijkstra's Algorithm","Bellman-Ford Algorithm"]]
+]},
+{file:"see-p-net2.js",name:"Networks: from TCP to the web page|Redes: de TCP a la página web",lessons:[
+["n-ports",3,"Ports, UDP and TCP|Puertos, UDP y TCP","The packet reached the computer. But which program wants it?|El paquete llegó a la computadora. ¿Pero qué programa lo quiere?",["TCP","UDP","Sockets"]],
+["n-tcp",6,"TCP step by step|TCP paso a paso","A reliable conversation over an unreliable road.|Una conversación fiable por un camino que no lo es.",["TCP","Sockets","HTTP Keep-Alive"]],
+["n-jam",3,"Jam on the Internet|Atasco en Internet","Nobody tells you how fast the road is. You must feel your way.|Nadie te dice qué velocidad admite el camino. Hay que tantear.",["TCP","Backpressure"]],
+["n-dns",5,"DNS, the phone book|DNS, la guía","People like names, computers like numbers.|A la gente le gustan los nombres; a las computadoras, los números.",["DNS and how it works?","What is Domain Name?"]],
+["n-http",5,"HTTP: question and answer|HTTP: pregunta y respuesta","The language of the web is short letters.|El idioma de la web son cartas cortas.",["What is HTTP?","HTTP Versions","HTTP Methods","HTTP Status Codes","HTTP Headers","Cookies"]],
+["n-tls",5,"Secrets in public|Secretos en público","Everybody on the way can read the postcard. How do two strangers agree on a secret?|Todos en el camino pueden leer la postal. ¿Cómo acuerdan un secreto dos extraños?",["HTTPS","SSL/TLS","Public Key Cryptography"]],
+["n-whole",3,"The whole trip again|Todo el viaje otra vez","You type a name and press Enter. Now you know every station.|Escribes un nombre y pulsas Enter. Ahora conoces cada estación.",["How does the internet work?","Browsers and how they work?","Prefetch and Preload"]]
 ]}
 ]
