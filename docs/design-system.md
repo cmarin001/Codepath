@@ -106,6 +106,18 @@ The catalog shows colours, type, the two buttons, choices, fields, progress bars
 - **Failure:** `cpFrame.fail(what)` says what happened, what is safe, and offers "Try again".
 - **Offline:** the frame shows a notice by itself.
 
+### Editor and console
+
+`bench.js` holds what the IDE and the Terminal share: text size, line space, colours, tab width, long lines, line numbers, closing brackets, live run, debugger speed, prompt, height and symbol keys. The values stay on the device (`codepath-bench-1`). A tool shows them with `bench.tools('ide')` or `bench.tools('terminal')`, and a sheet reads them as `--bench-size`, `--bench-line`, `--bench-tab` and `--bench-height`. A new option is one line in `options`; `tests/ide.cjs` refuses a value that is not in the list.
+
+### One height
+
+Buttons, fields and selects take `--button-height` from `frame.css`. Do not give them a vertical padding of your own. A toolbar may be 40 pixels high on a wide screen. On a phone everything a finger presses is 44, except lines of code. Selects carry our own arrow, because Safari paints native ones grey.
+
+### Page title
+
+`frame.js` writes the browser title from the `h1` and the place, so every page needs exactly one `h1`, and headings go down one step at a time.
+
 ## Living pictures
 
 - They are drawn in code, on a low-resolution canvas. Each finished level, case or repair adds something.

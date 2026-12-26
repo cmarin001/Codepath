@@ -191,7 +191,7 @@ function drill(item){
  const related=[28,29,32,35,39].includes(k)?locator(rule.ref):''
  const focus=k>=40?'§2.4 · Repeated updates and loop conditions':
  [2,3,4,9,10,11,12,26,39].includes(k)?'§2.3 · Conditional expressions':'§2.1 · Functions and local values'
- return `<section class="study"><h3>How it works</h3><p>${reasoning[k]}</p>
+ return `<section class="study"><h2>How it works</h2><p>${reasoning[k]}</p>
  <p>${reports[m]}</p>${f>=3?'<p>Compare tags with the previous input row, even when that row was skipped.</p>':''}
  <details><summary>Walk through sample 1</summary>
  <p>Read each row from left to right. The last column shows what the program would print if the input ended here.</p>

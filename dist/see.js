@@ -21,7 +21,7 @@ export function show(context){
  '<h1>'+e(x.info.title)+'</h1></header><ol class="svRail" aria-label="'+T('Parts of the lesson','Partes de la lección')+'"></ol>'+
  '<div class="svPage"><div class="svLeft" translate="no"><figure class="svStage"><div class="svUp"><dl class="svFacts"></dl><p class="svHand" hidden></p></div><div class="svView"><svg class="svBoard" tabindex="0" role="group" preserveAspectRatio="xMidYMid meet"><g data-z="0"></g><g data-z="1"></g><g data-z="2"></g></svg><div class="svTip" role="status" hidden></div></div>'+
  '<div class="svDock"><figcaption class="svSay"><span class="svBuddy" aria-hidden="true">'+saga.portrait(hero())+'</span><span class="svWords"></span></figcaption><section class="svCode"></section></div>'+
- '<div class="svPlay"><button class="outline" data-do="restart" aria-label="'+T('Restart','Reiniciar')+'">↺</button><button class="outline" data-do="back">← <span>'+T('Back','Atrás')+'</span></button><button class="primary" data-do="play"></button><button class="outline" data-do="next"><span>'+T('Step','Paso')+'</span> →</button><label><span class="svHide">'+T('Speed','Velocidad')+'</span><select data-rate>'+rates.map(v=>'<option value="'+v+'">'+v+'×</option>').join('')+'</select></label><input type="range" class="svScrub" min="0" aria-label="'+T('Timeline','Línea de tiempo')+'"><output></output><div class="svZoom"><button data-do="out" aria-label="'+T('Zoom out','Alejar')+'">−</button><button data-do="fit" aria-label="'+T('Fit the drawing','Ajustar el dibujo')+'">1:1</button><button data-do="in" aria-label="'+T('Zoom in','Acercar')+'">+</button><button data-do="full" aria-label="'+T('Full screen','Pantalla completa')+'">'+icon('target',16)+'</button></div></div>'+
+ '<div class="svPlay"><button class="outline" data-do="restart" aria-label="'+T('Restart','Reiniciar')+'">↺</button><button class="outline" data-do="back">← <span>'+T('Back','Atrás')+'</span></button><button class="primary" data-do="play"></button><button class="outline" data-do="next"><span>'+T('Step','Paso')+'</span> →</button><label><span class="svHide">'+T('Speed','Velocidad')+'</span><select data-rate>'+rates.map(v=>'<option value="'+v+'">'+v+'×</option>').join('')+'</select></label><input type="range" class="svScrub" min="0" aria-label="'+T('Timeline','Línea de tiempo')+'"><output></output><div class="svZoom"><button data-do="out" aria-label="'+T('Zoom out','Alejar')+'">−</button><button data-do="fit" aria-label="1:1 '+T('Fit the drawing','Ajustar el dibujo')+'">1:1</button><button data-do="in" aria-label="'+T('Zoom in','Acercar')+'">+</button><button data-do="full" aria-label="'+T('Full screen','Pantalla completa')+'">'+icon('target',16)+'</button></div></div>'+
  '</figure>'+
  '<p class="svNote"></p><details class="svAll"><summary>'+T('Read every step as text','Leer todos los pasos como texto')+'</summary><ol></ol></details></div>'+
  '<article class="svCard" tabindex="-1"></article></div></section>'
@@ -87,7 +87,7 @@ function paint(glide=true){
   g.was=i.svg;g.spot=[i.x,i.y];g.style.transform=to
   for(const b of g.querySelectorAll('[data-ride]'))b.style.offsetPath='path("'+b.dataset.ride+'")'
   g.classList.toggle('svLive',!!i.live);g.classList.toggle('svGrip',!!i.grip);g.classList.toggle('svTap',!!i.tap)
-  if(i.info||i.tap){g.setAttribute('role','button');g.setAttribute('tabindex','0');g.setAttribute('aria-label',t(i.label||i.info)+(i.tap?'. '+t(i.tap):''))}
+  if(i.info||i.tap){g.setAttribute('role','button');g.setAttribute('tabindex','0');const seen=[...g.querySelectorAll('text')].map(x=>x.textContent).join(' ').trim(),said=t(i.label||i.info);g.setAttribute('aria-label',(said.includes(seen)?'':seen+'. ')+said+(i.tap?'. '+t(i.tap):''))}
   else for(const a of ['role','tabindex','aria-label'])g.removeAttribute(a)
  }
  for(const g of old.values()){delete g.dataset.id;if(fast){const a=g.animate({opacity:[1,0]},{duration:260/p.rate});g.firstChild.animate({transform:['scale(1)','scale(.7)']},{duration:260/p.rate});a.onfinish=a.oncancel=()=>g.remove()}else g.remove()}
@@ -204,9 +204,14 @@ const parts={
   const s=cur(),first=phase==='s0'
   b.innerHTML=(first?'<p>'+rich(l.line)+'</p><div class="svLike">'+emblem(l.like[0])+'<p><b>'+T('Think of','Piensa en')+'</b> '+rich(l.like[1])+'</p></div>':'')+paras(s.text)+(s.key?'<p class="svKey"><b>'+T('Remember','Recuerda')+'</b> '+rich(s.key)+'</p>':'')
  },
+ // Two questions: the idea, then the idea in a new situation. One lucky press must not pass a lesson.
  check(b){
-  b.innerHTML='<div class="jyCheck"></div><div class="svBefore"></div>';const state=r.predict||{tries:0}
-  question(b,l.ask[0],state,'check',(s,ok)=>{r.predict=s;if(ok){r.challenge=Date.now();done()}else journey.save();if(ok)after(b)});if(r.passed)after(b)
+  b.innerHTML='<section class="svAsk"></section><section class="svAsk" hidden></section><div class="svBefore"></div>'
+  const [one,two]=b.querySelectorAll('.svAsk'),label=(at,n)=>at.insertAdjacentHTML('afterbegin','<p class="svStep">'+T('Question '+n+' of 2','Pregunta '+n+' de 2')+'</p>')
+  const next=()=>{two.hidden=false;question(two,l.ask[1],r.second||{tries:0},'use',(s,ok)=>{r.second=s;if(!ok)return journey.save();r.challenge??=Date.now();done();after(b)});label(two,2)}
+  question(one,l.ask[0],r.predict||{tries:0},'check',(s,ok)=>{r.predict=s;journey.save();if(ok)next()});label(one,1)
+  if(r.predict?.ok)next()
+  if(r.passed)after(b)
  },
  context(b,s){b.innerHTML=paras(s.text)+'<p><b>'+T('After this lesson you can','Después de esta lección podrás')+':</b></p><ul>'+l.goals.map(g=>'<li>'+rich(g)+'</li>').join('')+'</ul>'+(l.needs.length?'<details><summary>'+T('Useful to know before','Conviene saber antes')+'</summary><p>'+units(l.needs)+'</p></details>':'')},
  picture(b,s){b.innerHTML=paras(s.text)},
@@ -247,7 +252,7 @@ function ask(b,s,saved,name){
   else if(state.tries>1&&l.needs.length)b.querySelector('.svBefore').innerHTML='<p>'+T('This may help first:','Esto puede ayudarte antes:')+'</p>'+units(l.needs)
  })
 }
-function done(){const won=finish(r,journey.recall);journey.save();rail();if(won)$('.svBody').insertAdjacentHTML('afterbegin','<p class="svWin" role="status"><b>✓ '+esc(mentor.voice(hero(),'win'))+'</b> '+T('Lesson passed. We will ask you again tomorrow, because remembering is part of knowing.','Lección superada. Te preguntaremos otra vez mañana, porque recordar es parte de saber.')+'</p>')}
+function done(){const won=finish(r,journey.recall);journey.save();rail();const end=$('.svBody .svBefore');if(won)(end||$('.svBody')).insertAdjacentHTML(end?'beforebegin':'afterbegin','<p class="svWin" role="status"><b>✓ '+esc(mentor.voice(hero(),'win'))+'</b> '+T('Lesson passed. We will ask you again tomorrow, because remembering is part of knowing.','Lección superada. Te preguntaremos otra vez mañana, porque recordar es parte de saber.')+'</p>')}
 function watchGoals(){
  const at=$('.svGoals');if(!at||!model||!['explore','challenge'].includes(phase))return
  const main=phase==='challenge',list=main?S().goals:S().missions,key=main?'goals':'missions',kept=r[key]??=[]

@@ -35,4 +35,17 @@ assert.equal(run('fun sum(n: Int): Int = if (n == 0) 0 else n + sum(n-1)\nprintl
 assert.equal(run('val n = 42\nprintln("value $n")').output[0],'value 42')
 for (const text of ['val x =','1 + )','window.alert("x")','fetch("bad")','eval("1")','constructor()','while (true) {','import java.io.File']) assert(run(text).error,text)
 assert.equal(run('println("<img>")').output[0],'<img>')
+// One key on a text with the cursor at | (or a selection between two of them).
+const key=(text,k,opts)=>{const from=text.indexOf('|'),end=text.lastIndexOf('|'),v=text.replaceAll('|',''),to=end>from?end-1:from,e=ide.edit(v,from,to,k,opts);if(!e)return null;const n=v.slice(0,e.from)+e.put+v.slice(e.to);return e.at===e.end?n.slice(0,e.at)+'|'+n.slice(e.at):n.slice(0,e.at)+'|'+n.slice(e.at,e.end)+'|'+n.slice(e.end)}
+for(const [text,k,want,opts] of [
+ ['a|b','Tab','a    |b'],['a|b','Tab','a  |b',{tab:2}],['|a\nb|','Tab','|    a\n    b|'],['|a\n|b','Tab','|    a|\nb'],['\n|','Tab','\n    |'],
+ ['    a|','Untab','a|'],['  |a','Untab','|a'],['|a','Untab',null],['|    a\n  b|','Untab','|a\nb|'],
+ ['  a|','Comment','  // a|'],['  // a|','Comment','  a|'],['|a\n\n  b|','Comment','|// a\n\n  // b|'],['|// a\nb|','Comment','|// // a\n// b|'],
+ ['  a|','Enter','  a\n  |'],['a {|','Enter','a {\n    |'],['  a {|}','Enter','  a {\n      |\n  }'],
+ ['f|','(','f(|)'],['f|x','(',null],['f(|)',')','f()|'],['|a|','"','"|a|"'],['a|','"',null],['(|)','Backspace','|'],['a|','Backspace',null],['f|','(',null,{pairs:false}],
+ ['{\n    |','}','{\n}|']]) assert.equal(key(text,k,opts),want,JSON.stringify([text,k]))
+assert.equal(ide.tidy('fun main() {\nif (a) {\n println("{") // {\n} else {\nb\n}\n\n}',2),'fun main() {\n  if (a) {\n    println("{") // {\n  } else {\n    b\n  }\n\n}')
+for(const [,src] of ide.programs)assert.equal(ide.tidy(src),src)// The starters are already in order.
+const benchWith=saved=>vm.runInNewContext(fs.readFileSync(__dirname+'/../public/bench.js','utf8')+'\n;bench',{localStorage:{getItem:()=>saved}})
+assert.equal(benchWith('{"size":18,"tab":"2","wrap":"<b>"}').values.size,18);assert.equal(benchWith('{"tab":"2"}').values.tab,2);assert.equal(benchWith('{"wrap":"<b>"}').values.wrap,'off');assert.equal(benchWith('broken').values.size,14);assert.equal(benchWith('null').values.size,14)
 console.log(tests+' Kotlin example cases, 41 binary searches, traces, runtime errors and limits passed.')

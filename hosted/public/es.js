@@ -867,7 +867,68 @@ Next review on|Próximo repaso el
 Review due now|Repaso pendiente
 1 rows|1 fila
 Review due|Repaso pendiente`)
-add(`Live IDE|IDE interactivo
+add(`Settings|Ajustes
+Full screen|Pantalla completa
+Changes apply at once and stay on this device.|Los cambios se aplican al momento y se quedan en este dispositivo.
+Editor and console|Editor y consola
+Default settings|Ajustes iniciales
+Text size|Tamaño del texto
+Line spacing|Espacio entre líneas
+Compact|Compacto
+Normal|Normal
+Wide|Amplio
+Colours|Colores
+Automatic|Automático
+Light|Claro
+Dark|Oscuro
+Symbol keys|Teclas de símbolos
+Show|Mostrar
+Hide|Ocultar
+Indentation|Sangría
+2 spaces|2 espacios
+4 spaces|4 espacios
+Long lines|Líneas largas
+Scroll|Desplazar
+Wrap|Ajustar al ancho
+Line numbers|Números de línea
+Close brackets and quotes|Cerrar llaves y comillas
+Automatically|Automáticamente
+By hand|A mano
+Live run starts after|La ejecución en vivo empieza tras
+Debugger speed|Velocidad del depurador
+Slow|Lenta
+Fast|Rápida
+Prompt|Indicador
+User and folder|Usuario y carpeta
+Folder only|Solo la carpeta
+$ only|Solo $
+Console height|Altura de la consola
+Low|Baja
+High|Alta
+Copied|Copiado
+Not copied|No se copió
+Tidy|Ordenar
+Copy|Copiar
+Copy output|Copiar salida
+Clear|Limpiar
+Breakpoint|Pausa en la línea
+Breakpoints|Pausas
+Keyboard shortcuts|Atajos de teclado
+Run the program|Ejecutar el programa
+Indent or move back the selected lines|Aumentar o reducir la sangría de las líneas elegidas
+Turn the selected lines into comments, or back|Convertir las líneas elegidas en comentarios, o al revés
+Set or remove a pause on this line|Poner o quitar una pausa en esta línea
+Undo|Deshacer
+Leave the editor with the keyboard|Salir del editor con el teclado
+Tab leaves the editor now|Ahora Tab sale del editor
+Complete a command, a file or a folder|Completar un comando, un archivo o una carpeta
+Earlier commands. Type the first letters to find only those|Comandos anteriores. Escribe las primeras letras para ver solo esos
+Clear the console|Limpiar la consola
+Drop the line you are writing|Descartar la línea que escribes
+Erase the line|Borrar la línea
+Previous command|Comando anterior
+Next command|Comando siguiente
+Live IDE|IDE interactivo
 Open live IDE|Abrir IDE interactivo
 Choose a coding exercise|Elige un ejercicio de programación
 Playground|Práctica libre
@@ -921,7 +982,7 @@ Start coding|Empezar a programar
 Edit code|Editar código
 Kotlin model · Explore this part of the lesson here. Use the target toolchain for the complete assignment.|Modelo en Kotlin · Explora esta parte de la lección aquí. Usa las herramientas del lenguaje correspondiente para la tarea completa.
 Select a case to load its input. Submit to run extra checks and record your result.|Elige un caso para cargar su entrada. Envía tu solución para ejecutar pruebas adicionales y registrar el resultado.
-2,000 Kotlin exercises. Combine a calculation, a filter and a report. Each exercise has separate code, tests and review dates.|2.000 ejercicios de Kotlin. Combina un cálculo, un filtro y un informe. Cada ejercicio tiene su propio código, pruebas y fechas de repaso.
+2,000 Kotlin exercises. Combine a calculation, a filter and a report. Each exercise has separate code, tests and review dates.|2000 ejercicios de Kotlin. Combina un cálculo, un filtro y un informe. Cada ejercicio tiene su propio código, pruebas y fechas de repaso.
 Search by title or number|Buscar por título o número
 Calculation|Cálculo
 Filter|Filtro
@@ -1156,7 +1217,7 @@ Current|Actual
 How to rank up|Cómo ascender
 Fill all five slots (100%) and pass today’s challenge. The final requirement triggers promotion automatically, once per local calendar day.|Completa los cinco cupos (100 %) y supera el reto de hoy. El ascenso es automático al cumplir ambos requisitos, una vez por día local.
 Wins carry over at midnight. The daily resets at midnight. A solve can satisfy both a daily and one slot. Failed attempts cost nothing.|Las victorias se conservan a medianoche y el reto diario se renueva. Una solución puede cumplir el reto y llenar un cupo. Los errores no restan puntos.
-Use any of the 1,200 module exercises or 2,000 drills. Basic counts as Easy, Intermediate as Medium, and Advanced or Expert as Hard. The 34 core lessons are unranked practice.|Usa cualquiera de los 1.200 ejercicios de módulo o los 2.000 de práctica. Básico cuenta como fácil, intermedio como medio y avanzado o experto como difícil. Las 34 lecciones principales no cuentan para la liga.
+Use any of the 1,200 module exercises or 2,000 drills. Basic counts as Easy, Intermediate as Medium, and Advanced or Expert as Hard. The 34 core lessons are unranked practice.|Usa cualquiera de los 1200 ejercicios de módulo o los 2000 de práctica. Básico cuenta como fácil, intermedio como medio y avanzado o experto como difícil. Las 34 lecciones principales no cuentan para la liga.
 Each exercise can fill a slot only once across the entire ladder. A repeat or a full difficulty never removes progress. Module approval still needs 50 distinct module passes.|Cada ejercicio llena un cupo una sola vez en todo el recorrido. Las repeticiones y los cupos completos no restan progreso. Aprobar un módulo requiere superar 50 ejercicios distintos de ese módulo.
 Ranked win|Victoria de liga
 Already credited|Ya contabilizado
@@ -3380,7 +3441,7 @@ function translate(s) {
     .replace(/^(\d+) extensions$/,'$1 ampliaciones')
     .replace(/^(\d+) books matched. Open a matched PDF from its reading card.$/,'Libros identificados: $1. Abre el PDF desde su ficha.')
     .replace(/^Read index (\d+)$/,'Lectura del índice $1')
-    .replace(/^Step (\d+)/,'Paso $1').replace(/^Line (\d+)/,'Línea $1')
+    .replace(/^Step (\d+)/,'Paso $1').replace(/^Column (\d+)$/,'Columna $1').replace(/^Line (\d+)/,'Línea $1')
     .replace(/ ticks /,' ciclos ').replace(/ \(simulated\)$/,' (simulado)')
     .replace(/^Mission (\d+)$/,'Misión $1').replace(/^Slot (\d+)/,'Posición $1').replace(/, empty$/,', vacía')
     .replace(/^Hint (\d+)/,'Pista $1').replace(/ placed$/,' colocados').replace(/ cleared$/,' superadas')

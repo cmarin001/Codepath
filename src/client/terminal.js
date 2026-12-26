@@ -34,17 +34,20 @@ function start(n){
  cursor=s.history.length
  persist()
 }
+const glyphs=new Map([['⇥','Complete'],['↑','Previous command'],['↓','Next command'],['|'],['>'],['>>'],['&&'],['~'],['/'],['-'],['"'],['help']])
+const tilde=p=>p===s.home?'~':p.startsWith(s.home+'/')?'~'+p.slice(s.home.length):p
+const prompt=cwd=>({full:'learner@codepath:'+tilde(cwd)+'$',folder:tilde(cwd)+' $',short:'$'})[bench.values.prompt]
 const due=i=>records[i]?.next<=Date.now()
 function show(){
  if(!s)start(index)
  const count=lessons.filter((_,i)=>records[i]).length,review=lessons.findIndex((_,i)=>due(i))
- main.innerHTML=`<section id="tl"><div class="flex between th"><div><h1>Terminal lab</h1><p>Practice in an isolated Linux simulation. Files and services stay in this tab.</p></div><div><b>${count} / ${lessons.length} complete</b><progress max="${lessons.length}" value="${count}"></progress></div></div>
+ main.innerHTML=`<section id="tl"><div class="flex between th"><div><h1>Terminal lab</h1><p>Practice in an isolated Linux simulation. Files and services stay in this tab.</p></div><div><b id="tcount">${count} / ${lessons.length} complete</b><progress aria-label="Terminal lab" max="${lessons.length}" value="${count}"></progress></div></div>
  <div class="flex between tm"><select aria-label="Choose a terminal mission" id="tselect">${[a,b,c,d].map(t=>'<optgroup label="'+t+'">'+lessons.map((l,i)=>l.track===t?`<option value="${i}" ${i===index?'selected':''}>${due(i)?'↻ ':records[i]?'✓ ':''}${i+1}. ${l.name}</option>`:'').join('')+'</optgroup>').join('')}<option value="-1" ${index===-1?'selected':''}>Free practice</option></select><button class="outline" id="tfree">${index===-1?'Guided path':'Free practice'}</button>${review>=0?'<button class="purple" id="treview">Review due · '+lessons[review].name+'</button>':''}</div>
  ${index>=0?globalThis.saga?.invocation?.()||'':''}
- <div class="tg"><aside class="card" id="tgoal"></aside><div class="twork"><div class="tbox"><div class="tbar flex between"><span>${icon('terminal',17)} learner@codepath</span><button id="treset">Reset session</button></div><div id="tlog" role="log" tabindex="0"></div><form id="tform"><label for="tinput" id="tcwd"></label><div class="flex"><b>$</b><input id="tinput" aria-label="Terminal command" placeholder="Type a command or help" maxlength="512" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="primary">Run ↵</button></div></form></div>
- <div class="flex tkeys">${['↑','↓','|','>','>>','&&','~','/','help'].map(k=>`<button>${esc(k)}</button>`).join('')}</div>
- <div id="tstate"></div></div></div><section class="card" id="tpipe"></section>
- <details class="card tdocs"><summary>Command reference · ${Object.keys(cliHelp).length} commands</summary><p>Choose a command to put it in the prompt. Use ↑ and ↓ for history or Tab to complete a command. Type man followed by its name for syntax.</p><p>This shell supports selected flags, literal grep searches and the supplied check.sh script. Docker and systemctl control the same practice services. Codepath’s events and load commands use teaching models. Trace IDs restart per batch. No external network, package installs or host access.</p>${Object.entries(cliHelp).map(([k,v])=>`<button data-fill="${k}"><code>${k}</code>${esc(v)}</button>`).join('')}</details>
+ <div class="tg benchFrame"><aside class="card" id="tgoal"></aside><div class="twork"><div class="tbox"><div class="tbar benchBar"><b>${icon('terminal',18)} <span translate="no">learner@codepath</span></b><div class="benchTools"><button type="button" class="benchTool" id="tcopy" title="Copy">${icon('copy',18)}<span>Copy</span></button><button type="button" class="benchTool" id="tclear" title="Clear">${icon('clear',18)}<span>Clear</span></button><button type="button" class="benchTool" id="treset" title="Reset session">${icon('review',18)}<span>Reset session</span></button>${bench.tools('terminal')}</div></div><div id="tlog" role="log" tabindex="0" aria-label="Console"></div><form id="tform"><label for="tinput" id="tcwd"></label><input id="tinput" aria-label="Terminal command" placeholder="Type a command or help" maxlength="512" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="send"><button class="primary">Run ↵</button></form>
+ <div class="tfoot"><div id="tstate"></div></div></div>
+ <div class="benchKeys tkeys">${[...glyphs].map(([k,name])=>`<button type="button" ${name?`aria-label="${name}" title="${name}"`:'translate="no"'}>${esc(k)}</button>`).join('')}</div><p class="svHide" role="status" id="tsay"></p></div></div><section class="card" id="tpipe"></section>
+ <details class="card tdocs"><summary>Command reference · ${Object.keys(cliHelp).length} commands</summary><p>Choose a command to put it in the prompt. Type man followed by its name for syntax.</p><dl class="ideKeymap">${[['Tab','Complete a command, a file or a folder'],['↑ ↓','Earlier commands. Type the first letters to find only those'],['Ctrl + L','Clear the console'],['Ctrl + C','Drop the line you are writing'],['Ctrl + U','Erase the line']].map(([k,t])=>`<div><dt translate="no">${k}</dt><dd>${t}</dd></div>`).join('')}</dl><p>This shell supports selected flags, literal grep searches and the supplied check.sh script. Docker and systemctl control the same practice services. Codepath’s events and load commands use teaching models. Trace IDs restart per batch. No external network, package installs or host access.</p>${Object.entries(cliHelp).map(([k,v])=>`<button data-fill="${k}"><code>${k}</code>${esc(v)}</button>`).join('')}</details>
  <p class="tend">${saved?'Check save status above.':'Browser storage unavailable. Progress is temporary.'} Each mission starts fresh. Free practice keeps its session until you reload or reset.</p></section>`
  const change=i=>{start(i);show()}
  $('#tselect').onchange=e=>change(+e.target.value)
@@ -52,13 +55,36 @@ function show(){
  if(review>=0)$('#treview').onclick=()=>change(review)
  $('#treset').onclick=()=>{if(index===-1){s=null;free=null}change(index)}
  const input=$('#tinput')
- function recall(delta){cursor=Math.max(0,Math.min(cursor+delta,s.history.length));input.value=s.history[cursor]||'';input.focus();input.setSelectionRange(input.value.length,input.value.length)}
- input.onkeydown=e=>{
- if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();recall(e.key==='ArrowUp'?-1:1)}
- if(e.key==='Tab'&&!e.shiftKey&&input.value){const hits=Object.keys(cliHelp).filter(k=>k.startsWith(input.value));if(hits.length===1){e.preventDefault();input.value=hits[0]+' '}}
+ let typed=''
+ const put=text=>{input.value=text;input.focus();input.setSelectionRange(text.length,text.length)}
+ // Only the commands that start with what was typed, as fish and zsh do.
+ function recall(delta){let k=cursor+delta;while(k>=0&&k<s.history.length&&!s.history[k].startsWith(typed))k+=delta;if(k<0)return input.focus();cursor=Math.min(k,s.history.length);put(cursor===s.history.length?typed:s.history[cursor])}
+ function complete(){
+  const at=input.selectionStart,rest=input.value.slice(at),r=shellComplete(s,input.value.slice(0,at))
+  if(!r.hits.length)return false
+  if(r.hits.length>1&&r.line===input.value.slice(0,at)){log=[...log,{cwd:s.cwd,line:input.value,out:r.hits.slice(0,60).join('   '),error:''}].slice(-40);paint()}
+  put(r.line+rest);input.setSelectionRange(r.line.length,r.line.length);typed=input.value
+  return true
  }
- document.querySelectorAll('.tkeys button').forEach((el,i)=>el.onclick=()=>{if(i<2)return recall(i?1:-1);input.setRangeText(i<6?' '+el.textContent+' ':el.textContent,input.selectionStart,input.selectionEnd,'end');input.focus()})
- document.querySelectorAll('#tl [data-fill]').forEach(el=>el.onclick=()=>{input.value=el.dataset.fill+' ';input.focus()})
+ const clear=()=>{log=[];paint();input.focus()}
+ input.oninput=()=>{typed=input.value;cursor=s.history.length}
+ input.onkeydown=e=>{
+ const letter=e.ctrlKey&&!e.altKey&&!e.shiftKey?e.key.toLowerCase():''
+ let done=true
+ if(e.key==='ArrowUp'||e.key==='ArrowDown')recall(e.key==='ArrowUp'?-1:1)
+ else if(e.key==='Tab'&&!e.shiftKey&&input.value)done=complete()
+ else if(letter==='l')clear()
+ else if(letter==='u'){input.value=input.value.slice(input.selectionStart);input.setSelectionRange(0,0);typed=input.value}
+ else if(letter==='c'&&input.selectionStart===input.selectionEnd){if(input.value)log=[...log,{cwd:s.cwd,line:input.value+'^C',out:'',error:''}].slice(-40);put(typed='');cursor=s.history.length;paint()}
+ else done=false
+ if(done)e.preventDefault()
+ }
+ document.querySelectorAll('.tkeys button').forEach((el,i)=>el.onclick=()=>{const k=[...glyphs.keys()][i];if(i===0){if(!complete())input.focus();return}if(i<3)return recall(i===1?-1:1);input.setRangeText(['|','>','>>','&&'].includes(k)?' '+k+' ':k,input.selectionStart,input.selectionEnd,'end');typed=input.value;input.focus()})
+ $('#tcopy').onclick=e=>bench.copy(log.map(t=>prompt(t.cwd)+' '+t.line+'\n'+(t.out?t.out.trimEnd()+'\n':'')+(t.error?t.error+'\n':'')).join(''),e.currentTarget)
+ $('#tclear').onclick=clear
+ $('#tlog').onclick=()=>{if(getSelection().isCollapsed)input.focus({preventScroll:true})}
+ bench.changed=()=>{if($('#tlog')){$('#tlog').replaceChildren();paint()}}
+ document.querySelectorAll('#tl [data-fill]').forEach(el=>el.onclick=()=>put(typed=el.dataset.fill+' '))
  $('#tform').onsubmit=e=>{
  e.preventDefault()
  const line=input.value.trim()
@@ -67,8 +93,8 @@ function show(){
  globalThis.saga?.react?.(result.errors.length?'retry':'run')
  cursor=s.history.length;steps=result.steps
  if(result.clear)log=[]
- if(!result.clear||result.stdout||result.errors.length)log=[...log,{cwd,line,out:result.stdout,error:result.errors.join('\n')}].slice(-40)
- input.value=''
+ if(!result.clear||result.stdout||result.errors.length)log=[...log,{cwd,line,out:result.stdout,error:result.errors.join('\n'),status:s.status}].slice(-40)
+ input.value=typed=''
  if(!passed&&index>=0&&!result.errors.length&&lessons[index].check(s)){
  passed=true
  globalThis.saga?.react?.('win')
@@ -77,8 +103,12 @@ function show(){
  const streak=hints?0:(old?.streak||0)+1
  records[index]={streak,next:Date.now()+day*[1,1,3,7,14,30][Math.min(5,streak)]}
  persist()
+ // The page stays in place, so the console keeps its text and a screen reader hears the result.
+ const count=lessons.filter((_,i)=>records[i]).length,option=$('#tselect').selectedOptions[0]
+ $('#tcount').textContent=localeText(count+' / '+lessons.length+' complete');$('#tl .th progress').value=count
+ option.textContent=localeText('✓ '+(index+1)+'. '+lessons[index].name)
  }
- show()
+ paint();$('#tsay').textContent=localeText('Mission complete')
  }else{feedback=result.errors.length?'Try help followed by the command name to check its syntax.':s.status?'Check the exit status below. A search with no matches returns 1.':'Command finished. Check the goal for remaining steps.';paint()}
  $('#tinput').focus({preventScroll:true})
  }
@@ -96,9 +126,16 @@ events drain 3</code><p>Try events use nats and repeat. What survives downtime?<
  if($('#thint'))$('#thint').onclick=()=>{hints++;paint()}
  if($('#tnext'))$('#tnext').onclick=()=>{start(next);show()}
  const out=$('#tlog')
- out.innerHTML=log.length?log.map(t=>`<div><b>${esc(t.cwd)} $</b> ${esc(t.line)}</div>${t.out?'<div>'+esc(t.out.trimEnd())+'</div>':''}${t.error?'<div class="terr">'+esc(t.error)+'</div>':''}`).join(''):'<b>Codepath Linux · practice shell</b>\nExplore with ls or tree. Type help for commands.\nUse help grep to inspect a command.'
+ // Old lines stay as they are: a screen reader then reads only what is new.
+ const shown=[...out.children].filter(n=>log.includes(n.entry)||n.remove())
+ for(const t of log.slice(shown.length?log.indexOf(shown.at(-1).entry)+1:0)){
+  const n=document.createElement('div');n.entry=t
+  n.innerHTML=`<b>${esc(prompt(t.cwd))}</b> ${esc(t.line)}${t.out?'\n'+esc(t.out.trimEnd()):''}${t.error?'\n<span class="terr">'+esc(t.error)+'</span>':t.status?'\n<i>exit '+t.status+'</i>':''}`
+  out.append(n)
+ }
+ if(!log.length)out.innerHTML='<p><b>Codepath Linux · practice shell</b>\nExplore with ls or tree. Type help for commands.\nUse help grep to inspect a command.</p>'
  out.scrollTop=out.scrollHeight
- $('#tcwd').textContent=s.cwd
+ $('#tcwd').textContent=prompt(s.cwd)
  $('#tstate').innerHTML=Object.entries(s.services).map(([k,v])=>`<span class="${v?'':'tdown'}">● ${k} ${v?'up':'down'}</span>`).join('')+`<span>${s.transport} · ${s.pending} pending · ${s.saved} saved · ${s.missed} missed</span>`
  $('#tpipe').innerHTML=`<div class="flex between"><h3>Command trace</h3><b>Exit ${s.status}</b></div>`+(steps.length?`<div class="tsteps">${steps.map((x,i)=>`<article><b>${i+1} · ${esc(x.cmd)}</b> · exit ${x.status}<p>${x.rows} row${x.rows===1?"":"s"} ${x.dest?'→ '+esc(x.dest):''}</p>${x.input?'<details><summary>Input</summary><code>'+esc(x.input)+'</code></details>':''}<code>${esc(x.sample||'No output')}</code></article>`).join('')}</div>`:'<p>Run a pipeline to see a sample of each stage’s output and its exit status. Zero means success.</p>')
 }

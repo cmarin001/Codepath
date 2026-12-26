@@ -13,14 +13,33 @@ function newShell(seed={}){
  if(seed.down){services[seed.down]=false;fs['/var/log/'+seed.down+'.log'].text+='09:06 ERROR service stopped\n'}
  return {fs,home,cwd:home,prev:home,env:{USER:'learner',HOME:home,TEAM:'payments'},services,history:[],status:0,transport:seed.transport||'kafka',pending:seed.pending||0,saved:0,missed:0,sent:0,lastTrace:'',runs:[],load:null}
 }
+function shellPath(s,str){
+ const stack=[]
+ str=str.replace(/^~(?=\/|$)/,s.home)
+ for(const bit of (str.startsWith('/')?str:s.cwd+'/'+str).split('/'))if(bit==='..')stack.pop();else if(bit&&bit!=='.')stack.push(bit)
+ return '/'+stack.join('/')
+}
+const cliWords={systemctl:['status','start','stop','restart','api','worker','broker'],docker:['ps','logs','start','stop','restart','api','worker','broker'],journalctl:['-u','-n','api','worker','broker'],events:['use','publish','status','trace','drain','kafka','nats','jetstream','rabbitmq']}
+// Tab: the line with as much of its last word as is certain, and every match.
+function shellComplete(s,line){
+ const word=line.match(/[^\s|;&<>]*$/)[0],head=line.slice(0,line.length-word.length),cmd=head.split(/[|;&]+/).pop().trim().split(/\s+/)[0]
+ let hits
+ if(!cmd&&!/[<>]\s*$/.test(head)&&!/[\/~.]/.test(word))hits=Object.keys(cliHelp).filter(k=>k.startsWith(word)).map(k=>k+' ')
+ else{
+  const at=word.lastIndexOf('/')+1,name=word.slice(at),dir=shellPath(s,word.slice(0,at)||'.')
+  const files=Object.keys(s.fs).filter(p=>p!=='/'&&(p.slice(0,p.lastIndexOf('/'))||'/')===dir).map(p=>[p.split('/').pop(),s.fs[p].d]).filter(([n,d])=>n.startsWith(name)&&(name[0]==='.'||n[0]!=='.')&&(cmd!=='cd'||d))
+  hits=[...(cliWords[cmd]||(['help','man'].includes(cmd)?Object.keys(cliHelp):[])).filter(k=>k.startsWith(word)).map(k=>k+' '),...(cliWords[cmd]?[]:files.map(([n,d])=>word.slice(0,at)+n+(d?'/':' ')))]
+ }
+ hits.sort()
+ let same=hits[0]||word
+ for(const h of hits)while(!h.startsWith(same))same=same.slice(0,-1)
+ return {line:head+same,hits:hits.map(h=>h.trim())}
+}
 function shellExec(s,line){
  const fail=msg=>{throw Error(msg)},fs=s.fs,has=p=>Object.hasOwn(fs,p),parent=p=>p.slice(0,p.lastIndexOf('/'))||'/',base=p=>p.split('/').pop()
  function path(str){
   if(!str)fail('missing path')
-  let stack=[]
-  str=str.replace(/^~(?=\/|$)/,s.home)
-  for(let bit of (str.startsWith('/')?str:s.cwd+'/'+str).split('/'))if(bit==='..')stack.pop();else if(bit&&bit!=='.')stack.push(bit)
-  return '/'+stack.join('/')
+  return shellPath(s,str)
  }
  function node(p){if(!has(p))fail(p+': No such file or directory');return fs[p]}
  function dir(p){if(!node(p).d)fail(p+': Not a directory');return p}

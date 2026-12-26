@@ -20,6 +20,8 @@ const cpFrame=(()=>{
   return {realm:'archive',hub:h==='#archive',place:h==='#archive'?T('Hall of gates','Sala de las puertas'):T('SQL detective','Detective SQL')}
  }
  let due=0,scenery=null,asked=false
+ // The tab, the history and a screen reader all read the title first, so it says where you are.
+ function name(){const place=where().place,h1=[...document.querySelectorAll('main h1')].find(e=>e.offsetParent)?.textContent.trim(),title=[...new Set([h1,place,'Codepath'])].filter(Boolean).join(' · ');if(document.title!==title)document.title=title}
  function update(){
   const at=where(),root=document.documentElement
   root.dataset.realm=at.realm;root.dataset.view=at.hub?'hub':'work'
@@ -27,6 +29,7 @@ const cpFrame=(()=>{
   put(q('.cp-rail nav'),groups.map(([name,list])=>(name?'<p class="cp-group">'+T(...name)+'</p>':'')+list.map(p=>item(p,due)).join('')).join(''))
   put(q('.cp-crumbs'),'<span>'+T(...realms[at.realm])+'</span><strong>'+at.place+'</strong>')
   put(q('.cp-tabs'),[...groups[0][1],groups[1][1][0]].map(p=>item(p)).join('')+'<button type="button" id="cpMenu" aria-expanded="'+(q('.cp-rail').dataset.open==='yes')+'" aria-controls="cpRail" onclick="cpFrame.menu()">'+icon('menu')+'<span>'+T('Menu','Menú')+'</span></button>')
+  name()
   q('.cp-tabs').setAttribute('aria-label',T('Main places','Lugares principales'));q('.cp-rail nav').setAttribute('aria-label',T('All places','Todos los lugares'))
   document.dispatchEvent(new CustomEvent('cp-frame'))
   if(scenery)scenery.show(at.realm)
@@ -46,6 +49,7 @@ const cpFrame=(()=>{
  document.addEventListener('keydown',e=>{if(e.key==='Escape')menu(false)})
  q('.cp-scrim').addEventListener('click',()=>menu(false))
  small.addEventListener('change',settle);settle()
+ let naming=0;new MutationObserver(()=>{clearTimeout(naming);naming=setTimeout(name,150)}).observe(q('main'),{childList:true,subtree:true})
  // What a page shows while it loads, and when it cannot. The message says what happened and what is safe.
  const wait=text=>'<div class="cp-skeleton" role="status"><p>'+text+'</p><i style="--h:44px;--w:min(100%,420px)"></i><i style="--h:20px;--w:min(100%,640px)"></i><div>'+'<i style="--h:150px"></i>'.repeat(4)+'</div></div>'
  const fail=what=>'<div class="cp-empty" role="alert">'+icon(navigator.onLine?'review':'globe',28)+'<h1>'+what+'</h1><p>'+(navigator.onLine?T('The server did not send one of the files. Your progress is safe in this browser.','El servidor no envió uno de los archivos. Tu progreso está a salvo en este navegador.'):T('You are offline, and this place has not been downloaded yet. Your progress is safe in this browser.','Estás sin conexión y este lugar aún no se ha descargado. Tu progreso está a salvo en este navegador.'))+'</p><button class="primary" onclick="location.reload()">'+T('Try again','Reintentar')+'</button></div>'

@@ -1,6 +1,6 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 const code=['flow-model','messaging-model','shell','terminal'].map(f=>fs.readFileSync(__dirname+'/../dist/'+f+'.js','utf8')).join('\n')
-const {newShell,shellExec,lessons}=vm.runInNewContext(code+'\n;({newShell,shellExec,lessons:terminalLab.lessons})',{TextEncoder,localStorage:{getItem:()=>null}})
+const {newShell,shellExec,shellComplete,lessons}=vm.runInNewContext(code+'\n;({newShell,shellExec,shellComplete,lessons:terminalLab.lessons})',{TextEncoder,localStorage:{getItem:()=>null}})
 for(const l of lessons){
  const s=newShell(l.seed)
  assert(!l.check(s),l.name)
@@ -15,4 +15,7 @@ assert(run('curl https://example.com').errors.length)
 assert.equal(run('unknown && echo no || echo yes').stdout,'yes\n')
 assert.equal(run("echo 'a b' | wc -w").stdout,'2\n')
 assert.equal(run("grep ERROR /var/log/api.log | wc -l").steps[0].rows,3)
+const tab=(line,at=newShell())=>shellComplete(at,line).line
+for(const [line,want] of [['wh','whoami '],['cat REA','cat README.txt '],['cd p','cd projects/'],['cd R','cd R'],['ls projects/payments/ch','ls projects/payments/check.sh '],['ls ~/n','ls ~/notes/'],['cat /var/log/a','cat /var/log/api.log '],['ls && wh','ls && whoami '],['ls | gr','ls | grep '],['systemctl sta','systemctl sta'],['systemctl start w','systemctl start worker '],['cat .p','cat .profile '],['echo hi > REA','echo hi > README.txt '],['zzz','zzz'],['cat /none/x','cat /none/x']])assert.equal(tab(line),want,line)
+assert.equal(shellComplete(newShell(),'ls ').hits.join(' '),'README.txt notes/ projects/')
 console.log(lessons.length+' missions and shell checks passed')

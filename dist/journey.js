@@ -97,13 +97,15 @@ function check(box,c,name,saved,report){
   if(c.k==='truth')body='<table class="jyTruth"><thead><tr>'+c.vars.map(v=>'<th scope="col">'+e(v)+'</th>').join('')+'<th scope="col">'+T('Result','Resultado')+'</th></tr></thead><tbody>'+rows.map((r,i)=>'<tr>'+r.map(x=>'<td>'+(x?T('true','verdadero'):T('false','falso'))+'</td>').join('')+'<td><button data-row="'+i+'" '+(done()?'disabled':'')+' aria-label="'+T('Result of row ','Resultado de la fila ')+(i+1)+'">'+(value[i]==null?'?':value[i]?T('true','verdadero'):T('false','falso'))+'</button></td></tr>').join('')+'</tbody></table>'
   if(c.k==='code')body='<p class="jySmall">'+T('This editor runs a small subset of Kotlin inside your browser. It is a simulation, not the real compiler.','Este editor ejecuta un subconjunto pequeño de Kotlin en tu navegador. Es una simulación, no el compilador real.')+'</p><div class="jyCode"></div>'
   const ready=c.k==='order'||c.k==='code'||c.k==='sort'&&c.items.every((_,i)=>value[i]!=null)||c.k==='truth'&&rows.every((_,i)=>value[i]!=null)
-  const keep=box.querySelector('.jyCode')
+  const keep=box.querySelector('.jyCode'),pressed=c.k==='pick'&&box.contains(document.activeElement)?document.activeElement.dataset.v:null
   box.innerHTML='<h3>'+e(c.q)+'</h3>'+body+
    (c.k==='pick'||done()?'':'<button class="primary" data-check '+(ready?'':'disabled')+'>'+T('Check','Comprobar')+'</button> ')+
    (done()||!c.hints||hints>=c.hints.length?'':'<button class="outline" data-hint>'+T('Give me a hint','Dame una pista')+'</button>')+
    (!done()&&c.hints&&hints?'<ul class="jyHints">'+c.hints.slice(0,hints).map(h=>'<li>'+e(h)+'</li>').join('')+'</ul>':'')+
    '<div role="status" class="jySay '+said+'">'+(said?'<b>'+(said==='ok'?'✓ ':'↻ ')+esc(line(said))+'</b><p>'+e(feedback)+'</p>':done()?'<b>✓ '+T('Solved','Resuelto')+'</b>'+(c.why?'<p>'+e(c.why)+'</p>':''):'')+'</div>'+
    (s?.model&&box.lesson?'<div class="jyHelp"><b>'+T('Let’s look from another side.','Mirémoslo desde otro lado.')+'</b><p>'+e(box.lesson.analogy)+'</p><button class="outline" data-goto="visualize">'+T('Open the model again','Abrir otra vez el modelo')+'</button>'+(s.back?'<button class="outline" data-lesson="'+s.back+'">'+T('Review first: ','Repasar antes: ')+e(byId[s.back].title)+'</button>':'')+(s.reason&&c.why?'<details><summary>'+T('Show the reasoning','Mostrar el razonamiento')+'</summary><p>'+e(c.why)+'</p>'+(c.solution?'<pre>'+esc(c.solution)+'</pre>':'')+'</details>':'')+'</div>':'')
+  // The buttons are new: put the keyboard back where it was, or on the answer.
+  if(pressed!=null){const say=box.querySelector('.jySay');say.tabIndex=-1;(box.querySelector('[data-v="'+pressed+'"]:not(:disabled)')||say).focus({preventScroll:true})}
   if(c.k==='code'){
    const slot=box.querySelector('.jyCode')
    if(keep)slot.replaceWith(keep);else liveIDE.show(slot,['journey-'+name,c.starter,c.cases,''])

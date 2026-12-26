@@ -178,5 +178,8 @@ export const scene=(name,text,kit,key)=>({name,text:[text].flat(),kit,key})
 export const lesson=(title,line,topics,covers,like,scenes,...ask)=>({title,line,topics:topics.split('; ').filter(Boolean),covers:covers.split(' ').filter(Boolean),like:[like.slice(0,like.indexOf(':')),like.slice(like.indexOf(':')+1)],scenes,ask:ask.map(([q,opts,why])=>({q,opts,why}))})
 // Short names for the form.
 export const pick=(id,label,...options)=>({id,label,type:'select',options})
+// Large numbers: 10,000 in English, 10 000 in Spanish.
+export const sp=n=>n<1e4?String(n):n.toLocaleString('en-US').replace(/,/g,'\u00a0')
+export const big=(n,unit='')=>n.toLocaleString('en-US')+unit+'|'+sp(n)+unit
 export const num=(id,label,min,max)=>({id,label,type:'number',min,max})
 export const nums=(id,label,least,most,min,max)=>({id,label,type:'list',least,most,min,max})
