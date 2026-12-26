@@ -1,0 +1,116 @@
+// The visual lessons: every frame can be drawn, every model tells the truth, every exercise can be solved and none is solved already.
+const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),{pathToFileURL}=require('node:url')
+const dir=[__dirname+'/../dist/',__dirname+'/../public/'].find(d=>fs.existsSync(d+'see.js')),load=f=>import(pathToFileURL(path.join(dir,f)).href)
+const preferences={values:{language:'en'}},box=vm.createContext({preferences,console,document:{querySelector:()=>null,addEventListener(){}},localStorage:{getItem:()=>null,setItem(){}},setTimeout,clearTimeout})
+vm.runInContext('const $=()=>null,main={};'+['data.js','kotlin.js','ide.js','topics.js','patterns.js','course.js','resources.js','concepts.js','curriculum.js','mindset.js','journey.js','guides.js','visuals.js'].map(f=>fs.readFileSync(dir+f,'utf8')).join('\n;')+'\n;globalThis.X={runKotlin,liveIDE,journey,curriculum,visuals}',box)
+const {runKotlin,liveIDE,journey,curriculum,visuals}=box.X;// As in a browser: names that a module can read, and that are not on globalThis.
+vm.runInThisContext('let runKotlin,liveIDE;(a,b)=>{runKotlin=a;liveIDE=b}')(runKotlin,liveIDE)
+const en=s=>String(s).split('|')[0],es=s=>String(s).split('|').at(-1),plain=x=>JSON.parse(JSON.stringify(x))
+;(async()=>{
+const C=await load('see-core.js'),L=Object.fromEntries(await Promise.all(visuals.list.map(async v=>[v.id,await load(v.file)]))),of=id=>L[id].default
+assert.deepEqual([...visuals.list.map(v=>v.id)],['memory','growth','sort','join','once','cert'])
+
+// ---- the playhead: the same place always shows the same step, in both directions
+const p=C.playhead();p.load(4);assert.equal(p.last,3);p.play();assert(p.playing);p.tick();p.tick();assert(p.playing);p.tick();assert.deepEqual([p.at,p.playing],[3,false]);assert.equal(p.tick(),false)
+p.play();assert.equal(p.at,0,'play again starts from the beginning');p.seek(99);assert.deepEqual([p.at,p.playing],[3,false]);p.seek(-4);assert.equal(p.at,0);p.next();p.next();p.back();assert.equal(p.at,1);p.seek(NaN);assert.equal(p.at,0)
+p.load(1);p.play();assert(!p.playing,'one step cannot play')
+
+// ---- inputs
+const num={type:'number',min:1,max:9},list={type:'list',least:2,most:4,min:0,max:99}
+assert.deepEqual(C.clean(num,'7'),{value:7});for(const bad of ['','x','0','10','Infinity'])assert(C.clean(num,bad).error,bad)
+assert.deepEqual(C.clean(list,' 3, 1 ,2,'),{value:[3,1,2]});for(const bad of ['1','1,2,3,4,5','1,a','1,100','1,2.5',''])assert(C.clean(list,bad).error,bad)
+assert(C.clean({type:'select',options:[['a','A|A']]},'b').error)
+
+// ---- progress: watching is not enough, and the answer is asked again later
+const day=864e5,r=C.blank();assert(!C.finish(r,journey.recall,1000));r.predict={ok:true};assert(!C.finish(r,journey.recall,1000));r.challenge=1000;assert(C.finish(r,journey.recall,1000));assert.equal(r.passed,1000)
+assert(r.due>1000&&!C.evidence(r,1001).due&&C.evidence(r,1000+40*day).due);assert(!C.finish(r,journey.recall,2000),'it counts once')
+for(const v of visuals.list){assert.deepEqual(plain(visuals.evidence(v.id)),{passed:false,recalled:false,due:false,weak:false});for(const t of v.topics)for(const m of curriculum.modules.filter(m=>m.topics[t]))assert.equal(m.topics[t].filter(u=>u==='v:'+v.id).length,1,t)}
+assert(!curriculum.modules.flatMap(m=>curriculum.units(m)).some(u=>u.startsWith('v:')),'a new lesson never reopens a module that was finished')
+
+// ---- every frame of every combination of choices
+const ways=l=>l.controls.filter(c=>c.type==='select').reduce((all,c)=>all.flatMap(i=>c.options.map(([v])=>({...i,[c.id]:v}))),[l.start]),extra={
+ memory:of('memory').controls.find(c=>c.type==='code').samples.map(s=>({code:s[1]})),sort:[{list:[2,1]},{list:[5,5,5,5]},{list:[1,2,3,4,5,6,7,8]},{list:[99,-9,0,7,7,1,3,2]}],growth:[{max:1},{max:1024}],once:[{losses:3},{losses:3,fault:'crash',mode:'none'},{losses:3,fault:'ack',mode:'none',amount:999}]}
+let frames=0
+function drawn(l,m,at){
+ assert(m.frames?.length,at+' has frames')
+ for(const narrow of [false,true])for(const t of [en,es])m.frames.forEach((f,i)=>{
+  const o={narrow,t,prev:m.frames[i-1]},s=l.draw(f,o),where=`${at} frame ${i} ${narrow?'phone':'wide'}`;frames++
+  assert.equal(JSON.stringify(s),JSON.stringify(l.draw(f,o)),where+' always looks the same')
+  assert(s.w>0&&s.h>0&&s.alt.split('|').length===2,where);assert.equal(new Set(s.items.map(i=>i.id)).size,s.items.length,where+' repeats an id')
+  for(const i of s.items){assert(Number.isFinite(i.x)&&Number.isFinite(i.y),where+' '+i.id);assert(!/undefined|NaN|\[object|\|/.test(i.svg),where+' '+i.id+' '+i.svg.slice(0,200));if(i.info)for(const k of ['info','label'])assert.equal(i[k].split('|').length,2,where+' '+i.id+' '+k+': '+i[k])}
+  assert.equal(f.say.split('|').length,2,where+': '+f.say);for(const [k] of f.facts||[])assert.equal(k.split('|').length,2,k)
+  if(m.code&&f.line)assert(f.line<=m.code.split('\n').length,where+' points to a line that exists')
+ })
+}
+for(const v of visuals.list){
+ const l=of(v.id);assert.deepEqual(C.flaws(l),[],v.id);assert.equal(l.id,v.id)
+ for(const u of l.needs)assert(/^[lm]:\d+$|^n:\w+$|^g:/.test(u),u)
+ const S=l.steps,combos=[...ways(l),...(extra[v.id]||[]).map(x=>({...l.start,...x}))]
+ // Joins have 31,104 combinations: all are built, and an even share is drawn.
+ const every=combos.length>2000?101:1
+ for(const [n,i] of combos.entries()){const a=await l.build(i);if(a.error)assert.equal(a.error.split('|').length,2);else if(n%every===0)drawn(l,a,v.id+' '+JSON.stringify(i).slice(0,120))}
+ for(const k of ['context','picture','predict','watch','explain','explore','challenge']){
+  const m=await l.build({...l.start,...S[k].set}),at=S[k].at;assert(!m.error,v.id+' '+k)
+  if(typeof at==='function')assert(at(m.frames)>=0,v.id+' '+k+' starts at a step that exists')
+  for(const [name,find] of S[k].moments||[]){const n=find(m.frames);assert(n>=0&&n<m.frames.length,v.id+' '+name)}
+ }
+ // One right answer, all different, each with a reason.
+ const m=await l.build({...l.start,...S.predict.set})
+ for(const ask of [S.predict.ask,...l.recall]){const q=ask(m);assert(q.opts.length>=3);assert.equal(new Set(q.opts.map(o=>en(o[0]))).size,q.opts.length,en(q.q));for(const s of [q.q,q.why,...q.opts.flat()])assert.equal(s.split('|').length,2,s)}
+}
+
+// ---- memory: names, references and copies
+const mem=src=>{const a=runKotlin(src,[],{memory:true});assert(!a.error,a.error?.message);return {...a,output:a.output.join('\n')}}
+assert.equal(mem('val a = intArrayOf(3, 5)\nval b = a\nb[0] = 9\nprintln(a[0])').output,'9');assert.equal(mem('val a = intArrayOf(3, 5)\nval b = a.copyOf()\nb[0] = 9\nprintln(a[0])').output,'3')
+assert.equal(mem('val a = IntArray(3)\na[1] += 4\na[1]++\nval c = a.copyOfRange(1, 3)\nprintln(c[0])\nprintln(c.size)').output,'5\n2')
+for(const src of ['val a = listOf(1, 2)\na[0] = 5','val a = intArrayOf(1)\na[1] = 5','val a = intArrayOf(1)\na[-1] = 5'])assert(runKotlin(src,[]).error,src)
+const frozen=mem('val a = intArrayOf(1)\na[0] = 2\na[0] = 3').frames.map(f=>f.heap[0]?.[0]).filter(x=>x!==undefined);assert.deepEqual([...new Set(frozen)],[1,2,3],'an old step keeps its old memory')
+
+// ---- growth: the counts are the ones the books give
+const A=L.growth.algorithms;for(const n of [1,2,8,64,512]){assert.equal(A.first(n,n),1);assert.equal(A.scan(n,n+1),n);assert.equal(A.pairs(n),n*(n-1)/2);assert.equal(A.half(n,n+1),Math.floor(Math.log2(n))+1);assert(A.merge(n)<=n*Math.log2(n)&&A.merge(n)>=(n/2)*Math.log2(n),'merge '+n)}
+
+// ---- merge sort against the language's own sort, with equal numbers kept in order
+let seed=5;const rnd=n=>(seed=(seed*48271)%2147483647)%n
+for(let k=0;k<60;k++){
+ const input=Array.from({length:2+rnd(7)},()=>rnd(12)),m=of('sort').build({...of('sort').start,list:input}),end=m.frames.at(-1)
+ assert.deepEqual([...end.a],[...input].sort((a,b)=>a-b),input+'');assert(end.a.every((v,i)=>!i||end.a[i-1]!==v||end.ids[i-1]<end.ids[i]),'stable '+input);assert.deepEqual(end.ids.map(i=>input[i]),[...end.a],'each block carries its own number')
+}
+
+// ---- payments: only the rule in the database survives everything
+const O=L.once;for(const mode of O.modes)for(const fault of O.faults)for(const losses of [1,2,3]){
+ const s=O.simulate({mode,fault,losses,amount:40}),at=[mode,fault,losses]+'';assert.equal(s.frames.at(-1).rows.length,s.charges,at);assert.equal(s.mails,s.charges,at);assert(s.charges>=1,at)
+ const want=mode==='unique'||['none','request'].includes(fault)?1:fault==='double'?2:mode==='check'||mode==='memory'&&fault==='ack'?1:losses+1;assert.equal(s.charges,want,at)
+}
+
+// ---- certificates: each kind of damage is noticed by its own check, with real signatures
+const T=of('cert'),fails=async x=>{const m=await T.build({...T.start,...x});assert(!m.error);return m.fails};assert.deepEqual(await fails({}),[])
+for(const [x,want] of [[{edit:'date'},'sign'],[{chain:'missing'},'chain'],[{chain:'rogue'},'trust'],[{today:'2026-09-15'},'date'],[{today:'2026-05-01'},'date'],[{host:'other.example'},'name'],[{server:'thief'},'owner']])assert.deepEqual(await fails(x),[want],JSON.stringify(x))
+const {matches}=L.cert;assert(matches('api.shop.example',['*.shop.example'])&&matches('SHOP.example.',['shop.example']));for(const h of ['shop.example','a.b.shop.example','evilshop.example','.shop.example'])assert(!matches(h,['*.shop.example']),h)
+
+// ---- missions: open at the start, and each one can be done
+const done=async(id,k,n,x)=>{const l=of(id),i={...l.start,...l.steps[k].set,...x};return l.steps[k][k==='explore'?'missions':'goals'][n].done(await l.build(i),i)}
+const ways2={memory:[[{code:'val a = intArrayOf(1)\nval b = a'}],[{code:'val a = intArrayOf(1)\nval b = a.copyOf()'},{code:'var a = intArrayOf(1)\na = intArrayOf(2)'}],[{code:'fun main() {\n    println(one(1))\n}\n\nfun one(n: Int): Int {\n    return two(n)\n}\n\nfun two(n: Int): Int {\n    val m = n + 1\n    return m\n}'}]],growth:[[{max:1024,show:'all'}],[{place:'first',max:16}],[{show:'most'},{show:'calm'}]]}
+for(const v of visuals.list)for(const k of ['explore','challenge']){
+ const l=of(v.id),goals=l.steps[k].missions||l.steps[k].goals;if(!goals)continue
+ const tries=[...ways(l),...(extra[v.id]||[]).map(x=>({...l.start,...x})),...(ways2[v.id]||[]).flat().map(x=>({...l.start,...x})),
+  ...(v.id==='cert'?ways(l).flatMap(i=>[{...i,host:'api.shop.example'}]):[]),...(v.id==='sort'?[{list:[1,5,3,7,2,6,4,8]},{list:[8,7,6,5,4,3,2,1]},{list:[2,2,1]}].flatMap(x=>ways(l).map(i=>({...i,...x}))):[]),...(v.id==='growth'?ways(l).map(i=>({...i,max:256})):[]),
+  ...(v.id==='join'?ways(l).flatMap(i=>[0,1,2,3].map(b=>({...i,...Object.fromEntries([0,1,2,3,4].map(j=>['o'+j,b===0?'1':b===1?String(j%4+1):b===2?'':'2']))}))):[]) ]
+ for(let n=0;n<goals.length;n++){assert(!await done(v.id,k,n,{}),`${v.id} ${k} ${n} is done before it starts`);let hit=false;for(const i of tries){const m=await l.build(i);if(!m.error&&goals[n].done(m,i)){hit=true;break}}assert(hit,`${v.id} ${k} ${n} cannot be done: ${goals[n].say}`)}
+}
+
+// ---- exercises: the starter fails, the published solution passes
+const fix={memory:(s,x)=>s.replace('val result = prices',x),growth:(s,x)=>x+s.slice(s.indexOf('\n\nfun main')),sort:(s,x)=>s.replace('// One list may still have numbers.',x),once:(s,x)=>s.replace('total += amount',x)}
+for(const [id,put] of Object.entries(fix)){const c=of(id).steps.challenge,bad=await c.verify(c.starter),good=await c.verify(put(c.starter,c.solution));assert(!bad.ok,id+' starter');assert(good.ok,id+' solution: '+JSON.stringify(good));for(const a of [bad,good])assert.equal(a.say.split('|').length,2,a.say)}
+
+// ---- joins: the drawing and PostgreSQL agree, whatever the data
+const [{start},{PGlite}]=await Promise.all([load('detective-db.js'),load('pglite.js')]),db=await start(PGlite,async f=>new Response(fs.readFileSync(dir+f))),J=L.join,who=of('join').controls.find(c=>c.id==='o0').options.map(o=>o[0]);let rows=0
+for(let k=0;k<40;k++){
+ const i={...of('join').start,type:['INNER','LEFT','RIGHT','FULL'][k%4],...Object.fromEntries([0,1,2,3,4].map(j=>['o'+j,who[rnd(who.length)]]))},m=await of('join').build(i)
+ await db.open({seed:J.seed(m.frames[0].os)});const a=await db.run(m.code);assert(!a.error,a.error);assert(J.same(a.tables[0].rows,m.rows),JSON.stringify(i));assert.equal(m.frames.at(-1).rows.length,m.rows.length);rows+=m.rows.length
+}
+await db.open({seed:J.seed((await of('join').build(of('join').start)).frames[0].os)})
+const task=of('join').steps.challenge;assert.equal(await db.check(J.step,J.step.answer,[]),'');assert.equal(await db.check(J.step,task.solution,[]),'');assert(await db.check(J.step,task.starter,[]),'the starter is not the answer')
+await db.close?.()
+console.log('Visual lessons passed: '+frames+' drawings, 60 random sorts, 60 payment stories, 40 joins checked by PostgreSQL ('+rows+' rows).')
+process.exit(0)
+})().catch(e=>{console.error(e);process.exit(1)})

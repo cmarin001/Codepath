@@ -16,11 +16,14 @@ if(!exe){console.error('No Edge or Chrome found. Set BROWSER to its path.');proc
 const level=(w,n,s)=>Object.fromEntries(Array.from({length:n},(_,i)=>['w'+w+'-'+String(i+1).padStart(3,'0'),{s}]))
 const begun={'codepath-era-v1':{levels:{...level(1,100,3),...level(2,40,1)}},'codepath-rift-v1':{levels:level(1,34,3)},'codepath-detective-v1':{cases:{bread:{closed:true},bells:{closed:true}}}}
 const P=[375,812],T=[820,1180],D=[1440,900],C=[1280,4500]
+// A visual lesson, on one of its parts and at one step.
+const see=(part,at)=>'new Promise((ok,no)=>{let n=0;const t=setInterval(()=>{if(++n>150){clearInterval(t);no(Error("no lesson"))}const b=document.querySelector(".svRail [data-phase='+part+']");if(!b)return;clearInterval(t);b.click();setTimeout(()=>{const s=document.querySelector(".svScrub");s.value='+at+';s.oninput({target:s});scrollTo(0,0);ok()},600)},60)})'
 // name, hash, [width, height], theme, language, script to run on the page, extra records
 const pages=[
  ['tutor','#tutor',D,'light','en'],['tutor-home','#tutor',D,'light','en','',{'codepath-tutor-v1':{guideChosen:true},'codepath-ranked-v1':{hero:1,rank:0,wins:[],history:[],daily:null,cleared:'',used:'',focus:0}}],['archive','#archive',D,'light','en'],['archive-es-phone','#archive',P,'dark','es'],['era','#era',D,'dark','en'],['rift','#rift',D,'dark','es'],['kingdom-phone','#motiff',P,'light','en'],
  ['curriculum','#archive',D,'dark','en','go(0)'],['curriculum-tablet','#archive',T,'light','es','go(0)'],['roadmap','#roadmap',T,'dark','en'],['ide','#ide',D,'light','es'],['ide-phone','#ide',P,'dark','en'],['terminal','#terminal',D,'light','en'],
  ['visualizer','#archive',D,'dark','es','go(4)'],['library-phone','#reading',P,'light','en'],['board','#era-w1-001',D,'light','en'],['board-phone','#era-w1-001',P,'dark','es'],['cards','#era-w1-003',T,'dark','en'],['lab','#rift-w1-003',D,'light','en'],
+ ['see-memory','#see-memory',D,'light','en',see('watch',2)],['see-growth','#see-growth',T,'dark','es',see('explore',4)],['see-sort','#see-sort',D,'dark','en',see('watch',24)],['see-join-phone','#see-join',P,'light','es',see('watch',5)],['see-once','#see-once',D,'light','es',see('explain',9)],['see-cert-phone','#see-cert',P,'dark','en',see('explore',6)],
  ['ranked','#ranked',D,'light','es'],['menu-phone','#archive',P,'light','es','cpFrame.menu(true)'],['menu-320','#tutor',[320,640],'dark','es','cpFrame.menu(true)'],['wide','#archive',[1920,1080],'dark','en'],
  ['catalog-kingdom','catalog.html?realm=kingdom&theme=light',C,'','en'],['catalog-archive','catalog.html?realm=archive&theme=dark',C,'','en'],['catalog-era','catalog.html?realm=era&theme=light',C,'','en'],['catalog-rift','catalog.html?realm=rift&theme=dark',C,'','en']]
 
