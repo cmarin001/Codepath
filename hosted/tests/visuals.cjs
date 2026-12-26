@@ -164,7 +164,7 @@ await db.close?.()
      for(const [j,f] of m.frames.entries()){both(f.say,where);if(m.code&&f.line)assert(f.line<=m.code.split('\n').length,where+' line')
       for(const narrow of [false,true])for(const lang of [0,1]){
        pictures++;const d=K.draw(f,{narrow,t:tr(lang),hands:true});assert.equal(new Set(d.items.map(o=>o.id)).size,d.items.length,where+' repeats an id');assert(d.h<(narrow?900:620),where+' is too tall')
-       for(const o of d.items){assert(Number.isFinite(o.x+o.y)&&!/undefined|NaN|\[object/.test(o.svg),where+' '+o.id);const w=o.svg.match(/svFace" d="M0 0H([\d.]+)/);assert(o.x>=-6&&o.x<=d.w&&(!w||o.x+ +w[1]<=d.w+2),where+' '+o.id+' leaves the board');if(K.hands&&!narrow&&!lang&&presses<30&&o.tap){const next=K.hands.tap(o.id,i,f);if(next&&!seen.has(JSON.stringify(next))){presses++;runs.push(next)}}}
+       for(const o of d.items){assert(Number.isFinite(o.x+o.y)&&!/undefined|NaN|\[object/.test(o.svg),where+' '+o.id);for(const [,c] of o.svg.matchAll(/\bsv-(\w+)/g))assert(/^(hot|good|bad|data|message|safety|ghost|plain|edge|line|real|model)$/.test(c),where+' unknown colour '+c);const w=o.svg.match(/svFace" d="M0 0H([\d.]+)/);assert(o.x>=-6&&o.x<=d.w&&(!w||o.x+ +w[1]<=d.w+2),where+' '+o.id+' leaves the board');if(K.hands&&!narrow&&!lang&&presses<30&&o.tap){const next=K.hands.tap(o.id,i,f);if(next&&!seen.has(JSON.stringify(next))){presses++;runs.push(next)}}}
       }}
     }
     if(K.hands)assert(presses,at+' says that it can be touched')
@@ -183,6 +183,40 @@ await db.close?.()
  assert.deepEqual(bankers([3,3,2],[[0,1,0],[2,0,0],[3,0,2],[2,1,1],[0,0,2]],[[7,5,3],[3,2,2],[9,0,2],[2,2,2],[4,3,3]]).safe,true);assert.equal(bankers([2],[[5],[2],[3]],[[10],[4],[9]]).safe,false)
  for(let m=1;m<128;m++){let a=m<<3;for(let k=9;k>=3;k--)if(a>>k&1)a^=11<<k-3;assert.equal(parseInt(crc(m.toString(2).padStart(7,'0'),'1011').rest,2),a)}
  assert.deepEqual([subnet('192.168.1.130',26).net,subnet('192.168.1.130',26).last,subnet('10.1.77.5',18).net,subnet('10.0.0.9',28).hosts],['192.168.1.128','192.168.1.191','10.1.64.0',14])
+ const {groups}=await load('see-p-hard1.js'),{booth,cache,float}=await load('see-p-hard2.js'),{choose,hanoi,euler}=await load('see-p-math.js'),{closure}=await load('see-p-data1.js'),{bplus,depth,leaves,precedence}=await load('see-p-data2.js'),{modpow}=await load('see-p-safe.js'),{critical}=await load('see-p-team.js')
+ for(let q=0;q<400;q++){const ones=[...Array(16).keys()].filter(()=>Math.random()<.4),got=new Set(groups(ones).flatMap(g=>g.c));assert.deepEqual([...got].sort((a,b)=>a-b),ones,'the groups cover exactly the ones')}
+ for(let a=-7;a<8;a++)for(let b=-8;b<8;b++)assert.equal(booth(a,b).out,a*b+0)
+ for(const x of [0.1,-6.25,1,100.5]){const f=float(x);assert.equal((f.sign==='1'?-1:1)*2**(f.e-127)*(1+parseInt(f.frac,2)/2**23),Math.fround(x))}
+ assert.deepEqual([1,2,4].map(w=>cache([0,8,0,6,8],4,w).out.filter(x=>x.hit).length),[0,1,2],'Patterson and Hennessy: 5, 4 and 3 misses')
+ for(let n=1;n<12;n++){let sum=0;for(let k=0;k<=n;k++)sum+=choose(n,k);assert.equal(sum,2**n)}
+ for(let n=1;n<8;n++){const T={A:Array.from({length:n},(_,k)=>n-k),B:[],C:[]};for(const [d,a,b] of hanoi(n)){assert.equal(T[a].pop(),d);assert(!T[b].length||T[b].at(-1)>d);T[b].push(d)}assert.equal(T.C.length,n);assert.equal(hanoi(n).length,2**n-1)}
+ {const E=[['a','b'],['a','b'],['a','c'],['a','c'],['a','d'],['b','d'],['c','d']];assert.equal(euler(E,[...'abcd']).path,null,'Königsberg');assert(euler(E.slice(1),[...'abcd']).path)}
+ assert.equal(closure('A',[['A','B'],['B','C'],['CD','E']]).all,'ABC')
+ for(let q=0;q<100;q++){const ks=Array.from({length:30},()=>1+Math.floor(Math.random()*99)),{root}=bplus(ks);assert.deepEqual(leaves(root).flatMap(l=>l.keys),[...new Set(ks)].sort((a,b)=>a-b));const deep=n=>n.leaf?[1]:n.kids.flatMap(k=>deep(k).map(x=>x+1));assert(deep(root).every(x=>x===depth(root)))}
+ assert.equal(modpow(4,13,497),445);assert.equal(modpow(modpow(65,17,3233),2753,3233),65)
+ assert.equal(critical({a:[3,[]],b:[2,['a']],c:[4,['a']],d:[1,['b','c']]}).end,8);assert.deepEqual(critical({a:[3,[]],b:[2,['a']],c:[4,['a']],d:[1,['b','c']]}).slack,{a:0,b:2,c:0,d:0})
+ // Machines against the plain question; the small compiler against JavaScript itself.
+ const {subsets,turing}=await load('see-p-theory.js'),{lex,parse,three,improve}=await load('see-p-compiler.js'),{first,t:D}=subsets({0:{a:'01',b:'0'},1:{a:'2',b:'2'}},'0','ab')
+ for(let n=1;n<9;n++)for(let v=0;v<2**n;v++){const w=v.toString(2).padStart(n,'0').replace(/0/g,'a').replace(/1/g,'b');assert.equal([...w].reduce((q,c)=>D[q][c],first).includes('2'),w.at(-2)==='a',w)}
+ for(let n=1;n<7;n++)for(let v=0;v<3**n;v++){const w=v.toString(3).padStart(n,'0');assert.equal(turing(w).ok,n%3===0&&w==='0'.repeat(n/3)+'1'.repeat(n/3)+'2'.repeat(n/3),w)}
+ {const make=d=>d&&Math.random()<.7?(Math.random()<.5?'('+make(d-1)+' '+'+-*'[Math.floor(Math.random()*3)]+' '+make(d-1)+')':make(d-1)+' '+'+-*'[Math.floor(Math.random()*3)]+' '+make(d-1)):['b','c','1','2','8','0'][Math.floor(Math.random()*6)]
+  const run=code=>{const m={b:7,c:5},g=x=>m[x]??+x;for(const [r,a,o,b] of code)m[r]=o?o==='+'?g(a)+g(b):o==='-'?g(a)-g(b):o==='*'?g(a)*g(b):g(a)*2**g(b):g(a);return m.a}
+  for(let q=0;q<500;q++){const e=make(3),want=new Function('b','c','return '+e)(7,5),code=three(parse(lex('a = '+e)));assert.equal(run(code),want,e);assert.equal(run(improve(code)),want,'improved: '+e)}}
+ {const {line,off,curve,kmeans,gini,soft}=await load('see-p-ml.js'),near=(a,b)=>assert(Math.abs(a-b)<1e-6,a+' '+b)
+  const {m,b}=line([[1,1],[2,2],[3,2],[4,3]]);near(m,.6);near(b,.5)
+  for(let q=0;q<30;q++){const P=Array.from({length:8},(_,k)=>[.5+k*1.2,Math.random()*9]);near(off(P,curve(P,7)),0);const l=line(P);near(off(P,curve(P,1)),off(P,x=>l.m*x+l.b));const R=Array.from({length:12},()=>[Math.random()*10,Math.random()*10]),{log}=kmeans(R,R.slice(0,3)),cost=r=>R.reduce((a,p,i)=>a+Math.hypot(p[0]-r.C[r.who[i]][0],p[1]-r.C[r.who[i]][1])**2,0);log.slice(1).forEach((r,i)=>assert(cost(r)<=cost(log[i])+1e-9,'k-means never gets worse'))}
+  near(gini([0,1]),.5);near(gini([1,1]),0);near(soft([3,1,2]).reduce((x,y)=>x+y),1)}
+ {const {wrap,layout}=await load('see-p-c.js');for(const v of [300,-1,127,128,-200,70000]){assert.equal(wrap(v,8,1),new Int8Array([v])[0]);assert.equal(wrap(v,8,0),new Uint8Array([v])[0]);assert.equal(wrap(v,16,1),new Int16Array([v])[0])}
+  assert.deepEqual([layout([['a',1],['b',8],['c',1],['d',4]]).size,layout([['b',8],['d',4],['a',1],['c',1]]).size],[24,16],'sizes gcc gives on x86-64')}
+ {const {hash}=await load('see-p-java2.js'),{race,pool}=await load('see-p-java3.js'),{heapAdd,heapTake,coins,lcs,order,queens,longest}=await load('see-p-dsa.js')
+  // Well-known values of String.hashCode.
+  assert.deepEqual([hash('hello'),hash('Hello World'),hash('')],[99162322,-862545276,0])
+  assert.deepEqual(['ABABAB','AAABBB','AABABB'].map(o=>race(o).c),[1,2,1]);assert.equal(pool([3,1,2],1).end,6);assert.equal(pool([3,1,2],2).end,3)
+  for(let q=0;q<60;q++){const a=Array.from({length:12},()=>Math.floor(Math.random()*50));let h=a.reduce((h,v)=>heapAdd(h,v).h,[]);const out=[];while(h.length){const t=heapTake(h);out.push(t.top);h=t.h}assert.deepEqual(out,[...a].sort((x,y)=>x-y))}
+  const least=n=>n?1+Math.min(...[1,4,5].filter(c=>c<=n).map(c=>least(n-c))):0;for(let n=0;n<15;n++)assert.equal(coins([1,4,5],n).b[n],least(n))
+  const subs=w=>[...Array(2**w.length).keys()].map(m=>[...w].filter((_,k)=>m>>k&1).join(''));for(const [a,b] of [['MANGO','TANGOS'],['PLANT','PLANET'],['CASA','SACA']]){const B=new Set(subs(b));assert.equal(lcs(a,b)[a.length][b.length],Math.max(...subs(a).filter(x=>B.has(x)).map(x=>x.length)))}
+  assert.equal(order(['a','b'],[['a','b'],['b','a']]).length,0);assert.deepEqual(order(['c','b','a'],[['a','b'],['b','c']]),['a','b','c'])
+  assert.deepEqual([3,4,5,6].map(n=>queens(n).ok),[false,true,true,true]);assert.deepEqual(['abcabcbb','pwwkew','aaaa'].map(x=>{const [a,b]=longest(x).best;return b-a}),[3,3,1])}
 }
 console.log('Visual lessons passed: '+frames+' drawings, 60 random sorts, 60 trees, 60 maps, 60 payment stories, 40 joins checked by PostgreSQL ('+rows+' rows).')
 process.exit(0)

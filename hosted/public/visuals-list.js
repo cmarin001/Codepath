@@ -1,5 +1,14 @@
 // Written by scripts/lessons.mjs from the packs of short lessons. Do not edit: run npm run sync:site.
 const visualPacks=[
+{file:"see-p-dsa.js",name:"Data structures and patterns|Estructuras de datos y patrones",lessons:[
+["d-search",5,"Halve it|Pártelo en dos","A million entries, twenty looks.|Un millón de entradas, veinte miradas.",["Binary Search","Linear Search","Big O","Two Pointers"]],
+["d-chain",5,"Links in a chain|Eslabones","Each knows only the next one.|Cada uno solo conoce al siguiente.",["Linked List","Fast and Slow Pointers","Stack","Queue"]],
+["d-heap",3,"The smallest on top|El menor arriba","Not sorted, but the most urgent is always at hand.|No ordenado, pero lo más urgente siempre a mano.",["Heap","Top K Elements","Heap Sort","Tree"]],
+["d-dp",5,"Do not calculate twice|No calcules dos veces","Write small answers down, and build the large one from them.|Anota respuestas pequeñas y construye la grande con ellas.",["Dynamic Programming","Recursion and Tail Recursion","Big O"]],
+["d-try",3,"Try, and take it back|Prueba y deshaz","Go on until it does not work. One step back, another way.|Sigue hasta que no funcione. Un paso atrás y otro camino.",["Backtracking Problems","Depth First Search","Recursion and Tail Recursion"]],
+["d-graph",3,"Who belongs together, what comes first|Quién va junto, qué va primero","Two small tools for big graphs.|Dos herramientas pequeñas para grafos grandes.",["Union Find","Graph","Spanning Trees: Kruskal and Prim","Breadth First Search"]],
+["d-smart",3,"Clever shelves|Estantes ingeniosos","A tree of letters, and a cache that forgets the right thing.|Un árbol de letras y una caché que olvida lo correcto.",["Tries","Cache Eviction: LRU, LFU and MFU","Hash Table","String Search"]]
+]},
 {file:"see-p-design1.js",name:"System design: speed and size|Diseño de sistemas: velocidad y tamaño",lessons:[
 ["d-trip",3,"The journey of one click|El viaje de un clic","You press Enter. In less than a second many computers work for you.|Pulsas Enter. En menos de un segundo, muchas computadoras trabajan para ti.",["How does the internet work?","DNS and how it works?","What is System Design?"]],
 ["d-speed",6,"Latency and throughput|Latencia y rendimiento","How long one person waits, and how many people you serve, are two different numbers.|Cuánto espera una persona y a cuántas personas atiendes son dos números distintos.",["Latency vs Throughput","Performance vs Scalability","Request Batching"]],
@@ -122,5 +131,94 @@ const visualPacks=[
 ["t-couple",3,"Belongs together, stands apart|Unido por dentro, separado por fuera","Good modules know much about themselves and little about others.|Un buen módulo sabe mucho de sí y poco de los demás.",["Coupling and Cohesion","SOLID","Encapsulate What Varies","Law of Demeter"]],
 ["t-pattern",5,"Three patterns that you meet everywhere|Tres patrones que verás en todas partes","Good answers to questions that come again and again.|Buenas respuestas a preguntas que se repiten.",["Design Patterns","Model-View-Controller","Hollywood Principle"]],
 ["t-care",5,"After the release|Después de publicar","Most of the work begins when the program is \"finished\".|La mayor parte del trabajo empieza cuando el programa está \"terminado\".",["Keep It Simple and Refactor Often","Refactoring","Dependency Updates","Clean Code"]]
+]},
+{file:"see-p-hard1.js",name:"Digital logic: bits and gates|Lógica digital: bits y puertas",lessons:[
+["h-numbers",3,"Counting with two digits|Contar con dos cifras","A lamp is on or off. That is enough for all numbers.|Una lámpara está encendida o apagada. Basta para todos los números.",["How Computers Calculate","Bitwise Operators","Endianness"]],
+["h-gates",3,"Gates|Puertas","Tiny decisions made of electricity.|Decisiones diminutas hechas de electricidad.",["How Computers Calculate","Bitwise Operators"]],
+["h-algebra",3,"Calculating with yes and no|Calcular con sí y no","Fewer gates: cheaper, cooler, faster.|Menos puertas: más barato, más frío, más rápido.",["How Computers Calculate","Bitwise Operators","Cyclomatic Complexity"]],
+["h-adder",3,"A circuit that adds|Un circuito que suma","Two gates can add. Everything else is repetition.|Dos puertas saben sumar. El resto es repetición.",["How Computers Calculate","Bitwise Operators"]],
+["h-mux",3,"Choosing with bits|Elegir con bits","A railway switch for signals.|Un cambio de vías para señales.",["How Computers Work","How Computers Calculate"]],
+["h-flip",5,"A circuit that remembers|Un circuito que recuerda","Two gates hold each other, and suddenly there is memory.|Dos puertas se sujetan y de pronto hay memoria.",["Registers and RAM","How Computers Work"]],
+["h-machine",3,"Machines with states|Máquinas con estados","Memory plus logic: a circuit that waits for a pattern.|Memoria más lógica: un circuito que espera un patrón.",["How Computers Work","Regular Expressions"]]
+]},
+{file:"see-p-hard2.js",name:"Inside the processor|Dentro del procesador",lessons:[
+["k-cpu",5,"Four parts and a road|Cuatro partes y un camino","Fetch, decode, execute. Some thousand million times per second.|Traer, descifrar, ejecutar. Miles de millones de veces por segundo.",["How Computers Work","How CPU Executes Programs","Registers and RAM"]],
+["k-instr",5,"What an instruction looks like|Cómo es una instrucción","A number with parts: what to do, and with what.|Un número con partes: qué hacer y con qué.",["How CPU Executes Programs","Compiled Languages for Hot Paths"]],
+["k-signed",6,"Numbers below zero|Números bajo cero","No minus sign needed. The highest place simply counts negative.|No hace falta el signo menos. El lugar más alto cuenta en negativo.",["How Computers Calculate","Bitwise Operators","Math Operations"]],
+["k-float",5,"Numbers with a point|Números con coma","Why 0.1 + 0.2 is not quite 0.3.|Por qué 0.1 + 0.2 no es exactamente 0.3.",["Floating Point Math","Floats","Data Types"]],
+["k-pipe",5,"A conveyor belt for instructions|Una cinta para instrucciones","Do not wait for one to be finished. Start the next.|No esperes a que una termine. Empieza la siguiente.",["How CPU Executes Programs","Performance vs Scalability"]],
+["k-cache",6,"Memory in layers|Memoria por capas","Small and quick near you, large and slow far away.|Pequeña y rápida cerca, grande y lenta lejos.",["CPU Cache","Registers and RAM","Caching"]],
+["k-io",3,"When a key is pressed|Cuando se pulsa una tecla","The processor is in the middle of something else. How does it notice?|El procesador está en otra cosa. ¿Cómo se entera?",["CPU Interrupts","Disk Usage and I/O"]]
+]},
+{file:"see-p-math.js",name:"Mathematics for computing|Matemáticas para informática",lessons:[
+["m-logic",5,"True or false|Verdadero o falso","Whole sentences behave like switches.|Las frases enteras se portan como interruptores.",["Conditionals","Bitwise Operators","Booleans"]],
+["m-proof",5,"How to be sure|Cómo estar seguro","A thousand examples prove nothing. One chain of reasons does.|Mil ejemplos no prueban nada. Una cadena de razones, sí.",["Recursion and Tail Recursion","Common Algorithms"]],
+["m-sets",5,"Sets and relations|Conjuntos y relaciones","Bags without order, and arrows between things.|Bolsas sin orden y flechas entre cosas.",["Sets","Set","Set Operations","Maps"]],
+["m-count",3,"Counting without counting|Contar sin contar","How many ways are there? Do not list them, think in steps.|¿Cuántas formas hay? No las escribas, piensa por pasos.",["Combinatorics","Probability","Basic Math Skills"]],
+["m-rec",5,"A problem inside itself|Un problema dentro de sí","To move ten, first move nine.|Para mover diez, primero mueve nueve.",["Recursion and Tail Recursion","Asymptotic Notation","Merge Sort"]],
+["m-chance",5,"Chance|Azar","Good cases over all cases. And what changes when you learn something.|Casos buenos entre todos. Y qué cambia al saber algo.",["Probability","Basic Math Skills"]],
+["m-graph",5,"Points and lines|Puntos y líneas","Bridges, maps and friendships are the same drawing.|Puentes, mapas y amistades son el mismo dibujo.",["Graph","Adjacency Matrix and List","Tree","Spanning Trees: Kruskal and Prim","NP-Complete and NP-Hard"]],
+["m-group",5,"Calculating like a clock|Calcular como un reloj","Groups: a few rules, and suddenly clocks, codes and cubes are the same.|Grupos: pocas reglas, y de pronto relojes, códigos y cubos son lo mismo.",["Basic Math Skills","Cryptography"]]
+]},
+{file:"see-p-theory.js",name:"What machines can do|Lo que pueden las máquinas",lessons:[
+["c-dfa",5,"A machine with few states|Una máquina con pocos estados","It reads letter by letter and remembers only where it stands.|Lee letra a letra y solo recuerda dónde está.",["Regular Expressions","Conditionals"]],
+["c-nfa",5,"Several ways at once|Varios caminos a la vez","If you do not know which way, take all of them.|Si no sabes cuál, toma todos.",["Regular Expressions","Regular Expressions in the Shell"]],
+["c-pump",3,"What it cannot count|Lo que no puede contar","Few states, long word: it must run in a circle.|Pocos estados, palabra larga: debe dar vueltas.",["Regular Expressions"]],
+["c-grammar",5,"Rules that build sentences|Reglas que construyen frases","Replace, replace, until only letters are left.|Reemplaza y reemplaza hasta que solo queden letras.",["Tree","Recursion and Tail Recursion","Stack"]],
+["c-turing",5,"The strongest machine|La máquina más fuerte","A tape, a head, a small table. More is not possible.|Una cinta, un cabezal, una tabla pequeña. No se puede más.",["How Computers Work","Complexity Classes","P vs NP"]],
+["c-np",6,"Easy to check, hard to find|Fácil de comprobar, difícil de hallar","The biggest open question in computing.|La mayor pregunta abierta de la informática.",["P vs NP","NP-Complete and NP-Hard","Famous Hard Problems","Complexity Classes"]]
+]},
+{file:"see-p-compiler.js",name:"Compilers|Compiladores",lessons:[
+["g-phases",5,"From text to machine|Del texto a la máquina","Six stations, and each understands a bit more.|Seis estaciones, y cada una entiende un poco más.",["Compiled Languages for Hot Paths","Lifecycle of a Program","How CPU Executes Programs"]],
+["g-down",3,"Reading from the top|Leer desde arriba","Each grammar rule becomes a function that calls others.|Cada regla se vuelve una función que llama a otras.",["Recursion and Tail Recursion","Tree","Stack"]],
+["g-up",5,"Building from the bottom|Construir desde abajo","Collect pieces until they make something, then swap them for it.|Junta piezas hasta que formen algo y cámbialas por ello.",["Stack","Tree"]],
+["g-mean",3,"Does it make sense?|¿Tiene sentido?","\"The house eats blue\" is good grammar and still nonsense.|\"La casa come azul\" es buena gramática y aun así un sinsentido.",["Type Checks & Casts","Variable Scopes","Type Inference","Hash Table"]],
+["g-steps",5,"Small steps|Pasos pequeños","A language between yours and the machine's.|Un idioma entre el tuyo y el de la máquina.",["Compiled Languages for Hot Paths","Loops","Algorithm Choice"]],
+["g-code",5,"The last station|La última estación","Only a few registers for many names.|Pocos registros para muchos nombres.",["How CPU Executes Programs","Registers and RAM","Memory Management"]]
+]},
+{file:"see-p-ml.js",name:"Machine learning|Aprendizaje automático",lessons:[
+["ml-learn",5,"Learning from examples|Aprender de ejemplos","You do not write the rule. You show examples, and the rule is found.|No escribes la regla. Muestras ejemplos y la regla aparece.",["AI vs Traditional Coding","Learn the Basics","How LLMs work"]],
+["ml-line",6,"The best line|La mejor recta","A guess, an error, a small step downhill. Again.|Una suposición, un error, un pasito cuesta abajo. Otra vez.",["Basic Math Skills","Learn the Basics"]],
+["ml-fit",5,"Learned by heart|Aprendido de memoria","Perfect on the old, helpless with the new.|Perfecto con lo viejo, perdido con lo nuevo.",["Learn the Basics","AI vs Traditional Coding"]],
+["ml-measure",3,"Is 99% good?|¿Es bueno un 99 %?","It depends on which mistakes are made.|Depende de qué errores comete.",["Probability","Learn the Basics"]],
+["ml-class",5,"Which side?|¿De qué lado?","Three ways to separate two kinds.|Tres formas de separar dos clases.",["Vectors","Probability"]],
+["ml-trees",5,"Twenty questions|Veinte preguntas","Ask the question that sorts best, then the next.|Haz la pregunta que mejor separa y luego la siguiente.",["Binary Tree","Probability"]],
+["ml-groups",5,"Finding groups|Hallar grupos","No answers given. The points sort themselves.|Sin respuestas. Los puntos se ordenan solos.",["Vectors","Embeddings","Learn the Basics"]],
+["ml-neuron",8,"A tiny brain|Un cerebro diminuto","Multiply, add, bend. That is one neuron.|Multiplica, suma, dobla. Eso es una neurona.",["How LLMs work","Learn the Basics","Basic Math Skills"]],
+["ml-deep",5,"Seeing and talking|Ver y hablar","What stands behind picture search and chat.|Lo que hay tras la búsqueda de fotos y el chat.",["How LLMs work","Embeddings","Vectors","Streaming","Structured Outputs"]]
+]},
+{file:"see-p-c.js",name:"The language C|El lenguaje C",lessons:[
+["cc-box",5,"A box with a name|Una caja con nombre","A type says how large the box is and what the bits mean.|El tipo dice qué tan grande es la caja y qué significan los bits.",["C and C++","Data Types","Type Casting"]],
+["cc-flow",6,"This way or that|Por aquí o por allá","if chooses, for repeats, a function gets copies.|if elige, for repite, una función recibe copias.",["Conditionals","Loops","Pass by Value / Pass by Reference","Recursion and Tail Recursion","Variables and Scopes"]],
+["cc-array",5,"Boxes in a row|Cajas en fila","Counting starts at 0, and nobody guards the end.|Se cuenta desde 0 y nadie vigila el final.",["Arrays","Data Structures","C and C++"]],
+["cc-point",6,"The address of a box|La dirección de una caja","A pointer is a note that says where something is.|Un puntero es una nota que dice dónde está algo.",["C and C++","Memory Management","Registers and RAM"]],
+["cc-heap",5,"Space on request|Espacio a pedido","malloc rents, free returns. Forget nothing, return nothing twice.|malloc alquila, free devuelve. No olvides nada, no devuelvas dos veces.",["Memory Management","C and C++"]],
+["cc-struct",5,"One name for many values|Un nombre para muchos valores","Things that belong together travel together.|Lo que va junto viaja junto.",["Data Structures","Linked List","C and C++"]],
+["cc-build",5,"From text to a program|Del texto al programa","Four stations, many files, and data that stays.|Cuatro estaciones, muchos archivos y datos que quedan.",["C and C++","File Operations","I/O Operations","Compiled Languages for Hot Paths"]]
+]},
+{file:"see-p-java1.js",name:"Java: language and objects|Java: lenguaje y objetos",lessons:[
+["j-run",3,"How Java runs|Cómo corre Java","Written once, translated halfway, finished on every machine.|Escrito una vez, traducido a medias, terminado en cada máquina.",["Java","Lifecycle of a Program","Basic Syntax","Java Basics"]],
+["j-types",5,"Types and choices|Tipos y decisiones","Each name has a type, and the compiler watches.|Cada nombre tiene un tipo y el compilador vigila.",["Data Types","Type Casting","Variables and Scopes","Conditionals","Loops","Math Operations"]],
+["j-method",6,"Methods and arrays|Métodos y arreglos","Give work a name, give copies away, count from 0.|Da nombre al trabajo, entrega copias, cuenta desde 0.",["Arrays","Pass by Value / Pass by Reference","Method Overloading / Overriding","Recursion and Tail Recursion"]],
+["j-text",5,"Text never changes|El texto nunca cambia","Each change makes a new text.|Cada cambio crea un texto nuevo.",["Strings and Methods"]],
+["j-class",6,"Plan and thing|Plano y cosa","A class is the plan, an object the thing built from it.|Una clase es el plano, un objeto lo construido.",["Classes and Objects","Attributes and Methods","Static Keyword","Final Keyword","Encapsulation","Access Specifiers","Initializer Block","Packages","Object Lifecycle","Nested Classes"]],
+["j-inherit",6,"A kind of|Un tipo de","A dog is an animal, and it answers in its own way.|Un perro es un animal y responde a su manera.",["Inheritance","Static vs Dynamic Binding","Polymorphism","Method Overloading / Overriding","Composition over Inheritance"]],
+["j-contract",3,"A contract|Un contrato","\"I can do this\", however I do it.|\"Sé hacer esto\", sin importar cómo.",["Interfaces","Abstraction","Abstract and Concrete Classes","Program Against Abstractions"]]
+]},
+{file:"see-p-java2.js",name:"Java: data and tools|Java: datos y herramientas",lessons:[
+["j-data",5,"Data in one line|Datos en una línea","record, enum, sealed: say what exists, and the compiler keeps watch.|record, enum, sealed: di qué existe y el compilador vigila.",["Record","Enums","Conditionals","Data Types"]],
+["j-hash",5,"Found at once|Encontrado al instante","A map calculates where to look instead of searching.|Un mapa calcula dónde mirar en vez de buscar.",["Map","Set","Hash Table","Generic Collections"]],
+["j-collect",6,"Which collection?|¿Qué colección?","List, queue, set, tree: each is good at something else.|Lista, cola, conjunto, árbol: cada uno sirve para algo.",["Array vs ArrayList","Generic Collections","Queue","Stack","Dequeue","Iterator","Heap","Set"]],
+["j-generic",5,"A box with a label|Una caja con etiqueta","<T>: you decide later what goes in, and the compiler remembers.|<T>: decides después qué va dentro y el compilador lo recuerda.",["Generic Collections","Generic Constraints","Type Casting"]],
+["j-error",8,"When something goes wrong|Cuando algo sale mal","An exception climbs until somebody catches it.|Una excepción sube hasta que alguien la atrapa.",["Exception Handling"]],
+["j-stream",6,"A conveyor belt|Una cinta transportadora","Say what you want, not how to walk.|Di qué quieres, no cómo recorrer.",["Stream API","Lambda Expressions","Functional Interfaces","High Order Functions","Functional Composition","Optionals"]],
+["j-world",6,"Time, files and labels|Tiempo, archivos y etiquetas","Where a program meets the outside world.|Donde el programa se encuentra con el mundo.",["Date and Time","I/O Operations","File Operations","Annotations","Character Encodings"]]
+]},
+{file:"see-p-java3.js",name:"Java: memory and threads|Java: memoria e hilos",lessons:[
+["j-memory",5,"Where things live|Dónde viven las cosas","Calls on the stack, objects on the heap, and somebody who tidies up.|Llamadas en el stack, objetos en el heap y alguien que limpia.",["Memory Management","Garbage Collection","Memory Leaks","Object Lifecycle"]],
+["j-thread",5,"Two things at once|Dos cosas a la vez","A thread is one more worker in the same kitchen.|Un hilo es una persona más en la misma cocina.",["Threads","Concurrency","Processes vs Threads"]],
+["j-race",6,"One plus one is one|Uno más uno es uno","count++ looks like one step. It is three.|count++ parece un paso. Son tres.",["Locks, Mutexes and Semaphores","Java Memory Model","volatile keyword","Concurrency in Multiple Cores"]],
+["j-wait",5,"Waiting for each other|Esperarse unos a otros","Sleep until something happens, instead of asking all the time.|Duerme hasta que pase algo, en vez de preguntar siempre.",["Locks, Mutexes and Semaphores","Concurrency","Queue"]],
+["j-pool",6,"Reuse the workers|Reutiliza a quien trabaja","Do not hire a new cook for each egg.|No contrates un cocinero por cada huevo.",["Threads","Virtual Threads","Concurrency","Scheduling Algorithms"]]
 ]}
 ]
